@@ -7,18 +7,36 @@
 <meta name="description" content="TIGER LIVE — বাংলা লাইভ কমিউনিটি">
 <title>TIGER LIVE</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-:root{--bg:#09080a;--panel:#151218;--gold:#f5c451;--muted:#aaa;--line:#40331b;--red:#e34c4c}
+:root{
+ --bg:#09080a;--panel:#151218;--gold:#f5c451;
+ --muted:#aaa;--line:#40331b;--red:#e34c4c;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;padding:14px;background:var(--bg);color:#fff;font:15px Arial,sans-serif}
+body{
+ margin:0;padding:14px;background:var(--bg);color:#fff;
+ font:15px Arial,sans-serif
+}
 .container{max-width:780px;margin:auto}
 header{text-align:center;padding:22px 0}
 .logo{font-size:34px;font-weight:900;letter-spacing:3px;color:var(--gold)}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px;margin:13px 0}
+.panel{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:16px;padding:17px;margin:13px 0
+}
 h2,h3{color:var(--gold)}
-input,select{width:100%;padding:13px;margin:6px 0;border:1px solid #514126;border-radius:9px;background:#09080a;color:#fff;font-size:16px}
-button{padding:12px 14px;border:0;border-radius:9px;background:var(--gold);color:#17110a;font-weight:bold;cursor:pointer}
+input,select{
+ width:100%;padding:13px;margin:6px 0;
+ border:1px solid #514126;border-radius:9px;
+ background:#09080a;color:#fff;font-size:16px
+}
+button{
+ padding:12px 14px;border:0;border-radius:9px;
+ background:var(--gold);color:#17110a;
+ font-weight:bold;cursor:pointer
+}
 button:disabled{opacity:.55;cursor:not-allowed}
 .full{width:100%;margin-top:8px}
 .secondary{background:#29232e;color:#fff;border:1px solid var(--line)}
@@ -26,57 +44,242 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .hidden{display:none!important}
 .muted{color:var(--muted);font-size:13px}
 .gold{color:var(--gold)}
+.green{color:#6ee7a0}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.tile{background:#211b25;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.tile{
+ background:#211b25;border:1px solid var(--line);
+ border-radius:12px;padding:14px;text-align:center
+}
 .tile strong{display:block;color:var(--gold);font-size:19px;margin:5px}
 nav{display:flex;gap:7px;overflow:auto;padding:5px 0}
 nav button{white-space:nowrap}
-.room-card{width:100%;text-align:left;margin:5px 0;background:#211b25;color:#fff;border:1px solid var(--line)}
-.note{border-left:3px solid var(--gold);padding:8px 10px;background:#201b16;color:#ddd;font-size:13px}
-.permission{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line)}
+.room-card{
+ width:100%;text-align:left;margin:5px 0;
+ background:#211b25;color:#fff;border:1px solid var(--line)
+}
+.note{
+ border-left:3px solid var(--gold);padding:8px 10px;
+ background:#201b16;color:#ddd;font-size:13px
+}
+.permission{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:12px;padding:10px 4px;border-bottom:1px solid var(--line)
+}
 .permission input{width:22px;height:22px;accent-color:#f5c451}
 footer{text-align:center;color:#777;padding:25px 0;font-size:12px}
-.history-row{padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.history-row{
+ padding:10px 0;border-bottom:1px solid var(--line);
+ overflow-wrap:anywhere
+}
 .history-row:last-child{border-bottom:0}
-.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.section-title{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;flex-wrap:wrap
+}
 .small-button{padding:8px 10px;font-size:12px}
-@media(max-width:420px){body{padding:9px}.logo{font-size:29px}.panel{padding:13px}.grid{gap:7px}}
+
+/* Expanded profile and feature interface */
+.profile-card{
+ display:flex;align-items:center;gap:14px;
+ background:#211b25;border:1px solid var(--line);
+ border-radius:14px;padding:15px;margin:12px 0
+}
+.avatar{
+ width:62px;height:62px;min-width:62px;
+ border-radius:50%;display:flex;align-items:center;
+ justify-content:center;background:linear-gradient(135deg,#ffe09a,#bd8120);
+ color:#211400;font-size:27px;font-weight:900;
+ border:2px solid #ffe09a
+}
+.profile-info{min-width:0;overflow-wrap:anywhere}
+.profile-info strong{display:block;color:var(--gold);font-size:17px}
+.profile-info small{display:block;color:#aaa;margin-top:5px}
+.feature-grid{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:9px;margin:12px 0
+}
+.feature-card{
+ background:#211b25;border:1px solid var(--line);
+ border-radius:12px;padding:14px 8px;text-align:center;
+ min-height:105px;color:#fff
+}
+.feature-card .feature-icon{display:block;font-size:26px;margin-bottom:7px}
+.feature-card strong{display:block;font-size:13px}
+.feature-card small{display:block;color:var(--gold);font-size:10px;margin-top:7px}
+.future-section{
+ background:#151218;border:1px solid var(--line);
+ border-radius:14px;padding:15px;margin:13px 0;
+ scroll-margin-top:12px
+}
+.future-section h2{margin-top:3px}
+.future-list{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:8px
+}
+.future-item{
+ background:#211b25;border:1px solid var(--line);
+ border-radius:10px;padding:13px 9px;text-align:center
+}
+.future-item strong{display:block;color:#fff}
+.future-item small{
+ display:block;color:var(--gold);font-size:10px;margin-top:7px
+}
+.section{scroll-margin-top:12px}
+
+@media(max-width:420px){
+ body{padding:9px}
+ .logo{font-size:29px}
+ .panel{padding:13px}
+ .grid{gap:7px}
+ .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .profile-card{align-items:flex-start}
+}
 </style>
 </head>
+
 <body>
 <div class="container">
+
 <header>
  <div class="logo">🐯 TIGER LIVE</div>
  <div class="muted">বাংলা • English | Live Community</div>
 </header>
 
+<!-- LOGIN / REGISTER -->
 <section id="authPanel" class="panel">
  <h2 id="authTitle">TIGER LIVE Login</h2>
+
  <div id="registerNameBox" class="hidden">
   <input id="fullName" autocomplete="name" placeholder="আপনার নাম">
  </div>
+
  <label class="muted" for="countryCode">Country / দেশ</label>
  <select id="countryCode">
   <option value="880">Bangladesh (+880)</option>
   <option value="964">Iraq (+964)</option>
   <option value="44">United Kingdom (+44)</option>
  </select>
+
  <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Phone Number">
  <input id="password" type="password" autocomplete="current-password" placeholder="Password">
+
  <button id="authSubmit" class="full" onclick="submitAuth()">Login</button>
- <button id="modeButton" class="full secondary" onclick="toggleAuthMode()">Create New Account / Register</button>
+ <button id="modeButton" class="full secondary" onclick="toggleAuthMode()">
+  Create New Account / Register
+ </button>
+
  <p style="text-align:center;color:#aaa">OR</p>
  <button class="full secondary" onclick="googleLogin()">Continue with Google</button>
+
  <p id="authMessage" class="muted" role="status"></p>
- <p class="muted">ফোন নম্বরের জন্য অভ্যন্তরীণ Email Alias ব্যবহৃত হয়। এটি ফোন নম্বর যাচাই করে না। এই সংস্করণে SMS OTP/Twilio ব্যবহার করা হচ্ছে না।</p>
+
+ <p class="muted">
+  ফোন নম্বরের জন্য অভ্যন্তরীণ Email Alias ব্যবহৃত হয়।
+  এটি ফোন নম্বর যাচাই করে না। এই সংস্করণে SMS OTP/Twilio ব্যবহার করা হচ্ছে না।
+ </p>
 </section>
 
+<!-- DASHBOARD -->
 <section id="dashboard" class="hidden">
+
  <div class="panel">
   <h2>🐯 TIGER LIVE Dashboard</h2>
   <p id="userLine" class="gold"></p>
   <p id="ownerStatus" class="muted"></p>
   <button class="danger full" onclick="logout()">Logout</button>
+ </div>
+
+ <!-- PROFILE -->
+ <section class="profile-card">
+  <div class="avatar">🐯</div>
+  <div class="profile-info">
+   <strong id="profileAccountName">TIGER LIVE User</strong>
+   <small id="profileAccountId">Account ID: Loading...</small>
+   <small>বাংলা • English | Live Community</small>
+  </div>
+ </section>
+
+ <!-- COMMUNITY FEATURE MENU -->
+ <h2>✨ Community Features</h2>
+
+ <div class="feature-grid">
+  <button class="feature-card" onclick="go('diamondSection')">
+   <span class="feature-icon">💎</span>
+   <strong>Diamonds</strong>
+   <small>AVAILABLE</small>
+  </button>
+
+  <button class="feature-card" onclick="go('walletFuture')">
+   <span class="feature-icon">💰</span>
+   <strong>Wallet</strong>
+   <small>COMING SOON</small>
+  </button>
+
+  <button class="feature-card" onclick="go('giftFuture')">
+   <span class="feature-icon">🎁</span>
+   <strong>Gifts</strong>
+   <small>COMING SOON</small>
+  </button>
+
+  <button class="feature-card" onclick="go('vipFuture')">
+   <span class="feature-icon">👑</span>
+   <strong>VIP</strong>
+   <small>COMING SOON</small>
+  </button>
+
+  <button class="feature-card" onclick="go('friendsFuture')">
+   <span class="feature-icon">👥</span>
+   <strong>Friends</strong>
+   <small>COMING SOON</small>
+  </button>
+
+  <button class="feature-card" onclick="go('chatFuture')">
+   <span class="feature-icon">💬</span>
+   <strong>Chat</strong>
+   <small>COMING SOON</small>
+  </button>
+
+  <button class="feature-card" onclick="go('roomsSection')">
+   <span class="feature-icon">🎙️</span>
+   <strong>Live Rooms</strong>
+   <small>ROOM LIST</small>
+  </button>
+
+  <button class="feature-card" onclick="go('agencySection')">
+   <span class="feature-icon">🏢</span>
+   <strong>Agency / Host</strong>
+   <small>AVAILABLE</small>
+  </button>
+
+  <button class="feature-card" onclick="go('rpSection')">
+   <span class="feature-icon">💞</span>
+   <strong>RP / Partner</strong>
+   <small>AVAILABLE</small>
+  </button>
+
+  <button class="feature-card" onclick="go('gamesFuture')">
+   <span class="feature-icon">🎮</span>
+   <strong>Games</strong>
+   <small>COMING SOON</small>
+  </button>
+
+  <button class="feature-card" onclick="go('rankingFuture')">
+   <span class="feature-icon">🏆</span>
+   <strong>Ranking</strong>
+   <small>COMING SOON</small>
+  </button>
+
+  <button class="feature-card" onclick="go('supportFuture')">
+   <span class="feature-icon">🎧</span>
+   <strong>Support</strong>
+   <small>COMING SOON</small>
+  </button>
+
+  <button class="feature-card" onclick="go('settingsFuture')">
+   <span class="feature-icon">⚙️</span>
+   <strong>Settings</strong>
+   <small>COMING SOON</small>
+  </button>
  </div>
 
  <nav>
@@ -93,28 +296,42 @@ footer{text-align:center;color:#777;padding:25px 0;font-size:12px}
   <div class="tile">🎁 Gifts<strong>Coming Soon</strong></div>
  </div>
 
- <section id="diamondSection" class="panel">
+ <!-- DIAMOND -->
+ <section id="diamondSection" class="panel section">
   <div class="section-title">
    <h2>💎 My Diamonds</h2>
    <button class="secondary small-button" onclick="loadDiamondData()">Refresh</button>
   </div>
-  <p>Diamond Balance: <strong id="diamondValue" class="gold">0</strong></p>
-  <p class="note">এই সংস্করণে শুধু Diamond দেখানো হচ্ছে। কোনো টাকা, মূল্য বা Recharge ব্যবস্থা এখানে নেই।</p>
+
+  <p>Diamond Balance:
+   <strong id="diamondValue" class="gold">0</strong>
+  </p>
+
+  <p class="note">
+   এই সংস্করণে শুধু Diamond দেখানো হচ্ছে।
+   কোনো টাকা, মূল্য বা Recharge ব্যবস্থা এখানে নেই।
+  </p>
+
   <h3>Diamond Transaction History</h3>
   <div id="diamondTransactions" class="muted">লেনদেনের তথ্য লোড হচ্ছে…</div>
  </section>
 
- <section id="agencySection" class="panel">
+ <!-- AGENCY -->
+ <section id="agencySection" class="panel section">
   <h2>🏢 Agency & Host</h2>
   <p id="agencySummary" class="muted">Agency তথ্য লোড হচ্ছে…</p>
+
   <h3>Agency-তে যোগ দিন</h3>
   <input id="agencyCodeInput" placeholder="Agency ID / Code">
   <button class="full" onclick="requestAgency()">Send Agency Request</button>
   <p id="agencyMessage" class="muted"></p>
+
   <div id="agencyHostArea"></div>
+
   <h3>Pending Host Requests</h3>
   <button class="full secondary" onclick="loadAgencyRequests()">Refresh Requests</button>
   <div id="agencyRequests"></div>
+
   <h3>Host Control</h3>
   <div class="grid">
    <button onclick="startHosting()">Start Hosting</button>
@@ -123,37 +340,153 @@ footer{text-align:center;color:#777;padding:25px 0;font-size:12px}
   <p id="hostMessage" class="muted"></p>
  </section>
 
- <section id="roomsSection" class="panel">
+ <!-- ROOMS -->
+ <section id="roomsSection" class="panel section">
   <h2>🎙️ Audio Rooms</h2>
   <div id="audioRooms"></div>
+
   <h2>📹 Video Rooms</h2>
   <div id="videoRooms"></div>
-  <p class="note">এগুলো Room Placeholder। প্রকৃত Audio/Video চালাতে WebRTC বা LiveKit/Agora সংযোগ এবং আলাদা সার্ভার কনফিগারেশন প্রয়োজন।</p>
+
+  <p class="note">
+   এগুলো Room Placeholder। প্রকৃত Audio/Video চালাতে
+   WebRTC বা LiveKit/Agora সংযোগ এবং আলাদা সার্ভার কনফিগারেশন প্রয়োজন।
+  </p>
  </section>
 
- <section id="rpSection" class="panel">
+ <!-- RP -->
+ <section id="rpSection" class="panel section">
   <h2>💞 RP / Partner</h2>
+
   <input id="rpTarget" placeholder="অন্য User-এর Account ID / UUID">
+
   <select id="rpType">
    <option value="love">Love Partner</option>
    <option value="marriage">Marriage Partner</option>
    <option value="best_friend">Best Friend</option>
    <option value="king_queen">King & Queen</option>
   </select>
+
   <button class="full" onclick="sendRpRequest()">Send RP Request</button>
   <p id="rpMessage" class="muted"></p>
   <div id="rpRequests"></div>
  </section>
 
+ <!-- FUTURE WALLET -->
+ <section id="walletFuture" class="future-section">
+  <h2>💰 Wallet</h2>
+  <p class="muted">Wallet features are being prepared.</p>
+  <div class="future-list">
+   <div class="future-item">💳<strong>Recharge</strong><small>COMING SOON</small></div>
+   <div class="future-item">💸<strong>Withdraw</strong><small>COMING SOON</small></div>
+   <div class="future-item">🔄<strong>Transfer</strong><small>COMING SOON</small></div>
+   <div class="future-item">📜<strong>Payment History</strong><small>COMING SOON</small></div>
+  </div>
+ </section>
+
+ <!-- FUTURE GIFTS -->
+ <section id="giftFuture" class="future-section">
+  <h2>🎁 Gifts</h2>
+  <p class="muted">Gift collection and sending system.</p>
+  <div class="future-list">
+   <div class="future-item">🌹<strong>Rose</strong><small>COMING SOON</small></div>
+   <div class="future-item">💎<strong>Diamond Gift</strong><small>COMING SOON</small></div>
+   <div class="future-item">🚗<strong>Luxury Car</strong><small>COMING SOON</small></div>
+   <div class="future-item">👑<strong>Royal Gift</strong><small>COMING SOON</small></div>
+  </div>
+ </section>
+
+ <!-- FUTURE VIP -->
+ <section id="vipFuture" class="future-section">
+  <h2>👑 VIP Membership</h2>
+  <div class="future-list">
+   <div class="future-item">⭐<strong>VIP 1</strong><small>COMING SOON</small></div>
+   <div class="future-item">🌟<strong>VIP 2</strong><small>COMING SOON</small></div>
+   <div class="future-item">💫<strong>VIP 3</strong><small>COMING SOON</small></div>
+   <div class="future-item">👑<strong>VIP 4</strong><small>COMING SOON</small></div>
+  </div>
+ </section>
+
+ <!-- FUTURE FRIENDS -->
+ <section id="friendsFuture" class="future-section">
+  <h2>👥 Friends</h2>
+  <div class="future-list">
+   <div class="future-item">🔎<strong>Find Friends</strong><small>COMING SOON</small></div>
+   <div class="future-item">❤️<strong>Friend Requests</strong><small>COMING SOON</small></div>
+   <div class="future-item">👤<strong>My Friends</strong><small>COMING SOON</small></div>
+   <div class="future-item">🟢<strong>Online Friends</strong><small>COMING SOON</small></div>
+  </div>
+ </section>
+
+ <!-- FUTURE CHAT -->
+ <section id="chatFuture" class="future-section">
+  <h2>💬 Chat & Messages</h2>
+  <div class="future-list">
+   <div class="future-item">✉️<strong>Private Chat</strong><small>COMING SOON</small></div>
+   <div class="future-item">👥<strong>Group Chat</strong><small>COMING SOON</small></div>
+   <div class="future-item">🔔<strong>Notifications</strong><small>COMING SOON</small></div>
+   <div class="future-item">📨<strong>Message Requests</strong><small>COMING SOON</small></div>
+  </div>
+ </section>
+
+ <!-- FUTURE GAMES -->
+ <section id="gamesFuture" class="future-section">
+  <h2>🎮 Games</h2>
+  <div class="future-list">
+   <div class="future-item">🎯<strong>Mini Games</strong><small>COMING SOON</small></div>
+   <div class="future-item">🍀<strong>Lucky Games</strong><small>COMING SOON</small></div>
+   <div class="future-item">🏅<strong>Challenges</strong><small>COMING SOON</small></div>
+   <div class="future-item">🎁<strong>Game Rewards</strong><small>COMING SOON</small></div>
+  </div>
+ </section>
+
+ <!-- FUTURE RANKING -->
+ <section id="rankingFuture" class="future-section">
+  <h2>🏆 Ranking</h2>
+  <div class="future-list">
+   <div class="future-item">👑<strong>Top Users</strong><small>COMING SOON</small></div>
+   <div class="future-item">🎙️<strong>Top Hosts</strong><small>COMING SOON</small></div>
+   <div class="future-item">🏢<strong>Top Agencies</strong><small>COMING SOON</small></div>
+   <div class="future-item">💎<strong>Diamond Ranking</strong><small>COMING SOON</small></div>
+  </div>
+ </section>
+
+ <!-- FUTURE SUPPORT -->
+ <section id="supportFuture" class="future-section">
+  <h2>🎧 Support Center</h2>
+  <div class="future-list">
+   <div class="future-item">💬<strong>Contact Support</strong><small>COMING SOON</small></div>
+   <div class="future-item">🚩<strong>Report User</strong><small>COMING SOON</small></div>
+   <div class="future-item">❓<strong>Help Center</strong><small>COMING SOON</small></div>
+   <div class="future-item">📋<strong>My Reports</strong><small>COMING SOON</small></div>
+  </div>
+ </section>
+
+ <!-- FUTURE SETTINGS -->
+ <section id="settingsFuture" class="future-section">
+  <h2>⚙️ Settings</h2>
+  <div class="future-list">
+   <div class="future-item">👤<strong>Edit Profile</strong><small>COMING SOON</small></div>
+   <div class="future-item">🔐<strong>Privacy & Security</strong><small>COMING SOON</small></div>
+   <div class="future-item">🌐<strong>Language</strong><small>COMING SOON</small></div>
+   <div class="future-item">🔔<strong>Notifications</strong><small>COMING SOON</small></div>
+  </div>
+ </section>
+
+ <!-- OWNER PANEL -->
  <section id="ownerPanel" class="panel hidden">
   <h2>👑 TIGER LIVE — OWNER CONTROL</h2>
-  <p class="muted">শুধু মূল মালিকের জন্য। গুরুত্বপূর্ণ কাজগুলো সার্ভার-side RPC permission দিয়ে সুরক্ষিত থাকতে হবে।</p>
+  <p class="muted">
+   শুধু মূল মালিকের জন্য। গুরুত্বপূর্ণ কাজগুলো server-side RPC permission দিয়ে সুরক্ষিত থাকতে হবে।
+  </p>
 
   <h3>💎 Send Diamonds to User</h3>
   <p class="note">প্রাপকের User ID, TIGER ID অথবা Profile ID লিখুন।</p>
+
   <input id="diamondTargetId" placeholder="Recipient User ID / TIGER ID">
   <input id="diamondSendAmount" type="number" min="1" max="1000000000" step="1" inputmode="numeric" placeholder="কত Diamond পাঠাবেন?">
   <input id="diamondSendNote" maxlength="200" placeholder="নোট (ঐচ্ছিক)">
+
   <button id="sendDiamondButton" class="full" onclick="ownerSendDiamonds()">Send Diamonds</button>
   <p id="ownerDiamondMessage" class="muted" role="status"></p>
 
@@ -190,6 +523,7 @@ footer{text-align:center;color:#777;padding:25px 0;font-size:12px}
   <p id="ownerAgencyMessage" class="muted"></p>
   <div id="ownerAgencyList"></div>
  </section>
+
 </section>
 
 <footer>TIGER LIVE • বাংলা • English</footer>
@@ -444,6 +778,13 @@ async function openDashboard(user){
    (metadata.full_name||metadata.name||"TIGER LIVE User")+
    " | "+
    (metadata.phone_number||user.email||"");
+
+  /* New Profile display */
+  byId("profileAccountName").textContent=
+   metadata.full_name||metadata.name||"TIGER LIVE User";
+
+  byId("profileAccountId").textContent=
+   "Account ID: "+String(user.id||"").slice(0,8).toUpperCase();
 
   byId("authPanel").classList.add("hidden");
   byId("dashboard").classList.remove("hidden");
