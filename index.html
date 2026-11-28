@@ -395,32 +395,79 @@ async function logout(){
 
  currentUser=null;
  isOwner=false;
- location.reload();
+
+ byId("dashboard").classList.add("hidden");
+ byId("authPanel").classList.remove("hidden");
 }
 
 /* DASHBOARD / OWNER */
 
+/* Block status যাচাই না হওয়া পর্যন্ত Dashboard দেখানো হবে না। */
 async function openDashboard(user){
- if(dashboardLoading)return;
+ if(dashboardLoading||!user)return;
 
  dashboardLoading=true;
- currentUser=user;
 
- byId("authPanel").classList.add("hidden");
- byId("dashboard").classList.remove("hidden");
-
- const metadata=user.user_metadata||{};
-
- byId("userLine").textContent=
-  (metadata.full_name||metadata.name||"TIGER LIVE User")+
-  " | "+
-  (metadata.phone_number||user.email||"");
+ byId("dashboard").classList.add("hidden");
+ byId("authPanel").classList.remove("hidden");
 
  try{
+  const {data:blocked,error:blockError}=
+   await supabaseClient.rpc("tiger_live_is_user_blocked");
+
+  if(blockError){
+   throw new Error(
+    "Account security check failed: "+blockError.message
+   );
+  }
+
+  if(blocked===true){
+   currentUser=null;
+   isOwner=false;
+
+   await supabaseClient.auth.signOut();
+
+   showMessage(
+    "authMessage",
+    "আপনার অ্যাকাউন্টটি Block করা হয়েছে। Owner-এর সঙ্গে যোগাযোগ করুন।",
+    true
+   );
+
+   return;
+  }
+
+  currentUser=user;
+
+  const metadata=user.user_metadata||{};
+
+  byId("userLine").textContent=
+   (metadata.full_name||metadata.name||"TIGER LIVE User")+
+   " | "+
+   (metadata.phone_number||user.email||"");
+
+  byId("authPanel").classList.add("hidden");
+  byId("dashboard").classList.remove("hidden");
+
   await checkOwner();
   await loadDiamondData();
   await loadMyAgency();
   await loadRpRequests();
+
+ }catch(error){
+  currentUser=null;
+  isOwner=false;
+
+  byId("dashboard").classList.add("hidden");
+  byId("authPanel").classList.remove("hidden");
+
+  await supabaseClient.auth.signOut();
+
+  showMessage(
+   "authMessage",
+   "নিরাপত্তা যাচাই করা যায়নি। আবার চেষ্টা করুন। "+error.message,
+   true
+  );
+
  }finally{
   dashboardLoading=false;
  }
@@ -1177,11 +1224,17 @@ async function initializeTigerLive(){
 
  supabaseClient.auth.onAuthStateChange((event,session)=>{
   if(event==="SIGNED_IN"&&session?.user&&!currentUser){
-   openDashboard(session.user);
+   setTimeout(()=>{
+    openDashboard(session.user);
+   },0);
   }
 
   if(event==="SIGNED_OUT"){
-   location.reload();
+   currentUser=null;
+   isOwner=false;
+
+   byId("dashboard").classList.add("hidden");
+   byId("authPanel").classList.remove("hidden");
   }
  });
 }
