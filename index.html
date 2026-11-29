@@ -9,581 +9,481 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-:root{
- --bg:#09080a;
- --panel:#17151b;
- --gold:#f5c451;
- --gold2:#d99a24;
- --white:#fff;
- --muted:#aaa;
- --pink:#fa3988;
- --purple:#713bda;
+:root {
+  --bg:#09080a;
+  --panel:#17151a;
+  --gold:#f5c451;
+  --muted:#aaa3ad;
+  --line:#302a32;
 }
 *{box-sizing:border-box}
 body{
- margin:0;
- background:var(--bg);
- color:white;
- font-family:Arial,sans-serif;
+  margin:0;background:var(--bg);color:#fff;
+  font-family:Arial,"Noto Sans Bengali",sans-serif;
 }
 button,input,select{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
 header{
- height:60px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- padding:0 15px;
- background:#111015;
- border-bottom:1px solid #393039;
- position:sticky;
- top:0;
- z-index:10;
+  padding:15px 17px;display:flex;align-items:center;
+  justify-content:space-between;border-bottom:1px solid var(--line);
+  background:#100e12;position:sticky;top:0;z-index:5;
 }
-.logo{
- color:var(--gold);
- font-size:23px;
- font-weight:900;
- letter-spacing:1px;
+.logo{font-size:23px;font-weight:900;color:var(--gold);letter-spacing:1px}
+.small{font-size:12px;color:var(--muted)}
+.page{max-width:720px;margin:auto;padding:16px 14px 90px}
+.panel{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:16px;padding:17px;margin-bottom:15px;
 }
+h2{font-size:20px;margin:5px 0 14px}
+h3{font-size:16px;margin:5px 0 10px}
 .gold{color:var(--gold)}
-.page{padding:14px;padding-bottom:85px}
-.card{
- background:var(--panel);
- border:1px solid #302b32;
- border-radius:14px;
- padding:14px;
- margin-bottom:13px;
-}
-.btn{
- border:0;
- border-radius:10px;
- padding:12px 18px;
- font-weight:bold;
- color:white;
- background:linear-gradient(120deg,#b77b17,#f5c451);
-}
-.btn-dark{
- background:#29232e;
- border:1px solid #514650;
-}
 input,select{
- width:100%;
- padding:13px;
- border-radius:9px;
- border:1px solid #50444d;
- background:#17141b;
- color:white;
- margin:7px 0;
+  width:100%;padding:13px;border-radius:10px;
+  border:1px solid #49414b;background:#0e0c10;color:#fff;
+  margin:6px 0 12px;outline:none;
 }
-h2{font-size:19px}
-.muted{color:var(--muted);font-size:13px}
-
-/* LOGIN */
-#loginPage{
- min-height:100vh;
- display:flex;
- align-items:center;
- justify-content:center;
- padding:20px;
- background:radial-gradient(circle at center,#35210e,#09080a 65%);
+button.primary{
+  width:100%;padding:13px;border:0;border-radius:10px;
+  background:var(--gold);color:#17110a;font-weight:800;margin:6px 0;
 }
-.login-box{
- width:100%;
- max-width:390px;
- text-align:center;
- padding:25px;
- background:#151218;
- border:1px solid var(--gold2);
- border-radius:20px;
- box-shadow:0 0 35px #d99a2422;
+button.secondary{
+  width:100%;padding:12px;border:1px solid #5b4b28;
+  border-radius:10px;background:#211b10;color:var(--gold);margin:6px 0;
 }
-.tiger-logo{
- font-size:42px;
- margin-bottom:5px;
+button.ghost{
+  border:1px solid var(--line);background:#211e24;
+  color:#fff;border-radius:9px;padding:9px 12px;
 }
-.login-title{
- color:var(--gold);
- font-size:30px;
- font-weight:900;
+.row{display:flex;gap:9px;align-items:center}
+.row>*{flex:1;min-width:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat{
+  background:#211d22;padding:13px 7px;border-radius:12px;
+  text-align:center;border:1px solid var(--line)
 }
-.login-box button{width:100%;margin-top:10px}
-
-/* HOME */
-.banner{
- padding:20px;
- border-radius:15px;
- background:linear-gradient(120deg,#40210e,#a45d15,#24120d);
- text-align:center;
- color:#ffe2a0;
+.stat b{display:block;color:var(--gold);font-size:18px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.quick button{
+  background:#211d22;border:1px solid var(--line);color:white;
+  border-radius:12px;padding:13px 3px;font-size:12px
 }
-.quick-grid{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:10px;
- text-align:center;
-}
-.quick-item{
- background:#211b22;
- border-radius:12px;
- padding:12px 4px;
- font-size:12px;
-}
-.quick-item span{display:block;font-size:25px;margin-bottom:6px}
-.room-grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:12px;
-}
+.quick span{display:block;font-size:23px;margin-bottom:5px}
+.room-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .room{
- min-height:145px;
- border-radius:13px;
- overflow:hidden;
- background:linear-gradient(140deg,#552a38,#251b35);
- padding:12px;
- display:flex;
- flex-direction:column;
- justify-content:space-between;
- border:1px solid #51404e;
+  background:#211d22;border:1px solid var(--line);
+  border-radius:12px;padding:13px;min-height:90px
 }
-.room button{align-self:flex-start}
-.room-title{font-weight:bold}
-.live-dot{color:#ff456b}
-
-/* NAVIGATION */
-.bottom-nav{
- position:fixed;
- bottom:0;
- left:0;
- right:0;
- height:65px;
- background:#151218;
- border-top:1px solid #393039;
- display:flex;
- justify-content:space-around;
- align-items:center;
- z-index:20;
+.room b{color:var(--gold)}
+.bottom{
+  position:fixed;bottom:0;left:0;right:0;z-index:6;
+  display:flex;justify-content:space-around;gap:3px;
+  background:#100e12;border-top:1px solid var(--line);
+  padding:9px 3px calc(9px + env(safe-area-inset-bottom));
 }
-.nav-item{
- text-align:center;
- color:#aaa;
- font-size:11px;
- cursor:pointer;
+.bottom button{
+  flex:1;background:none;border:0;color:#c7c0c9;
+  font-size:11px;padding:4px 1px
 }
-.nav-item span{display:block;font-size:22px;margin-bottom:3px}
-.nav-item.active{color:var(--gold)}
-
-/* CAMERA */
-.camera-screen{
- background:#050505;
- border-radius:15px;
- overflow:hidden;
- position:relative;
- min-height:360px;
-}
+.bottom span{display:block;font-size:20px;margin-bottom:3px}
+.bottom button.active{color:var(--gold)}
 #cameraVideo{
- width:100%;
- height:360px;
- object-fit:cover;
- transform:scaleX(-1);
+  width:100%;max-height:55vh;background:#000;
+  border-radius:13px;object-fit:cover;
 }
-.camera-tools{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:10px;
- margin-top:12px;
-}
-.camera-tools label{
- font-size:12px;
- color:var(--gold);
-}
-.camera-tools input{padding:5px}
-.filter-buttons{
- display:flex;
- gap:8px;
- flex-wrap:wrap;
- margin-top:12px;
-}
-.filter-buttons button{
- background:#302733;
- color:white;
- border:1px solid #66505e;
- padding:9px;
- border-radius:9px;
-}
-.filter-buttons button.selected{
- background:#9a6418;
- border-color:var(--gold);
-}
+input[type=range]{padding:0;accent-color:var(--gold)}
+label{font-size:13px;color:#ddd}
+.notice{font-size:13px;color:var(--muted);line-height:1.6}
+#message{white-space:pre-wrap;font-size:13px;color:var(--gold);margin:8px 0}
 </style>
 </head>
 
 <body>
 
-<!-- LOGIN PAGE -->
-<section id="loginPage">
- <div class="login-box">
-  <div class="tiger-logo">🐯</div>
-  <div class="login-title">TIGER LIVE</div>
-  <p class="muted">বাংলা • English | Live Community</p>
-
-  <div id="loginForm">
-   <select id="countryCode">
-    <option value="+880">🇧🇩 Bangladesh (+880)</option>
-    <option value="+964">🇮🇶 Iraq (+964)</option>
-    <option value="+44">🇬🇧 United Kingdom (+44)</option>
-   </select>
-   <input id="phone" type="tel" placeholder="Phone Number">
-   <input id="password" type="password" placeholder="Password">
-   <button class="btn" onclick="phoneLogin()">ফোন নম্বর দিয়ে লগইন</button>
-   <button class="btn btn-dark" onclick="googleLogin()">Google Login</button>
-   <button class="btn btn-dark" onclick="showRegister()">নতুন অ্যাকাউন্ট তৈরি করুন</button>
-  </div>
-
-  <div id="registerForm" class="hidden">
-   <input id="regName" placeholder="আপনার নাম">
-   <input id="regPhone" type="tel" placeholder="Phone Number">
-   <input id="regPassword" type="password" placeholder="Password">
-   <button class="btn" onclick="phoneRegister()">Register</button>
-   <button class="btn btn-dark" onclick="showLogin()">Back to Login</button>
-  </div>
-  <p id="authMessage" class="muted"></p>
- </div>
-</section>
-
-<!-- MAIN APP -->
-<div id="mainApp" class="hidden">
-
 <header>
- <div class="logo">🐯 TIGER LIVE</div>
- <div>
-  <button class="btn btn-dark" onclick="showPage('walletPage')">💎 Wallet</button>
- </div>
+  <div>
+    <div class="logo">🐯 TIGER LIVE</div>
+    <div class="small">বাংলা • English | Live Community</div>
+  </div>
+  <button class="ghost" onclick="logout()" id="logoutBtn" style="display:none">Logout</button>
 </header>
 
-<!-- HOME -->
-<section id="homePage" class="page">
- <div class="banner">
-  <h2>WELCOME TO TIGER LIVE</h2>
-  <p>একসাথে থাকুন, লাইভে আসুন, আনন্দ করুন!</p>
- </div>
+<!-- LOGIN / REGISTER -->
+<main id="authPage" class="page">
+  <div class="panel" style="margin-top:25px">
+    <div style="text-align:center;font-size:54px">🐯</div>
+    <h2 class="gold" style="text-align:center">Welcome to TIGER LIVE</h2>
+    <p class="notice" style="text-align:center">আপনার ফোন নম্বর ও পাসওয়ার্ড দিয়ে প্রবেশ করুন</p>
 
- <div class="card">
-  <div class="quick-grid">
-   <div class="quick-item"><span>🎙️</span>Audio Live</div>
-   <div class="quick-item"><span>📹</span>Video Live</div>
-   <div class="quick-item"><span>🎁</span>Gifts</div>
-   <div class="quick-item"><span>👑</span>VIP</div>
+    <label>দেশের কোড</label>
+    <select id="countryCode">
+      <option value="880">🇧🇩 Bangladesh (+880)</option>
+      <option value="964">🇮🇶 Iraq (+964)</option>
+      <option value="966">🇸🇦 Saudi Arabia (+966)</option>
+      <option value="44">🇬🇧 United Kingdom (+44)</option>
+      <option value="1">🇺🇸 United States (+1)</option>
+      <option value="91">🇮🇳 India (+91)</option>
+      <option value="971">🇦🇪 UAE (+971)</option>
+      <option value="92">🇵🇰 Pakistan (+92)</option>
+      <option value="60">🇲🇾 Malaysia (+60)</option>
+      <option value=" other">Other country</option>
+    </select>
+
+    <label>ফোন নম্বর</label>
+    <input id="phoneInput" type="tel" placeholder="যেমন: 016XXXXXXXX" autocomplete="tel">
+
+    <label>পাসওয়ার্ড</label>
+    <input id="passwordInput" type="password" placeholder="আপনার পাসওয়ার্ড" autocomplete="current-password">
+
+    <button class="primary" onclick="login()">ফোন নম্বর দিয়ে লগইন</button>
+    <button class="secondary" onclick="register()">নতুন অ্যাকাউন্ট তৈরি করুন</button>
+    <button class="ghost" style="width:100%;margin-top:7px" onclick="googleLogin()">Google দিয়ে লগইন</button>
+    <div id="message"></div>
+    <p class="notice">নোট: এই পদ্ধতিতে ফোন নম্বর থেকে একটি অভ্যন্তরীণ লগইন ইমেইল তৈরি হয়। SMS/OTP পাঠানো হয় না।</p>
   </div>
- </div>
+</main>
 
- <h2>🔥 Popular Live Rooms</h2>
- <div class="room-grid" id="roomGrid"></div>
+<!-- APP -->
+<main id="appPage" class="page hidden">
 
- <div class="card">
-  <h2>🌟 TIGER LIVE Community</h2>
-  <p class="muted">বন্ধু তৈরি করুন, লাইভ রুমে যোগ দিন এবং কমিউনিটির সঙ্গে যুক্ত থাকুন।</p>
- </div>
-</section>
+  <section id="homeSection">
+    <div class="panel">
+      <h2>স্বাগতম, <span class="gold" id="userName">TIGER LIVE User</span></h2>
+      <p class="small">আপনার TIGER LIVE কমিউনিটিতে স্বাগতম</p>
+      <div class="stats">
+        <div class="stat"><b id="accountId">---</b><span class="small">Account ID</span></div>
+        <div class="stat"><b>💎 0</b><span class="small">Diamond</span></div>
+        <div class="stat"><b>0</b><span class="small">Level</span></div>
+      </div>
+    </div>
 
-<!-- CAMERA PAGE -->
-<section id="cameraPage" class="page hidden">
- <h2>📸 HD Beauty Camera</h2>
- <div class="camera-screen">
-  <video id="cameraVideo" autoplay playsinline muted></video>
- </div>
+    <div class="panel">
+      <h3 class="gold">Quick Access</h3>
+      <div class="quick">
+        <button onclick="showPage('audioSection')"><span>🎙️</span>Audio</button>
+        <button onclick="showPage('videoSection')"><span>📹</span>Video</button>
+        <button onclick="showPage('cameraSection')"><span>✨</span>Beauty Cam</button>
+        <button onclick="showPage('walletSection')"><span>💎</span>Wallet</button>
+        <button onclick="showPage('profileSection')"><span>👤</span>Profile</button>
+        <button onclick="showPage('supportSection')"><span>🎧</span>Support</button>
+        <button onclick="showPage('audioSection')"><span>🎮</span>Games</button>
+        <button onclick="showPage('videoSection')"><span>🏆</span>Ranking</button>
+      </div>
+    </div>
 
- <div class="card">
-  <button class="btn" onclick="startCamera()">📷 Start Camera</button>
-  <button class="btn btn-dark" onclick="stopCamera()">Stop Camera</button>
+    <div class="panel">
+      <h3 class="gold">Popular Live Rooms</h3>
+      <div class="room-grid">
+        <div class="room"><b>🎙️ Audio Live</b><p class="small">Join an audio room</p></div>
+        <div class="room"><b>📹 Video Live</b><p class="small">Join a video room</p></div>
+      </div>
+    </div>
+  </section>
 
-  <div class="filter-buttons">
-   <button class="selected" onclick="setFilter('none',this)">Normal</button>
-   <button onclick="setFilter('beauty',this)">Beauty</button>
-   <button onclick="setFilter('warm',this)">Warm</button>
-   <button onclick="setFilter('soft',this)">Soft</button>
-   <button onclick="setFilter('bright',this)">Bright</button>
-  </div>
+  <section id="audioSection" class="hidden">
+    <div class="panel">
+      <h2 class="gold">🎙️ Audio Rooms</h2>
+      <p class="notice">অডিও রুমের নমুনা তালিকা। লাইভ অডিও সম্প্রচার চালু করতে আলাদা রিয়েল-টাইম সার্ভার প্রয়োজন।</p>
+      <div class="room-grid" id="audioRooms"></div>
+    </div>
+  </section>
 
-  <div class="camera-tools">
-   <label>Beauty Smooth
-    <input id="smooth" type="range" min="0" max="100" value="35" oninput="updateBeauty()">
-   </label>
-   <label>Brightness
-    <input id="brightness" type="range" min="70" max="150" value="110" oninput="updateBeauty()">
-   </label>
-   <label>Contrast
-    <input id="contrast" type="range" min="70" max="140" value="100" oninput="updateBeauty()">
-   </label>
-   <label>Saturation
-    <input id="saturation" type="range" min="70" max="150" value="110" oninput="updateBeauty()">
-   </label>
-  </div>
-  <p class="muted">Beauty Camera Preview — Filter settings</p>
- </div>
-</section>
+  <section id="videoSection" class="hidden">
+    <div class="panel">
+      <h2 class="gold">📹 Video Rooms</h2>
+      <p class="notice">ভিডিও রুমের নমুনা তালিকা। ভিডিও লাইভ ও অন্য ব্যবহারকারীর সঙ্গে সংযোগের জন্য WebRTC/লাইভ সার্ভার যুক্ত করতে হবে।</p>
+      <div class="room-grid" id="videoRooms"></div>
+    </div>
+  </section>
 
-<!-- PROFILE -->
-<section id="profilePage" class="page hidden">
- <h2>👤 My Profile</h2>
- <div class="card">
-  <div style="font-size:45px;text-align:center">👤</div>
-  <h2 id="profileName">TIGER LIVE User</h2>
-  <p>Account ID: <span id="accountId">---</span></p>
-  <p>Phone: <span id="profilePhone">---</span></p>
-  <p>Level: 0</p>
-  <p>VIP: Not Active</p>
-  <button class="btn" onclick="showPage('walletPage')">My Wallet</button>
-  <button class="btn btn-dark" onclick="logout()">Logout</button>
- </div>
-</section>
+  <section id="cameraSection" class="hidden">
+    <div class="panel">
+      <h2 class="gold">✨ TIGER Beauty Camera</h2>
+      <video id="cameraVideo" autoplay playsinline muted></video>
+      <div class="row">
+        <button class="primary" onclick="startCamera()">ক্যামেরা চালু</button>
+        <button class="secondary" onclick="stopCamera()">বন্ধ করুন</button>
+      </div>
+      <label>Beauty / Smooth</label>
+      <input id="smoothRange" type="range" min="0" max="10" value="3" oninput="applyBeauty()">
+      <label>Brightness</label>
+      <input id="brightRange" type="range" min="70" max="150" value="100" oninput="applyBeauty()">
+      <label>Contrast</label>
+      <input id="contrastRange" type="range" min="70" max="150" value="100" oninput="applyBeauty()">
+      <label>Saturation</label>
+      <input id="saturationRange" type="range" min="0" max="180" value="110" oninput="applyBeauty()">
+      <p class="notice">ক্যামেরা ব্যবহারের জন্য ব্রাউজার/অ্যাপের Camera Permission অনুমতি দিন।</p>
+      <div id="cameraMessage" class="small"></div>
+    </div>
+  </section>
 
-<!-- WALLET -->
-<section id="walletPage" class="page hidden">
- <h2>💎 My Wallet</h2>
- <div class="card">
-  <h2>Diamond Balance</h2>
-  <div style="font-size:35px;color:var(--gold)">💎 <span id="diamondBalance">0</span></div>
-  <p class="muted">Recharge and gift services will be connected to the secure backend.</p>
- </div>
- <div class="card">
-  <h2>Recharge</h2>
-  <button class="btn" onclick="alert('Recharge service will be connected later')">Recharge Diamonds</button>
- </div>
-</section>
+  <section id="walletSection" class="hidden">
+    <div class="panel">
+      <h2 class="gold">💎 My Wallet</h2>
+      <div class="stats">
+        <div class="stat"><b>0</b><span class="small">Diamonds</span></div>
+        <div class="stat"><b>0</b><span class="small">Coins</span></div>
+        <div class="stat"><b>0</b><span class="small">VIP</span></div>
+      </div>
+      <p class="notice">Wallet, recharge, gifts ও transfer ফিচার পরবর্তী ধাপে নিরাপদ সার্ভার ও পেমেন্ট সিস্টেমের সঙ্গে যুক্ত করতে হবে।</p>
+    </div>
+  </section>
 
-<!-- LIVE ROOM -->
-<section id="livePage" class="page hidden">
- <h2>🔴 Live Room</h2>
- <div class="card">
-  <div style="font-size:55px;text-align:center">📹</div>
-  <h2 id="liveRoomTitle">TIGER LIVE Room</h2>
-  <p class="muted">Live streaming service connection required.</p>
-  <button class="btn btn-dark" onclick="showPage('homePage')">Back Home</button>
- </div>
-</section>
+  <section id="profileSection" class="hidden">
+    <div class="panel">
+      <h2 class="gold">👤 My Profile</h2>
+      <p>নাম: <b id="profileName">TIGER LIVE User</b></p>
+      <p>ফোন: <b id="profilePhone">---</b></p>
+      <p>Account ID: <b id="profileId">---</b></p>
+      <button class="secondary" onclick="logout()">লগআউট</button>
+    </div>
+  </section>
 
-<!-- BOTTOM NAV -->
-<nav class="bottom-nav">
- <div class="nav-item active" onclick="showPage('homePage',this)">
-  <span>🏠</span>Home
- </div>
- <div class="nav-item" onclick="showPage('cameraPage',this)">
-  <span>📸</span>Beauty
- </div>
- <div class="nav-item" onclick="showPage('livePage',this)">
-  <span>🔴</span>Live
- </div>
- <div class="nav-item" onclick="showPage('walletPage',this)">
-  <span>💎</span>Wallet
- </div>
- <div class="nav-item" onclick="showPage('profilePage',this)">
-  <span>👤</span>Profile
- </div>
+  <section id="supportSection" class="hidden">
+    <div class="panel">
+      <h2 class="gold">🎧 Support Center</h2>
+      <p class="notice">TIGER LIVE Support</p>
+      <p class="notice">সহায়তার জন্য অ্যাপের মালিকের নির্ধারিত সাপোর্ট যোগাযোগ যুক্ত করতে হবে।</p>
+    </div>
+  </section>
+
+</main>
+
+<nav class="bottom hidden" id="bottomNav">
+  <button class="active" onclick="showPage('homeSection',this)"><span>🏠</span>Home</button>
+  <button onclick="showPage('audioSection',this)"><span>🎙️</span>Audio</button>
+  <button onclick="showPage('videoSection',this)"><span>📹</span>Video</button>
+  <button onclick="showPage('cameraSection',this)"><span>✨</span>Camera</button>
+  <button onclick="showPage('profileSection',this)"><span>👤</span>Profile</button>
 </nav>
 
-</div>
-
 <script>
-// ======================================
-// TIGER LIVE - PART 2
-// SUPABASE + AUTH + CAMERA + LIVE ROOMS
-// ======================================
-
-// SUPABASE CONFIGURATION
+// =====================================
+// TIGER LIVE - SUPABASE CONFIGURATION
+// =====================================
 const SUPABASE_URL = "https://yehheffwgloegvmexqzy.supabase.co";
-sb_publishable_tOdDjkFgQmry_2PXk3vM8Q_KZjZTwhg
+const SUPABASE_ANON_KEY = "sb_publishable_tOdDjkFgQmry_2PXk3vM8Q_KZjZTwhg";
 
 let supabaseClient = null;
 
-if (window.supabase && SUPABASE_ANON_KEY !== "YOUR_SUPABASE_ANON_KEY") {
+if (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY) {
   supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_ANON_KEY
   );
 }
 
-// ======================================
-// PAGE NAVIGATION
-// ======================================
+// Convert country code + local phone into a consistent number.
+// Example: +880 and 01648149817 becomes 8801648149817.
+function getFullPhone(code, number) {
+  let digits = String(number || "").replace(/\D/g, "");
+  let country = String(code || "").replace(/\D/g, "");
 
-function showPage(pageId, element) {
-  document.querySelectorAll("#mainApp .page").forEach(page => {
-    page.classList.add("hidden");
-  });
+  if (digits.startsWith(country) && country !== "") {
+    return "+" + digits;
+  }
 
-  const page = document.getElementById(pageId);
-  if (page) page.classList.remove("hidden");
+  if (digits.startsWith("0")) {
+    digits = digits.substring(1);
+  }
 
-  document.querySelectorAll(".nav-item").forEach(item => {
-    item.classList.remove("active");
-  });
-
-  if (element) element.classList.add("active");
+  return "+" + country + digits;
 }
 
-// ======================================
-// AUTHENTICATION
-// ======================================
-
-function showRegister() {
-  document.getElementById("loginForm").classList.add("hidden");
-  document.getElementById("registerForm").classList.remove("hidden");
-  document.getElementById("authMessage").textContent = "";
-}
-
-function showLogin() {
-  document.getElementById("registerForm").classList.add("hidden");
-  document.getElementById("loginForm").classList.remove("hidden");
-  document.getElementById("authMessage").textContent = "";
-}
-
-function phoneToEmail(phone) {
-  const digits = phone.replace(/\D/g, "");
+// Supabase Email/Password is used behind the phone-number interface.
+// No SMS or OTP is sent by this app code.
+function phoneToEmail(fullPhone) {
+  const digits = fullPhone.replace(/\D/g, "");
   return "u" + digits + "@login.tigerlive.com";
 }
 
-function getFullPhone(code, number) {
-  return code + number.replace(/\D/g, "");
+function showMessage(message, isError=false) {
+  const el = document.getElementById("message");
+  el.textContent = message;
+  el.style.color = isError ? "#ff8585" : "#f5c451";
 }
 
-async function phoneRegister() {
-  if (!supabaseClient) {
-    return message("Supabase configuration is incomplete.");
+function getLoginDetails() {
+  const code = document.getElementById("countryCode").value;
+  const number = document.getElementById("phoneInput").value.trim();
+  const password = document.getElementById("passwordInput").value;
+
+  if (!number || !password) {
+    throw new Error("ফোন নম্বর এবং পাসওয়ার্ড লিখুন।");
+  }
+  if (password.length < 6) {
+    throw new Error("পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।");
   }
 
-  const name = document.getElementById("regName").value.trim();
-  const phone = getFullPhone(
-    document.getElementById("countryCode").value,
-    document.getElementById("regPhone").value
-  );
-  const password = document.getElementById("regPassword").value;
-
-  if (!name || phone.length < 8 || password.length < 8) {
-    return message("নাম, সঠিক ফোন নম্বর এবং কমপক্ষে ৮ অক্ষরের পাসওয়ার্ড দিন।");
+  const fullPhone = getFullPhone(code, number);
+  if (fullPhone.replace(/\D/g, "").length < 7) {
+    throw new Error("সঠিক ফোন নম্বর লিখুন।");
   }
 
-  message("অ্যাকাউন্ট তৈরি হচ্ছে...");
+  return {
+    fullPhone,
+    email: phoneToEmail(fullPhone),
+    password
+  };
+}
 
-  const { data, error } = await supabaseClient.auth.signUp({
-    email: phoneToEmail(phone),
-    password: password,
-    options: {
-      data: {
-        full_name: name,
-        phone_number: phone,
-        login_method: "phone_password"
-      }
+async function login() {
+  try {
+    if (!supabaseClient) {
+      throw new Error("Supabase সংযোগ পাওয়া যায়নি। ইন্টারনেট ও Supabase কনফিগারেশন পরীক্ষা করুন।");
     }
-  });
 
-  if (error) return message(error.message);
+    showMessage("লগইন হচ্ছে...");
+    const details = getLoginDetails();
 
-  if (data.session) {
-    renderDashboard(data.user);
-  } else {
-    message("রেজিস্ট্রেশন সফল। প্রয়োজন হলে ইমেইল কনফার্ম করে লগইন করুন।");
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email: details.email,
+      password: details.password
+    });
+
+    if (error) throw error;
+
+    showMessage("লগইন সফল!");
+    openDashboard(data.user);
+  } catch (error) {
+    showMessage("লগইন হয়নি: " + error.message, true);
   }
 }
 
-async function phoneLogin() {
-  if (!supabaseClient) {
-    return message("Supabase configuration is incomplete.");
+async function register() {
+  try {
+    if (!supabaseClient) {
+      throw new Error("Supabase সংযোগ পাওয়া যায়নি।");
+    }
+
+    showMessage("অ্যাকাউন্ট তৈরি হচ্ছে...");
+    const details = getLoginDetails();
+
+    const { data, error } = await supabaseClient.auth.signUp({
+      email: details.email,
+      password: details.password,
+      options: {
+        data: {
+          full_name: "TIGER LIVE User",
+          phone_number: details.fullPhone,
+          login_method: "phone_password"
+        }
+      }
+    });
+
+    if (error) throw error;
+
+    if (data.session && data.user) {
+      showMessage("অ্যাকাউন্ট তৈরি হয়েছে!");
+      openDashboard(data.user);
+    } else {
+      showMessage("অ্যাকাউন্ট তৈরি হয়েছে। Supabase Email Confirmation চালু থাকলে সেটি বন্ধ করতে হবে, কারণ এই ফোন-লগইন পদ্ধতিতে ইমেইল OTP ব্যবহার করা হয় না।");
+    }
+  } catch (error) {
+    showMessage("রেজিস্ট্রেশন হয়নি: " + error.message, true);
   }
-
-  const phone = getFullPhone(
-    document.getElementById("countryCode").value,
-    document.getElementById("phone").value
-  );
-  const password = document.getElementById("password").value;
-
-  if (!phone || !password) {
-    return message("ফোন নম্বর ও পাসওয়ার্ড লিখুন।");
-  }
-
-  message("লগইন হচ্ছে...");
-
-  const { data, error } = await supabaseClient.auth.signInWithPassword({
-    email: phoneToEmail(phone),
-    password: password
-  });
-
-  if (error) return message(error.message);
-
-  renderDashboard(data.user);
 }
 
 async function googleLogin() {
-  if (!supabaseClient) {
-    return message("Supabase configuration is incomplete.");
+  try {
+    if (!supabaseClient) throw new Error("Supabase সংযোগ পাওয়া যায়নি।");
+
+    const { error } = await supabaseClient.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: window.location.origin + window.location.pathname
+      }
+    });
+
+    if (error) throw error;
+  } catch (error) {
+    showMessage("Google Login সমস্যা: " + error.message, true);
   }
-
-  const { error } = await supabaseClient.auth.signInWithOAuth({
-    provider: "google",
-    options: {
-      redirectTo: window.location.origin + window.location.pathname
-    }
-  });
-
-  if (error) message(error.message);
 }
 
-// ======================================
-// DASHBOARD
-// ======================================
-
-function renderDashboard(user) {
+function openDashboard(user) {
   if (!user) return;
 
-  document.getElementById("loginPage").classList.add("hidden");
-  document.getElementById("mainApp").classList.remove("hidden");
+  document.getElementById("authPage").classList.add("hidden");
+  document.getElementById("appPage").classList.remove("hidden");
+  document.getElementById("bottomNav").classList.remove("hidden");
+  document.getElementById("logoutBtn").style.display = "block";
 
   const metadata = user.user_metadata || {};
+  const name = metadata.full_name || metadata.name || "TIGER LIVE User";
+  const phone = metadata.phone_number || user.email || "Google Account";
+  const accountId = user.id.substring(0, 8).toUpperCase();
 
-  document.getElementById("profileName").textContent =
-    metadata.full_name || metadata.name || "TIGER LIVE User";
+  document.getElementById("userName").textContent = name;
+  document.getElementById("profileName").textContent = name;
+  document.getElementById("profilePhone").textContent = phone;
+  document.getElementById("accountId").textContent = accountId;
+  document.getElementById("profileId").textContent = accountId;
 
-  document.getElementById("accountId").textContent =
-    user.id.slice(0, 8).toUpperCase();
-
-  document.getElementById("profilePhone").textContent =
-    metadata.phone_number || "Google Account";
-
-  showPage("homePage");
+  showPage("homeSection");
 }
-
-function message(text) {
-  document.getElementById("authMessage").textContent = text;
-}
-
-// ======================================
-// LOGOUT
-// ======================================
 
 async function logout() {
-  if (!supabaseClient) return;
+  if (supabaseClient) {
+    await supabaseClient.auth.signOut();
+  }
 
-  const { error } = await supabaseClient.auth.signOut();
-
-  if (error) return message(error.message);
-
-  document.getElementById("mainApp").classList.add("hidden");
-  document.getElementById("loginPage").classList.remove("hidden");
-  showLogin();
+  stopCamera();
+  document.getElementById("authPage").classList.remove("hidden");
+  document.getElementById("appPage").classList.add("hidden");
+  document.getElementById("bottomNav").classList.add("hidden");
+  document.getElementById("logoutBtn").style.display = "none";
+  document.getElementById("phoneInput").value = "";
+  document.getElementById("passwordInput").value = "";
+  showMessage("আপনি লগআউট করেছেন।");
 }
 
-// ======================================
-// CAMERA SYSTEM
-// ======================================
+function showPage(sectionId, button) {
+  const sections = [
+    "homeSection","audioSection","videoSection",
+    "cameraSection","walletSection","profileSection","supportSection"
+  ];
 
+  sections.forEach(id => {
+    document.getElementById(id).classList.add("hidden");
+  });
+
+  const target = document.getElementById(sectionId);
+  if (target) target.classList.remove("hidden");
+
+  document.querySelectorAll(".bottom button").forEach(btn => {
+    btn.classList.remove("active");
+  });
+  if (button) button.classList.add("active");
+}
+
+// Create 20 sample audio and video room cards.
+function createRooms(containerId, type, icon) {
+  const container = document.getElementById(containerId);
+  for (let i = 1; i <= 20; i++) {
+    const card = document.createElement("div");
+    card.className = "room";
+    card.innerHTML =
+      "<b>" + icon + " " + type + " Room " + i + "</b>" +
+      "<p class='small'>Room is not live yet</p>";
+    container.appendChild(card);
+  }
+}
+createRooms("audioRooms", "Audio", "🎙️");
+createRooms("videoRooms", "Video", "📹");
+
+// =====================================
+// BEAUTY CAMERA
+// =====================================
 let cameraStream = null;
 
 async function startCamera() {
+  const message = document.getElementById("cameraMessage");
+
   try {
-    if (!navigator.mediaDevices ||
-        !navigator.mediaDevices.getUserMedia) {
-      throw new Error("Camera requires HTTPS and browser permission.");
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      throw new Error("এই ব্রাউজারে ক্যামেরা চালু করা যাচ্ছে না। HTTPS সংযোগ ব্যবহার করুন।");
     }
 
     stopCamera();
@@ -600,9 +500,10 @@ async function startCamera() {
     const video = document.getElementById("cameraVideo");
     video.srcObject = cameraStream;
     await video.play();
-
+    applyBeauty();
+    message.textContent = "ক্যামেরা চালু হয়েছে।";
   } catch (error) {
-    alert("Camera চালু করা যায়নি: " + error.message);
+    message.textContent = "ক্যামেরা চালু হয়নি: " + error.message;
   }
 }
 
@@ -612,142 +513,43 @@ function stopCamera() {
     cameraStream = null;
   }
 
-  document.getElementById("cameraVideo").srcObject = null;
-}
-
-// ======================================
-// BEAUTY FILTER
-// ======================================
-
-let selectedFilter = "none";
-
-function setFilter(filter, button) {
-  selectedFilter = filter;
-
-  document.querySelectorAll(".filter-buttons button").forEach(btn => {
-    btn.classList.remove("selected");
-  });
-
-  button.classList.add("selected");
-  updateBeauty();
-}
-
-function updateBeauty() {
   const video = document.getElementById("cameraVideo");
+  if (video) video.srcObject = null;
+}
 
-  const smooth = Number(document.getElementById("smooth").value);
-  const brightness = Number(document.getElementById("brightness").value);
-  const contrast = Number(document.getElementById("contrast").value);
-  const saturation = Number(document.getElementById("saturation").value);
+function applyBeauty() {
+  const smooth = Number(document.getElementById("smoothRange").value);
+  const bright = Number(document.getElementById("brightRange").value);
+  const contrast = Number(document.getElementById("contrastRange").value);
+  const saturation = Number(document.getElementById("saturationRange").value);
 
-  let extra = "";
-
-  if (selectedFilter === "beauty") {
-    extra = `blur(${smooth / 35}px)`;
-  } else if (selectedFilter === "warm") {
-    extra = "sepia(0.25)";
-  } else if (selectedFilter === "soft") {
-    extra = "blur(1px)";
-  } else if (selectedFilter === "bright") {
-    extra = "brightness(1.12)";
-  }
-
+  const video = document.getElementById("cameraVideo");
   video.style.filter =
-    `brightness(${brightness}%) contrast(${contrast}%) saturate(${saturation}%) ${extra}`;
+    "brightness(" + bright + "%) " +
+    "contrast(" + contrast + "%) " +
+    "saturate(" + saturation + "%) " +
+    "blur(" + (smooth * 0.12) + "px)";
 }
 
-// ======================================
-// AUDIO + VIDEO ROOM LIST
-// ======================================
-
-const rooms = [];
-
-for (let i = 1; i <= 20; i++) {
-  rooms.push({
-    id: i,
-    type: "Audio",
-    name: "Audio Room " + i,
-    emoji: "🎙️"
-  });
-}
-
-for (let i = 1; i <= 20; i++) {
-  rooms.push({
-    id: i + 20,
-    type: "Video",
-    name: "Video Room " + i,
-    emoji: "📹"
-  });
-}
-
-function createRooms() {
-  const grid = document.getElementById("roomGrid");
-
-  grid.innerHTML = "";
-
-  rooms.forEach(room => {
-    const card = document.createElement("div");
-    card.className = "room";
-
-    const title = document.createElement("div");
-    title.className = "room-title";
-    title.textContent = room.emoji + " " + room.name;
-
-    const status = document.createElement("div");
-    status.className = "muted";
-    status.textContent = "TIGER LIVE • " + room.type;
-
-    const button = document.createElement("button");
-    button.className = "btn";
-    button.textContent = "Join Room";
-    button.addEventListener("click", () => joinRoom(room));
-
-    card.append(title, status, button);
-    grid.appendChild(card);
-  });
-}
-
-function joinRoom(room) {
-  document.getElementById("liveRoomTitle").textContent = room.name;
-  showPage("livePage");
-}
-
-// ======================================
-// SESSION RESTORE
-// ======================================
-
-async function checkSession() {
+// Restore existing login session after page refresh.
+async function checkExistingSession() {
   if (!supabaseClient) return;
 
   const { data, error } = await supabaseClient.auth.getSession();
-
-  if (error) {
-    message(error.message);
-    return;
-  }
-
-  if (data.session) {
-    renderDashboard(data.session.user);
+  if (!error && data.session && data.session.user) {
+    openDashboard(data.session.user);
   }
 }
-
-// ======================================
-// START APPLICATION
-// ======================================
-
-createRooms();
 
 if (supabaseClient) {
   supabaseClient.auth.onAuthStateChange((event, session) => {
-    if (session && event === "SIGNED_IN") {
-      renderDashboard(session.user);
+    if (session && session.user) {
+      openDashboard(session.user);
     }
   });
 
-  checkSession();
+  checkExistingSession();
 }
-
-window.addEventListener("beforeunload", stopCamera);
 </script>
 
 </body>
