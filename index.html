@@ -1,3 +1,125 @@
+<body>
+<div class="container">
+<header><div class="logo">🐅 TIGER LIVE</div><div class="muted">বাংলা • English | Live Community</div></header>
+
+<section id="authPanel" class="panel">
+<h2>Welcome to TIGER LIVE</h2>
+<p class="muted">আপনার অ্যাকাউন্টে লগইন করুন অথবা নতুন অ্যাকাউন্ট তৈরি করুন।</p>
+<div id="authMessage" class="note hidden"></div>
+<label>Country Code</label>
+<select id="countryCode">
+<option value="+880" selected>Bangladesh (+880)</option>
+<option value="+964">Iraq (+964)</option>
+<option value="+44">United Kingdom (+44)</option>
+</select>
+<label>Phone Number</label>
+<input id="phoneNumber" type="tel" placeholder="Phone number" autocomplete="tel">
+<label>Password</label>
+<input id="password" type="password" placeholder="Password" autocomplete="current-password">
+<button class="full" onclick="phoneLogin()">ফোন নম্বর দিয়ে লগইন</button>
+<button class="full secondary" onclick="phoneRegister()">নতুন অ্যাকাউন্ট তৈরি করুন</button>
+<div style="text-align:center;margin:12px">OR</div>
+<button class="full secondary" onclick="googleLogin()">Continue with Google</button>
+<p class="muted">ফোন নম্বর ও পাসওয়ার্ডের প্রাথমিক লগইন ব্যবস্থা। এই সংস্করণে SMS OTP/Twilio ব্যবহার করা হচ্ছে না।</p>
+</section>
+
+<section id="dashboard" class="hidden">
+<div id="dashboardHome" class="app-page active">
+<div id="bigoHome"></div>
+<div class="panel">
+<div class="profile-card">
+<div class="avatar" id="avatarLetter">T</div>
+<div class="profile-info"><strong id="displayName">TIGER LIVE User</strong><small id="accountId">Account ID: —</small><small id="phoneDisplay">—</small></div>
+</div>
+<div class="grid">
+<div class="tile">💎 Diamond<strong id="diamondBalance">0</strong></div>
+<div class="tile">⭐ Level<strong id="userLevel">0</strong></div>
+</div>
+</div>
+<div class="feature-grid">
+<button class="feature-card" onclick="goPage('diamondSection')"><span>💎</span>Diamond</button>
+<button class="feature-card" onclick="goPage('walletFuture')"><span>👛</span>Wallet</button>
+<button class="feature-card" onclick="goPage('giftFuture')"><span>🎁</span>Gifts</button>
+<button class="feature-card" onclick="goPage('vipFuture')"><span>👑</span>VIP</button>
+<button class="feature-card" onclick="goPage('friendsPage')"><span>👥</span>Friends</button>
+<button class="feature-card" onclick="goPage('messagesPage')"><span>💬</span>Chat</button>
+<button class="feature-card" onclick="goPage('notificationsPage')"><span>🔔</span>Notifications</button>
+<button class="feature-card" onclick="goPage('locationPage')"><span>📍</span>Location</button>
+<button class="feature-card" onclick="goPage('callsPage')"><span>📞</span>Calls</button>
+<button class="feature-card" onclick="goPage('roomsSection')"><span>🎥</span>Live Rooms</button>
+<button class="feature-card" onclick="goPage('agencySection')"><span>🏢</span>Agency / Host</button>
+<button class="feature-card" onclick="goPage('rpSection')"><span>💞</span>RP / Partner</button>
+<button class="feature-card" onclick="goPage('gamesFuture')"><span>🎮</span>Games</button>
+<button class="feature-card" onclick="goPage('rankingFuture')"><span>🏆</span>Ranking</button>
+<button class="feature-card" onclick="goPage('supportFuture')"><span>🎧</span>Support</button>
+<button class="feature-card" onclick="goPage('settingsFuture')"><span>⚙️</span>Settings</button>
+<button class="feature-card" onclick="goPage('morePage')"><span>✨</span>More</button>
+</div>
+</div>
+
+<div id="diamondSection" class="app-page">
+<div class="page-banner"><span class="page-icon">💎</span><h2>Diamond Center</h2><p>আপনার Diamond Balance এবং লেনদেনের ইতিহাস</p></div>
+<div class="panel"><h3>My Diamond Balance</h3><div style="font-size:30px;color:#f5c451" id="diamondBalance2">0 💎</div><button class="full" onclick="loadMyWallet()">Refresh Balance</button></div>
+<div class="panel"><h3>Diamond Transactions</h3><div id="diamondHistory" class="muted">লেনদেন লোড হয়নি।</div><button class="full secondary" onclick="loadDiamondHistory()">Refresh History</button></div>
+</div>
+
+<div id="friendsPage" class="app-page">
+<div class="page-banner"><span class="page-icon">👥</span><h2>Friends</h2><p>বন্ধু খুঁজুন, অনুরোধ পাঠান এবং বন্ধুদের তালিকা দেখুন</p></div>
+<div class="panel"><h3>Find User</h3><input id="friendSearch" placeholder="TIGER ID বা User ID"><button class="full" onclick="searchFriend()">Search</button><div id="friendSearchResult"></div></div>
+<div class="panel"><h3>Friend Requests</h3><div id="friendRequests">Loading...</div></div>
+<div class="panel"><h3>My Friends</h3><div id="friendList">Loading...</div></div>
+</div>
+
+<div id="messagesPage" class="app-page">
+<div class="page-banner"><span class="page-icon">💬</span><h2>Messages</h2><p>ব্যক্তিগত Chat</p></div>
+<div class="panel"><input id="chatRecipient" placeholder="বন্ধুর User ID"><textarea id="chatMessage" placeholder="আপনার মেসেজ লিখুন"></textarea><button class="full" onclick="sendChatMessage()">Send Message</button></div>
+<div class="panel"><h3>Conversation</h3><div id="chatMessages">একজন বন্ধুর User ID লিখে মেসেজ পাঠান।</div><button class="full secondary" onclick="loadChatMessages()">Refresh Chat</button></div>
+</div>
+
+<div id="notificationsPage" class="app-page">
+<div class="page-banner"><span class="page-icon">🔔</span><h2>Notifications</h2><p>আপনার অ্যাকাউন্টের নোটিফিকেশন</p></div>
+<div class="panel"><div id="notificationList">Loading...</div><button class="full secondary" onclick="loadNotifications()">Refresh</button></div>
+</div>
+
+<div id="locationPage" class="app-page">
+<div class="page-banner"><span class="page-icon">📍</span><h2>Location Sharing</h2><p>অনুমতি দিলে আপনার অবস্থান শেয়ার করতে পারবেন</p></div>
+<div class="panel"><button class="full" onclick="startLocationSharing()">Start Location Sharing</button><button class="full danger" onclick="stopLocationSharing()">Stop Sharing</button><div id="locationStatus" class="muted">Location sharing বন্ধ।</div></div>
+</div>
+
+<div id="callsPage" class="app-page">
+<div class="page-banner"><span class="page-icon">📞</span><h2>Audio / Video Calls</h2><p>একজন বন্ধুর User ID দিয়ে কল শুরু করুন</p></div>
+<div class="panel"><input id="callRecipient" placeholder="যার User ID-তে কল করবেন"><div class="call-actions"><button onclick="startCall('audio')">Audio Call</button><button onclick="startCall('video')">Video Call</button></div><div id="callStatus" class="muted">কোনো কল চলছে না।</div><div class="call-video-grid"><video id="localVideo" autoplay muted playsinline></video><video id="remoteVideo" autoplay playsinline></video></div><div class="call-actions"><button class="danger" onclick="endCall()">End Call</button><button class="secondary" onclick="acceptIncomingCall()">Accept Call</button></div></div>
+<div class="panel"><h3>Incoming Calls</h3><div id="incomingCalls">কোনো কল নেই।</div><button class="full secondary" onclick="loadIncomingCalls()">Refresh</button></div>
+</div>
+
+<div id="profilePage" class="app-page">
+<div class="page-banner"><span class="page-icon">👤</span><h2>My Profile</h2><p>আপনার TIGER LIVE প্রোফাইল ও অ্যাকাউন্ট</p></div>
+<div id="profileHub"></div>
+<div class="panel profile-edit-panel"><h3>Edit Profile</h3><input id="editFullName" placeholder="আপনার নাম"><input id="editUsername" placeholder="Username"><input id="editAvatar" placeholder="Avatar Image URL (optional)"><button class="full" onclick="saveProfile()">Save Profile</button><div id="profileMessage" class="muted"></div></div>
+<button class="full danger" onclick="logout()">Logout</button>
+</div>
+
+<div id="morePage" class="app-page">
+<div class="page-banner"><span class="page-icon">✨</span><h2>More Features</h2><p>Diamonds, Agency, Rooms, RP, Owner tools এবং অন্যান্য অপশন</p></div>
+<div class="future-list">
+<button class="future-item" onclick="goPage('diamondSection')">💎 Diamond</button>
+<button class="future-item" onclick="goPage('agencySection')">🏢 Agency</button>
+<button class="future-item" onclick="goPage('roomsSection')">🎥 Rooms</button>
+<button class="future-item" onclick="goPage('rpSection')">💞 RP</button>
+<button class="future-item" onclick="goPage('walletFuture')">👛 Wallet</button>
+<button class="future-item" onclick="goPage('giftFuture')">🎁 Gifts</button>
+<button class="future-item" onclick="goPage('vipFuture')">👑 VIP</button>
+<button class="future-item" onclick="goPage('gamesFuture')">🎮 Games</button>
+<button class="future-item" onclick="goPage('rankingFuture')">🏆 Ranking</button>
+<button class="future-item" onclick="goPage('supportFuture')">🎧 Support</button>
+<button class="future-item" onclick="goPage('settingsFuture')">⚙️ Settings</button>
+<button class="future-item" onclick="goPage('ownerPanel')">👑 Owner Panel</button>
+</div>
+</div>
+
+**সংশোধন:** আগের বার যে নমুনা কোড দেখানো শুরু হয়েছিল, সেটি ব্যবহার করবেন না। নিচে আপনার তৈরি করা সম্পূর্ণ ফাইলের প্রকৃত কোড দিচ্ছি।
+
+```html
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -34,7 +156,6 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .bottom-nav button.active{box-shadow:inset 0 0 0 1px #f5c45166,0 0 14px #f5c45118}
 @media(min-width:700px){.app-page{max-width:820px;margin:auto}.page-banner{padding:24px}}
 
-
 /* BIGO-inspired TIGER LIVE discovery home (original TIGER branding) */
 .tiger-topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 14px}
 .tiger-topbar .top-actions{display:flex;gap:8px}.round-action{width:42px;height:42px;border-radius:50%;padding:0;background:#211b25;color:#f5c451;border:1px solid #59451f;font-size:18px}
@@ -48,7 +169,6 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .home-feature-strip{display:flex;gap:8px;overflow-x:auto;padding:3px 0 10px}.home-feature-strip button{flex:0 0 116px;text-align:left;background:#211b25;border:1px solid #4c3b20;color:#fff;border-radius:12px;padding:12px}.home-feature-strip span{display:block;font-size:22px;margin-bottom:5px}.home-feature-strip b{font-size:11px}.home-feature-strip small{display:block;color:#c5a75e;font-size:9px;margin-top:4px}
 .home-disclaimer{font-size:11px;color:#aaa;line-height:1.5;border:1px dashed #59451f;border-radius:12px;padding:10px;margin:14px 0;background:#151118}
 @media(max-width:390px){.live-shortcuts{gap:5px}.live-shortcut{padding:10px 3px}.live-shortcut b{font-size:9px}.tiger-hero h2{font-size:22px}.tiger-hero p{max-width:76%}}
-
 
 /* TIGER LIVE purple/pink premium redesign based on supplied visual references */
 #homePage>.page-banner{display:none}
@@ -87,8 +207,7 @@ button{background:linear-gradient(135deg,#ffe38b,#f4a6ed);color:#321044;border-r
 .profile-edit-panel{margin-top:10px}
 @media(max-width:390px){.profile-hero .avatar{width:72px;height:72px;min-width:72px}.profile-hero-name{font-size:18px}.profile-money-card{padding:12px}.profile-shortcuts{gap:3px}.profile-shortcut span{width:48px;height:48px}}
 
-</style></head>
-<body><div class="container">
+</style></head><body><div class="container">
 <header><div class="logo">🐯 TIGER LIVE</div><div class="muted">বাংলা • English | Live Community</div></header>
 <section id="authPanel" class="panel"><h2 id="authTitle">TIGER LIVE Login</h2><div id="registerNameBox" class="hidden"><input id="fullName" autocomplete="name" placeholder="আপনার নাম"></div><label class="muted" for="countryCode">Country / দেশ</label><select id="countryCode"><option value="880">Bangladesh (+880)</option><option value="964">Iraq (+964)</option><option value="44">United Kingdom (+44)</option></select><input id="phone" type="tel" inputmode="tel" placeholder="Phone Number"><input id="password" type="password" autocomplete="current-password" placeholder="Password"><button id="authSubmit" class="full" onclick="submitAuth()">Login</button><button id="modeButton" class="full secondary" onclick="toggleAuthMode()">Create New Account / Register</button><p style="text-align:center;color:#aaa">OR</p><button class="full secondary" onclick="googleLogin()">Continue with Google</button><p id="authMessage" class="muted" role="status"></p><p class="muted">ফোন নম্বরের জন্য internal Email Alias ব্যবহৃত হয়। এটি ফোন নম্বর যাচাই করে না; SMS OTP/Twilio চালু নেই।</p></section>
 <section id="dashboard" class="hidden">
@@ -108,7 +227,26 @@ button{background:linear-gradient(135deg,#ffe38b,#f4a6ed);color:#321044;border-r
 <section id="agencySection" class="panel section"><h2>🏢 Agency & Host</h2><p id="agencySummary" class="muted">Agency তথ্য লোড হচ্ছে…</p><h3>Agency-তে যোগ দিন</h3><input id="agencyCodeInput" placeholder="Agency ID / Code"><button class="full" onclick="requestAgency()">Send Agency Request</button><p id="agencyMessage" class="muted"></p><div id="agencyHostArea"></div><h3>Pending Host Requests</h3><button class="full secondary" onclick="loadAgencyRequests()">Refresh Requests</button><div id="agencyRequests"></div><h3>Host Control</h3><div class="grid"><button onclick="startHosting()">Start Hosting</button><button class="secondary" onclick="stopHosting()">Stop Hosting</button></div><p id="hostMessage" class="muted"></p></section>
 <section id="roomsSection" class="panel section"><h2>🎙️ Audio Rooms</h2><div id="audioRooms"></div><h2>📹 Video Rooms</h2><div id="videoRooms"></div><p class="note">Room তালিকা placeholder। প্রকৃত Audio/Video-এর জন্য WebRTC/LiveKit/Agora এবং সার্ভার সেটআপ দরকার।</p></section>
 <section id="rpSection" class="panel section"><h2>💞 RP / Partner</h2><input id="rpTarget" placeholder="Target User ID / UUID"><select id="rpType"><option value="love">Love Partner</option><option value="marriage">Marriage Partner</option><option value="best_friend">Best Friend</option><option value="king_queen">King & Queen</option></select><button class="full" onclick="sendRpRequest()">Send RP Request</button><p id="rpMessage" class="muted"></p><div id="rpRequests"></div></section>
-<section id="walletFuture" class="future-section"><h2>💰 Wallet</h2><p class="muted">Recharge, Withdraw, Transfer, Payment History — COMING SOON.</p></section><section id="giftFuture" class="future-section"><h2>🎁 Gifts</h2><p class="muted">Gift collection and sending — COMING SOON.</p></section><section id="vipFuture" class="future-section"><h2>👑 VIP Membership</h2><p class="muted">VIP 1–4 — COMING SOON.</p></section><section id="gamesFuture" class="future-section"><h2>🎮 Games</h2><p class="muted">Mini Games and Rewards — COMING SOON.</p></section><section id="rankingFuture" class="future-section"><h2>🏆 Ranking</h2><p class="muted">Top Users, Hosts, Agencies — COMING SOON.</p></section><section id="supportFuture" class="future-section"><h2>🎧 Support</h2><p class="muted">Help Center and Reports — COMING SOON.</p></section><section id="settingsFuture" class="future-section"><h2>⚙️ Settings</h2><p class="muted">Privacy and language settings — COMING SOON.</p></section>
+<section id="walletFuture" class="future-section"><h2>💰 Wallet</h2><p class="muted">Recharge, Withdraw, Transfer, Payment History — COMING SOON.</p></section><section id="giftFuture" class="future-section"><h2>🎁 Gifts</h2><p class="muted">Gift collection and sending — COMING SOON.</p></section><section id="vipFuture" class="future-section">
+<h2>👑 TIGER LIVE VIP Membership</h2>
+<p class="note">User VIP, Agency VIP এবং Hosting VIP আলাদা। Hosting VIP Agency Host অনুমোদনের মাধ্যমে স্বয়ংক্রিয়ভাবে চালু/বন্ধ হবে।</p>
+<div id="tigerVipOwnerTools" class="panel hidden">
+<h3>👑 Owner VIP Control</h3>
+<label class="muted" for="tigerVipSubjectType">কাকে VIP দেবেন?</label>
+<select id="tigerVipSubjectType"><option value="user">User VIP</option><option value="agency">Agency VIP</option></select>
+<label class="muted" for="tigerVipIdentifier">TIGER ID / Agency Code</label>
+<input id="tigerVipIdentifier" autocomplete="off" placeholder="User-এর TIGER ID লিখুন">
+<label class="muted" for="tigerVipLevel">VIP Level</label>
+<select id="tigerVipLevel"><option value="1">VIP Level 1</option><option value="2">VIP Level 2</option><option value="3">VIP Level 3</option><option value="4">VIP Level 4</option><option value="5">VIP Level 5</option><option value="6">VIP Level 6</option><option value="7">VIP Level 7</option><option value="8">VIP Level 8</option><option value="9">VIP Level 9</option><option value="10">VIP Level 10</option></select>
+<label class="muted" for="tigerVipDays">মেয়াদ (দিন); 0 = অনির্দিষ্ট</label>
+<input id="tigerVipDays" type="number" min="0" step="1" value="0">
+<label style="display:flex;align-items:center;gap:9px;margin:10px 0"><input id="tigerVipActive" type="checkbox" checked style="width:22px;height:22px;margin:0"> VIP Active রাখুন (টিক তুলে দিলে বন্ধ হবে)</label>
+<button id="tigerVipSaveButton" class="full" onclick="tigerLiveOwnerSaveVip()">Save VIP</button>
+<p id="tigerVipOwnerMessage" class="muted" aria-live="polite"></p>
+<p class="muted">Owner এখানে User-এর General VIP এবং Agency VIP পরিচালনা করবেন। Hosting VIP অনুমোদিত Host membership অনুযায়ী স্বয়ংক্রিয়ভাবে নিয়ন্ত্রিত হবে।</p>
+</div>
+<div class="panel"><h3>🌟 আপনার VIP</h3><button class="secondary" onclick="tigerLiveLoadMyVips()">Refresh VIP</button><div id="tigerVipMyList" class="muted" aria-live="polite">VIP তথ্য লোড হয়নি।</div></div>
+</section><section id="gamesFuture" class="future-section"><h2>🎮 Games</h2><p class="muted">Mini Games and Rewards — COMING SOON.</p></section><section id="rankingFuture" class="future-section"><h2>🏆 Ranking</h2><p class="muted">Top Users, Hosts, Agencies — COMING SOON.</p></section><section id="supportFuture" class="future-section"><h2>🎧 Support</h2><p class="muted">Help Center and Reports — COMING SOON.</p></section><section id="settingsFuture" class="future-section"><h2>⚙️ Settings</h2><p class="muted">Privacy and language settings — COMING SOON.</p></section>
 <section id="ownerPanel" class="panel hidden"><h2>👑 TIGER LIVE — OWNER CONTROL</h2><p class="note">শুধু মূল Owner-এর জন্য। গুরুত্বপূর্ণ কাজ server-side permission দিয়ে সুরক্ষিত থাকতে হবে।</p><h3>💎 Send Diamonds</h3><input id="diamondTargetId" placeholder="Recipient User ID / TIGER ID"><input id="diamondSendAmount" type="number" min="1" max="1000000000" step="1" placeholder="Diamond amount"><input id="diamondSendNote" maxlength="200" placeholder="Note (optional)"><button id="sendDiamondButton" class="full" onclick="ownerSendDiamonds()">Send Diamonds</button><p id="ownerDiamondMessage" class="muted"></p><h3>Owner Diamond History</h3><button class="secondary" onclick="loadOwnerDiamondHistory()">Refresh History</button><div id="ownerDiamondHistory"></div><hr><h3>User Management</h3><button onclick="loadAdminUsers()">Refresh Users</button><div id="ownerUsers"></div><h3>Admin Management</h3><input id="adminTigerId" placeholder="Admin TIGER ID"><button onclick="assignAdmin()">Make Admin</button><p id="adminMessage" class="muted"></p><div id="adminList"></div><h3>Admin Permissions</h3><div id="adminPermissions" class="muted">প্রথমে Admin নির্বাচন করুন।</div><button class="danger" onclick="removeSelectedAdmin()">Remove Selected Admin</button><h3>Create Agency</h3><input id="agencyOwnerId" placeholder="Agency Owner User ID"><input id="newAgencyCode" placeholder="Agency Code"><input id="newAgencyName" placeholder="Agency Name"><button onclick="createAgency()">Create Agency</button><p id="ownerAgencyMessage" class="muted"></p><div id="ownerAgencyList"></div></section>
 <nav class="bottom-nav" aria-label="Main navigation">
 <button class="active" data-target="homePage" onclick="goPage('homePage')"><span>⌂</span>Home</button>
@@ -159,7 +297,9 @@ function buildBigoHome(){
  <button onclick="go('supportFuture')"><span>🎧</span><b>Support</b><small>Help centre</small></button>
  <button onclick="go('settingsFuture')"><span>⚙️</span><b>Settings</b><small>App settings</small></button>
  </div>
- <div class="home-disclaimer">এটি BIGO LIVE-ধাঁচের TIGER LIVE নিজস্ব ডিজাইন। যেসব লাইভ স্ট্রিম, গিফট, Wallet, VIP বা Ranking মডিউলের সার্ভার সংযোগ এখনো তৈরি হয়নি, সেগুলো প্রস্তুত না হওয়া পর্যন্ত তালিকা/ডেমো হিসেবে দেখানো হবে।</div>`;
+`;
+ return section;
+}<div class="home-disclaimer">এটি BIGO LIVE-ধাঁচের TIGER LIVE নিজস্ব ডিজাইন। যেসব লাইভ স্ট্রিম, গিফট, Wallet, VIP বা Ranking মডিউলের সার্ভার সংযোগ এখনো তৈরি হয়নি, সেগুলো প্রস্তুত না হওয়া পর্যন্ত তালিকা/ডেমো হিসেবে দেখানো হবে।</div>`;
  return section;
 }
 function buildProfileHub(){
@@ -185,50 +325,31 @@ function buildAppPages(){const dash=$("dashboard");if(!dash||$("homePage"))retur
 {id:"homePage",icon:"🐯",title:"TIGER LIVE",sub:"আপনার লাইভ কমিউনিটির Home — সব ফিচার এক জায়গায়",items:["communityTitle","communityFeatures","homeStats"]},
 {id:"momentPage",icon:"✨",title:"Moments",sub:"ছবি, ছোট ভিডিও ও কমিউনিটি আপডেট — শিগগিরই",items:[]},
 {id:"friendsPage",icon:"👥",title:"Friends",sub:"বন্ধু খুঁজুন, অনুরোধ গ্রহণ করুন এবং আপনার Friend List দেখুন",items:["friendsSection"]},
-{id:"messagesPage",icon:"💬",title:"Messages & Alerts",sub:"বন্ধুদের সঙ্গে ব্যক্তিগত কথা বলুন এবং নোটিফিকেশন দেখুন",items:["chatSection","notificationSection"]},{id:"locationPage",icon:"📍",title:"Live Location",sub:"নিজের অবস্থান শেয়ার করুন এবং বন্ধুদের Live Location দেখুন",items:["locationSection"]},
+{id:"messagesPage",icon:"💬",title:"Messages & Alerts",sub:"বন্ধুদের সঙ্গে ব্যক্তিগত কথা বলুন এবং নোটিফিকেশন দেখুন",items:["chatSection","notificationSection"]},
+{id:"locationPage",icon:"📍",title:"Live Location",sub:"নিজের অবস্থান শেয়ার করুন এবং বন্ধুদের Live Location দেখুন",items:["locationSection"]},
 {id:"profilePage",icon:"👤",title:"My Profile",sub:"আপনার পরিচয়, Wallet, Earning ও VIP",items:["profileCardSection","profileSection"]},
 {id:"callsPage",icon:"📞",title:"Audio & Video Calls",sub:"শুধু গ্রহণ করা Friends-কে Voice অথবা Video Call করুন",items:["callSection"]},
 {id:"morePage",icon:"✨",title:"More Features",sub:"Diamonds, Agency, Rooms, RP, Owner tools এবং অন্যান্য অপশন",items:["dashboardHome","diamondSection","agencySection","roomsSection","rpSection","walletFuture","giftFuture","vipFuture","gamesFuture","rankingFuture","supportFuture","settingsFuture","ownerPanel"]}
 ];
 for(const spec of specs){const page=document.createElement("main");page.id=spec.id;page.className="app-page";page.appendChild(pageHeader(spec.icon,spec.title,spec.sub));if(spec.id==="morePage"){const ownerBtn=document.createElement("button");ownerBtn.id="ownerShortcut";ownerBtn.className="full secondary hidden";ownerBtn.textContent="👑 Open Owner Control Panel";ownerBtn.onclick=()=>go("ownerPanel");page.appendChild(ownerBtn)}if(spec.id==="homePage")page.appendChild(buildBigoHome());if(spec.id==="profilePage")page.appendChild(buildProfileHub());if(spec.id==="momentPage"){const m=document.createElement("div");m.className="panel";m.innerHTML="<h2>✨ TIGER LIVE Moments</h2><p class=muted>Moment sharing feature শিগগিরই চালু হবে।</p>";page.appendChild(m)}for(const id of spec.items){const el=$(id);if(el){page.appendChild(el);}}if(nav)dash.insertBefore(page,nav);else dash.appendChild(page)}
 const home=$("homePage");if(home)home.classList.add("active");}
-function activatePage(pageId){const page=$(pageId);if(!page)return;document.querySelectorAll("#dashboard .app-page").forEach(p=>p.classList.toggle("active",p===page));const activeMain={homePage:"homePage",momentPage:"momentPage",friendsPage:"friendsPage",messagesPage:"messagesPage",locationPage:"locationPage",profilePage:"profilePage"}[pageId]||"homePage";document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.toggle("active",b.dataset.target===activeMain));window.scrollTo({top:0,behavior:"smooth"})}
+function activatePage(pageId){const page=$(pageId);if(!page)return;document.querySelectorAll("#dashboard .app-page").forEach(p=>p.classList.toggle("active",p===page));const activeMain={homePage:"homePage",momentPage:"momentPage",friendsPage:"friendsPage",messagesPage:"messagesPage",locationPage:"locationPage",profilePage:"profilePage",callsPage:"homePage"}[pageId]||"homePage";document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.toggle("active",b.dataset.target===activeMain));window.scrollTo({top:0,behavior:"smooth"})}
 function goPage(pageId){activatePage(pageId)}
 function go(id){const target=$(id);if(!target)return;const page=target.closest(".app-page");if(page){activatePage(page.id);if(target!==page){setTimeout(()=>target.scrollIntoView({behavior:"smooth",block:"start"}),60)}}else target.scrollIntoView({behavior:"smooth",block:"start"})}
 function busy(id,on,label){const b=$(id);if(b){b.disabled=on;if(label)b.textContent=label}}function phoneToInternalEmail(phone){return "p"+String(phone).replace(/\D/g,"")+"@login.tigerlive.com"}function getFullPhone(){const c=$("countryCode").value;let d=$("phone").value.replace(/\D/g,"");if(d.startsWith(c))d=d.slice(c.length);return c+d.replace(/^0+/,"")}function requestKey(){return crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2)}
 function toggleAuthMode(){registerMode=!registerMode;$("authTitle").textContent=registerMode?"Create TIGER LIVE Account":"TIGER LIVE Login";$("registerNameBox").classList.toggle("hidden",!registerMode);$("authSubmit").textContent=registerMode?"Register":"Login";$("modeButton").textContent=registerMode?"Already have an account? Login":"Create New Account / Register";msg("authMessage","")}
-async function submitAuth(){const phone=getFullPhone(),password=$("password").value,fullName=$("fullName").value.trim();if(phone.length<8)return msg("authMessage","সঠিক ফোন নম্বর লিখুন।",true);if(password.length<6)return msg("authMessage","পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।",true);if(registerMode&&!fullName)return msg("authMessage","আপনার নাম লিখুন।",true);busy("authSubmit",true,"অপেক্ষা করুন…");try{if(registerMode){const {data,error}=await supabaseClient.auth.signUp({email:phoneToInternalEmail(phone),password,options:{data:{full_name:fullName,phone_number:"+"+phone,login_method:"phone_password"}}});if(error)throw error;if(data.session)await openDashboard(data.session.user);else msg("authMessage","অ্যাকাউন্ট তৈরি হয়েছে। Supabase Email Confirmation চালু থাকলে নিশ্চিতকরণ প্রয়োজন।")}else{const {data,error}=await supabaseClient.auth.signInWithPassword({email:phoneToInternalEmail(phone),password});if(error)throw error;await openDashboard(data.user)}}catch(e){msg("authMessage",e.message,true)}finally{busy("authSubmit",false,registerMode?"Register":"Login")}}
-async function googleLogin(){msg("authMessage","Google Login খুলছে…");const {error}=await supabaseClient.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});if(error)msg("authMessage",error.message,true)}async function logout(){await stopLocationSharing(true);if(callState)await endCall();const {error}=await supabaseClient.auth.signOut();if(error)return alert(error.message);currentUser=null;isOwner=false;$("dashboard").classList.add("hidden");$("authPanel").classList.remove("hidden")}
-async function openDashboard(user){if(dashboardLoading||!user)return;dashboardLoading=true;$("dashboard").classList.add("hidden");$("authPanel").classList.remove("hidden");try{const {data:blocked,error}=await supabaseClient.rpc("tiger_live_is_user_blocked");if(error)throw new Error("Account security check failed: "+error.message);if(blocked===true){await supabaseClient.auth.signOut();msg("authMessage","আপনার অ্যাকাউন্ট Block করা হয়েছে।",true);return}currentUser=user;buildAppPages();activatePage("homePage");const m=user.user_metadata||{};renderProfile(m);$("userLine").textContent=(m.full_name||m.name||"TIGER LIVE User")+" | "+(m.phone_number||user.email||"");$("authPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");createRoomCards();await checkOwner();await Promise.allSettled([loadDiamondData(),loadMyAgency(),loadRpRequests(),loadFriendRequests(),loadFriends(),loadNotifications()]);await watchIncomingCalls();await refreshFriendLocations();if(locationRefreshTimer)clearInterval(locationRefreshTimer);locationRefreshTimer=setInterval(()=>{if(currentUser)refreshFriendLocations()},20000)}catch(e){currentUser=null;await supabaseClient.auth.signOut();msg("authMessage","নিরাপত্তা যাচাই করা যায়নি: "+e.message,true)}finally{dashboardLoading=false}}
+async function submitAuth(){const phone=getFullPhone(),password=$("password").value,fullName=$("fullName").value.trim();if(phone.length<8)return msg("authMessage","সঠিক ফোন নম্বর লিখুন।",true);if(password.length<6)return msg("authMessage","পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।",true);if(registerMode&&!fullName)return msg("authMessage","আপনার নাম লিখুন।",true);busy("authSubmit",true,"অপেক্ষা করুন…");try{if(registerMode){const {data,error}=await supabaseClient.auth.signUp({email:phoneToInternalEmail(phone),password,options:{data:{full_name:fullName,phone_number:"+"+phone,login_method:"phone_password"}}});if(error)throw error;if(data.session)await openDashboard(data.session.user);else msg("authMessage","অ্যাকাউন্ট তৈরি হয়েছে। Supabase Email Confirmation চালু থাকলে নিশ্চিতকরণ প্রয়োজন।")}else{const {data,error}=await supabaseClient.auth.signInWithPassword({email:phoneToInternalEmail(phone),password});if(error)throw error;await openDashboard(data.user)}}catch(e){msg("authMessage",e.message,true)}finally{busy("authSubmit",false,registerMode?"Register":"Login")}}async function googleLogin(){msg("authMessage","Google Login খুলছে…");const {error}=await supabaseClient.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});if(error)msg("authMessage",error.message,true)}async function logout(){await stopLocationSharing(true);if(callState)await endCall();const {error}=await supabaseClient.auth.signOut();if(error)return alert(error.message);currentUser=null;isOwner=false;$("dashboard").classList.add("hidden");$("authPanel").classList.remove("hidden")}
+async function openDashboard(user){if(dashboardLoading||!user)return;dashboardLoading=true;$("dashboard").classList.add("hidden");$("authPanel").classList.remove("hidden");try{const {data:blocked,error}=await supabaseClient.rpc("tiger_live_is_user_blocked");if(error)throw new Error("Account security check failed: "+error.message);if(blocked===true){await supabaseClient.auth.signOut();msg("authMessage","আপনার অ্যাকাউন্ট Block করা হয়েছে।",true);return}currentUser=user;buildAppPages();activatePage("homePage");const m=user.user_metadata||{};renderProfile(m);$("userLine").textContent=(m.full_name||m.name||"TIGER LIVE User")+" | "+(m.phone_number||user.email||"");$("authPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");createRoomCards();await checkOwner();await Promise.allSettled([loadDiamondData(),loadMyAgency(),loadRpRequests(),loadFriendRequests(),loadFriends(),loadNotifications(),tigerLiveLoadMyVips()]);await watchIncomingCalls();await refreshFriendLocations();if(locationRefreshTimer)clearInterval(locationRefreshTimer);locationRefreshTimer=setInterval(()=>{if(currentUser)refreshFriendLocations()},20000)}catch(e){currentUser=null;await supabaseClient.auth.signOut();msg("authMessage","নিরাপত্তা যাচাই করা যায়নি: "+e.message,true)}finally{dashboardLoading=false}}
 function renderProfile(m){const name=m.full_name||m.name||"TIGER LIVE User",id=String(currentUser?.id||"").slice(0,8).toUpperCase();if($("visualProfileName"))$("visualProfileName").textContent=name;if($("visualProfileId"))$("visualProfileId").textContent="TIGER ID: "+id;if($("visualProfileCountry"))$("visualProfileCountry").textContent=(m.phone_number||currentUser?.email||"🌐 TIGER LIVE Member");if($("visualAvatar"))$("visualAvatar").textContent=m.avatar_emoji||"🐯";$("profileAccountName").textContent=name;$("profileAccountId").textContent="Account ID: "+id;$("profilePhone").textContent=m.phone_number||currentUser?.email||"";$("profileBio").textContent=m.bio||"";$("avatarMark").textContent=m.avatar_emoji||"🐯";$("editFullName").value=name;$("editAvatar").value=m.avatar_emoji||"";if($("editBio"))$("editBio").value=m.bio||""}
 async function saveProfile(){if(!currentUser)return;const name=$("editFullName").value.trim(),emoji=$("editAvatar").value.trim(),bio=$("editBio").value.trim();if(!name)return msg("profileMessage","নাম লিখুন।",true);const {data,error}=await supabaseClient.auth.updateUser({data:{full_name:name,avatar_emoji:emoji,bio}});if(error)return msg("profileMessage",error.message,true);currentUser=data.user;renderProfile(data.user.user_metadata||{});$("userLine").textContent=name+" | "+((data.user.user_metadata||{}).phone_number||data.user.email||"");msg("profileMessage","Profile update হয়েছে।")}
-async function checkOwner(){const {data,error}=await supabaseClient.rpc("is_tiger_live_owner");isOwner=!error&&data===true;$("ownerStatus").textContent=isOwner?"👑 OWNER":"MEMBER";$("ownerPanel").classList.toggle("hidden",!isOwner);$("adminNav").classList.toggle("hidden",!isOwner);if($("ownerShortcut"))$("ownerShortcut").classList.toggle("hidden",!isOwner);if(isOwner)await Promise.allSettled([loadOwnerDiamondHistory(),loadAdminUsers(),loadAdmins(),loadOwnerAgencies()])}
+async function checkOwner(){const {data,error}=await supabaseClient.rpc("is_tiger_live_owner");isOwner=!error&&data===true;$("ownerStatus").textContent=isOwner?"👑 OWNER":"MEMBER";$("ownerPanel").classList.toggle("hidden",!isOwner);$("adminNav").classList.toggle("hidden",!isOwner);if($("ownerShortcut"))$("ownerShortcut").classList.toggle("hidden",!isOwner);if($("tigerVipOwnerTools"))$("tigerVipOwnerTools").classList.toggle("hidden",!isOwner);if(isOwner)await Promise.allSettled([loadOwnerDiamondHistory(),loadAdminUsers(),loadAdmins(),loadOwnerAgencies()])}
 async function loadDiamondData(){await Promise.allSettled([loadWallet(),loadDiamondTransactions()])}async function loadWallet(){const {data,error}=await supabaseClient.rpc("tiger_live_get_my_wallet");if(error)return msg("diamondTransactions","Balance load failed: "+error.message,true);const w=Array.isArray(data)?data[0]:data,b=Number(w?.diamond_balance??w?.diamonds??0);$("diamondBalance").textContent=$("diamondValue").textContent=Number.isFinite(b)?b.toLocaleString():"0";if($("profileDiamondValue"))$("profileDiamondValue").textContent=Number.isFinite(b)?b.toLocaleString():"0"}
 async function loadDiamondTransactions(){const {data,error}=await supabaseClient.rpc("tiger_live_get_my_diamond_transactions");const a=$("diamondTransactions");a.replaceChildren();if(error)return a.textContent="History error: "+error.message;if(!data?.length)return a.textContent="এখনো কোনো Diamond লেনদেন নেই।";data.forEach(x=>{const d=document.createElement("div");d.className="row";d.textContent=(x.transaction_type||x.entry_type||"Transaction")+" • "+(x.amount??"")+" Diamond • "+(x.description||"")+" • "+(x.created_at?new Date(x.created_at).toLocaleString():"");a.append(d)})}
 async function ownerSendDiamonds(){if(!isOwner)return msg("ownerDiamondMessage","Owner permission নেই।",true);const target=$("diamondTargetId").value.trim(),amount=Number($("diamondSendAmount").value),description=$("diamondSendNote").value.trim()||null;if(!target)return msg("ownerDiamondMessage","প্রাপকের ID লিখুন।",true);if(!Number.isSafeInteger(amount)||amount<1||amount>1e9)return msg("ownerDiamondMessage","সঠিক পূর্ণসংখ্যা Diamond লিখুন।",true);if(!confirm(amount.toLocaleString()+" Diamond পাঠাবেন?"))return;busy("sendDiamondButton",true,"পাঠানো হচ্ছে…");try{const {data,error}=await supabaseClient.rpc("tiger_live_owner_send_diamonds",{p_target_identifier:target,p_diamonds:amount,p_request_key:requestKey(),p_description:description});if(error)throw error;msg("ownerDiamondMessage","Transfer সফল। Reference: "+String(data??""));$("diamondTargetId").value=$("diamondSendAmount").value=$("diamondSendNote").value="";await Promise.allSettled([loadOwnerDiamondHistory(),loadDiamondData()])}catch(e){msg("ownerDiamondMessage",e.message,true)}finally{busy("sendDiamondButton",false,"Send Diamonds")}}
 async function loadOwnerDiamondHistory(){if(!isOwner)return;const {data,error}=await supabaseClient.rpc("tiger_live_owner_diamond_history"),a=$("ownerDiamondHistory");a.replaceChildren();if(error)return a.textContent=error.message;if(!data?.length)return a.textContent="কোনো transfer নেই।";data.forEach(x=>{const d=document.createElement("div");d.className="row";d.textContent=(x.diamonds||0)+" Diamond sent • Recipient: "+(x.recipient_id||"")+" • "+(x.description||"")+" • "+(x.created_at?new Date(x.created_at).toLocaleString():"");a.append(d)})}
 async function requestAgency(){const code=$("agencyCodeInput").value.trim();if(!code)return msg("agencyMessage","Agency Code লিখুন।",true);const {error}=await supabaseClient.rpc("tiger_live_request_agency",{p_agency_code:code});if(error)return msg("agencyMessage",error.message,true);msg("agencyMessage","Agency request পাঠানো হয়েছে।");await loadMyAgency()}async function loadMyAgency(){const {data,error}=await supabaseClient.rpc("tiger_live_get_my_agency");if(error)return msg("agencyMessage",error.message,true);const x=Array.isArray(data)?data[0]:data;$("agencySummary").textContent=x?"Agency: "+(x.agency_name||x.agency_code||"Member")+" | Status: "+(x.membership_status||x.status||"Unknown"):"আপনি এখনো কোনো Agency-তে যুক্ত নন।";await loadAgencyHosts()}async function loadAgencyHosts(){const {data,error}=await supabaseClient.rpc("tiger_live_agency_hosts");if(error)return msg("hostMessage",error.message,true);const a=$("agencyHostArea");a.replaceChildren();if(!data?.length)return a.textContent="Host নেই বা অনুমতি নেই।";data.forEach(x=>{const p=document.createElement("p");p.textContent="Host: "+(x.full_name||x.user_id||"")+" | Active: "+(x.is_active?"Yes":"No")+" | Earned: "+(x.diamonds_earned??0);a.append(p)})}async function startHosting(){const {error}=await supabaseClient.rpc("tiger_live_host_start");if(error)return msg("hostMessage",error.message,true);msg("hostMessage","Hosting started.");await loadAgencyHosts()}async function stopHosting(){const {error}=await supabaseClient.rpc("tiger_live_host_stop");if(error)return msg("hostMessage",error.message,true);msg("hostMessage","Hosting stopped.");await loadAgencyHosts()}async function reviewAgencyMember(id,accept){const {error}=await supabaseClient.rpc("tiger_live_agency_review_member",{p_user_id:id,p_accept:accept});if(error)return msg("agencyMessage",error.message,true);await loadAgencyRequests()}async function loadAgencyRequests(){const {data,error}=await supabaseClient.rpc("tiger_live_agency_pending_requests"),a=$("agencyRequests");a.replaceChildren();if(error)return a.textContent=error.message;if(!data?.length)return a.textContent="কোনো Pending request নেই বা অনুমতি নেই।";data.forEach(x=>{const d=document.createElement("div");d.className="row";const p=document.createElement("p");p.textContent=(x.full_name||x.user_id||"")+" | "+(x.phone||"");const y=document.createElement("button");y.textContent="Approve";y.onclick=()=>reviewAgencyMember(x.user_id,true);const n=document.createElement("button");n.textContent="Reject";n.className="secondary";n.style.marginLeft="6px";n.onclick=()=>reviewAgencyMember(x.user_id,false);d.append(p,y,n);a.append(d)})}
 function createRoomCards(){[["audioRooms","🎙️ Audio Room "],["videoRooms","📹 Video Room "]].forEach(([id,label])=>{const a=$(id);if(!a||a.children.length)return;for(let i=1;i<=20;i++){const b=document.createElement("button");b.className="room-card";b.textContent=label+i;b.onclick=()=>alert("Room "+i+" এখনো প্রস্তুত নয়।");a.append(b)}})}
-async function sendRpRequest(){const target=$("rpTarget").value.trim(),type=$("rpType").value;if(!target)return msg("rpMessage","Target User ID লিখুন।",true);const {error}=await supabaseClient.rpc("tiger_live_send_rp_request",{p_target_user_id:target,p_rp_type:type});if(error)return msg("rpMessage",error.message,true);msg("rpMessage","RP Request পাঠানো হয়েছে।");await loadRpRequests()}async function loadRpRequests(){const {data,error}=await supabaseClient.rpc("tiger_live_my_rp_requests"),a=$("rpRequests");a.replaceChildren();if(error)return msg("rpMessage",error.message,true);if(!data?.length)return a.textContent="কোনো RP request নেই।";data.forEach(x=>{const d=document.createElement("div");d.className="row";const p=document.createElement("p");p.textContent=(x.rp_type||"RP")+" | "+(x.status||"Pending");d.append(p);if(x.status==="pending"&&x.target_user_id===currentUser?.id){const y=document.createElement("button");y.textContent="Accept";y.onclick=()=>reviewRp(x.id,true);const n=document.createElement("button");n.textContent="Reject";n.className="secondary";n.onclick=()=>reviewRp(x.id,false);d.append(y,n)}a.append(d)})}async function reviewRp(id,accept){const {error}=await supabaseClient.rpc("tiger_live_review_rp_request",{p_request_id:id,p_accept:accept});if(error)return msg("rpMessage",error.message,true);await loadRpRequests()}
-/* FRIENDS / SEARCH / CHAT / NOTIFICATIONS — require the SQL migration supplied separately */
-async function searchUsers(){const q=$("friendSearch").value.trim(),a=$("friendSearchResults");a.replaceChildren();if(q.length<2)return a.textContent="কমপক্ষে ২ অক্ষর লিখুন।";const {data,error}=await supabaseClient.rpc("tiger_live_search_users",{p_query:q,p_limit:20});if(error)return a.textContent="Search failed: "+error.message;if(!data?.length)return a.textContent="কোনো User পাওয়া যায়নি।";data.forEach(x=>{const d=document.createElement("div");d.className="row";const p=document.createElement("p");p.textContent=(x.full_name||"TIGER LIVE User")+" | ID: "+x.account_id;const b=document.createElement("button");b.textContent="Add Friend";b.onclick=()=>sendFriendRequest(x.user_id,b);d.append(p,b);a.append(d)})}
-async function sendFriendRequest(id,b){b.disabled=true;const {error}=await supabaseClient.rpc("tiger_live_send_friend_request",{p_target_user_id:id});if(error){alert(error.message);b.disabled=false;return}b.textContent="Request Sent";await loadFriendRequests()}
-async function loadFriendRequests(){const {data,error}=await supabaseClient.rpc("tiger_live_list_friend_requests"),a=$("friendRequests");a.replaceChildren();if(error)return a.textContent="Request load failed: "+error.message;if(!data?.length)return a.textContent="কোনো Friend Request নেই।";data.forEach(x=>{const d=document.createElement("div");d.className="row";const p=document.createElement("p");p.textContent=(x.full_name||"User")+" | Account ID: "+x.account_id+" | "+x.direction;d.append(p);if(x.direction==="received"&&x.status==="pending"){const y=document.createElement("button");y.textContent="Accept";y.onclick=()=>reviewFriendRequest(x.request_id,true);const n=document.createElement("button");n.textContent="Reject";n.className="secondary";n.style.marginLeft="6px";n.onclick=()=>reviewFriendRequest(x.request_id,false);d.append(y,n)}a.append(d)})}
-async function reviewFriendRequest(id,accept){const {error}=await supabaseClient.rpc("tiger_live_review_friend_request",{p_request_id:id,p_accept:accept});if(error)return alert(error.message);await Promise.all([loadFriendRequests(),loadFriends(),loadNotifications()])}
-async function loadFriends(){const {data,error}=await supabaseClient.rpc("tiger_live_list_friends"),a=$("friendsList");a.replaceChildren();if(error)return a.textContent="Friends load failed: "+error.message;if(!data?.length)return a.textContent="এখনো কোনো Friend নেই।";data.forEach(x=>{const d=document.createElement("div");d.className="row";const p=document.createElement("p");p.textContent=(x.full_name||"User")+" | Account ID: "+x.account_id;const actions=document.createElement("div");actions.className="call-actions";const b=document.createElement("button");b.textContent="Chat";b.onclick=()=>openChat(x.user_id,x.full_name||"Friend");const voice=document.createElement("button");voice.className="secondary";voice.textContent="🎙️ Voice Call";voice.onclick=()=>startCall(x.user_id,x.full_name||"Friend","audio");const video=document.createElement("button");video.className="secondary";video.textContent="📹 Video Call";video.onclick=()=>startCall(x.user_id,x.full_name||"Friend","video");actions.append(b,voice,video);d.append(p,actions);a.append(d)});await refreshFriendLocations()}
-function openChat(id,name){chatWith=id;$("chatPartner").textContent="Chat with: "+name;go("chatSection");loadMessages()}
-async function loadMessages(){if(!chatWith)return msg("chatMessage","প্রথমে Friends থেকে Chat নির্বাচন করুন।");const {data,error}=await supabaseClient.rpc("tiger_live_list_messages",{p_other_user_id:chatWith,p_limit:100}),a=$("chatMessages");a.replaceChildren();if(error)return msg("chatMessage",error.message,true);if(!data?.length){a.textContent="এখনো কোনো মেসেজ নেই।";return}data.forEach(x=>{const d=document.createElement("div");d.className="row";const who=document.createElement("strong");who.textContent=x.sender_id===currentUser.id?"You":"Friend";const body=document.createElement("div");body.textContent=x.body;const date=document.createElement("small");date.className="muted";date.textContent=x.created_at?new Date(x.created_at).toLocaleString():"";d.append(who,body,date);a.append(d)});a.scrollTop=a.scrollHeight}
-async function sendMessage(){if(!chatWith)return msg("chatMessage","প্রথমে Friends থেকে Chat নির্বাচন করুন।",true);const body=$("chatText").value.trim();if(!body)return;if(body.length>2000)return msg("chatMessage","মেসেজ সর্বোচ্চ ২০০০ অক্ষর হতে পারে।",true);const {error}=await supabaseClient.rpc("tiger_live_send_message",{p_receiver_id:chatWith,p_body:body});if(error)return msg("chatMessage",error.message,true);$("chatText").value="";msg("chatMessage","Message sent.");await Promise.all([loadMessages(),loadNotifications()])}
-async function loadNotifications(){const {data,error}=await supabaseClient.rpc("tiger_live_list_notifications",{p_limit:50}),a=$("notificationsList");a.replaceChildren();if(error)return a.textContent="Notifications load failed: "+error.message;if(!data?.length)return a.textContent="কোনো Notification নেই।";data.forEach(x=>{const d=document.createElement("div");d.className="row";const p=document.createElement("p");p.textContent=(x.is_read?"✓ ":"🔔 ")+(x.title||"Notification")+" — "+(x.body||"");d.append(p);if(!x.is_read){const b=document.createElement("button");b.className="secondary small-button";b.textContent="Mark Read";b.onclick=()=>markNotificationRead(x.id);d.append(b)}a.append(d)})}
-async function markNotificationRead(id){const {error}=await supabaseClient.rpc("tiger_live_mark_notification_read",{p_notification_id:id});if(error)return alert(error.message);await loadNotifications()}async function markAllNotificationsRead(){const {error}=await supabaseClient.rpc("tiger_live_mark_all_notifications_read");if(error)return alert(error.message);await loadNotifications()}
-/* OPT-IN LIVE LOCATION SHARING: visible only to accepted friends; server expires it after 5 minutes */
-async function startLocationSharing(){if(!currentUser)return;if(!navigator.geolocation)return msg("locationMessage","এই ডিভাইস/ব্রাউজারে Location পাওয়া যাচ্ছে না।",true);if(locationWatchId!==null)return msg("locationMessage","Live Location ইতিমধ্যে শেয়ার হচ্ছে।");msg("locationMessage","Location permission চাইছে…");locationWatchId=navigator.geolocation.watchPosition(async pos=>{const now=Date.now();if(now-locationLastSentAt<12000)return;locationLastSentAt=now;const {error}=await supabaseClient.rpc("tiger_live_update_my_location",{p_latitude:pos.coords.latitude,p_longitude:pos.coords.longitude,p_accuracy_m:pos.coords.accuracy??null});if(error){msg("locationMessage","Location update হয়নি: "+error.message,true);return}msg("locationMessage","আপনার Live Location বন্ধুদের সঙ্গে শেয়ার হচ্ছে। Accuracy: প্রায় "+Math.round(pos.coords.accuracy||0)+" মিটার।");},err=>{if(locationWatchId!==null)navigator.geolocation.clearWatch(locationWatchId);locationWatchId=null;msg("locationMessage","Location পাওয়া যায়নি: "+err.message,true)},{enableHighAccuracy:true,maximumAge:5000,timeout:20000});}
-async function stopLocationSharing(silent=false){if(locationWatchId!==null&&navigator.geolocation)navigator.geolocation.clearWatch(locationWatchId);locationWatchId=null;locationLastSentAt=0;if(currentUser){const {error}=await supabaseClient.rpc("tiger_live_stop_location_sharing");if(error&&!silent)msg("locationMessage","Stop request failed: "+error.message,true);else if(!silent)msg("locationMessage","Live Location sharing বন্ধ হয়েছে।")}}
-async function refreshFriendLocations(){const a=$("friendLocations");if(!a||!currentUser)return;a.replaceChildren();const {data,error}=await supabaseClient.rpc("tiger_live_list_friend_locations");if(error){a.textContent="Location load failed: "+error.message;return}if(!data?.length){a.textContent="কোনো Friend এখন Live Location শেয়ার করছেন না।";return}data.forEach(x=>{const d=document.createElement("div");d.className="row";const p=document.createElement("p");p.textContent=(x.full_name||"Friend")+" • আপডেট: "+new Date(x.updated_at).toLocaleTimeString();const link=document.createElement("a");link.className="location-link";link.href="https://www.google.com/maps?q="+encodeURIComponent(x.latitude+","+x.longitude);link.target="_blank";link.rel="noopener noreferrer";link.textContent="📍 মানচিত্রে দেখুন";d.append(p,link);a.append(d)})}
-
-/* 1:1 WebRTC calls. Call invitations/status use database RPCs; SDP/ICE uses private Supabase Realtime. */
-function callTopic(peerId,inviteId){const ids=[currentUser.id,peerId].sort();return "tiger-live-call:"+ids[0]+":"+ids[1]+":"+inviteId}
-function subscribeChannel(channel){return new Promise((resolve,reject)=>{let settled=false;const timer=setTimeout(()=>{if(!settled){settled=true;reject(new Error("Realtime connection timeout"))}},15000);channel.subscribe(status=>{if(status==="SUBSCRIBED"&&!settled){settled=true;clearTimeout(timer);resolve(channel)}else if((status==="CHANNEL_ERROR"||status==="TIMED_OUT"||status==="CLOSED")&&!settled){settled=true;clearTimeout(timer);reject(new Error("Realtime channel: "+status))}})})}
+async function sendRpRequest(){const target=$("rpTarget").value.trim(),type=$("rpType").value;if(!target)return msg("rpMessage","Target User ID লিখুন।",true);const {error}=await supabaseClient.rpc("tiger_live_send_rp_request",{p_target_user_id:target,p_rp_type:type});if(error)return msg("rpMessage",error.message,true);msg("rpMessage","RP Request পাঠানো হয়েছে।");await loadRpRequests()}async function loadRpRequests(){const {data,error}=await supabaseClient.rpc("tiger_live_my_rp_requests"),a=$("rpRequests");a.replaceChildren();if(error)return msg("rpMessage",error.message,true);if(!data?.length)return a.textContent="কোনো RP request নেই।";data.forEach(x=>{const d=document.createElement("div");d.className="row";const p=document.createElement("p");p.textContent=(x.rp_type||"RP")+" | "+(x.status||"Pending");d.append(p);if(x.status==="pending"&&x.target_user_id===currentUser?.id){const y=document.createElement("button");y.textContent="Accept";y.onclick=()=>reviewRp(x.id,true);const n=document.createElement("button");n.textContent="Reject";n.className="secondary";n.onclick=()=>reviewRp(x.id,false);d.append(y,n)}a.append(d)})}async function reviewRp(id,accept){const {error}=await supabaseClient.rpc("tiger_live_review_rp_request",{p_request_id:id,p_accept:accept});if(error)return msg("rpMessage",error.message,true);await loadRpRequests()}function subscribeChannel(channel){return new Promise((resolve,reject)=>{let settled=false;const timer=setTimeout(()=>{if(!settled){settled=true;reject(new Error("Realtime connection timeout"))}},15000);channel.subscribe(status=>{if(status==="SUBSCRIBED"&&!settled){settled=true;clearTimeout(timer);resolve(channel)}else if((status==="CHANNEL_ERROR"||status==="TIMED_OUT"||status==="CLOSED")&&!settled){settled=true;clearTimeout(timer);reject(new Error("Realtime channel: "+status))}})})}
 async function watchIncomingCalls(){if(!currentUser)return;if(callInboxWatch){await supabaseClient.removeChannel(callInboxWatch);callInboxWatch=null}callInboxWatch=supabaseClient.channel("tiger-live-incoming-"+currentUser.id).on("postgres_changes",{event:"*",schema:"public",table:"tiger_live_call_invites",filter:"callee_id=eq."+currentUser.id},payload=>{const row=payload.new;if(row?.status==="pending"&&row.created_at&&Date.now()-new Date(row.created_at).getTime()<120000){supabaseClient.rpc("tiger_live_list_call_invites").then(r=>{if(!r.error&&r.data?.length)showIncomingCall(r.data[0])})}else if(incomingCall&&row?.id===incomingCall.invite_id&&row.status!=="pending"){incomingCall=null;$("incomingCallBox").classList.add("hidden");msg("callMessage","Call invitation আর active নেই।")}});try{await subscribeChannel(callInboxWatch);const {data,error}=await supabaseClient.rpc("tiger_live_list_call_invites");if(error)throw error;if(data?.length)showIncomingCall(data[0])}catch(e){msg("callMessage","Incoming call notification চালু হয়নি: "+e.message,true)}}
 function showIncomingCall(invite){if(callState||incomingCall)return;incomingCall=invite;$("incomingCallText").textContent=(invite.caller_name||"Friend")+" আপনাকে "+(invite.media_type==="video"?"Video":"Voice")+" Call করছেন।";$("incomingCallBox").classList.remove("hidden");go("callSection")}
 async function startCall(peerId,name,media){if(!currentUser||callState||incomingCall)return msg("callMessage","আগের Call শেষ করে আবার চেষ্টা করুন।",true);if(!navigator.mediaDevices?.getUserMedia)return msg("callMessage","এই ডিভাইসে Microphone/Camera API পাওয়া যাচ্ছে না। HTTPS-এ অ্যাপ খুলুন।",true);try{const {data,error}=await supabaseClient.rpc("tiger_live_create_call_invite",{p_target_user_id:peerId,p_media_type:media});if(error)throw error;const inviteId=data;callState={role:"caller",inviteId,peerId,peerName:name,media,channel:null,pc:null,localStream:null,remoteStream:null,iceQueue:[]};$("activeCallBox").classList.remove("hidden");$("callStatus").textContent=(name||"Friend")+"-কে কল করা হচ্ছে…";msg("callMessage","কলের উত্তর অপেক্ষা করছি।");callStatusWatch=supabaseClient.channel("tiger-live-call-status-"+inviteId).on("postgres_changes",{event:"UPDATE",schema:"public",table:"tiger_live_call_invites",filter:"id=eq."+inviteId},payload=>handleCallStatus(payload.new?.status));await subscribeChannel(callStatusWatch);const {data:check,error:checkError}=await supabaseClient.from("tiger_live_call_invites").select("status").eq("id",inviteId).maybeSingle();if(checkError)throw checkError;if(check?.status==="accepted")await beginCallerPeerCall();else if(check?.status==="declined")await finishCallLocal("অন্য পক্ষ কলটি গ্রহণ করেননি।");}catch(e){if(callState?.role==="caller"&&callState.inviteId)await supabaseClient.rpc("tiger_live_update_call_invite",{p_invite_id:callState.inviteId,p_action:"cancel"});await finishCallLocal("Call শুরু হয়নি: "+e.message,true)}}
@@ -254,6 +375,54 @@ async function savePermission(permission,enabled){const {error}=await supabaseCl
 async function removeSelectedAdmin(){if(!isOwner||!selectedAdminId)return alert("আগে Admin নির্বাচন করুন।");if(!confirm("এই Admin-কে Remove করবেন?"))return;const {error}=await supabaseClient.rpc("tiger_live_owner_remove_admin",{p_user_id:selectedAdminId});if(error)return msg("adminMessage",error.message,true);selectedAdminId=null;$("adminPermissions").textContent="কোনো Admin নির্বাচন করা হয়নি।";await loadAdmins()}
 async function createAgency(){if(!isOwner)return;const user=$("agencyOwnerId").value.trim(),code=$("newAgencyCode").value.trim(),name=$("newAgencyName").value.trim();if(!user||!code||!name)return msg("ownerAgencyMessage","সব তথ্য পূরণ করুন।",true);const {error}=await supabaseClient.rpc("tiger_live_owner_create_agency",{p_agency_user_id:user,p_agency_code:code,p_agency_name:name});if(error)return msg("ownerAgencyMessage",error.message,true);msg("ownerAgencyMessage","Agency তৈরি হয়েছে।");await loadOwnerAgencies()}
 async function loadOwnerAgencies(){if(!isOwner)return;const {data,error}=await supabaseClient.rpc("tiger_live_owner_list_agencies"),a=$("ownerAgencyList");a.replaceChildren();if(error)return a.textContent=error.message;if(!data?.length)return a.textContent="কোনো Agency নেই।";data.forEach(x=>{const p=document.createElement("p");p.textContent=(x.agency_name||"Agency")+" | "+(x.agency_code||"")+" | "+(x.agency_user_id||"");a.append(p)})}
+// ================= TIGER LIVE VIP INTEGRATION =================
+async function tigerLiveLoadMyVips(){
+ const list=$("tigerVipMyList");
+ if(!list||!currentUser)return;
+ list.textContent="VIP তথ্য লোড হচ্ছে…";
+ const {data,error}=await supabaseClient.rpc("tiger_live_get_my_vips");
+ list.replaceChildren();
+ if(error){list.textContent="VIP তথ্য পাওয়া যায়নি: "+error.message;return}
+ if(!Array.isArray(data)||data.length===0){list.textContent="আপনার অ্যাকাউন্টে বর্তমানে কোনো Active VIP নেই।";return}
+ const labels={general:"User VIP",agency:"Agency VIP",hosting:"Hosting VIP"};
+ data.forEach(v=>{
+  const card=document.createElement("div");card.className="row";
+  const title=document.createElement("strong");title.className="gold";title.textContent=labels[v.vip_type]||v.vip_type||"VIP";
+  const level=document.createElement("p");level.textContent="VIP Level: "+String(v.vip_level??"-");
+  const expiry=document.createElement("small");expiry.className="muted";expiry.textContent=v.expires_at?"মেয়াদ শেষ: "+new Date(v.expires_at).toLocaleString():"মেয়াদ: অনির্দিষ্ট";
+  card.append(title,level,expiry);list.append(card);
+ });
+}
+async function tigerLiveOwnerSaveVip(){
+ if(!isOwner)return msg("tigerVipOwnerMessage","শুধু Owner এই কাজ করতে পারবেন।",true);
+ const type=$("tigerVipSubjectType").value;
+ const identifier=$("tigerVipIdentifier").value.trim();
+ const level=Number($("tigerVipLevel").value);
+ const days=Number($("tigerVipDays").value);
+ const active=$("tigerVipActive").checked;
+ if(!identifier)return msg("tigerVipOwnerMessage","TIGER ID অথবা Agency Code লিখুন।",true);
+ if(!Number.isInteger(level)||level<1||level>10)return msg("tigerVipOwnerMessage","VIP Level 1 থেকে 10 হতে হবে।",true);
+ if(!Number.isSafeInteger(days)||days<0)return msg("tigerVipOwnerMessage","মেয়াদ 0 অথবা ধনাত্মক পূর্ণসংখ্যা হতে হবে।",true);
+ const button=$("tigerVipSaveButton");button.disabled=true;button.textContent="Saving…";
+ msg("tigerVipOwnerMessage","VIP পরিবর্তন করা হচ্ছে…");
+ try{
+  const {error}=await supabaseClient.rpc("tiger_live_owner_set_vip_by_identifier",{
+   p_subject_type:type,p_identifier:identifier,p_vip_type:type==="agency"?"agency":"general",
+   p_level:level,p_days:days,p_active:active,p_details:"Managed from TIGER LIVE Owner Panel"
+  });
+  if(error)throw error;
+  msg("tigerVipOwnerMessage",active?"VIP সফলভাবে চালু / আপডেট হয়েছে।":"VIP বন্ধ করা হয়েছে।");
+  $("tigerVipIdentifier").value="";
+  await tigerLiveLoadMyVips();
+ }catch(e){msg("tigerVipOwnerMessage","VIP পরিবর্তন করা যায়নি: "+e.message,true)}
+ finally{button.disabled=false;button.textContent="Save VIP"}
+}
+$("tigerVipSubjectType")?.addEventListener("change",()=>{
+ const agency=$("tigerVipSubjectType").value==="agency";
+ $("tigerVipIdentifier").placeholder=agency?"Agency Code অথবা Agency UUID লিখুন":"User-এর TIGER ID লিখুন";
+});
+// ================= END VIP INTEGRATION =================
+
 async function initializeTigerLive(){buildAppPages();createRoomCards();const {data,error}=await supabaseClient.auth.getSession();if(error){msg("authMessage",error.message,true);return}if(data.session?.user)await openDashboard(data.session.user);supabaseClient.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_IN"&&session?.user&&!currentUser)setTimeout(()=>openDashboard(session.user),0);if(event==="SIGNED_OUT"){if(locationRefreshTimer)clearInterval(locationRefreshTimer);locationRefreshTimer=null;if(locationWatchId!==null&&navigator.geolocation)navigator.geolocation.clearWatch(locationWatchId);locationWatchId=null;if(callState)finishCallLocal("Signed out");if(callInboxWatch)supabaseClient.removeChannel(callInboxWatch);callInboxWatch=null;currentUser=null;isOwner=false;$("dashboard").classList.add("hidden");$("authPanel").classList.remove("hidden")}})}
 document.addEventListener("DOMContentLoaded",initializeTigerLive);
 </script></body></html>
