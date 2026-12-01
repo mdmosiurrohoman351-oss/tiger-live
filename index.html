@@ -242,13 +242,61 @@ button{background:linear-gradient(135deg,#ffe38b,#f4a6ed);color:#321044;border-r
 @media(min-width:600px){#homePage #liveRoomFeed.discovery-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#homePage .tiger-home-hero{min-height:260px;padding:30px}#homePage .hero-tiger-art{font-size:180px}}
 @media(max-width:360px){#homePage .hero-copy{max-width:82%}#homePage .tiger-home-hero h2{font-size:24px}#homePage #liveRoomFeed .discovery-card .art{height:108px}}
 </style>
+<style id="tiger-live-home-redesign-v3">
+/* TIGER LIVE signature look: obsidian, molten copper and electric mint */
+#homePage{background:linear-gradient(180deg,#090d12 0%,#10161b 54%,#090d12 100%);color:#f4f0e8}
+#homePage #bigoHomeHub{gap:13px;padding:8px 0 26px}
+#homePage .tiger-topbar{padding:8px 4px 10px;border-bottom:1px solid #34434a}
+#homePage .tiger-brand-mark{position:relative;overflow:hidden;width:48px;height:48px;border-radius:13px;background:linear-gradient(145deg,#f7b75c,#9e4c24);color:#17110b;font-size:29px;font-weight:1000;font-style:italic;box-shadow:0 0 0 3px #f4b65a22,0 0 25px #e68b3d55}
+#homePage .tiger-brand-mark:after{content:"";position:absolute;inset:-20%;background:repeating-linear-gradient(125deg,transparent 0 7px,#fff5 8px 10px,transparent 11px 18px);mix-blend-mode:soft-light}
+#homePage .tiger-brand-name{color:#f4c17c;text-shadow:none;letter-spacing:2.2px;font-size:22px}
+#homePage .tiger-brand-lockup small{color:#8da5a6;letter-spacing:3.5px}
+#homePage .round-action{border:1px solid #647d7b;background:#17252a;color:#bff7dc;box-shadow:inset 0 0 0 1px #ffffff08}
+#homePage .tiger-home-announcements{min-height:39px;border:1px solid #46564f;border-left:3px solid #e9a64f;border-radius:8px;background:linear-gradient(100deg,#172329,#11191d);box-shadow:none}
+#homePage .ticker-heading{color:#f1b765;letter-spacing:1.2px}
+#homePage .ticker-item{color:#d7e3dc}
+#homePage .tiger-home-hero{min-height:270px;padding:25px 19px 27px;border:1px solid #8a603c;border-radius:8px 25px 8px 25px;background:radial-gradient(ellipse at 85% 50%,#36544a 0,transparent 33%),radial-gradient(ellipse at 80% 110%,#7b3c20 0,transparent 45%),linear-gradient(118deg,#10191d 0%,#1b292c 54%,#101719 100%);box-shadow:0 18px 35px #0009,inset 0 0 35px #d88a3420}
+#homePage .tiger-home-hero:before{content:"";position:absolute;inset:0;z-index:0;opacity:.17;background:repeating-linear-gradient(132deg,transparent 0 19px,#d9a15c 20px 21px,transparent 22px 45px);mask-image:linear-gradient(100deg,transparent 8%,#000 90%)}
+#homePage .hero-copy{max-width:74%}
+#homePage .hero-eyebrow{border:0;border-left:2px solid #9ce5c5;border-radius:0;padding:4px 8px;color:#a9efd0;background:#17312b;font-size:8px;letter-spacing:2px}
+#homePage .tiger-home-hero h2{color:#f6e9d2;font-size:29px;letter-spacing:-.7px;line-height:1.08}
+#homePage .tiger-home-hero h2 em{color:#f2ad5c;text-shadow:0 0 20px #ed984855}
+#homePage .tiger-home-hero p{color:#b6c8c2;font-size:11px;max-width:235px}
+#homePage .hero-live-button{border:1px solid #f6c77e;border-radius:7px 18px 7px 18px;background:linear-gradient(110deg,#f5bb68,#d9783c);color:#1b1711;box-shadow:0 6px 22px #e18b3d44;font-size:11px;letter-spacing:1.1px}
+#homePage .hero-tiger-art.tiger-sigil{right:-4px;bottom:22px;display:grid;place-items:center;width:43%;height:76%;font-family:Arial,sans-serif;font-size:clamp(150px,44vw,220px);font-weight:1000;font-style:italic;line-height:.8;letter-spacing:-20px;color:transparent;background:repeating-linear-gradient(132deg,#f6bd70 0 7px,#75432c 8px 12px,#243e38 13px 20px);background-clip:text;-webkit-background-clip:text;filter:drop-shadow(0 10px 18px #000b);opacity:.86;transform:skew(-8deg) rotate(-7deg)}
+#homePage .hero-tiger-art.tiger-sigil:after{content:"";position:absolute;right:13%;top:26%;width:34px;height:8px;border-radius:50%;background:#b8ffdc;box-shadow:0 0 12px 4px #78edbd,48px 12px 0 -1px #b8ffdc,48px 12px 12px 3px #78edbd;transform:rotate(13deg);opacity:.9}
+#homePage .hero-orbit{border-color:#a6d7bd33}
+#homePage .hero-orbit-one{width:245px;height:245px;right:-94px;top:-64px}
+#homePage .hero-orbit-two{width:178px;height:178px;right:-61px;top:-31px}
+#homePage .hero-bottom-note{color:#9bb7aa;letter-spacing:2px}
+#homePage .pulse-dot{background:#8ff0c0;box-shadow:0 0 10px #8ff0c0}
+#homePage .tiger-agency-top,#homePage .tiger-live-discovery{padding:15px;border:1px solid #344b49;border-radius:8px 18px 8px 18px;background:linear-gradient(145deg,#172226,#101719);box-shadow:0 10px 25px #0006}
+#homePage .home-section-head h3{color:#f1d5ad;font-size:16px;letter-spacing:.3px}
+#homePage .section-kicker{color:#82c4a5;letter-spacing:2px}
+#homePage .home-section-head .muted{color:#91a7a0}
+#homePage .feed-refresh{border:1px solid #58766a;border-radius:7px;background:#1c302c;color:#b6efd0}
+#homePage .live-filter-chips button{border:1px solid #425650;border-radius:7px 15px 7px 15px;background:#172226;color:#c5d4cd}
+#homePage .live-filter-chips button.active{border-color:#e5ad62;background:linear-gradient(100deg,#e8b86d,#a8e2c3);color:#17201c}
+#homePage .live-search-wrap{border:1px solid #40554e;border-radius:8px;background:#0d1519;color:#a7e6c7}
+#homePage .live-search-wrap input{color:#eaf4ee}
+#homePage #liveRoomFeed .discovery-card{border:1px solid #40534c;border-radius:8px 17px 8px 17px;background:linear-gradient(160deg,#24332f,#111a1d);box-shadow:0 8px 20px #0006}
+#homePage #liveRoomFeed .discovery-card .art{height:138px;border-radius:0;background:radial-gradient(circle at 50% 30%,#9b6944,#344a40 53%,#172126 100%)}
+#homePage #liveRoomFeed .discovery-card .room-live-badge{border-radius:4px 10px 4px 10px;background:#d95e45;color:#fff5e8;letter-spacing:.6px}
+#homePage #liveRoomFeed .discovery-card .room-type-label{color:#91d8b4}
+#homePage #liveRoomFeed .discovery-card strong{color:#f5d5a4}
+#homePage #liveRoomFeed .discovery-card .room-host,#homePage #liveRoomFeed .discovery-card .room-location{color:#a9bbb2}
+#homePage #liveRoomFeed .live-empty-state{border:1px dashed #58766a;border-radius:8px 18px 8px 18px;background:#172421;color:#d6e9dd}
+#homePage .home-disclaimer{color:#81968d}
+@media(max-width:390px){#homePage .tiger-home-hero{min-height:252px;padding:22px 14px 26px}#homePage .hero-copy{max-width:78%}#homePage .tiger-home-hero h2{font-size:26px}#homePage .hero-tiger-art.tiger-sigil{right:-15px;font-size:150px}}
+@media(prefers-reduced-motion:no-preference){#homePage .hero-tiger-art.tiger-sigil{animation:tigerSigilFloat 7s ease-in-out infinite alternate}@keyframes tigerSigilFloat{from{transform:skew(-8deg) rotate(-9deg) translateY(0)}to{transform:skew(-8deg) rotate(-4deg) translateY(-7px)}}}
+</style>
 </head>
 <body><div class="container">
 <header><div class="logo">🐯 TIGER LIVE</div><div class="muted">বাংলা • English | Live Community</div></header>
 <section id="authPanel" class="panel"><h2 id="authTitle">TIGER LIVE Login</h2><div id="registerNameBox" class="hidden"><input id="fullName" autocomplete="name" placeholder="আপনার নাম"></div><label class="muted" for="countryCode">Country / দেশ</label><select id="countryCode"><option value="880">Bangladesh (+880)</option><option value="964">Iraq (+964)</option><option value="44">United Kingdom (+44)</option></select><input id="phone" type="tel" inputmode="tel" placeholder="Phone Number"><input id="password" type="password" autocomplete="current-password" placeholder="Password"><button id="authSubmit" type="button" class="full">Login</button><button id="modeButton" class="full secondary" onclick="toggleAuthMode()">Create New Account / Register</button><p style="text-align:center;color:#aaa">OR</p><button class="full secondary" onclick="googleLogin()">Continue with Google</button><p id="authMessage" class="muted" role="status"></p><p class="muted">ফোন নম্বরের জন্য internal Email Alias ব্যবহৃত হয়। এটি ফোন নম্বর যাচাই করে না; SMS OTP/Twilio চালু নেই।</p></section>
 <section id="dashboard" class="hidden">
 <div id="dashboardHome" class="panel section"><h2>🐯 TIGER LIVE Dashboard</h2><p id="userLine" class="gold"></p><p id="ownerStatus" class="muted"></p><button class="danger full" onclick="logout()">Logout</button></div>
-<div id="profileCardSection" class="profile-card"><div class="avatar" id="avatarMark">🐯</div><div class="profile-info"><strong id="profileAccountName">TIGER LIVE User</strong><small id="profileAccountId">Account ID: Loading...</small><small id="profilePhone"></small><small id="profileBio"></small></div></div>
+<div id="profileCardSection" class="profile-card"><div class="avatar" id="avatarMark">T</div><div class="profile-info"><strong id="profileAccountName">TIGER LIVE User</strong><small id="profileAccountId">Account ID: Loading...</small><small id="profilePhone"></small><small id="profileBio"></small></div></div>
 <section id="profileSection" class="panel section"><h3>👤 Edit Profile</h3><input id="editFullName" maxlength="60" placeholder="আপনার নাম"><input id="editUsername" maxlength="40" placeholder="Username (যেমন tiger_user)"><input id="editCity" maxlength="60" placeholder="City / শহর (ঐচ্ছিক)"><input id="editCountry" maxlength="60" placeholder="Country / দেশ (ঐচ্ছিক)"><input id="editAvatar" maxlength="4" placeholder="Avatar emoji (optional)"><textarea id="editBio" maxlength="160" placeholder="About me / নিজের সম্পর্কে (সর্বোচ্চ ১৬০ অক্ষর)"></textarea><button class="full" onclick="saveProfile()">Save Profile</button><p id="profileMessage" class="muted"></p></section>
 <h2 id="communityTitle">✨ Community Features</h2><div id="communityFeatures" class="feature-grid">
 <button class="feature-card" onclick="go('diamondSection')"><span>💎</span><strong>Diamonds</strong><small>AVAILABLE</small></button><button class="feature-card" onclick="go('walletFuture')"><span>💰</span><strong>Wallet</strong><small>VIEW BALANCE</small></button><button class="feature-card" onclick="go('giftFuture')"><span>🎁</span><strong>Gifts</strong><small>COMING SOON</small></button><button class="feature-card" onclick="go('vipFuture')"><span>👑</span><strong>VIP</strong><small>COMING SOON</small></button><button class="feature-card" onclick="go('friendsSection')"><span>👥</span><strong>Friends</strong><small>AVAILABLE</small></button><button class="feature-card" onclick="go('chatSection')"><span>💬</span><strong>Chat</strong><small>AVAILABLE</small></button><button class="feature-card" onclick="go('notificationSection')"><span>🔔</span><strong>Notifications</strong><small>AVAILABLE</small></button><button class="feature-card" onclick="go('locationSection')"><span>📍</span><strong>Live Location</strong><small>OPT-IN</small></button><button class="feature-card" onclick="go('callSection')"><span>📞</span><strong>Audio / Video Call</strong><small>FRIENDS</small></button><button class="feature-card" onclick="go('roomsSection')"><span>🎙️</span><strong>Live Rooms</strong><small>ROOM LIST</small></button><button class="feature-card" onclick="go('agencySection')"><span>🏢</span><strong>Agency / Host</strong><small>AVAILABLE</small></button><button class="feature-card" onclick="go('rpSection')"><span>💞</span><strong>RP / Partner</strong><small>AVAILABLE</small></button><button class="feature-card" onclick="go('gamesFuture')"><span>🎮</span><strong>Games</strong><small>COMING SOON</small></button><button class="feature-card" onclick="go('rankingFuture')"><span>🏆</span><strong>Ranking</strong><small>COMING SOON</small></button><button class="feature-card" onclick="go('supportFuture')"><span>🎧</span><strong>Support</strong><small>COMING SOON</small></button><button class="feature-card" onclick="go('settingsFuture')"><span>⚙️</span><strong>Settings</strong><small>COMING SOON</small></button><button class="feature-card" onclick="goPage('morePage')"><span>✨</span><strong>More Features</strong><small>ALL OPTIONS</small></button></div>
@@ -340,7 +388,7 @@ function ensureBottomNavigation(){
 function buildBigoHome(){
  const section=document.createElement("section");section.id="bigoHomeHub";section.className="bigo-home-hub";
  section.innerHTML =
- "<div class=\"tiger-topbar\"><div class=\"tiger-brand-lockup\"><span class=\"tiger-brand-mark\">🐯</span><div><div class=\"tiger-brand-name\">TIGER LIVE</div><small>LIVE COMMUNITY</small></div></div><div class=\"top-actions\"><button class=\"round-action\" aria-label=\"My Profile\" onclick=\"goPage('profilePage')\">👤</button></div></div>" +
+ "<div class=\"tiger-topbar\"><div class=\"tiger-brand-lockup\"><span class=\"tiger-brand-mark\">T</span><div><div class=\"tiger-brand-name\">TIGER LIVE</div><small>LIVE COMMUNITY</small></div></div><div class=\"top-actions\"><button class=\"round-action\" aria-label=\"My Profile\" onclick=\"goPage('profilePage')\">👤</button></div></div>" +
  "<section class=\"tiger-home-announcements\" aria-label=\"TIGER LIVE announcements\"><div class=\"ticker-heading\">📢 <b>NOTICE</b></div><div id=\"homeAnnouncementTicker\" class=\"ticker-window\"><div class=\"ticker-item\">TIGER LIVE-এ স্বাগতম!</div></div></section>" +
  "<section class=\"tiger-home-hero\"><div class=\"hero-orbit hero-orbit-one\"></div><div class=\"hero-orbit hero-orbit-two\"></div><div class=\"hero-copy\"><span class=\"hero-eyebrow\">YOUR WORLD. YOUR LIVE.</span><h2>আলো জ্বালান,<br><em>LIVE</em> হয়ে উঠুন!</h2><p>বন্ধুদের সঙ্গে যুক্ত হন, লাইভ রুম দেখুন এবং নিজের কমিউনিটি তৈরি করুন।</p><button type=\"button\" class=\"hero-live-button\" onclick=\"showLivePicker()\"><span>＋</span> START LIVE</button></div><div class=\"hero-tiger-art\" aria-hidden=\"true\">🐯</div><div class=\"hero-bottom-note\"><span class=\"pulse-dot\"></span> YOUR STAGE IS WAITING</div></section>" +
  "<section class=\"tiger-agency-top\"><div class=\"home-section-head\"><div><small class=\"section-kicker\">COMMUNITY LEADERS</small><h3>🏆 AGENCY TOP</h3></div><span id=\"agencyTopCount\" class=\"muted\">এজেন্সি: ০</span></div><div id=\"homeAgencyLeaderboard\" class=\"agency-leaderboard\"><p class=\"muted\">Agency ranking লোড হচ্ছে…</p></div></section>" +
