@@ -277,7 +277,7 @@ async function googleLogin(){msg("authMessage","Google Login খুলছে…"
 async function openDashboard(user){if(dashboardLoading||!user)return;dashboardLoading=true;$("dashboard").classList.add("hidden");$("authPanel").classList.remove("hidden");try{const {data:blocked,error}=await supabaseClient.rpc("tiger_live_is_user_blocked");if(error)throw new Error("Account security check failed: "+error.message);if(blocked===true){await supabaseClient.auth.signOut();msg("authMessage","আপনার অ্যাকাউন্ট Block করা হয়েছে।",true);return}currentUser=user;buildAppPages();activatePage("homePage");const m=user.user_metadata||{};renderProfile(m);$("userLine").textContent=(m.full_name||m.name||"TIGER LIVE User")+" | "+(m.phone_number||user.email||"");$("authPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");createRoomCards();await checkOwner();await Promise.allSettled([loadDiamondData(),loadMyAgency(),loadRpRequests(),loadFriendRequests(),loadFriends(),loadNotifications(),tigerLiveLoadMyVips()]);await watchIncomingCalls();await refreshFriendLocations();await loadLiveRooms();subscribeLiveRooms();if(locationRefreshTimer)clearInterval(locationRefreshTimer);locationRefreshTimer=setInterval(()=>{if(currentUser)refreshFriendLocations()},20000)}catch(e){currentUser=null;await supabaseClient.auth.signOut();msg("authMessage","নিরাপত্তা যাচাই করা যায়নি: "+e.message,true)}finally{dashboardLoading=false}}
 function renderProfile(m){const name=m.full_name||m.name||"TIGER LIVE User",id=String(currentUser?.id||"").slice(0,8).toUpperCase();if($("visualProfileName"))$("visualProfileName").textContent=name;if($("visualProfileId"))$("visualProfileId").textContent="TIGER ID: "+id;if($("visualProfileCountry"))$("visualProfileCountry").textContent=(m.phone_number||currentUser?.email||"🌐 TIGER LIVE Member");if($("visualAvatar"))$("visualAvatar").textContent=m.avatar_emoji||"🐯";$("profileAccountName").textContent=name;$("profileAccountId").textContent="Account ID: "+id;$("profilePhone").textContent=m.phone_number||currentUser?.email||"";$("profileBio").textContent=m.bio||"";$("avatarMark").textContent=m.avatar_emoji||"🐯";$("editFullName").value=name;$("editAvatar").value=m.avatar_emoji||"";if($("editBio"))$("editBio").value=m.bio||"";if($("editUsername"))$("editUsername").value=m.username||("tiger_"+id.toLowerCase());if($("editCity"))$("editCity").value=m.location_city||"";if($("editCountry"))$("editCountry").value=m.location_country||"";}
 async function saveProfile(){if(!currentUser)return;const name=$("editFullName").value.trim(),username=$("editUsername").value.trim().replace(/^@/,""),city=$("editCity").value.trim(),country=$("editCountry").value.trim(),emoji=$("editAvatar").value.trim(),bio=$("editBio").value.trim();if(!name)return msg("profileMessage","নাম লিখুন।",true);if(!/^[a-zA-Z0-9_.]{3,40}$/.test(username))return msg("profileMessage","Username ৩-৪০ অক্ষরের ইংরেজি অক্ষর/সংখ্যা/._ দিয়ে লিখুন।",true);const {data,error}=await supabaseClient.auth.updateUser({data:{full_name:name,username,location_city:city,location_country:country,avatar_emoji:emoji,bio}});if(error)return msg("profileMessage",error.message,true);currentUser=data.user;renderProfile(data.user.user_metadata||{});$("userLine").textContent=name+" | "+((data.user.user_metadata||{}).phone_number||data.user.email||"");msg("profileMessage","Profile update হয়েছে।");await loadLiveRooms();}
-async function checkOwner(){const {data,error}=await supabaseClient.rpc("is_tiger_live_owner");isOwner=!error&&data===true;$("ownerStatus").textContent=isOwner?"👑 MASTER SUPER OWNER":"MEMBER";$("ownerPanel").classList.toggle("hidden",!isOwner);$("adminNav").classList.toggle("hidden",!isOwner);if($("ownerShortcut"))$("ownerShortcut").classList.toggle("hidden",!isOwner);if($("tigerVipOwnerTools"))$("tigerVipOwnerTools").classList.toggle("hidden",!isOwner);if(!isOwner&&$("ownerPage")?.classList.contains("active"))activatePage("homePage");if(isOwner)await Promise.allSettled([loadOwnerDiamondHistory(),loadAdminUsers(),loadAdmins(),loadOwnerAgencies()])}
+async function checkOwner(){const {data,error}=await supabaseClient.rpc("is_tiger_live_owner");isOwner=!error&&data===true;$("ownerStatus").textContent=isOwner?"👑 MASTER SUPER OWNER":"MEMBER";$("ownerPanel").classList.toggle("hidden",!isOwner);$("adminNav").classList.toggle("hidden",!isOwner);if($("ownerShortcut"))$("ownerShortcut").classList.toggle("hidden",!isOwner);if($("tigerVipOwnerTools"))$("tigerVipOwnerTools").classList.toggle("hidden",!isOwner);if(!isOwner&&$("ownerPage")?.classList.contains("active"))activatePage("homePage");await Promise.allSettled([loadHomeAnnouncements(),loadHomeAgencyLeaderboard()]);if(isOwner)await Promise.allSettled([loadOwnerDiamondHistory(),loadAdminUsers(),loadAdmins(),loadOwnerAgencies(),loadOwnerAnnouncements()])}
 async function loadDiamondData(){await Promise.allSettled([loadWallet(),loadDiamondTransactions(),loadWalletTransactions()])}
 async function loadWallet(){
  const {data,error}=await supabaseClient.rpc("tiger_live_get_my_wallet");
@@ -382,6 +382,55 @@ async function savePermission(permission,enabled){const {error}=await supabaseCl
 async function removeSelectedAdmin(){if(!isOwner||!selectedAdminId)return alert("আগে Admin নির্বাচন করুন।");if(!confirm("এই Admin-কে Remove করবেন?"))return;const {error}=await supabaseClient.rpc("tiger_live_owner_remove_admin",{p_user_id:selectedAdminId});if(error)return msg("adminMessage",error.message,true);selectedAdminId=null;$("adminPermissions").textContent="কোনো Admin নির্বাচন করা হয়নি।";await loadAdmins()}
 async function createAgency(){if(!isOwner)return;const user=$("agencyOwnerId").value.trim(),code=$("newAgencyCode").value.trim(),name=$("newAgencyName").value.trim();if(!user||!code||!name)return msg("ownerAgencyMessage","সব তথ্য পূরণ করুন।",true);const {error}=await supabaseClient.rpc("tiger_live_owner_create_agency",{p_agency_user_id:user,p_agency_code:code,p_agency_name:name});if(error)return msg("ownerAgencyMessage",error.message,true);msg("ownerAgencyMessage","Agency তৈরি হয়েছে।");await loadOwnerAgencies()}
 async function loadOwnerAgencies(){if(!isOwner)return;const {data,error}=await supabaseClient.rpc("tiger_live_owner_list_agencies"),a=$("ownerAgencyList");a.replaceChildren();if(error)return a.textContent=error.message;if(!data?.length)return a.textContent="কোনো Agency নেই।";data.forEach(x=>{const p=document.createElement("p");p.textContent=(x.agency_name||"Agency")+" | "+(x.agency_code||"")+" | "+(x.agency_user_id||"");a.append(p)})}
+async function loadHomeAnnouncements(){
+ const box=$("homeAnnouncementTicker");if(!box||!currentUser)return;
+ const {data,error}=await supabaseClient.from("tiger_live_announcements").select("id,message,sort_order").eq("is_active",true).order("sort_order",{ascending:true}).order("created_at",{ascending:false}).limit(30);
+ if(error){box.textContent="ঘোষণা লোড করা যায়নি";return}
+ box.replaceChildren();const items=Array.isArray(data)?data:[];
+ if(!items.length){const p=document.createElement("div");p.className="ticker-item";p.textContent="TIGER LIVE-এ স্বাগতম!";box.append(p);return}
+ const track=document.createElement("div");track.className="ticker-items";
+ const repeated=items.length>1?[...items,...items]:items;
+ repeated.forEach(x=>{const p=document.createElement("div");p.className="ticker-item";p.textContent=x.message;track.append(p)});
+ box.append(track);track.style.setProperty("--ticker-distance",(items.length*34)+"px");
+}
+async function loadHomeAgencyLeaderboard(){
+ const box=$("homeAgencyLeaderboard");if(!box||!currentUser)return;
+ const {data,error}=await supabaseClient.rpc("tiger_live_public_agency_leaderboard");box.replaceChildren();
+ if(error){box.textContent="Agency ranking পাওয়া যায়নি।";return}
+ const rows=Array.isArray(data)?data:[];const total=Number(rows[0]?.total_agencies||0);
+ if($("agencyTopCount"))$("agencyTopCount").textContent="মোট এজেন্সি: "+total.toLocaleString();
+ if(!rows.length){box.textContent="এখনো কোনো Active Agency নেই।";return}
+ rows.forEach(x=>{
+  const row=document.createElement("div");row.className="agency-rank-row";
+  const rank=document.createElement("div");rank.className="agency-rank-no";rank.textContent="#"+x.rank_no;
+  const details=document.createElement("div");const name=document.createElement("div");name.className="agency-rank-name";name.textContent=x.agency_name||"Agency";
+  const meta=document.createElement("div");meta.className="agency-rank-meta";meta.textContent=String(x.agency_code||"")+" • "+Number(x.member_count||0).toLocaleString()+" Members";details.append(name,meta);
+  const diamonds=document.createElement("div");diamonds.className="agency-rank-diamonds";diamonds.textContent="💎 "+Number(x.diamond_total||0).toLocaleString();
+  row.append(rank,details,diamonds);box.append(row);
+ });
+}
+async function ownerAddAnnouncement(){
+ if(!isOwner)return msg("ownerAnnouncementMessage","শুধু Master Owner পারবেন।",true);
+ const input=$("ownerAnnouncementText"),message=(input?.value||"").trim();if(!message)return msg("ownerAnnouncementMessage","ঘোষণার লেখা লিখুন।",true);
+ const {error}=await supabaseClient.from("tiger_live_announcements").insert({message,created_by:currentUser.id,is_active:true});
+ if(error)return msg("ownerAnnouncementMessage",error.message,true);input.value="";msg("ownerAnnouncementMessage","ঘোষণা যোগ হয়েছে।");await Promise.all([loadHomeAnnouncements(),loadOwnerAnnouncements()]);
+}
+async function loadOwnerAnnouncements(){
+ if(!isOwner)return;const box=$("ownerAnnouncementList");if(!box)return;
+ const {data,error}=await supabaseClient.from("tiger_live_announcements").select("id,message,is_active,created_at").order("created_at",{ascending:false}).limit(50);
+ box.replaceChildren();if(error){box.textContent=error.message;return}if(!data?.length){box.textContent="এখনো কোনো ঘোষণা নেই।";return}
+ data.forEach(x=>{const row=document.createElement("div");row.className="row";const label=document.createElement("span");label.textContent=x.message+" — "+(x.is_active?"চালু":"বন্ধ");
+ const toggle=document.createElement("button");toggle.className="secondary";toggle.textContent=x.is_active?"বন্ধ করুন":"চালু করুন";toggle.onclick=()=>ownerToggleAnnouncement(x.id,!x.is_active);
+ const del=document.createElement("button");del.className="danger";del.textContent="Delete";del.onclick=()=>ownerDeleteAnnouncement(x.id);row.append(label,toggle,del);box.append(row);});
+}
+async function ownerToggleAnnouncement(id,active){
+ if(!isOwner)return;const {error}=await supabaseClient.from("tiger_live_announcements").update({is_active:active,updated_at:new Date().toISOString()}).eq("id",id);
+ if(error)return msg("ownerAnnouncementMessage",error.message,true);await Promise.all([loadOwnerAnnouncements(),loadHomeAnnouncements()]);
+}
+async function ownerDeleteAnnouncement(id){
+ if(!isOwner||!confirm("এই ঘোষণা মুছে ফেলবেন?"))return;const {error}=await supabaseClient.from("tiger_live_announcements").delete().eq("id",id);
+ if(error)return msg("ownerAnnouncementMessage",error.message,true);await Promise.all([loadOwnerAnnouncements(),loadHomeAnnouncements()]);
+}
 // ================= TIGER LIVE VIP INTEGRATION =================
 async function tigerLiveLoadMyVips(){
  const list=$("tigerVipMyList");
