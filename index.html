@@ -100,7 +100,14 @@ button{background:linear-gradient(135deg,#ffe38b,#f4a6ed);color:#321044;border-r
 .profile-edit-panel{margin-top:10px}
 @media(max-width:390px){.profile-hero .avatar{width:72px;height:72px;min-width:72px}.profile-hero-name{font-size:18px}.profile-money-card{padding:12px}.profile-shortcuts{gap:3px}.profile-shortcut span{width:48px;height:48px}}
 
-.live-mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}.live-mode-card{min-height:145px;border:1px solid #705321;border-radius:16px;background:linear-gradient(145deg,#342719,#171218);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}.live-mode-card span{font-size:36px}.live-mode-card strong{font-size:15px;color:#f5c451}.live-mode-card small{font-size:11px;color:#d8c9aa}.live-main-shortcut{border-color:#e34c4c;background:linear-gradient(145deg,#7d1723,#25131a)}.live-main-shortcut b{color:#fff}.live-room-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.live-room-heading h3{margin-bottom:4px}.live-live-pill{background:#541a22;color:#ff9ba6;border-radius:20px;padding:7px 10px;font-size:11px;font-weight:bold}.live-room-participants{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0}.live-room-participant{min-height:105px;background:#211b25;border:1px solid #594323;border-radius:13px;padding:10px;overflow:hidden}.live-room-participant strong{display:block;color:#ffe2a0;font-size:12px;margin-bottom:7px}.live-room-toolbar{display:flex;flex-wrap:wrap;gap:8px}.live-room-toolbar button{flex:1;min-width:90px}</style></head>
+.live-mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}.live-mode-card{min-height:145px;border:1px solid #705321;border-radius:16px;background:linear-gradient(145deg,#342719,#171218);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}.live-mode-card span{font-size:36px}.live-mode-card strong{font-size:15px;color:#f5c451}.live-mode-card small{font-size:11px;color:#d8c9aa}.live-main-shortcut{border-color:#e34c4c;background:linear-gradient(145deg,#7d1723,#25131a)}.live-main-shortcut b{color:#fff}.live-room-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.live-room-heading h3{margin-bottom:4px}.live-live-pill{background:#541a22;color:#ff9ba6;border-radius:20px;padding:7px 10px;font-size:11px;font-weight:bold}.live-room-participants{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0}.live-room-participant{min-height:105px;background:#211b25;border:1px solid #594323;border-radius:13px;padding:10px;overflow:hidden}.live-room-participant strong{display:block;color:#ffe2a0;font-size:12px;margin-bottom:7px}.live-room-toolbar{display:flex;flex-wrap:wrap;gap:8px}.live-room-toolbar button{flex:1;min-width:90px}
+/* Reliable mobile bottom navigation + access to every feature */
+#dashboard .bottom-nav{display:grid!important;visibility:visible!important;opacity:1!important;position:fixed!important;z-index:100000!important;left:50%!important;right:auto!important;bottom:0!important;transform:translateX(-50%)!important;width:min(100%,820px)!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;min-height:70px!important}
+#dashboard .bottom-nav button{display:flex!important;visibility:visible!important;opacity:1!important;min-width:0!important;min-height:54px!important;align-items:center!important;justify-content:center!important;flex-direction:column!important;gap:3px!important;color:#f3e8ff!important}
+#dashboard .bottom-nav button b{font-size:10px!important;font-weight:700!important}
+#dashboard .bottom-nav button.live-main{width:68px!important;height:68px!important;min-height:68px!important;margin-top:-23px!important}
+#dashboard .app-page{padding-bottom:92px!important}
+</style></head>
 <body><div class="container">
 <header><div class="logo">🐯 TIGER LIVE</div><div class="muted">বাংলা • English | Live Community</div></header>
 <section id="authPanel" class="panel"><h2 id="authTitle">TIGER LIVE Login</h2><div id="registerNameBox" class="hidden"><input id="fullName" autocomplete="name" placeholder="আপনার নাম"></div><label class="muted" for="countryCode">Country / দেশ</label><select id="countryCode"><option value="880">Bangladesh (+880)</option><option value="964">Iraq (+964)</option><option value="44">United Kingdom (+44)</option></select><input id="phone" type="tel" inputmode="tel" placeholder="Phone Number"><input id="password" type="password" autocomplete="current-password" placeholder="Password"><button id="authSubmit" type="button" class="full">Login</button><button id="modeButton" class="full secondary" onclick="toggleAuthMode()">Create New Account / Register</button><p style="text-align:center;color:#aaa">OR</p><button class="full secondary" onclick="googleLogin()">Continue with Google</button><p id="authMessage" class="muted" role="status"></p><p class="muted">ফোন নম্বরের জন্য internal Email Alias ব্যবহৃত হয়। এটি ফোন নম্বর যাচাই করে না; SMS OTP/Twilio চালু নেই।</p></section>
@@ -184,11 +191,27 @@ let liveKitRoom=null,liveRoomType=null,liveMicEnabled=false,liveCameraEnabled=fa
 const PERMISSIONS=[["user_management","User Management"],["agency_management","Agency Management"],["host_management","Host Management"],["gift_management","Gift Management"],["diamond_management","Diamond Management"],["vip_management","VIP Management"],["audio_video_room","Audio / Video Room"],["support_management","Support Management"],["admin_management","Admin Management"],["user_ban","User Ban"],["reports_statistics","Reports & Statistics"]];
 const $=id=>document.getElementById(id);function msg(id,text,bad=false){const e=$(id);if(e){e.textContent=String(text??"");e.style.color=bad?"#ff8585":"#f5c451"}}
 function pageHeader(icon,title,subtitle){const box=document.createElement("div");box.className="page-banner";box.innerHTML='<span class="page-icon"></span><h2></h2><p></p>';box.querySelector(".page-icon").textContent=icon;box.querySelector("h2").textContent=title;box.querySelector("p").textContent=subtitle;return box}
+function ensureBottomNavigation(){
+ const dash=$("dashboard");if(!dash)return null;
+ let nav=dash.querySelector(".bottom-nav");
+ if(!nav){nav=document.createElement("nav");nav.className="bottom-nav";nav.setAttribute("aria-label","Main navigation");dash.appendChild(nav)}
+ if(nav.querySelectorAll("button").length!==5){
+  nav.innerHTML="<button type='button' class='active' data-target='homePage' onclick=\"goPage('homePage')\"><span>⌂</span><b>Home</b></button><button type='button' data-target='momentPage' onclick=\"goPage('momentPage')\"><span>◉</span><b>Moment</b></button><button type='button' class='live-main' data-target='homePage' aria-label='Start Live' onclick='showLivePicker()'><span>＋</span></button><button type='button' data-target='messagesPage' onclick=\"goPage('messagesPage')\"><span>▤</span><b>Chat</b></button><button type='button' data-target='profilePage' onclick=\"goPage('profilePage')\"><span>♙</span><b>Profile</b></button>";
+ }
+ nav.style.setProperty("display","grid","important");nav.style.setProperty("visibility","visible","important");nav.style.setProperty("opacity","1","important");
+ return nav;
+}
 function buildBigoHome(){
  const section=document.createElement("section");section.id="bigoHomeHub";section.className="bigo-home-hub";
  section.innerHTML=`
  <div class="tiger-topbar"><div><div class="gold" style="font-weight:900;letter-spacing:1.5px">🐯 TIGER LIVE</div><small class="muted">LIVE COMMUNITY</small></div><div class="top-actions"><button class="round-action" aria-label="Search" onclick="document.getElementById('liveSearch').focus()">⌕</button><button class="round-action" aria-label="Profile" onclick="goPage('profilePage')">👤</button></div></div>
  <div class="discover-tabs"><button class="active" data-live-filter="all" onclick="filterLiveRooms('all',this)">For You</button><button data-live-filter="audio" onclick="filterLiveRooms('audio',this)">Audio</button><button data-live-filter="video" onclick="filterLiveRooms('video',this)">Video</button></div>
+ <div class="home-feature-strip" aria-label="Quick access">
+  <button type="button" onclick="goPage('friendsPage')"><span>👥</span><b>Friends</b><small>বন্ধু ও অনুরোধ</small></button>
+  <button type="button" onclick="goPage('locationPage')"><span>📍</span><b>Location</b><small>ঐচ্ছিক অবস্থান</small></button>
+  <button type="button" onclick="goPage('callsPage')"><span>📞</span><b>Calls</b><small>Audio / Video</small></button>
+  <button type="button" onclick="goPage('morePage')"><span>☰</span><b>More</b><small>সব ফিচার</small></button>
+ </div>
  <input id="liveSearch" type="search" placeholder="লাইভের নাম / হোস্টের নাম / ইউজারনেম খুঁজুন" oninput="filterLiveRooms()">
  <div class="home-section-head"><h3>🔴 LIVE NOW</h3><button onclick="loadLiveRooms()">Refresh ↻</button></div>
  <div id="liveRoomFeed" class="discovery-grid"><p class="muted">সক্রিয় লাইভ রুম খোঁজা হচ্ছে…</p></div>
@@ -216,7 +239,7 @@ function buildProfileHub(){
  </div>`;
  return box;
 }
-function buildAppPages(){const dash=$("dashboard");if(!dash||$("homePage"))return;const nav=dash.querySelector(".bottom-nav");const specs=[
+function buildAppPages(){const dash=$("dashboard");if(!dash)return;const nav=ensureBottomNavigation();if($("homePage"))return;const specs=[
 {id:"homePage",icon:"🐯",title:"TIGER LIVE",sub:"আপনার লাইভ কমিউনিটির Home — সব ফিচার এক জায়গায়",items:["roomsSection"]},
 {id:"momentPage",icon:"✨",title:"Moments",sub:"ছবি, ছোট ভিডিও ও কমিউনিটি আপডেট — শিগগিরই",items:[]},
 {id:"friendsPage",icon:"👥",title:"Friends",sub:"বন্ধু খুঁজুন, অনুরোধ গ্রহণ করুন এবং আপনার Friend List দেখুন",items:["friendsSection"]},
