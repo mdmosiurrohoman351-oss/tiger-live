@@ -418,7 +418,7 @@ function buildBigoHome(){
  const section=document.createElement("section");section.id="bigoHomeHub";section.className="bigo-home-hub";
  section.innerHTML =
  "<div class=\"tiger-topbar\"><div class=\"tiger-brand-lockup\"><span class=\"tiger-brand-mark\">T</span><div><div class=\"tiger-brand-name\">TIGER LIVE</div><small>LIVE COMMUNITY</small></div></div><div class=\"top-actions\"><button class=\"round-action\" aria-label=\"My Profile\" onclick=\"goPage('profilePage')\">👤</button></div></div>" +
- "<section class=\"tiger-start-only\"><button type=\"button\" class=\"tiger-start-button\" onclick=\"showLivePicker()\">START LIVE</button></section>" +
+ 
  "<section id=\"tigerLiveDiscovery\" class=\"tiger-live-discovery hidden\"><div class=\"home-section-head\"><div><small class=\"section-kicker\">LIVE ROOMS</small><h3>🔴 LIVE NOW</h3></div><button class=\"feed-refresh\" onclick=\"loadLiveRooms()\">↻ Refresh</button></div><div class=\"live-filter-chips\"><button type=\"button\" class=\"active\" data-live-filter=\"all\" onclick=\"filterLiveRooms('all',this)\">✨ All LIVE</button><button type=\"button\" data-live-filter=\"video\" onclick=\"filterLiveRooms('video',this)\">📹 Video</button><button type=\"button\" data-live-filter=\"audio\" onclick=\"filterLiveRooms('audio',this)\">🎙 Audio</button></div><label class=\"live-search-wrap\"><span>⌕</span><input id=\"liveSearch\" type=\"search\" placeholder=\"রুম বা হোস্টের নাম খুঁজুন…\" oninput=\"filterLiveRooms()\"></label><div id=\"liveRoomFeed\" class=\"discovery-grid\"><p class=\"muted\">সক্রিয় লাইভ রুম খোঁজা হচ্ছে…</p></div><p id=\"liveFeedMessage\" class=\"home-disclaimer\">এখানে বর্তমানে সক্রিয় লাইভ রুমগুলো দেখানো হবে।</p></section>";
  return section;
 }
