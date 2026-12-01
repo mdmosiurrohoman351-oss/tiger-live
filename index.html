@@ -382,7 +382,7 @@ button{background:linear-gradient(135deg,#ffe38b,#f4a6ed);color:#321044;border-r
 <nav class="bottom-nav" aria-label="Main navigation">
 <button class="active" data-target="homePage" onclick="goPage('homePage')"><span>⌂</span>Home</button>
 <button data-target="momentPage" onclick="goPage('momentPage')"><span>◉</span>Moment</button>
-<button class="live-main" data-target="homePage" aria-label="Live rooms" onclick="go('roomsSection')"><span>▣</span></button>
+<button type="button" class="live-main" data-target="homePage" aria-label="Live" aria-haspopup="dialog"><span>＋</span></button>
 <button data-target="messagesPage" onclick="goPage('messagesPage')"><span>▤</span>Chat</button>
 <button data-target="profilePage" onclick="goPage('profilePage')"><span>♙</span>Profile</button>
 </nav>
@@ -411,7 +411,7 @@ function ensureBottomNavigation(){
  if(nav.querySelectorAll("button").length!==5){
   nav.innerHTML="<button type='button' class='active' data-target='homePage' onclick=\"goPage('homePage')\"><span>⌂</span><b>Home</b></button><button type='button' data-target='momentPage' onclick=\"goPage('momentPage')\"><span>◉</span><b>Moment</b></button><button type='button' class='live-main' data-target='homePage' aria-label='Start Live' onclick='showLivePicker()'><span>＋</span></button><button type='button' data-target='messagesPage' onclick=\"goPage('messagesPage')\"><span>▤</span><b>Chat</b></button><button type='button' data-target='profilePage' onclick=\"goPage('profilePage')\"><span>♙</span><b>Profile</b></button>";
  }
- nav.style.setProperty("display","grid","important");nav.style.setProperty("visibility","visible","important");nav.style.setProperty("opacity","1","important");
+ const liveButton=nav.querySelector(".live-main");if(liveButton&&!liveButton.dataset.tigerLiveClickBound){liveButton.dataset.tigerLiveClickBound="1";liveButton.addEventListener("click",function(event){event.preventDefault();event.stopPropagation();showLivePicker()})}nav.style.setProperty("display","grid","important");nav.style.setProperty("visibility","visible","important");nav.style.setProperty("opacity","1","important");
  return nav;
 }
 function buildBigoHome(){
