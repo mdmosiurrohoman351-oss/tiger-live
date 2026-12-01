@@ -297,6 +297,28 @@ button{background:linear-gradient(135deg,#ffe38b,#f4a6ed);color:#321044;border-r
 .tiger-start-button:focus-visible{outline:3px solid #a9f4d4;outline-offset:5px}
 @media(prefers-reduced-motion:reduce){.tiger-start-button{transition:none}}
 </style>
+<style id="tiger-live-mode-popup-v1">
+.tiger-live-mode-overlay{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(3,5,12,.72);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);animation:tigerModeFade .18s ease-out}
+.tiger-live-mode-dialog{position:relative;width:min(100%,460px);padding:34px 22px 24px;border:1px solid #e7d7f1;border-radius:34px;background:linear-gradient(160deg,#fff 0%,#fffaff 65%,#f9efff 100%);color:#20152c;box-shadow:0 24px 80px #0008;text-align:center;animation:tigerModePop .22s ease-out}
+.tiger-live-mode-close{position:absolute;right:15px;top:10px;width:34px;height:34px;border:0;border-radius:50%;background:#f1eaf5;color:#75647e;font-size:25px;line-height:1}
+.tiger-live-mode-dialog h2{margin:4px 0 7px;color:#20152c;font-size:27px;font-weight:900;letter-spacing:-.5px}
+.tiger-live-mode-subtitle{margin:0 0 25px;color:#82758b;font-size:15px}
+.tiger-live-mode-option{width:100%;min-height:134px;display:flex;align-items:center;gap:16px;margin:0 0 14px;padding:18px 19px;border:1px solid #e7d8f0;border-radius:27px;text-align:left;color:#281a36;box-shadow:inset 0 1px 0 #fff;cursor:pointer}
+.tiger-audio-option{background:linear-gradient(110deg,#fffaff,#f0e4ff)}
+.tiger-video-option{background:linear-gradient(110deg,#fff8fb,#ffe4ef);border-color:#f3d3e1;margin-bottom:0}
+.tiger-live-mode-icon{width:76px;height:76px;min-width:76px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#b45af4,#8030d9);color:white;font-size:37px;box-shadow:0 8px 19px #a04ce044}
+.tiger-video-option .tiger-live-mode-icon{background:linear-gradient(145deg,#fa5d9c,#e32673);box-shadow:0 8px 19px #e3267340}
+.tiger-live-mode-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:8px}
+.tiger-live-mode-copy strong{font-size:19px;font-weight:850}
+.tiger-live-mode-copy small{font-size:14px;line-height:1.35;color:#83778c}
+.tiger-live-mode-arrow{font-size:34px;font-weight:300;color:#9b64ba}
+.tiger-video-option .tiger-live-mode-arrow{color:#d65b91}
+.tiger-live-mode-option:active{transform:scale(.985)}
+@keyframes tigerModeFade{from{opacity:0}to{opacity:1}}
+@keyframes tigerModePop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:390px){.tiger-live-mode-dialog{padding:31px 16px 18px;border-radius:28px}.tiger-live-mode-dialog h2{font-size:24px}.tiger-live-mode-option{min-height:116px;padding:14px;border-radius:23px;gap:12px}.tiger-live-mode-icon{width:64px;height:64px;min-width:64px;font-size:32px}.tiger-live-mode-copy strong{font-size:17px}.tiger-live-mode-copy small{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.tiger-live-mode-overlay,.tiger-live-mode-dialog{animation:none}.tiger-live-mode-option{transition:none}}
+</style>
 </head>
 <body><div class="container">
 <header><div class="logo">🐯 TIGER LIVE</div><div class="muted">বাংলা • English | Live Community</div></header>
@@ -526,8 +548,26 @@ function setLiveRoomStatus(text,bad=false){const e=$("liveRoomStatus");if(e){e.t
 function participantCard(identity,name,isLocal=false){const host=$("liveRoomParticipants");if(!host)return null;let card=document.getElementById("liveParticipant_"+String(identity).replace(/[^a-zA-Z0-9_-]/g,"_"));if(card)return card;card=document.createElement("div");card.className="live-room-participant"+(isLocal?" live-room-local":"");card.id="liveParticipant_"+String(identity).replace(/[^a-zA-Z0-9_-]/g,"_");const title=document.createElement("strong");title.textContent=(isLocal?"You: ":"")+String(name||identity||"Participant");card.append(title);host.append(card);return card}
 function attachLiveTrack(track,participant,isLocal=false){const card=participantCard(participant.identity,participant.name,isLocal);if(!card)return;const element=track.attach();if(track.kind==="video"){element.autoplay=true;element.playsInline=true;element.style.width="100%";element.style.maxHeight="220px";element.style.objectFit="cover"}else{element.autoplay=true;element.controls=false;element.style.width="100%"}card.append(element)}
 function removeLiveParticipant(identity){const id="liveParticipant_"+String(identity).replace(/[^a-zA-Z0-9_-]/g,"_");const card=$(id);if(card)card.remove()}
-async function showLivePicker(){try{if(!currentUser){const {data,error}=await supabaseClient.auth.getSession();if(error)throw error;if(!data?.session?.user){alert("প্রথমে আপনার TIGER LIVE অ্যাকাউন্টে লগইন করুন।");return}if(dashboardLoading){for(let i=0;i<50&&dashboardLoading;i++)await new Promise(resolve=>setTimeout(resolve,200))}if(!currentUser&&!dashboardLoading)await openDashboard(data.session.user);if(!currentUser){alert("লগইন সেশন যাচাই হচ্ছে বা সম্পন্ন হয়নি। Home পেজ Refresh করে আবার চেষ্টা করুন।");return}}if(!$("roomsSection")||!$("liveModePicker")){alert("LIVE Rooms পেজ লোড হয়নি। পেজ Refresh করুন।");return}$("roomsSection").classList.remove("hidden");$("liveModePicker").classList.remove("hidden");$("liveRoomStage").classList.add("hidden");document.getElementById("tigerLiveDiscovery")?.classList.add("hidden");go("roomsSection")}catch(error){alert("লগইন যাচাই করা যায়নি: "+(error?.message||error))}}
-function openLiveCategory(type){if(type!=="audio"&&type!=="video")return;liveRoomFilter=type;document.getElementById("tigerLiveDiscovery")?.classList.remove("hidden");const feed=$("liveRoomFeed");if(feed){feed.replaceChildren();const empty=document.createElement("p");empty.className="muted";empty.textContent="সক্রিয় LIVE রুম লোড হচ্ছে…";feed.append(empty)}goPage("homePage");setTimeout(()=>{filterLiveRooms(type);loadLiveRooms();$("liveRoomFeed")?.scrollIntoView({behavior:"smooth",block:"start"})},120)}
+async function showLivePicker(){
+ try{
+  if(!currentUser){
+   const {data,error}=await supabaseClient.auth.getSession();
+   if(error)throw error;
+   if(!data?.session?.user){alert("প্রথমে আপনার TIGER LIVE অ্যাকাউন্টে লগইন করুন।");return}
+   if(dashboardLoading){for(let i=0;i<50&&dashboardLoading;i++)await new Promise(resolve=>setTimeout(resolve,200))}
+   if(!currentUser&&!dashboardLoading)await openDashboard(data.session.user);
+   if(!currentUser){alert("লগইন সেশন যাচাই হচ্ছে বা সম্পন্ন হয়নি। Home পেজ Refresh করে আবার চেষ্টা করুন।");return}
+  }
+  const old=document.getElementById("tigerLiveModeOverlay");if(old)old.remove();
+  const overlay=document.createElement("div");overlay.id="tigerLiveModeOverlay";overlay.className="tiger-live-mode-overlay";
+  overlay.innerHTML='<div class="tiger-live-mode-dialog" role="dialog" aria-modal="true" aria-labelledby="tigerLiveModeTitle"><button type="button" class="tiger-live-mode-close" aria-label="Close" onclick="closeLivePicker()">×</button><h2 id="tigerLiveModeTitle">Start your room</h2><p class="tiger-live-mode-subtitle">Choose how you want to go live</p><button type="button" class="tiger-live-mode-option tiger-audio-option" onclick="openLiveCategory(\'audio\')"><span class="tiger-live-mode-icon">🎙</span><span class="tiger-live-mode-copy"><strong>Audio Room</strong><small>Talk, play music and use seats</small></span><span class="tiger-live-mode-arrow">›</span></button><button type="button" class="tiger-live-mode-option tiger-video-option" onclick="openLiveCategory(\'video\')"><span class="tiger-live-mode-icon">▣</span><span class="tiger-live-mode-copy"><strong>Video Room</strong><small>Go live on camera without seats</small></span><span class="tiger-live-mode-arrow">›</span></button></div>';
+  overlay.addEventListener("click",event=>{if(event.target===overlay)closeLivePicker()});
+  document.body.appendChild(overlay);
+ }catch(error){alert("লগইন যাচাই করা যায়নি: "+(error?.message||error))}
+}
+function closeLivePicker(){const overlay=document.getElementById("tigerLiveModeOverlay");if(overlay)overlay.remove()}
+
+function openLiveCategory(type){if(type!=="audio"&&type!=="video")return;closeLivePicker();liveRoomFilter=type;document.getElementById("tigerLiveDiscovery")?.classList.remove("hidden");const feed=$("liveRoomFeed");if(feed){feed.replaceChildren();const empty=document.createElement("p");empty.className="muted";empty.textContent="সক্রিয় LIVE রুম লোড হচ্ছে…";feed.append(empty)}goPage("homePage");setTimeout(()=>{filterLiveRooms(type);loadLiveRooms();$("liveRoomFeed")?.scrollIntoView({behavior:"smooth",block:"start"})},120)}
 
 function filterLiveRooms(type,button){if(type)liveRoomFilter=type;document.querySelectorAll("[data-live-filter]").forEach(b=>b.classList.toggle("active",b.dataset.liveFilter===liveRoomFilter));const q=($("liveSearch")?.value||"").trim().toLowerCase();document.querySelectorAll("#liveRoomFeed .discovery-card").forEach(card=>{const matchType=liveRoomFilter==="all"||card.dataset.type===liveRoomFilter;const matchText=!q||card.dataset.search.includes(q);card.classList.toggle("hidden",!(matchType&&matchText))});}
 function renderLiveRoomCards(rows){
