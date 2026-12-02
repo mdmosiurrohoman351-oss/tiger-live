@@ -630,7 +630,54 @@ html.tiger-live-video-open body{position:fixed!important;inset:0!important;width
 .live-gift-music-row select{flex:1;min-width:0;margin:0;background:#170e0a;border-color:#e99a36;color:#fff}
 .live-gift-music-row .live-gift-preview{flex:0 0 auto;padding:11px 12px;background:linear-gradient(120deg,#ffe28a,#f28b22);color:#321607}
 .live-gift-music-picker small{display:block;color:#f5d6ad;font-size:10px;line-height:1.4;margin-top:7px}
-</style></head>
+</style>
+<style id="tiger-live-gift-sheet-compact-v2">
+/* Keep the live host/video visible while the gift tray is open */
+#liveRoomGiftSheet{
+ position:fixed!important;
+ left:50%!important;
+ right:auto!important;
+ bottom:calc(78px + env(safe-area-inset-bottom))!important;
+ transform:translateX(-50%)!important;
+ width:min(calc(100% - 20px),560px)!important;
+ max-height:42vh!important;
+ height:auto!important;
+ overflow-y:auto!important;
+ padding:9px!important;
+ border-radius:17px!important;
+ background:rgba(35,12,51,.94)!important;
+ backdrop-filter:blur(10px)!important;
+ -webkit-backdrop-filter:blur(10px)!important;
+}
+#liveRoomGiftSheet .live-room-sheet-head{margin-bottom:5px!important}
+#liveRoomGiftSheet .live-room-sheet-head h3{font-size:16px!important}
+#liveRoomGiftSheet #liveRoomGiftBalance{margin:4px 0 7px!important;font-size:11px!important}
+#liveRoomGiftGrid{
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:5px!important;
+ max-height:25vh!important;
+ overflow-y:auto!important;
+ overscroll-behavior:contain!important;
+ padding:2px!important;
+}
+#liveRoomGiftGrid .live-room-gift{
+ min-height:62px!important;
+ padding:5px 2px!important;
+ border-radius:10px!important;
+ font-size:9px!important;
+}
+#liveRoomGiftGrid .live-room-gift span{font-size:20px!important;margin-bottom:2px!important}
+#liveRoomGiftGrid .live-room-gift small{font-size:9px!important;margin-top:2px!important}
+#liveRoomGiftSheet .live-gift-music-picker{margin:5px 0!important;padding:5px 7px!important;font-size:11px!important}
+#liveRoomGiftSheet #liveRoomGiftSend{margin-top:5px!important;padding:9px!important}
+#liveRoomGiftSheet #liveRoomGiftMessage{margin:4px 0 0!important;font-size:11px!important}
+@media(max-width:390px){
+ #liveRoomGiftSheet{width:calc(100% - 14px)!important;max-height:40vh!important;padding:8px!important}
+ #liveRoomGiftGrid{max-height:23vh!important;gap:4px!important}
+ #liveRoomGiftGrid .live-room-gift{min-height:56px!important}
+}
+</style>
+</head>
 <body><div class="container">
 <header><div class="logo">🐯 TIGER LIVE</div><div class="muted">বাংলা • English | Live Community</div></header>
 <section id="authPanel" class="panel"><h2 id="authTitle">TIGER LIVE Login</h2><label class="muted" for="countryCode">Country / দেশ</label><select id="countryCode"><option value="880">Bangladesh (+880)</option><option value="964">Iraq (+964)</option><option value="44">United Kingdom (+44)</option></select><input id="phone" type="tel" inputmode="tel" placeholder="Phone Number"><input id="password" type="password" autocomplete="current-password" placeholder="Password"><button id="authSubmit" type="button" class="full">Login</button><button id="modeButton" class="full secondary" onclick="toggleAuthMode()">Create New Account / Register</button><p style="text-align:center;color:#aaa">OR</p><button class="full secondary" onclick="googleLogin()">Continue with Google</button><p id="authMessage" class="muted" role="status"></p><p class="muted">ফোন নম্বরের জন্য internal Email Alias ব্যবহৃত হয়। এটি ফোন নম্বর যাচাই করে না; SMS OTP/Twilio চালু নেই।</p></section>
