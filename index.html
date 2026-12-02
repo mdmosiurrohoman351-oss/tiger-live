@@ -319,18 +319,21 @@ button{background:linear-gradient(135deg,#ffe38b,#f4a6ed);color:#321044;border-r
 @media(max-width:390px){.tiger-live-mode-dialog{padding:31px 16px 18px;border-radius:28px}.tiger-live-mode-dialog h2{font-size:24px}.tiger-live-mode-option{min-height:116px;padding:14px;border-radius:23px;gap:12px}.tiger-live-mode-icon{width:64px;height:64px;min-width:64px;font-size:32px}.tiger-live-mode-copy strong{font-size:17px}.tiger-live-mode-copy small{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.tiger-live-mode-overlay,.tiger-live-mode-dialog{animation:none}.tiger-live-mode-option{transition:none}}
 
-/* LIVE VIEW: show media only, never show host identity or control labels */
-#liveRoomStage h1,#liveRoomStage h2,#liveRoomStage h3,
-#liveRoomStage p,#liveRoomStage .live-room-controls,
-#liveRoomStage button,#liveRoomStage #liveRoomTitle,
-#liveRoomStage #liveRoomStatus,#liveRoomStage #liveMicButton,
-#liveRoomStage #liveCameraButton {display:none!important;visibility:hidden!important}
-#liveRoomStage #liveRoomParticipants {display:block!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important}
-#liveRoomStage .live-room-participant {display:block!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
-#liveRoomStage .live-room-participant strong {display:none!important}
-#liveRoomStage .live-room-participant audio {display:block!important;width:1px!important;height:1px!important;opacity:0!important}
-#liveRoomStage .live-room-participant video {display:block!important;width:100%!important;max-height:none!important;min-height:220px!important;object-fit:cover!important;border-radius:16px!important}
-#liveRoomStage {margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+/* LIVE VIEW: minimal clean room screen; keep media and hide technical controls */
+#liveRoomStage > #liveRoomTitle,
+#liveRoomStage > #liveRoomStatus,
+#liveRoomStage > .live-room-controls,
+#liveRoomStage > button[onclick*="leaveLiveRoom"],
+#liveRoomStage .live-room-participant > strong,
+#liveRoomStage .live-room-participant > p,
+#liveRoomStage .live-room-participant > button {
+ display:none!important;
+}
+#liveRoomStage {padding:0!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+#liveRoomStage #liveRoomParticipants {display:flex!important;flex-direction:column!important;gap:8px!important;padding:0!important;margin:0!important}
+#liveRoomStage .live-room-participant {position:relative!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+#liveRoomStage .live-room-participant video {display:block!important;width:100%!important;max-height:none!important;min-height:220px!important;object-fit:cover!important;border-radius:14px!important}
+#liveRoomStage .live-room-participant audio {display:block!important;width:1px!important;height:1px!important;opacity:0!important;position:absolute!important;pointer-events:none!important}
 </style>
 </head>
 <body><div class="container">
