@@ -442,6 +442,52 @@ html.tiger-live-video-open body{position:fixed!important;inset:0!important;width
 #liveRoomStage.live-video-fullscreen #liveRoomActionBar{grid-template-columns:repeat(5,minmax(0,1fr))!important}
 @media(max-width:390px){#liveRoomStage #liveHostProfileCard{gap:6px!important;padding:8px!important}#liveRoomStage .live-host-avatar{width:44px!important;height:44px!important;min-width:44px!important;font-size:22px!important}#liveRoomStage .live-host-profile-info strong{font-size:13px!important}#liveRoomStage .live-host-profile-info span,#liveRoomStage .live-host-profile-info small{font-size:9px!important}#liveRoomStage .live-follow-button{min-width:58px;padding:7px 6px;font-size:10px}}
 </style>
+
+<style id="tiger-live-nav-profile-polish">
+/* Compact, brighter five-button navigation */
+#dashboard .bottom-nav{
+  min-height:0!important;
+  padding:5px 7px calc(5px + env(safe-area-inset-bottom))!important;
+  gap:4px!important;
+  background:linear-gradient(100deg,#21102f,#32113e 55%,#21102f)!important;
+  border-top:1px solid #f2a8ef!important;
+  box-shadow:0 -5px 22px #a52cbb35!important;
+}
+#dashboard .bottom-nav button{
+  min-height:45px!important;
+  padding:4px 2px!important;
+  gap:2px!important;
+  border:1px solid transparent!important;
+  border-radius:10px!important;
+  color:#f0d8ff!important;
+  font-size:9px!important;
+  font-weight:800!important;
+}
+#dashboard .bottom-nav button span{font-size:18px!important;line-height:1!important}
+#dashboard .bottom-nav button.active{
+  color:#fff!important;
+  background:linear-gradient(135deg,#ff72b6,#a64dff)!important;
+  border-color:#ffd2f4!important;
+  box-shadow:0 0 12px #e35bdb77,inset 0 1px 3px #ffffff66!important;
+}
+/* Make the profile identity panel less tall and visually slimmer */
+#profilePage .profile-hero{
+  padding:13px 13px 11px!important;
+  border-radius:19px!important;
+  box-shadow:0 8px 22px #10001f77,0 0 15px #e55bdc22!important;
+}
+#profilePage .profile-hero .avatar{width:76px!important;height:76px!important;min-width:76px!important}
+#profilePage .profile-stats{margin-top:12px!important}
+#profilePage .profile-stat{padding:8px 3px!important}
+#profilePage .profile-stat b{font-size:20px!important}
+@media(max-width:390px){
+ #dashboard .bottom-nav button{min-height:42px!important;font-size:8px!important}
+ #dashboard .bottom-nav button span{font-size:17px!important}
+ #profilePage .profile-hero{padding:11px 10px 9px!important}
+ #profilePage .profile-hero .avatar{width:70px!important;height:70px!important;min-width:70px!important}
+}
+</style>
+
 </head>
 <body><div class="container">
 <header><div class="logo">🐯 TIGER LIVE</div><div class="muted">বাংলা • English | Live Community</div></header>
