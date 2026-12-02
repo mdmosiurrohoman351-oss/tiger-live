@@ -318,6 +318,14 @@ button{background:linear-gradient(135deg,#ffe38b,#f4a6ed);color:#321044;border-r
 @keyframes tigerModePop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:390px){.tiger-live-mode-dialog{padding:31px 16px 18px;border-radius:28px}.tiger-live-mode-dialog h2{font-size:24px}.tiger-live-mode-option{min-height:116px;padding:14px;border-radius:23px;gap:12px}.tiger-live-mode-icon{width:64px;height:64px;min-width:64px;font-size:32px}.tiger-live-mode-copy strong{font-size:17px}.tiger-live-mode-copy small{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.tiger-live-mode-overlay,.tiger-live-mode-dialog{animation:none}.tiger-live-mode-option{transition:none}}
+
+/* CLEAN LIVE EXPERIENCE: keep the stage/media only; hide technical labels and manual controls */
+#liveRoomStage #liveRoomTitle,
+#liveRoomStage #liveRoomStatus,
+#liveRoomStage #liveRoomParticipants,
+#liveRoomStage .live-room-controls,
+#liveRoomStage > button {display:none!important}
+#liveRoomStage {padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
 </style>
 </head>
 <body><div class="container">
