@@ -695,6 +695,21 @@ html.tiger-live-video-open body{position:fixed!important;inset:0!important;width
  #tigerLiveOverlayComments{left:8px!important;width:74%!important}
 }
 </style>
+
+<style id="tiger-live-like-chat-compact-v3">
+#liveRoomStage #liveLikeButton{position:fixed!important;z-index:100025!important;right:12px!important;top:auto!important;bottom:calc(104px + env(safe-area-inset-bottom))!important;transform:none!important;min-width:52px!important;min-height:52px!important;padding:7px 6px!important;border-radius:26px!important}
+#liveRoomStage.live-video-fullscreen #liveLikeButton{right:12px!important;top:auto!important;bottom:calc(104px + env(safe-area-inset-bottom))!important;transform:none!important}
+#liveRoomChatSheet{width:min(calc(100% - 28px),430px)!important;max-height:34vh!important;padding:10px!important;border-radius:16px!important}
+#liveRoomChatSheet .live-room-sheet-head{margin-bottom:5px!important}
+#liveRoomChatSheet .live-room-sheet-head h3{font-size:14px!important}
+#liveRoomChatLog{max-height:100px!important;padding:4px 0!important;gap:4px!important}
+#liveRoomChatSheet .live-room-chat-line{padding:5px 8px!important;font-size:11px!important}
+#liveRoomChatSheet .live-room-chat-compose{gap:5px!important}
+#liveRoomChatSheet .live-room-chat-compose input{height:36px!important;min-height:36px!important;padding:7px 10px!important;font-size:12px!important;border-radius:18px!important}
+#liveRoomChatSheet .live-room-chat-compose button{min-height:36px!important;padding:6px 12px!important;font-size:11px!important;border-radius:18px!important}
+@media(max-width:390px){#liveRoomStage #liveLikeButton{right:8px!important;bottom:calc(100px + env(safe-area-inset-bottom))!important;min-width:48px!important;min-height:48px!important}#liveRoomStage.live-video-fullscreen #liveLikeButton{right:8px!important;bottom:calc(100px + env(safe-area-inset-bottom))!important}#liveRoomChatSheet{width:calc(100% - 20px)!important;padding:8px!important}}
+</style>
+
 </head>
 <body><div class="container">
 <header><div class="logo">🐯 TIGER LIVE</div><div class="muted">বাংলা • English | Live Community</div></header>
@@ -1068,7 +1083,7 @@ async function sendLiveRoomChat(){
  const meta=currentUser?.user_metadata||{},name=meta.full_name||meta.name||"TIGER LIVE User";
  try{
   await publishLiveRoomData({type:"chat",name,message:message.slice(0,300),senderId:currentUser.id,at:Date.now()});
-  appendLiveRoomChat("You",message);input.value="";
+  appendLiveRoomChat("You",message);input.value="";closeLiveRoomSheets();
  }catch(e){showLiveRoomToast("Message পাঠানো যায়নি: "+e.message,true)}
 }
 function handleLiveRoomData(payload,participant){
