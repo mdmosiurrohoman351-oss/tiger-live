@@ -571,11 +571,10 @@ async function openLiveCategory(type){
  }
  if(!window.LivekitClient?.Room||!window.LivekitClient?.RoomEvent){alert("LiveKit সংযোগ চালু হয়নি। ইন্টারনেট পরীক্ষা করে পেজ Refresh করুন।");return}
  if(!navigator.mediaDevices?.getUserMedia){alert("এই ব্রাউজারে Microphone/Camera অনুমতি পাওয়া যাচ্ছে না। HTTPS-এ অ্যাপ খুলুন।");return}
- const defaultTitle=type==="audio"?"আমার Audio Live":"আমার Video Live";
- const title=window.prompt("আপনার LIVE রুমের নাম লিখুন:",defaultTitle);
- if(title===null)return;
- if(!title.trim()){alert("রুমের নাম লিখুন।");return}
- await startOwnLive(type,title.trim());
+ const meta=currentUser.user_metadata||{};
+ const profileName=String(meta.full_name||meta.name||meta.username||"TIGER LIVE User").trim();
+ const title=type==="audio"?profileName+" এর Audio Live":profileName+" এর Video Live";
+ await startOwnLive(type,title);
 }
 
 function filterLiveRooms(type,button){if(type)liveRoomFilter=type;document.querySelectorAll("[data-live-filter]").forEach(b=>b.classList.toggle("active",b.dataset.liveFilter===liveRoomFilter));const q=($("liveSearch")?.value||"").trim().toLowerCase();document.querySelectorAll("#liveRoomFeed .discovery-card").forEach(card=>{const matchType=liveRoomFilter==="all"||card.dataset.type===liveRoomFilter;const matchText=!q||card.dataset.search.includes(q);card.classList.toggle("hidden",!(matchType&&matchText))});}
