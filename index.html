@@ -488,6 +488,83 @@ html.tiger-live-video-open body{position:fixed!important;inset:0!important;width
 }
 </style>
 
+
+<style id="tiger-live-room-compact-polish-v1">
+/* Smaller, brighter live-room action buttons: Message, Gift, Mute, Camera, Share */
+#liveRoomActionBar{
+  gap:5px!important;
+  padding:6px 8px calc(6px + env(safe-area-inset-bottom))!important;
+  background:linear-gradient(100deg,#24103aF7,#45145bF7 55%,#24103aF7)!important;
+  border-top:1px solid #f3a5f2!important;
+  box-shadow:0 -5px 20px #080012bb!important;
+}
+#liveRoomActionBar button{
+  min-height:47px!important;
+  padding:4px 2px!important;
+  gap:2px!important;
+  border:1px solid #f0a4ef!important;
+  border-radius:10px!important;
+  background:linear-gradient(145deg,#a43bd0,#64218e)!important;
+  color:#fff!important;
+  font-size:18px!important;
+  box-shadow:0 3px 10px #10001f88,inset 0 1px 2px #ffffff44!important;
+}
+#liveRoomActionBar button small{
+  font-size:9px!important;
+  line-height:1.1!important;
+  font-weight:900!important;
+  letter-spacing:0!important;
+}
+#liveRoomActionBar button.is-muted{
+  background:linear-gradient(145deg,#ed568d,#a51e61)!important;
+  border-color:#ffc0dc!important;
+}
+#liveRoomActionBar button:disabled{opacity:.72!important}
+#liveRoomStage #liveHostProfileCard{
+  min-height:0!important;
+  gap:8px!important;
+  padding:7px 10px!important;
+  margin-bottom:8px!important;
+  border-radius:13px!important;
+  background:linear-gradient(100deg,#4c176cF2,#8d2caaF2 58%,#4c176cF2)!important;
+  box-shadow:0 4px 14px #10001f66!important;
+}
+#liveRoomStage .live-host-avatar-stack{gap:3px!important}
+#liveRoomStage .live-host-avatar{
+  width:43px!important;height:43px!important;min-width:43px!important;
+  font-size:22px!important;border-width:1.5px!important;
+}
+#liveRoomStage .live-host-profile-info{gap:2px!important}
+#liveRoomStage .live-host-profile-info strong{font-size:14px!important;line-height:1.15!important}
+#liveRoomStage .live-host-profile-info span,
+#liveRoomStage .live-host-profile-info small{font-size:10px!important;line-height:1.15!important}
+#liveRoomStage .live-host-diamond{padding:3px 6px!important;border-radius:8px!important;font-size:10px!important}
+#liveRoomStage .live-host-diamond span{font-size:12px!important}
+#liveRoomStage .live-host-diamond strong{font-size:10px!important}
+#liveRoomStage .live-host-live-badge{padding:4px 6px!important;font-size:9px!important;gap:4px!important}
+#liveRoomStage .live-follow-button{min-width:58px!important;padding:6px 8px!important;font-size:10px!important;border-radius:9px!important}
+#liveRoomStage.live-video-fullscreen #liveHostProfileCard{
+  top:calc(env(safe-area-inset-top) + 7px)!important;
+  left:8px!important;right:8px!important;width:auto!important;
+}
+#liveRoomStage.live-video-fullscreen #liveRoomActionBar{
+  gap:5px!important;
+  padding:6px 8px calc(6px + env(safe-area-inset-bottom))!important;
+}
+@media(max-width:390px){
+  #liveRoomActionBar{gap:4px!important;padding-left:6px!important;padding-right:6px!important}
+  #liveRoomActionBar button{min-height:44px!important;padding:3px 1px!important;font-size:16px!important;border-radius:9px!important}
+  #liveRoomActionBar button small{font-size:8px!important}
+  #liveRoomStage #liveHostProfileCard{gap:5px!important;padding:6px 8px!important}
+  #liveRoomStage .live-host-avatar{width:39px!important;height:39px!important;min-width:39px!important;font-size:20px!important}
+  #liveRoomStage .live-host-profile-info strong{font-size:12px!important}
+  #liveRoomStage .live-host-profile-info span,
+  #liveRoomStage .live-host-profile-info small{font-size:9px!important}
+  #liveRoomStage .live-host-live-badge{padding:3px 5px!important;font-size:8px!important}
+  #liveRoomStage .live-follow-button{min-width:51px!important;padding:5px 6px!important;font-size:9px!important}
+}
+</style>
+
 </head>
 <body><div class="container">
 <header><div class="logo">🐯 TIGER LIVE</div><div class="muted">বাংলা • English | Live Community</div></header>
