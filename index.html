@@ -187,6 +187,18 @@ button{background:linear-gradient(135deg,#ffe38b,#f4a6ed);color:#321044;border-r
  #roomsSection .live-mode-card{min-height:132px;font-size:14px}
  #profilePage .profile-hero{padding:15px 12px}
 }
+
+#firstProfileSetup{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:20px;background:#080411ed;backdrop-filter:blur(12px)}
+#firstProfileSetup.active{display:flex}
+#firstProfileSetup .setup-card{width:min(100%,430px);padding:24px;border:1px solid #f3c7ff;border-radius:25px;background:linear-gradient(145deg,#40145e,#180c2b);box-shadow:0 22px 70px #000b;color:#fff}
+#firstProfileSetup .setup-title{font-size:23px;font-weight:900;color:#ffe4a2;text-align:center}
+#firstProfileSetup .setup-sub{text-align:center;color:#ead8f3;font-size:13px;line-height:1.6}
+#firstProfileSetup .setup-avatar{width:112px;height:112px;border-radius:50%;margin:18px auto 10px;display:grid;place-items:center;overflow:hidden;border:3px solid #ffe3a0;background:#6d258e;font-size:42px}
+#firstProfileSetup .setup-avatar img{width:100%;height:100%;object-fit:cover}
+#firstProfileSetup input{width:100%;margin:9px 0}
+#firstProfileSetup .setup-save{width:100%;margin-top:12px;background:linear-gradient(120deg,#ffca69,#e98dce);color:#35123f;font-weight:900}
+#firstProfileSetup .setup-hint{font-size:11px;color:#d9c2e8;text-align:center}
+#profilePhone,#visualProfileCountry{display:none!important}
 </style>
 <style id="tiger-live-home-redesign-v2">
 #homePage>.page-banner{display:none!important}
@@ -434,6 +446,20 @@ html.tiger-live-video-open body{position:fixed!important;inset:0!important;width
 <body><div class="container">
 <header><div class="logo">🐯 TIGER LIVE</div><div class="muted">বাংলা • English | Live Community</div></header>
 <section id="authPanel" class="panel"><h2 id="authTitle">TIGER LIVE Login</h2><div id="registerNameBox" class="hidden"><input id="fullName" autocomplete="name" placeholder="আপনার নাম"></div><label class="muted" for="countryCode">Country / দেশ</label><select id="countryCode"><option value="880">Bangladesh (+880)</option><option value="964">Iraq (+964)</option><option value="44">United Kingdom (+44)</option></select><input id="phone" type="tel" inputmode="tel" placeholder="Phone Number"><input id="password" type="password" autocomplete="current-password" placeholder="Password"><button id="authSubmit" type="button" class="full">Login</button><button id="modeButton" class="full secondary" onclick="toggleAuthMode()">Create New Account / Register</button><p style="text-align:center;color:#aaa">OR</p><button class="full secondary" onclick="googleLogin()">Continue with Google</button><p id="authMessage" class="muted" role="status"></p><p class="muted">ফোন নম্বরের জন্য internal Email Alias ব্যবহৃত হয়। এটি ফোন নম্বর যাচাই করে না; SMS OTP/Twilio চালু নেই।</p></section>
+<section id="firstProfileSetup" aria-modal="true" role="dialog" aria-labelledby="firstProfileSetupTitle">
+ <div class="setup-card">
+  <div class="setup-title" id="firstProfileSetupTitle">🐯 আপনার TIGER LIVE প্রোফাইল তৈরি করুন</div>
+  <p class="setup-sub">আপনার নাম ও প্রোফাইল ছবি নির্বাচন করুন। Save করার পর আপনার স্থায়ী User ID তৈরি হবে।</p>
+  <div class="setup-avatar" id="firstProfileAvatarPreview">🐯</div>
+  <label for="firstProfileName">আপনার নাম</label>
+  <input id="firstProfileName" maxlength="60" autocomplete="name" placeholder="যে নামে সবাই আপনাকে চিনবে">
+  <label for="firstProfileAvatarFile">প্রোফাইল ছবি নির্বাচন করুন</label>
+  <input id="firstProfileAvatarFile" type="file" accept="image/jpeg,image/png,image/webp">
+  <p class="setup-hint">ফোন নম্বর আপনার প্রোফাইলে দেখানো হবে না। ছবি সর্বোচ্চ ৫ MB।</p>
+  <button id="firstProfileSaveButton" class="setup-save" type="button" onclick="saveFirstProfileSetup()">Save Profile</button>
+  <p id="firstProfileSetupMessage" role="status" class="setup-hint"></p>
+ </div>
+</section>
 <section id="dashboard" class="hidden">
 <div id="dashboardHome" class="panel section"><h2>🐯 TIGER LIVE Dashboard</h2><p id="userLine" class="gold"></p><p id="ownerStatus" class="muted"></p><button class="danger full" onclick="logout()">Logout</button></div>
 <div id="profileCardSection" class="profile-card"><div class="avatar" id="avatarMark">T</div><div class="profile-info"><strong id="profileAccountName">TIGER LIVE User</strong><small id="profileAccountId">Account ID: Loading...</small><small id="profilePhone"></small><small id="profileBio"></small></div></div>
@@ -588,11 +614,21 @@ async function openDashboard(user){
   currentUser=user;
   buildAppPages();
   activatePage("homePage");
-  const m=user.user_metadata||{};
-  renderProfile(m);
-  $("userLine").textContent=(m.full_name||m.name||"TIGER LIVE User")+" | "+(m.phone_number||user.email||"");
+  const {data:profileRow,error:profileError}=await supabaseClient.from("profiles").select("display_name,full_name,avatar_url,tiger_serial_id").eq("id",user.id).maybeSingle();
+  if(profileError)throw new Error("Profile load failed: "+profileError.message);
   $("authPanel").classList.add("hidden");
   $("dashboard").classList.remove("hidden");
+  if(!profileRow?.display_name||!profileRow?.avatar_url){
+   $("firstProfileName").value=profileRow?.display_name||user.user_metadata?.full_name||"";
+   $("firstProfileSetupMessage").textContent="";
+   $("firstProfileAvatarFile").value="";
+   $("firstProfileAvatarPreview").textContent="🐯";
+   $("firstProfileSetup").classList.add("active");
+   return;
+  }
+  const m={...(user.user_metadata||{}),full_name:profileRow.display_name,avatar_url:profileRow.avatar_url};
+  renderProfile(m);
+  $("userLine").textContent=profileRow.display_name;
   createRoomCards();
  }catch(e){
   currentUser=null;
@@ -623,8 +659,11 @@ async function openDashboard(user){
  if(locationRefreshTimer)clearInterval(locationRefreshTimer);
  locationRefreshTimer=setInterval(()=>{if(currentUser)refreshFriendLocations().catch(()=>{})},20000);
 }
-function renderProfile(m){const name=m.full_name||m.name||"TIGER LIVE User",id=String(currentUser?.id||"").slice(0,8).toUpperCase();if($("visualProfileName"))$("visualProfileName").textContent=name;if($("visualProfileId"))$("visualProfileId").textContent="TIGER ID: "+id;if($("visualProfileCountry"))$("visualProfileCountry").textContent=(m.phone_number||currentUser?.email||"🌐 TIGER LIVE Member");if($("visualAvatar"))$("visualAvatar").textContent=m.avatar_emoji||"🐯";$("profileAccountName").textContent=name;$("profileAccountId").textContent="Account ID: "+id;$("profilePhone").textContent=m.phone_number||currentUser?.email||"";$("profileBio").textContent=m.bio||"";$("avatarMark").textContent=m.avatar_emoji||"🐯";$("editFullName").value=name;$("editAvatar").value=m.avatar_emoji||"";if($("editBio"))$("editBio").value=m.bio||"";if($("editUsername"))$("editUsername").value=m.username||("tiger_"+id.toLowerCase());if($("editCity"))$("editCity").value=m.location_city||"";if($("editCountry"))$("editCountry").value=m.location_country||"";}
-async function saveProfile(){if(!currentUser)return;const name=$("editFullName").value.trim(),username=$("editUsername").value.trim().replace(/^@/,""),city=$("editCity").value.trim(),country=$("editCountry").value.trim(),emoji=$("editAvatar").value.trim(),bio=$("editBio").value.trim();if(!name)return msg("profileMessage","নাম লিখুন।",true);if(!/^[a-zA-Z0-9_.]{3,40}$/.test(username))return msg("profileMessage","Username ৩-৪০ অক্ষরের ইংরেজি অক্ষর/সংখ্যা/._ দিয়ে লিখুন।",true);const {data,error}=await supabaseClient.auth.updateUser({data:{full_name:name,username,location_city:city,location_country:country,avatar_emoji:emoji,bio}});if(error)return msg("profileMessage",error.message,true);currentUser=data.user;renderProfile(data.user.user_metadata||{});$("userLine").textContent=name+" | "+((data.user.user_metadata||{}).phone_number||data.user.email||"");msg("profileMessage","Profile update হয়েছে।");await loadLiveRooms();}
+function setProfileAvatar(el,url,fallback="🐯"){if(!el)return;el.replaceChildren();if(url){const img=document.createElement("img");img.src=url;img.alt="Profile picture";img.style.width="100%";img.style.height="100%";img.style.objectFit="cover";el.append(img)}else el.textContent=fallback}
+async function loadMyPublicProfile(){if(!currentUser)return;const {data,error}=await supabaseClient.from("profiles").select("display_name,avatar_url,tiger_serial_id").eq("id",currentUser.id).maybeSingle();if(error)throw error;if(!data)return;const name=data.display_name||"TIGER LIVE User",serial=String(data.tiger_serial_id||"—");if($("visualProfileName"))$("visualProfileName").textContent=name;if($("visualProfileId"))$("visualProfileId").textContent="ID: "+serial;if($("profileAccountName"))$("profileAccountName").textContent=name;if($("profileAccountId"))$("profileAccountId").textContent="ID: "+serial;if($("profilePhone"))$("profilePhone").textContent="";setProfileAvatar($("visualAvatar"),data.avatar_url);setProfileAvatar($("avatarMark"),data.avatar_url)}
+async function saveFirstProfileSetup(){if(!currentUser)return;const name=$("firstProfileName").value.trim(),file=$("firstProfileAvatarFile").files?.[0],button=$("firstProfileSaveButton"),status=$("firstProfileSetupMessage");if(!name)return status.textContent="আপনার নাম লিখুন।";if(!file)return status.textContent="প্রোফাইল ছবি নির্বাচন করুন।";if(!["image/jpeg","image/png","image/webp"].includes(file.type))return status.textContent="JPG, PNG অথবা WEBP ছবি নির্বাচন করুন।";if(file.size>5*1024*1024)return status.textContent="ছবির সাইজ ৫ MB-এর কম হতে হবে।";button.disabled=true;button.textContent="Saving…";status.textContent="প্রোফাইল সংরক্ষণ হচ্ছে…";try{const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg",path=currentUser.id+"/"+crypto.randomUUID()+"."+ext;const {error:uploadError}=await supabaseClient.storage.from("tiger-live-avatars").upload(path,file,{contentType:file.type,upsert:true,cacheControl:"3600"});if(uploadError)throw uploadError;const {data:urlData}=supabaseClient.storage.from("tiger-live-avatars").getPublicUrl(path);const avatarUrl=urlData?.publicUrl;if(!avatarUrl)throw new Error("ছবির URL পাওয়া যায়নি।");const {data:serial,error:saveError}=await supabaseClient.rpc("tiger_live_save_my_profile",{p_display_name:name,p_avatar_url:avatarUrl});if(saveError)throw saveError;const {data:userData,error:userError}=await supabaseClient.auth.updateUser({data:{full_name:name,avatar_url:avatarUrl,profile_completed:true}});if(userError)throw userError;currentUser=userData.user;$("firstProfileSetup").classList.remove("active");$("userLine").textContent=name;renderProfile({...userData.user.user_metadata,full_name:name,avatar_url:avatarUrl});await loadMyPublicProfile();status.textContent="আপনার স্থায়ী ID: "+serial;await openDashboard(currentUser);}catch(e){status.textContent="Save হয়নি: "+(e.message||String(e));button.disabled=false;button.textContent="Save Profile";}}
+function renderProfile(m){const name=m.full_name||m.name||"TIGER LIVE User";if($("visualProfileName"))$("visualProfileName").textContent=name;if($("visualProfileId"))$("visualProfileId").textContent="ID: Loading…";if($("visualProfileCountry"))$("visualProfileCountry").textContent="";$("profileAccountName").textContent=name;$("profileAccountId").textContent="ID: Loading…";$("profilePhone").textContent="";$("profileBio").textContent=m.bio||"";setProfileAvatar($("visualAvatar"),m.avatar_url);setProfileAvatar($("avatarMark"),m.avatar_url);$("editFullName").value=name;$("editAvatar").value=m.avatar_emoji||"";if($("editBio"))$("editBio").value=m.bio||"";if($("editUsername"))$("editUsername").value=m.username||"";if($("editCity"))$("editCity").value=m.location_city||"";if($("editCountry"))$("editCountry").value=m.location_country||"";}
+async function saveProfile(){if(!currentUser)return;const name=$("editFullName").value.trim(),city=$("editCity").value.trim(),country=$("editCountry").value.trim(),emoji=$("editAvatar").value.trim(),bio=$("editBio").value.trim();if(!name)return msg("profileMessage","নাম লিখুন।",true);const {data:existing,error:readError}=await supabaseClient.from("profiles").select("avatar_url").eq("id",currentUser.id).maybeSingle();if(readError)return msg("profileMessage",readError.message,true);if(!existing?.avatar_url)return msg("profileMessage","প্রথমে প্রোফাইল ছবি নির্বাচন করুন।",true);const {data:serial,error}=await supabaseClient.rpc("tiger_live_save_my_profile",{p_display_name:name,p_avatar_url:existing.avatar_url});if(error)return msg("profileMessage",error.message,true);const {data:userData,error:userError}=await supabaseClient.auth.updateUser({data:{full_name:name,location_city:city,location_country:country,avatar_emoji:emoji,bio}});if(userError)return msg("profileMessage",userError.message,true);currentUser=userData.user;renderProfile({...userData.user.user_metadata,full_name:name,avatar_url:existing.avatar_url});$("userLine").textContent=name;await loadMyPublicProfile();msg("profileMessage","Profile update হয়েছে • ID: "+serial);await loadLiveRooms();}
 async function checkOwner(){const {data,error}=await supabaseClient.rpc("is_tiger_live_owner");isOwner=!error&&data===true;$("ownerStatus").textContent=isOwner?"👑 MASTER SUPER OWNER":"MEMBER";$("ownerPanel").classList.toggle("hidden",!isOwner);$("adminNav").classList.toggle("hidden",!isOwner);if($("ownerShortcut"))$("ownerShortcut").classList.toggle("hidden",!isOwner);if($("tigerVipOwnerTools"))$("tigerVipOwnerTools").classList.toggle("hidden",!isOwner);if(!isOwner&&$("ownerPage")?.classList.contains("active"))activatePage("homePage");await Promise.allSettled([loadHomeAnnouncements(),loadHomeAgencyLeaderboard()]);if(!agencyLeaderboardRefreshTimer)agencyLeaderboardRefreshTimer=setInterval(()=>{if(currentUser)loadHomeAgencyLeaderboard()},30000);if(isOwner)await Promise.allSettled([loadOwnerDiamondHistory(),loadAdminUsers(),loadAdmins(),loadOwnerAgencies(),loadOwnerAnnouncements()])}
 async function loadDiamondData(){await Promise.allSettled([loadWallet(),loadDiamondTransactions(),loadWalletTransactions()])}
 async function loadWallet(){
