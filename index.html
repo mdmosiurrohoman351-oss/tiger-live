@@ -628,6 +628,7 @@ async function openDashboard(user){
   }
   const m={...(user.user_metadata||{}),full_name:profileRow.display_name,avatar_url:profileRow.avatar_url};
   renderProfile(m);
+  await loadMyPublicProfile();
   $("userLine").textContent=profileRow.display_name;
   createRoomCards();
  }catch(e){
@@ -998,6 +999,8 @@ $("tigerVipSubjectType")?.addEventListener("change",()=>{
 async function initializeTigerLive(){buildAppPages();createRoomCards();const {data,error}=await supabaseClient.auth.getSession();if(error){msg("authMessage",error.message,true);return}if(data.session?.user)await openDashboard(data.session.user);supabaseClient.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_IN"&&session?.user&&!currentUser)setTimeout(()=>openDashboard(session.user),0);if(event==="SIGNED_OUT"){if(locationRefreshTimer)clearInterval(locationRefreshTimer);locationRefreshTimer=null;if(locationWatchId!==null&&navigator.geolocation)navigator.geolocation.clearWatch(locationWatchId);locationWatchId=null;if(callState)finishCallLocal("Signed out");if(callInboxWatch)supabaseClient.removeChannel(callInboxWatch);callInboxWatch=null;currentUser=null;isOwner=false;if($("ownerPanel"))$("ownerPanel").classList.add("hidden");if($("tigerVipOwnerTools"))$("tigerVipOwnerTools").classList.add("hidden");if($("adminNav"))$("adminNav").classList.add("hidden");if($("ownerShortcut"))$("ownerShortcut").classList.add("hidden");$("dashboard").classList.add("hidden");$("authPanel").classList.remove("hidden")}})}
 window.submitAuth=submitAuth;
 document.addEventListener("DOMContentLoaded",()=>{
+ const avatarPicker=document.getElementById("firstProfileAvatarFile");
+ avatarPicker?.addEventListener("change",()=>{const file=avatarPicker.files?.[0],preview=$("firstProfileAvatarPreview");if(!preview)return;if(!file){preview.textContent="🐯";return}const reader=new FileReader();reader.onload=()=>{preview.replaceChildren();const img=document.createElement("img");img.src=String(reader.result||"");img.alt="Selected profile photo";preview.append(img)};reader.readAsDataURL(file)});
  const loginButton=document.getElementById("authSubmit");
  if(loginButton){
   loginButton.type="button";
