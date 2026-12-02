@@ -225,6 +225,22 @@ button{background:linear-gradient(135deg,#ffe38b,#f4a6ed);color:#321044;border-r
 #tigerLivePublicProfile .tl-profile-follow{width:100%;background:linear-gradient(120deg,#ffe08a,#f18a24);color:#281204;font-weight:900}
 
 #liveRoomStage #liveRoomParticipants{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;align-items:start!important}#liveRoomStage .live-room-main-host{grid-column:1/-1!important;order:-1!important}#liveRoomStage .live-room-main-host video{min-height:250px!important;max-height:58vh!important}#liveRoomStage .live-room-speaker{border:1px solid #ffd66b!important;border-radius:12px!important;background:#27123c!important}#liveRoomStage .live-room-speaker video{min-height:90px!important;max-height:160px!important}@media(max-width:420px){#liveRoomStage #liveRoomParticipants{grid-template-columns:repeat(2,minmax(0,1fr))!important}#liveRoomStage .live-room-main-host{grid-column:1/-1!important}}
+
+#liveGuestSeatPanel{position:fixed!important;z-index:100040!important;left:10px!important;right:10px!important;top:calc(70px + env(safe-area-inset-top))!important;max-width:520px!important;margin:auto!important;max-height:55vh!important;overflow:auto!important;padding:12px!important;border:1px solid #e8a7ff!important;border-radius:16px!important;background:rgba(35,12,52,.97)!important;color:#fff!important;box-shadow:0 8px 28px #0009!important}
+#liveGuestSeatPanel.hidden{display:none!important}
+.live-call-panel-head{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid #ffffff33}
+.live-call-panel-head strong{flex:1}.live-call-panel-head span{font-size:12px;color:#ffd66b}
+.live-call-panel-head button{width:32px!important;min-width:32px!important;padding:4px!important}
+.live-call-panel-list{display:flex;flex-direction:column;gap:7px;padding-top:8px}
+.live-call-request-row{display:flex;align-items:center;gap:7px;padding:8px;border-radius:10px;background:#ffffff12}
+.live-call-request-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.live-call-request-name{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.live-call-request-info small{font-size:11px;color:#ff8c8c}
+.live-call-request-row button{padding:7px 10px!important;min-width:48px!important}
+.live-call-request-row .live-call-decline{min-width:32px!important;background:#7d2637!important}
+#liveGuestCallButton{position:relative!important}
+.live-call-alert-badge{position:absolute;top:-8px;right:-7px;z-index:3;color:#ff334f;font-size:12px;line-height:1}
+.live-call-alert-badge b{display:inline-block;background:#e7193f;color:white;border:2px solid #fff;border-radius:14px;padding:2px 5px;font-size:10px;box-shadow:0 2px 8px #0008}
 </style>
 <style id="tiger-live-home-redesign-v2">
 #homePage>.page-banner{display:none!important}
@@ -837,7 +853,7 @@ let agencyLeaderboardRefreshTimer=null;
 let locationWatchId=null,locationLastSentAt=0,locationRefreshTimer=null,callInboxWatch=null,callStatusWatch=null,callState=null,incomingCall=null;
 let liveKitRoom=null,liveRoomType=null,liveMicEnabled=false,liveCameraEnabled=false,liveRoomRecordId=null,liveRoomIsHost=false,liveRoomHeartbeat=null,liveRoomsChannel=null,liveRoomFilter="all",liveRoomHostUserId=null,liveRoomSelectedGift={name:"Tiger Rose",amount:500},liveRoomToastTimer=null;
 let liveHostAvatarUrl="";
-let liveGuestRequests=new Map(),liveGuestSpeakers=new Set(),liveGuestMicApproved=false,liveGuestRequestId=null,liveGuestQueueTimer=null,liveGuestQueueBusy=false;
+let liveGuestRequests=new Map(),liveGuestSpeakers=new Set(),liveGuestMicApproved=false,liveGuestRequestId=null,liveGuestQueueTimer=null,liveGuestQueueBusy=false;let liveGuestPanelOpen=false;
 const PERMISSIONS=[["user_management","User Management"],["agency_management","Agency Management"],["host_management","Host Management"],["gift_management","Gift Management"],["diamond_management","Diamond Management"],["vip_management","VIP Management"],["audio_video_room","Audio / Video Room"],["support_management","Support Management"],["admin_management","Admin Management"],["user_ban","User Ban"],["reports_statistics","Reports & Statistics"]];
 const $=id=>document.getElementById(id);function msg(id,text,bad=false){const e=$(id);if(e){e.textContent=String(text??"");e.style.color=bad?"#ff8585":"#f5c451"}}
 function pageHeader(icon,title,subtitle){const box=document.createElement("div");box.className="page-banner";box.innerHTML='<span class="page-icon"></span><h2></h2><p></p>';box.querySelector(".page-icon").textContent=icon;box.querySelector("h2").textContent=title;box.querySelector("p").textContent=subtitle;return box}
@@ -1161,15 +1177,36 @@ async function refreshLiveGuestQueue(){
  }catch(e){console.warn("Caller queue update",e);if(liveRoomIsHost)showLiveRoomToast("কল তালিকা আপডেট হয়নি: "+e.message,true)}finally{liveGuestQueueBusy=false}
 }
 function renderLiveGuestSeatPanel(){
- const box=$("liveGuestSeatPanel");if(!box)return;if(!liveRoomIsHost){box.classList.add("hidden");return}
- box.replaceChildren();const active=[...liveGuestRequests.values()].filter(v=>v.status==="accepted"),pending=[...liveGuestRequests.values()].filter(v=>v.status==="pending");
- const head=document.createElement("strong");head.textContent="📞 কলার সিট: "+active.length+"/12";box.append(head);
- const hint=document.createElement("p");hint.textContent="অপেক্ষমাণ কল: "+pending.length+" • সর্বোচ্চ ১২ জন";box.append(hint);
- [...active,...pending].forEach(v=>{const row=document.createElement("div");row.style.cssText="display:flex;gap:7px;align-items:center;justify-content:space-between;padding:7px 0;border-top:1px solid #ffffff33";const label=document.createElement("span");label.textContent=v.name+(v.status==="accepted"?" • কথা বলছেন":" • কল করতে চান");const btn=document.createElement("button");btn.textContent=v.status==="accepted"?"সরান":"গ্রহণ";btn.disabled=v.status==="pending"&&active.length>=12;btn.onclick=()=>v.status==="accepted"?revokeLiveGuestSeat(v.id):approveLiveGuestSeat(v.requestId);row.append(label,btn);if(v.status==="pending"){const no=document.createElement("button");no.textContent="বাতিল";no.className="secondary";no.onclick=()=>decideLiveGuestRequest(v.requestId,"decline");row.append(no)}box.append(row)});
- if(!active.length&&!pending.length){const p=document.createElement("p");p.textContent="এখনো কোনো কল অনুরোধ নেই।";box.append(p)}box.classList.remove("hidden")
+ const box=$("liveGuestSeatPanel"),button=$("liveGuestCallButton");if(!box||!button)return;
+ if(!liveRoomIsHost){box.classList.add("hidden");return}
+ const active=[...liveGuestRequests.values()].filter(v=>v.status==="accepted");
+ const pending=[...liveGuestRequests.values()].filter(v=>v.status==="pending");
+ button.innerHTML='📞<small>কল</small><span class="live-call-alert-badge" aria-label="'+pending.length+'টি নতুন কল">'+(pending.length?'<b>⬆ '+pending.length+'</b>':'')+'</span>';
+ box.replaceChildren();box.classList.toggle("hidden",!liveGuestPanelOpen);
+ if(!liveGuestPanelOpen)return;
+ const head=document.createElement("div");head.className="live-call-panel-head";
+ const title=document.createElement("strong");title.textContent="📞 কলার তালিকা";
+ const count=document.createElement("span");count.textContent="যুক্ত: "+active.length+"/12";
+ const close=document.createElement("button");close.type="button";close.textContent="✕";close.setAttribute("aria-label","বন্ধ করুন");close.onclick=()=>{liveGuestPanelOpen=false;renderLiveGuestSeatPanel()};
+ head.append(title,count,close);box.append(head);
+ const list=document.createElement("div");list.className="live-call-panel-list";
+ [...pending,...active].forEach(v=>{
+  const row=document.createElement("div");row.className="live-call-request-row";
+  const name=document.createElement("span");name.className="live-call-request-name";name.textContent=v.name||"TIGER LIVE User";
+  const status=document.createElement("small");status.textContent=v.status==="accepted"?"🟢 যুক্ত আছেন":"🔴 কল করছেন";
+  const info=document.createElement("span");info.className="live-call-request-info";info.append(name,status);row.append(info);
+  const action=document.createElement("button");action.type="button";action.textContent=v.status==="accepted"?"সরান":"গ্রহণ";
+  action.disabled=v.status==="pending"&&active.length>=12;
+  action.onclick=()=>v.status==="accepted"?revokeLiveGuestSeat(v.id):approveLiveGuestSeat(v.requestId);row.append(action);
+  if(v.status==="pending"){const reject=document.createElement("button");reject.type="button";reject.className="live-call-decline";reject.textContent="✕";reject.title="বাতিল";reject.onclick=()=>decideLiveGuestRequest(v.requestId,"decline");row.append(reject)}
+  list.append(row);
+ });
+ if(!pending.length&&!active.length){const empty=document.createElement("div");empty.className="live-call-empty";empty.textContent="";list.append(empty)}
+ box.append(list);
 }
 async function requestLiveGuestSeat(){
- if(!liveKitRoom||liveRoomIsHost)return showLiveRoomToast("লাইভ রুমে দর্শক হিসেবে যুক্ত হয়ে কল করুন।",true);if(liveGuestMicApproved)return leaveLiveGuestSeat();
+ if(liveRoomIsHost){liveGuestPanelOpen=!liveGuestPanelOpen;renderLiveGuestSeatPanel();refreshLiveGuestQueue();return}
+ if(!liveKitRoom)return showLiveRoomToast("আগে লাইভ রুমে যুক্ত হন।",true);if(liveGuestMicApproved)return leaveLiveGuestSeat();
  try{const {data,error}=await supabaseClient.rpc("tiger_live_room_call_request",{p_room_id:liveKitRoom.name,p_media_type:liveRoomType});if(error)throw error;liveGuestRequestId=data;$("liveGuestCallButton").disabled=true;$("liveGuestCallButton").innerHTML="⏳<small>অপেক্ষা</small>";showLiveRoomToast("কল অনুরোধ হোস্টের কাছে পাঠানো হয়েছে।")}catch(e){showLiveRoomToast("কল অনুরোধ পাঠানো যায়নি: "+e.message,true)}
 }
 async function decideLiveGuestRequest(id,action){if(!liveRoomIsHost||!id)return;try{const {error}=await supabaseClient.rpc("tiger_live_room_call_decide",{p_request_id:id,p_action:action});if(error)throw error;await refreshLiveGuestQueue()}catch(e){showLiveRoomToast(e.message,true)}}
