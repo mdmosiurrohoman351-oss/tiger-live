@@ -943,6 +943,16 @@ body:has(#liveRoomStage:not(.hidden)) .bottom-nav{display:none!important;visibil
 #liveRoomStage #liveRoomActionBar:not(.hidden){bottom:0!important;z-index:100120!important;padding-bottom:calc(10px + env(safe-area-inset-bottom))!important}
 #liveRoomStage #liveRoomActionBar:not(.hidden) button{position:relative!important;z-index:100121!important;pointer-events:auto!important}
 </style>
+
+<style id="tiger-live-room-controls-over-home-nav-v1">
+/* While a live room is open, hide Home/Moment/Chat/Profile navigation and expose room actions. */
+body:has(#liveRoomStage:not(.hidden)) .bottom-nav{display:none!important}
+body:has(#liveRoomStage:not(.hidden)) #liveRoomActionBar{display:grid!important;visibility:visible!important;opacity:1!important;position:fixed!important;z-index:100200!important;left:50%!important;right:auto!important;bottom:0!important;transform:translateX(-50%)!important;width:min(100%,820px)!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;padding:8px 12px calc(8px + env(safe-area-inset-bottom))!important}
+body:has(#liveRoomStage:not(.hidden)) #liveRoomActionBar.hidden{display:grid!important}
+body:has(#liveRoomStage:not(.hidden)) #liveRoomActionBar button{min-height:50px!important;font-size:20px!important}
+body:has(#liveRoomStage:not(.hidden)) #liveRoomActionBar button small{font-size:10px!important}
+body:has(#liveRoomStage:not(.hidden)){padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
+</style>
 </head>
 <body><div class="container">
 <header><div class="logo">🐯 TIGER LIVE</div><div class="muted">বাংলা • English | Live Community</div></header>
