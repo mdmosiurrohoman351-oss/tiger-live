@@ -896,6 +896,12 @@ html.tiger-live-video-open body{position:fixed!important;inset:0!important;width
 #liveRoomStage.tiger-beauty-on .live-room-participant video{filter:brightness(1.045) contrast(.97) saturate(1.04)!important}
 #liveRoomStage #liveBeautyButton[aria-pressed="false"]{filter:none!important}
 </style>
+
+<style id="tiger-live-guest-call-panel-lower-v1">
+/* Move incoming caller list below the host header so it is not clipped against the top edge */
+#liveRoomStage #liveGuestSeatPanel{top:calc(env(safe-area-inset-top) + 112px)!important;left:10px!important;right:10px!important;bottom:calc(78px + env(safe-area-inset-bottom))!important;margin:0 auto!important;width:auto!important;max-width:520px!important;max-height:min(48vh,420px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;}
+@media(max-width:390px){#liveRoomStage #liveGuestSeatPanel{top:calc(env(safe-area-inset-top) + 104px)!important;left:8px!important;right:8px!important;max-height:44vh!important}}
+</style>
 </head>
 <body><div class="container">
 <header><div class="logo">🐯 TIGER LIVE</div><div class="muted">বাংলা • English | Live Community</div></header>
