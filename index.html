@@ -932,7 +932,18 @@ html.tiger-live-video-open body{position:fixed!important;inset:0!important;width
 @keyframes tigerAudioSeatPulse{0%{box-shadow:0 0 0 0 #ffcb5588}70%{box-shadow:0 0 0 9px #ffcb5500}100%{box-shadow:0 0 0 0 #ffcb5500}}
 #liveRoomStage:has(#tigerAudioSeatLayout.active) #liveRoomParticipants{display:none!important}
 @media(max-width:390px){#liveRoomStage #tigerAudioSeatLayout{inset:92px 6px 140px}#liveRoomStage .tiger-audio-seat-grid{gap:11px 6px}#liveRoomStage .tiger-audio-seat-avatar{width:48px;height:48px}}
-</style></head>
+</style>
+<style id="tiger-live-audio-profile-and-controls-visibility-v1">
+#liveRoomStage .tiger-audio-host-seat b{display:none!important}
+#liveRoomStage .tiger-audio-host-seat{gap:3px!important}
+#liveRoomStage .tiger-audio-host-seat small{font-size:9px!important;color:#f5d47e!important}
+#liveRoomStage .tiger-audio-seat-grid .tiger-audio-seat small{max-width:110px!important;font-size:9px!important}
+/* During a live session, remove the app home navigation so it cannot cover live actions */
+body:has(#liveRoomStage:not(.hidden)) .bottom-nav{display:none!important;visibility:hidden!important;pointer-events:none!important}
+#liveRoomStage #liveRoomActionBar:not(.hidden){bottom:0!important;z-index:100120!important;padding-bottom:calc(10px + env(safe-area-inset-bottom))!important}
+#liveRoomStage #liveRoomActionBar:not(.hidden) button{position:relative!important;z-index:100121!important;pointer-events:auto!important}
+</style>
+</head>
 <body><div class="container">
 <header><div class="logo">🐯 TIGER LIVE</div><div class="muted">বাংলা • English | Live Community</div></header>
 <section id="authPanel" class="panel"><h2 id="authTitle">TIGER LIVE Login</h2><label class="muted" for="countryCode">Country / দেশ</label><select id="countryCode"><option value="880">Bangladesh (+880)</option><option value="964">Iraq (+964)</option><option value="44">United Kingdom (+44)</option></select><input id="phone" type="tel" inputmode="tel" placeholder="Phone Number"><input id="password" type="password" autocomplete="current-password" placeholder="Password"><button id="authSubmit" type="button" class="full">Login</button><button id="modeButton" class="full secondary" onclick="toggleAuthMode()">Create New Account / Register</button><p style="text-align:center;color:#aaa">OR</p><button class="full secondary" onclick="googleLogin()">Continue with Google</button><p id="authMessage" class="muted" role="status"></p><p class="muted">ফোন নম্বরের জন্য internal Email Alias ব্যবহৃত হয়। এটি ফোন নম্বর যাচাই করে না; SMS OTP/Twilio চালু নেই।</p></section>
@@ -1193,7 +1204,7 @@ async function requestAgency(){const code=$("agencyCodeInput").value.trim();if(!
 function ensureTigerAudioSeatLayout(){
  const stage=$("liveRoomStage");if(!stage)return null;
  let panel=$("tigerAudioSeatLayout");if(panel)return panel;
- panel=document.createElement("div");panel.id="tigerAudioSeatLayout";panel.innerHTML='<div class="tiger-audio-host-seat"><div class="tiger-audio-seat-avatar">👑</div><b>HOST</b></div><div class="tiger-audio-seat-grid" id="tigerAudioSeatGrid"></div>';
+ panel=document.createElement("div");panel.id="tigerAudioSeatLayout";panel.innerHTML='<div class="tiger-audio-host-seat"><div class="tiger-audio-seat-avatar" id="tigerAudioHostAvatar">👑</div><b id="tigerAudioHostName"></b><small id="tigerAudioHostDiamonds">💎 0</small></div><div class="tiger-audio-seat-grid" id="tigerAudioSeatGrid"></div>';
  const participants=$("liveRoomParticipants");if(participants)participants.insertAdjacentElement("afterend",panel);else stage.append(panel);
  const grid=$("tigerAudioSeatGrid");for(let i=1;i<=18;i++){const seat=document.createElement("div");seat.className="tiger-audio-seat empty";seat.dataset.seat=String(i);seat.innerHTML='<div class="tiger-audio-seat-avatar">＋</div><small>Seat '+i+'</small>';grid.append(seat)}
  return panel;
@@ -1202,11 +1213,11 @@ function updateTigerAudioSeats(){
  if(liveRoomType!=="audio")return;
  const panel=ensureTigerAudioSeatLayout();if(!panel)return;
  const grid=$("tigerAudioSeatGrid");if(!grid)return;
- const people=liveKitRoom?Array.from(liveKitRoom.remoteParticipants.values()):[];
+ const people=liveKitRoom?Array.from(liveKitRoom.remoteParticipants.values()):[];\n const hostMeta=currentUser?.user_metadata||{};const hostName=hostMeta.full_name||hostMeta.name||"Host";const hostAvatar=$("tigerAudioHostAvatar");const hostNameEl=$("tigerAudioHostName");const hostDiamondEl=$("tigerAudioHostDiamonds");if(hostNameEl)hostNameEl.textContent=hostName;if(hostDiamondEl)hostDiamondEl.textContent="💎 "+Number(hostMeta.diamonds??hostMeta.diamond_balance??0).toLocaleString();if(hostAvatar){hostAvatar.textContent="";const src=hostMeta.avatar_url||hostMeta.picture||hostMeta.photo_url||liveHostAvatarUrl;if(src){const img=document.createElement("img");img.src=src;img.alt=hostName;hostAvatar.append(img)}else hostAvatar.textContent="🐯"}
  Array.from(grid.children).forEach((seat,index)=>{
   const person=people[index];seat.classList.toggle("occupied",!!person);seat.classList.toggle("empty",!person);
   const avatar=seat.querySelector(".tiger-audio-seat-avatar");const label=seat.querySelector("small");
-  if(person){const meta=person.metadata?(()=>{try{return JSON.parse(person.metadata)}catch(_){return {}}})():{};const name=person.name||meta.full_name||meta.name||"Guest";avatar.textContent="";if(meta.avatar_url){const img=document.createElement("img");img.src=meta.avatar_url;img.alt=name;avatar.append(img)}else avatar.textContent="🐯";label.textContent=name;seat.title=name}
+  if(person){const meta=person.metadata?(()=>{try{return JSON.parse(person.metadata)}catch(_){return {}}})():{};const name=person.name||meta.full_name||meta.name||"Guest";avatar.textContent="";if(meta.avatar_url){const img=document.createElement("img");img.src=meta.avatar_url;img.alt=name;avatar.append(img)}else avatar.textContent="🐯";label.textContent=name+" · 💎 "+Number(meta.diamonds??meta.diamond_balance??0).toLocaleString();seat.title=name}
   else{avatar.textContent="＋";label.textContent="Seat "+(index+1);seat.title="খালি সিট"}
  });
 }
