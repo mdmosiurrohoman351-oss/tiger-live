@@ -1012,6 +1012,35 @@ body.tiger-live-room-open #liveRoomActionBar.hidden,
 body:has(#liveRoomStage:not(.hidden)) #liveRoomActionBar.hidden{display:grid!important}
 </style>
 </style>
+<style id="tiger-live-right-rail-compact-uncover-v9">
+/* Compact the vertical like/music/mic/camera/beauty rail so it cannot cover other controls. */
+body.tiger-live-room-open #liveRightControlRail,
+body:has(#liveRoomStage:not(.hidden)) #liveRightControlRail{
+  position:fixed!important;z-index:2147483000!important;
+  right:5px!important;left:auto!important;
+  bottom:calc(54px + env(safe-area-inset-bottom))!important;top:auto!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:flex-end!important;
+  width:max-content!important;max-width:42px!important;
+  height:auto!important;max-height:calc(100dvh - 150px - env(safe-area-inset-bottom))!important;
+  overflow:visible!important;gap:3px!important;
+  padding:3px!important;margin:0!important;box-sizing:border-box!important;
+  border-radius:18px!important;background:rgba(18,8,29,.55)!important;
+  border:1px solid #d99ae866!important;backdrop-filter:blur(4px)!important;
+}
+body.tiger-live-room-open #liveRightControlRail button,
+body:has(#liveRoomStage:not(.hidden)) #liveRightControlRail button{
+  flex:0 0 27px!important;width:27px!important;min-width:27px!important;max-width:27px!important;
+  height:27px!important;min-height:27px!important;max-height:27px!important;
+  margin:0!important;padding:1px!important;border-radius:50%!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  font-size:12px!important;line-height:1!important;gap:0!important;
+}
+body.tiger-live-room-open #liveRightControlRail button small,
+body:has(#liveRoomStage:not(.hidden)) #liveRightControlRail button small{display:none!important}
+body.tiger-live-room-open #liveRoomActionBar,
+body:has(#liveRoomStage:not(.hidden)) #liveRoomActionBar{z-index:2147482000!important}
+</style>
 </head>
 <body><div class="container">
 <header><div class="logo">🐯 TIGER LIVE</div><div class="muted">বাংলা • English | Live Community</div></header>
