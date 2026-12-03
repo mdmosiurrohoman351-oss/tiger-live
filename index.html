@@ -902,6 +902,12 @@ html.tiger-live-video-open body{position:fixed!important;inset:0!important;width
 #liveRoomStage #liveGuestSeatPanel{top:calc(env(safe-area-inset-top) + 112px)!important;left:10px!important;right:10px!important;bottom:calc(78px + env(safe-area-inset-bottom))!important;margin:0 auto!important;width:auto!important;max-width:520px!important;max-height:min(48vh,420px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;}
 @media(max-width:390px){#liveRoomStage #liveGuestSeatPanel{top:calc(env(safe-area-inset-top) + 104px)!important;left:8px!important;right:8px!important;max-height:44vh!important}}
 </style>
+
+<style id="tiger-live-guest-call-panel-bottom-v2">
+/* Caller/request list belongs at the bottom edge, above the fixed action buttons */
+#liveRoomStage #liveGuestSeatPanel{position:absolute!important;top:auto!important;bottom:calc(68px + env(safe-area-inset-bottom))!important;left:8px!important;right:8px!important;margin:0 auto!important;width:auto!important;max-width:520px!important;max-height:34vh!important;overflow-y:auto!important;overflow-x:hidden!important;z-index:100080!important;}
+@media(max-width:390px){#liveRoomStage #liveGuestSeatPanel{bottom:calc(64px + env(safe-area-inset-bottom))!important;max-height:30vh!important}}
+</style>
 </head>
 <body><div class="container">
 <header><div class="logo">🐯 TIGER LIVE</div><div class="muted">বাংলা • English | Live Community</div></header>
