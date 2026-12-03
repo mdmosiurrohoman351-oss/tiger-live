@@ -1733,4 +1733,36 @@ document.addEventListener("DOMContentLoaded",()=>{
  }
  initializeTigerLive().catch(error=>msg("authMessage","অ্যাপ চালু করতে সমস্যা হয়েছে: "+(error?.message||error),true));
 });
-</script></body></html>
+</script>
+<script id="tiger-live-login-button-reliability-fix-v1">
+/* Ensure phone/password login is reachable from the button and keyboard on every load. */
+(function(){
+ function bindTigerLogin(){
+  const button=document.getElementById("authSubmit");
+  const phone=document.getElementById("phone");
+  const password=document.getElementById("password");
+  if(!button)return;
+  button.type="button";
+  button.disabled=false;
+  button.onclick=function(event){
+   event?.preventDefault?.();
+   if(button.dataset.submitting==="1")return;
+   if(typeof window.submitAuth!=="function"){
+    const status=document.getElementById("authMessage");
+    if(status)status.textContent="লগইন স্ক্রিপ্ট লোড হয়নি। পেজ Refresh করে আবার চেষ্টা করুন।";
+    return;
+   }
+   button.dataset.submitting="1";
+   Promise.resolve().then(()=>window.submitAuth()).catch(error=>{
+    const status=document.getElementById("authMessage");
+    if(status)status.textContent=error?.message||"লগইন করা যায়নি।";
+   }).finally(()=>{button.dataset.submitting="0";button.disabled=false});
+  };
+  [phone,password].forEach(field=>field?.addEventListener("keydown",event=>{
+   if(event.key==="Enter"){event.preventDefault();button.click()}
+  }));
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bindTigerLogin,{once:true});else bindTigerLogin();
+})();
+</script>
+</body></html>
