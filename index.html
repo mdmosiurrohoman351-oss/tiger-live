@@ -241,7 +241,7 @@ button{background:linear-gradient(135deg,#ffe38b,#f4a6ed);color:#321044;border-r
 #liveGuestCallButton{position:relative!important}
 .live-call-alert-badge{position:absolute;top:-8px;right:-7px;z-index:3;color:#ff334f;font-size:12px;line-height:1}
 .live-call-alert-badge b{display:inline-block;background:#e7193f;color:white;border:2px solid #fff;border-radius:14px;padding:2px 5px;font-size:10px;box-shadow:0 2px 8px #0008}
-</style>
+\n/* Home feed: fill the dashboard instead of leaving a blank dark panel */\n.bigo-home-hub{display:block;padding-bottom:18px}.tiger-live-discovery{display:block!important;margin:16px 0 8px;padding:14px;border:1px solid #e1a2ff;border-radius:18px;background:linear-gradient(145deg,#32104d,#180d2a);box-shadow:0 8px 24px #08001488}.live-empty-state{grid-column:1/-1;min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;text-align:center;border:1px dashed #d58af0;border-radius:14px;background:#ffffff0b;color:#fff}.live-empty-state>div{font-size:34px}.live-empty-state b{color:#ffe7a6;font-size:14px}.live-empty-state p{margin:0;color:#e4c9f0;font-size:12px}\n</style>
 <style id="tiger-live-home-redesign-v2">
 #homePage>.page-banner{display:none!important}
 #homePage #bigoHomeHub{display:flex;flex-direction:column;gap:16px;padding:4px 0 22px}
@@ -871,8 +871,9 @@ function buildBigoHome(){
  const section=document.createElement("section");section.id="bigoHomeHub";section.className="bigo-home-hub";
  section.innerHTML =
  "<div class=\"tiger-topbar\"><div class=\"tiger-brand-lockup\"><span class=\"tiger-brand-mark\">T</span><div><div class=\"tiger-brand-name\">TIGER LIVE</div><small>LIVE COMMUNITY</small></div></div><div class=\"top-actions\"><button class=\"round-action\" aria-label=\"My Profile\" onclick=\"goPage('profilePage')\">👤</button></div></div>" +
- 
- "<section id=\"tigerLiveDiscovery\" class=\"tiger-live-discovery hidden\"><div class=\"home-section-head\"><div><small class=\"section-kicker\">LIVE ROOMS</small><h3>🔴 LIVE NOW</h3></div><button class=\"feed-refresh\" onclick=\"loadLiveRooms()\">↻ Refresh</button></div><div class=\"live-filter-chips\"><button type=\"button\" class=\"active\" data-live-filter=\"all\" onclick=\"filterLiveRooms('all',this)\">✨ All LIVE</button><button type=\"button\" data-live-filter=\"video\" onclick=\"filterLiveRooms('video',this)\">📹 Video</button><button type=\"button\" data-live-filter=\"audio\" onclick=\"filterLiveRooms('audio',this)\">🎙 Audio</button></div><label class=\"live-search-wrap\"><span>⌕</span><input id=\"liveSearch\" type=\"search\" placeholder=\"রুম বা হোস্টের নাম খুঁজুন…\" oninput=\"filterLiveRooms()\"></label><div id=\"liveRoomFeed\" class=\"discovery-grid\"><p class=\"muted\">সক্রিয় লাইভ রুম খোঁজা হচ্ছে…</p></div><p id=\"liveFeedMessage\" class=\"home-disclaimer\">এখানে বর্তমানে সক্রিয় লাইভ রুমগুলো দেখানো হবে।</p></section>";
+ "<div class=\"tiger-hero\"><div class=\"eyebrow\">YOUR STAGE • YOUR COMMUNITY</div><h2>Welcome to TIGER LIVE</h2><p>লাইভ দেখুন, নতুন বন্ধু খুঁজুন এবং নিজের Audio বা Video Room শুরু করুন।</p><div class=\"hero-actions\"><button type=\"button\" onclick=\"showLivePicker()\">＋ Go LIVE</button><button type=\"button\" class=\"outline\" onclick=\"loadLiveRooms()\">↻ Refresh Rooms</button></div></div>" +
+ "<div class=\"home-section-head\"><h3>Explore Live Community</h3></div><div class=\"live-shortcuts\"><button class=\"live-shortcut\" onclick=\"openLiveCategory('video')\"><span>📹</span><b>Video Live</b><small>Start / Watch</small></button><button class=\"live-shortcut\" onclick=\"openLiveCategory('audio')\"><span>🎙️</span><b>Audio Live</b><small>Talk Together</small></button><button class=\"live-shortcut\" onclick=\"goPage('friendsPage')\"><span>👥</span><b>Friends</b><small>Meet People</small></button></div>" +
+ "<section id=\"tigerLiveDiscovery\" class=\"tiger-live-discovery\"><div class=\"home-section-head\"><div><small class=\"section-kicker\">LIVE ROOMS</small><h3>🔴 LIVE NOW</h3></div><button class=\"feed-refresh\" onclick=\"loadLiveRooms()\">↻ Refresh</button></div><div class=\"live-filter-chips\"><button type=\"button\" class=\"active\" data-live-filter=\"all\" onclick=\"filterLiveRooms('all',this)\">✨ All LIVE</button><button type=\"button\" data-live-filter=\"video\" onclick=\"filterLiveRooms('video',this)\">📹 Video</button><button type=\"button\" data-live-filter=\"audio\" onclick=\"filterLiveRooms('audio',this)\">🎙 Audio</button></div><label class=\"live-search-wrap\"><span>⌕</span><input id=\"liveSearch\" type=\"search\" placeholder=\"রুম বা হোস্টের নাম খুঁজুন…\" oninput=\"filterLiveRooms()\"></label><div id=\"liveRoomFeed\" class=\"discovery-grid\"><p class=\"muted\">সক্রিয় লাইভ রুম খোঁজা হচ্ছে…</p></div><p id=\"liveFeedMessage\" class=\"home-disclaimer\">এখানে বর্তমানে সক্রিয় লাইভ রুমগুলো দেখানো হবে।</p></section>";
  return section;
 }
 function buildProfileHub(){
@@ -1347,7 +1348,7 @@ async function stopLiveHostMusic(){
 }
 async function stopLiveBroadcast(){
  if(!liveKitRoom||!liveRoomIsHost)return showLiveRoomToast("শুধু Host লাইভ বন্ধ করতে পারবেন।",true);
- if(!confirm("আপনার লাইভ সম্প্রচার বন্ধ করবেন? দর্শকদের সংযোগ বিচ্ছিন্ন হবে।"))return;
+ // Owner/host tapped Stop: close the broadcast immediately without a browser confirmation popup.
  const b=$("liveStopBroadcastButton");if(b){b.disabled=true;b.textContent="বন্ধ হচ্ছে…"}
  try{await stopLiveHostMusic();await leaveLiveRoom()}
  finally{if(b){b.disabled=false;b.textContent="🔴 LIVE ON · বন্ধ করুন"}}
