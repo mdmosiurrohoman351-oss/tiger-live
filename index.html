@@ -1213,7 +1213,8 @@ function updateTigerAudioSeats(){
  if(liveRoomType!=="audio")return;
  const panel=ensureTigerAudioSeatLayout();if(!panel)return;
  const grid=$("tigerAudioSeatGrid");if(!grid)return;
- const people=liveKitRoom?Array.from(liveKitRoom.remoteParticipants.values()):[];\n const hostMeta=currentUser?.user_metadata||{};const hostName=hostMeta.full_name||hostMeta.name||"Host";const hostAvatar=$("tigerAudioHostAvatar");const hostNameEl=$("tigerAudioHostName");const hostDiamondEl=$("tigerAudioHostDiamonds");if(hostNameEl)hostNameEl.textContent=hostName;if(hostDiamondEl)hostDiamondEl.textContent="💎 "+Number(hostMeta.diamonds??hostMeta.diamond_balance??0).toLocaleString();if(hostAvatar){hostAvatar.textContent="";const src=hostMeta.avatar_url||hostMeta.picture||hostMeta.photo_url||liveHostAvatarUrl;if(src){const img=document.createElement("img");img.src=src;img.alt=hostName;hostAvatar.append(img)}else hostAvatar.textContent="🐯"}
+ const people=liveKitRoom?Array.from(liveKitRoom.remoteParticipants.values()):[];
+ const hostMeta=currentUser?.user_metadata||{};const hostName=hostMeta.full_name||hostMeta.name||"Host";const hostAvatar=$("tigerAudioHostAvatar");const hostNameEl=$("tigerAudioHostName");const hostDiamondEl=$("tigerAudioHostDiamonds");if(hostNameEl)hostNameEl.textContent=hostName;if(hostDiamondEl)hostDiamondEl.textContent="💎 "+Number(hostMeta.diamonds??hostMeta.diamond_balance??0).toLocaleString();if(hostAvatar){hostAvatar.textContent="";const src=hostMeta.avatar_url||hostMeta.picture||hostMeta.photo_url||liveHostAvatarUrl;if(src){const img=document.createElement("img");img.src=src;img.alt=hostName;hostAvatar.append(img)}else hostAvatar.textContent="🐯"}
  Array.from(grid.children).forEach((seat,index)=>{
   const person=people[index];seat.classList.toggle("occupied",!!person);seat.classList.toggle("empty",!person);
   const avatar=seat.querySelector(".tiger-audio-seat-avatar");const label=seat.querySelector("small");
