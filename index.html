@@ -978,30 +978,38 @@ body.tiger-live-room-open #liveRoomActionBar{display:grid!important;visibility:v
 body.tiger-live-room-open #liveRoomActionBar button{display:flex!important;visibility:visible!important;opacity:1!important;min-width:0!important;min-height:30px!important;height:30px!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:0!important;padding:1px 0!important;border-radius:7px!important;font-size:12px!important;line-height:1!important}
 body.tiger-live-room-open #liveRoomActionBar button small{display:block!important;font-size:7px!important;line-height:1!important;font-weight:700!important}
 body.tiger-live-room-open #liveRoomActionBar.hidden{display:grid!important}
-<style id="tiger-live-actionbar-single-bottom-row-v7">
-body.tiger-live-room-open #liveRoomActionBar{
-  display:grid!important;
-  grid-template-columns:repeat(5,minmax(0,1fr))!important;
-  grid-template-rows:30px!important;
-  grid-auto-flow:column!important;
-  align-items:center!important;
-  justify-items:stretch!important;
-  position:fixed!important;
-  left:0!important;right:0!important;bottom:0!important;
-  width:100%!important;height:auto!important;
-  margin:0!important;
-  gap:2px!important;
-  padding:2px 4px calc(2px + env(safe-area-inset-bottom))!important;
-  box-sizing:border-box!important;
+<style id="tiger-live-actionbar-circular-fullwidth-v8">
+/* Full-width bottom strip; five circular actions evenly fill the screen width. */
+body.tiger-live-room-open #liveRoomActionBar,
+body:has(#liveRoomStage:not(.hidden)) #liveRoomActionBar{
+  display:grid!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;
+  position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;
+  transform:none!important;width:100vw!important;max-width:none!important;height:auto!important;
+  box-sizing:border-box!important;margin:0!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:48px!important;
+  grid-auto-flow:column!important;align-items:center!important;justify-items:center!important;
+  gap:0!important;padding:3px 0 calc(3px + env(safe-area-inset-bottom))!important;
+  background:rgba(25,10,40,.96)!important;border-top:1px solid #e5a2ff!important;
   z-index:2147483647!important;
 }
-body.tiger-live-room-open #liveRoomActionBar button{
-  width:100%!important;min-width:0!important;
-  height:30px!important;min-height:30px!important;max-height:30px!important;
-  margin:0!important;padding:1px 0!important;
-  white-space:nowrap!important;overflow:hidden!important;
-  box-sizing:border-box!important;
+body.tiger-live-room-open #liveRoomActionBar button,
+body:has(#liveRoomStage:not(.hidden)) #liveRoomActionBar button{
+  display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;
+  align-items:center!important;justify-content:center!important;flex-direction:column!important;
+  width:40px!important;min-width:40px!important;max-width:40px!important;
+  height:40px!important;min-height:40px!important;max-height:40px!important;
+  box-sizing:border-box!important;margin:0!important;padding:0!important;
+  gap:1px!important;border-radius:50%!important;overflow:hidden!important;
+  background:linear-gradient(145deg,#8b42c5,#35134e)!important;
+  border:1px solid #d9a5f0!important;color:#fff!important;
+  font-size:14px!important;line-height:1!important;white-space:nowrap!important;
 }
+body.tiger-live-room-open #liveRoomActionBar button small,
+body:has(#liveRoomStage:not(.hidden)) #liveRoomActionBar button small{
+  display:none!important;
+}
+body.tiger-live-room-open #liveRoomActionBar.hidden,
+body:has(#liveRoomStage:not(.hidden)) #liveRoomActionBar.hidden{display:grid!important}
 </style>
 </style>
 </head>
