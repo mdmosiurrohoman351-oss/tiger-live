@@ -865,6 +865,20 @@ html.tiger-live-video-open body{position:fixed!important;inset:0!important;width
 #liveRoomStage .live-room-participant{min-width:0!important}
 #liveRoomStage .live-room-participant video{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;object-fit:cover!important}
 </style>
+
+<style id="tiger-live-spaced-toolbar-and-full-poster-v1">
+/* Four bottom actions share the full available width with comfortable gaps */
+#liveRoomStage #liveRoomActionBar:not(.hidden){box-sizing:border-box!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:stretch!important;justify-items:stretch!important;gap:9px!important;width:100%!important;left:0!important;right:0!important;padding:8px 12px calc(10px + env(safe-area-inset-bottom))!important;margin:0!important}
+#liveRoomStage #liveRoomActionBar:not(.hidden) button{box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:none!important;min-height:46px!important;margin:0!important;padding:5px 2px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:3px!important;border-radius:12px!important}
+#liveRoomStage #liveRoomActionBar:not(.hidden) button small{font-size:9px!important;line-height:1.1!important;white-space:nowrap!important}
+/* Camera-off portrait replaces the camera video across the whole live canvas */
+#liveRoomStage.live-video-fullscreen #liveCameraOffPoster[style*="display: flex"],
+#liveRoomStage.live-video-fullscreen #liveCameraOffPoster[style*="display:flex"]{display:flex!important;position:absolute!important;z-index:100018!important;inset:0!important;width:100vw!important;height:100dvh!important;min-width:100vw!important;min-height:100dvh!important;max-width:none!important;max-height:none!important;overflow:hidden!important;background:#120b1b!important;pointer-events:none!important}
+#liveRoomStage.live-video-fullscreen #liveCameraOffPoster img{position:absolute!important;display:block!important;inset:0!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center center!important;border:0!important;border-radius:0!important}
+#liveRoomStage.live-video-fullscreen #liveCameraOffPosterFallback{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:clamp(110px,36vw,250px)!important;background:radial-gradient(circle at center,#38234b,#100b18 76%)!important}
+#liveRoomStage.live-video-fullscreen #liveHostProfileCard,#liveRoomStage.live-video-fullscreen #liveRoomTopActions,#liveRoomStage.live-video-fullscreen #liveRightControlRail,#liveRoomStage.live-video-fullscreen #liveRoomActionBar{z-index:100030!important}
+@media(max-width:390px){#liveRoomStage #liveRoomActionBar:not(.hidden){gap:7px!important;padding-left:9px!important;padding-right:9px!important}#liveRoomStage #liveRoomActionBar:not(.hidden) button{min-height:43px!important;border-radius:10px!important}#liveRoomStage #liveRoomActionBar:not(.hidden) button small{font-size:8px!important}}
+</style>
 </head>
 <body><div class="container">
 <header><div class="logo">🐯 TIGER LIVE</div><div class="muted">বাংলা • English | Live Community</div></header>
