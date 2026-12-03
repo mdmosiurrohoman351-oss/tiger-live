@@ -879,6 +879,23 @@ html.tiger-live-video-open body{position:fixed!important;inset:0!important;width
 #liveRoomStage.live-video-fullscreen #liveHostProfileCard,#liveRoomStage.live-video-fullscreen #liveRoomTopActions,#liveRoomStage.live-video-fullscreen #liveRightControlRail,#liveRoomStage.live-video-fullscreen #liveRoomActionBar{z-index:100030!important}
 @media(max-width:390px){#liveRoomStage #liveRoomActionBar:not(.hidden){gap:7px!important;padding-left:9px!important;padding-right:9px!important}#liveRoomStage #liveRoomActionBar:not(.hidden) button{min-height:43px!important;border-radius:10px!important}#liveRoomStage #liveRoomActionBar:not(.hidden) button small{font-size:8px!important}}
 </style>
+
+<style id="tiger-live-comment-avatar-and-video-stage-fix-v1">
+#tigerLiveOverlayComments{z-index:100031!important;left:10px!important;right:66px!important;width:auto!important;max-width:520px!important;bottom:calc(104px + env(safe-area-inset-bottom))!important;gap:7px!important}
+#tigerLiveOverlayComments .tiger-live-overlay-comment{display:flex!important;align-items:center!important;gap:8px!important;width:fit-content!important;max-width:100%!important;min-height:38px!important;padding:5px 10px 5px 6px!important;border-radius:20px!important;background:rgba(15,10,23,.78)!important;backdrop-filter:blur(7px)!important;box-shadow:0 2px 10px #0006!important}
+#tigerLiveOverlayComments .tiger-live-comment-avatar{display:block!important;flex:0 0 28px!important;width:28px!important;height:28px!important;border-radius:50%!important;object-fit:cover!important;border:1px solid #f2c85b!important;background:#33213d!important}
+#tigerLiveOverlayComments .tiger-live-comment-content{display:flex!important;flex-direction:column!important;min-width:0!important;gap:1px!important}
+#tigerLiveOverlayComments .tiger-live-comment-content strong{font-size:10px!important;color:#ffe3a2!important;line-height:1.1!important}
+#tigerLiveOverlayComments .tiger-live-comment-content span{font-size:12px!important;color:#fff!important;line-height:1.25!important;overflow-wrap:anywhere!important}
+/* Keep the host's actual video fitted to the entire stage. Beauty filters apply only to video tracks. */
+#liveRoomStage #liveRoomParticipants{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;overflow:hidden!important;background:#09070d!important}
+#liveRoomStage #liveRoomParticipants .live-room-participant{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;max-width:none!important;max-height:none!important;border:0!important;border-radius:0!important;background:#09070d!important}
+#liveRoomStage #liveRoomParticipants .live-room-participant video{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center!important;background:#09070d!important}
+#liveRoomStage #liveCameraOffPoster{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;z-index:8!important;overflow:hidden!important;background:#100b16!important}
+#liveRoomStage #liveCameraOffPoster img{width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;object-fit:cover!important;object-position:center!important}
+#liveRoomStage.tiger-beauty-on .live-room-participant video{filter:brightness(1.045) contrast(.97) saturate(1.04)!important}
+#liveRoomStage #liveBeautyButton[aria-pressed="false"]{filter:none!important}
+</style>
 </head>
 <body><div class="container">
 <header><div class="logo">🐯 TIGER LIVE</div><div class="muted">বাংলা • English | Live Community</div></header>
@@ -1220,13 +1237,20 @@ function openLiveRoomGifts(){
  $("liveRoomGiftMessage").textContent="";
  loadLiveRoomGiftBalance();
 }
-function appendLiveRoomChat(name,message,isGift=false){
+function appendLiveRoomChat(name,message,isGift=false,profile={}){
  const log=$("liveRoomChatLog");if(!log)return;
  const row=document.createElement("div");row.className="live-room-chat-line";
  const who=document.createElement("strong");who.textContent=(isGift?"🎁 ":"")+String(name||"User")+": ";
  const body=document.createElement("span");body.textContent=String(message||"");
  row.append(who,body);log.append(row);log.scrollTop=log.scrollHeight;
- const overlay=$("tigerLiveOverlayComments");if(overlay){const item=document.createElement("div");item.className="tiger-live-overlay-comment";const label=document.createElement("strong");label.textContent=(isGift?"🎁 ":"")+String(name||"User")+": ";const text=document.createElement("span");text.textContent=String(message||"");item.append(label,text);overlay.append(item);while(overlay.children.length>6)overlay.firstElementChild.remove();}
+ const overlay=$("tigerLiveOverlayComments");if(overlay){
+  const item=document.createElement("div");item.className="tiger-live-overlay-comment";
+  const avatar=document.createElement("img");avatar.className="tiger-live-comment-avatar";avatar.alt="";avatar.src=String(profile.avatarUrl||"").trim();if(!avatar.src)avatar.style.display="none";avatar.onerror=()=>{avatar.style.display="none"};
+  const content=document.createElement("div");content.className="tiger-live-comment-content";
+  const label=document.createElement("strong");label.textContent=(isGift?"🎁 ":"")+String(name||"User");
+  const text=document.createElement("span");text.textContent=String(message||"");
+  content.append(label,text);item.append(avatar,content);overlay.append(item);while(overlay.children.length>6)overlay.firstElementChild.remove();
+ }
  while(log.children.length>80)log.firstElementChild.remove();
 }
 async function publishLiveRoomData(payload){
@@ -1252,10 +1276,10 @@ async function sendLiveRoomChat(){
  const input=$("liveRoomChatInput"),message=(input?.value||"").trim();
  if(!message)return;
  if(!liveKitRoom)return showLiveRoomToast("Live Room সংযোগ নেই।",true);
- const meta=currentUser?.user_metadata||{},name=meta.full_name||meta.name||"TIGER LIVE User";
+ const meta=currentUser?.user_metadata||{},name=meta.full_name||meta.name||"TIGER LIVE User",avatarUrl=meta.avatar_url||meta.picture||meta.photo_url||"";
  try{
-  await publishLiveRoomData({type:"chat",name,message:message.slice(0,300),senderId:currentUser.id,at:Date.now()});
-  appendLiveRoomChat("You",message);input.value="";closeLiveRoomSheets();
+  await publishLiveRoomData({type:"chat",name,message:message.slice(0,300),avatarUrl,senderId:currentUser.id,at:Date.now()});
+  appendLiveRoomChat(name,message,false,{avatarUrl});input.value="";closeLiveRoomSheets();
  }catch(e){showLiveRoomToast("Message পাঠানো যায়নি: "+e.message,true)}
 }
 function setLiveCameraOffPoster(show){
@@ -1275,7 +1299,7 @@ async function handleLiveRoomData(payload,participant){
  if(data.type==="camera-state"&&participant?.identity===liveRoomHostUserId){setLiveCameraOffPoster(!data.enabled);return}
  if(data.type==="camera-state-request"&&liveRoomIsHost){broadcastLiveCameraState(liveCameraEnabled);return}
  if(data.senderId===currentUser?.id)return;
- if(data.type==="chat")appendLiveRoomChat(data.name||participant?.name||"User",data.message||"");
+ if(data.type==="chat")appendLiveRoomChat(data.name||participant?.name||"User",data.message||"",false,{avatarUrl:data.avatarUrl||participant?.metadata?.avatar_url||""});
  if(data.type==="like")showLiveRoomLike(data.name||participant?.name||"User",false);
  if(data.type==="gift"){appendLiveRoomChat(data.name||participant?.name||"User",(data.gift||"Gift")+" sent • 💎 "+Number(data.amount||0).toLocaleString(),true);showLiveRoomToast("🎁 "+(data.name||"Someone")+" sent "+(data.gift||"a gift")+"!");if(data.musicKey!==undefined)playLiveGiftMusic(data.musicKey)}
  }catch(e){console.warn("Invalid live room data packet",e)}
