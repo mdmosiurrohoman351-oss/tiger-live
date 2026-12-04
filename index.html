@@ -2141,4 +2141,59 @@ body.tiger-live-room-open #liveHostMusicButton{display:flex!important}
 })();
 </script>
 
+
+<style id="tiger-live-host-name-full-loop-v2">
+/* Host name travels completely out of view, then restarts from the beginning. */
+#liveHostProfileCard .live-host-profile-info{overflow:hidden!important;min-width:0!important}
+#liveHostProfileCard #liveHostName.tiger-name-scroll{
+  animation:tigerHostNameFullLoop var(--tiger-name-duration,9s) linear infinite!important;
+  animation-direction:normal!important;
+  animation-timing-function:linear!important;
+}
+@keyframes tigerHostNameFullLoop{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(calc(-1 * (100% + var(--tiger-name-overflow,0px))))}
+}
+@media(prefers-reduced-motion:reduce){
+ #liveHostProfileCard #liveHostName.tiger-name-scroll{animation:none!important;transform:none!important}
+}
+</style>
+<script id="tiger-live-host-name-full-loop-script-v2">
+(function(){
+  function refreshFullLoop(){
+    const name=document.getElementById('liveHostName');
+    const box=name&&name.closest('.live-host-profile-info');
+    if(!name||!box)return;
+    name.classList.remove('tiger-name-scroll');
+    requestAnimationFrame(function(){
+      const overflow=Math.max(0,Math.ceil(name.scrollWidth-box.clientWidth));
+      if(overflow>4){
+        name.style.setProperty('--tiger-name-overflow',overflow+'px');
+        name.style.setProperty('--tiger-name-duration',Math.max(6,Math.min(24,(name.scrollWidth+box.clientWidth)/35))+'s');
+        name.classList.add('tiger-name-scroll');
+      }else{
+        name.style.removeProperty('--tiger-name-overflow');
+        name.style.removeProperty('--tiger-name-duration');
+      }
+    });
+  }
+  function start(){
+    const name=document.getElementById('liveHostName');
+    const box=name&&name.closest('.live-host-profile-info');
+    if(!name||!box)return;
+    if(name.dataset.tigerFullLoopReady==='1'){refreshFullLoop();return;}
+    name.dataset.tigerFullLoopReady='1';
+    new MutationObserver(refreshFullLoop).observe(name,{childList:true,subtree:true,characterData:true});
+    if(typeof ResizeObserver!=='undefined')new ResizeObserver(refreshFullLoop).observe(box);
+    window.addEventListener('resize',refreshFullLoop);
+    refreshFullLoop();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);
+  else start();
+  document.addEventListener('click',function(e){
+    if(e.target.closest('#liveModePicker,[onclick*="joinLiveRoom"],#liveHostProfileCard'))setTimeout(start,120);
+  });
+})();
+</script>
+
 </body></html>
