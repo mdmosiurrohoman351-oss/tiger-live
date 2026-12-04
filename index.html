@@ -1946,4 +1946,82 @@ body:has(#liveRoomStage:not(.hidden)) #liveRoomActionBar {
 }
 </style>
 
+
+<style id="tiger-live-room-clean-fullscreen-v2">
+/* While a live room is open, show only the live stage—not the Home page or app navigation. */
+body.tiger-live-room-open #dashboard,
+body.tiger-live-room-open #dashboard .app-page,
+body.tiger-live-room-open #homePage {
+  overflow:hidden!important;
+}
+body.tiger-live-room-open #dashboard .bottom-nav,
+body.tiger-live-room-open #dashboard .app-page:not(#homePage),
+body.tiger-live-room-open #homePage > .page-banner,
+body.tiger-live-room-open #homePage #bigoHomeHub,
+body.tiger-live-room-open #homePage #roomsSection > #liveModePicker,
+body.tiger-live-room-open #homePage #roomsSection > :not(#liveRoomStage) {
+  display:none!important;
+  visibility:hidden!important;
+  opacity:0!important;
+  pointer-events:none!important;
+}
+body.tiger-live-room-open #homePage {
+  position:fixed!important;
+  inset:0!important;
+  z-index:100000!important;
+  width:100vw!important;
+  height:100vh!important;
+  height:100dvh!important;
+  max-height:100dvh!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+  background:#050308!important;
+}
+body.tiger-live-room-open #homePage #roomsSection {
+  display:block!important;
+  position:fixed!important;
+  inset:0!important;
+  width:100vw!important;
+  height:100vh!important;
+  height:100dvh!important;
+  max-height:100dvh!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+}
+body.tiger-live-room-open #liveRoomStage:not(.hidden) {
+  display:block!important;
+  position:fixed!important;
+  inset:0!important;
+  z-index:100010!important;
+  width:100vw!important;
+  height:100vh!important;
+  height:100dvh!important;
+  max-height:100dvh!important;
+  margin:0!important;
+  padding:0 0 calc(66px + env(safe-area-inset-bottom))!important;
+  overflow:hidden!important;
+  border:0!important;
+  border-radius:0!important;
+  background:#050308!important;
+}
+/* Hide camera toggle and Beauty/PT camera controls from the live-room interface. */
+body.tiger-live-room-open #liveCameraButton,
+body.tiger-live-room-open #liveBeautyButton,
+body.tiger-live-room-open #liveCameraOffPoster {
+  display:none!important;
+  visibility:hidden!important;
+  opacity:0!important;
+  pointer-events:none!important;
+}
+/* The live room has its own controls; no Home/Moment/Chat/Profile bar here. */
+body.tiger-live-room-open #dashboard .bottom-nav {
+  display:none!important;
+}
+</style>
+
 </body></html>
