@@ -2196,4 +2196,74 @@ body.tiger-live-room-open #liveHostMusicButton{display:flex!important}
 })();
 </script>
 
+
+<style id="tiger-live-host-name-waapi-marquee-v3">
+/* Disable older alternate-direction name animations; JS drives a full-width continuous marquee. */
+#liveHostProfileCard .live-host-profile-info{overflow:hidden!important;min-width:0!important}
+#liveHostProfileCard #liveHostName,
+#tigerAudioHostName{
+  display:block!important;width:max-content!important;max-width:none!important;
+  white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;
+  flex:none!important;animation:none!important;will-change:transform!important;
+}
+#liveHostProfileCard #liveHostName.tiger-name-scroll{animation:none!important}
+</style>
+<script id="tiger-live-host-name-waapi-marquee-script-v3">
+(function(){
+  const ids=['liveHostName','tigerAudioHostName'];
+  const animations=new WeakMap();
+  function animateName(el){
+    if(!el||!el.isConnected)return;
+    const box=el.id==='liveHostName'?el.closest('.live-host-profile-info'):el.parentElement;
+    if(!box)return;
+    const text=(el.textContent||'').trim();
+    const old=animations.get(el);
+    if(old){old.cancel();animations.delete(el)}
+    el.classList.remove('tiger-name-scroll');
+    el.style.animation='none';
+    el.style.transform='translateX(0px)';
+    el.style.display='block';
+    el.style.width='max-content';
+    el.style.maxWidth='none';
+    el.style.whiteSpace='nowrap';
+    requestAnimationFrame(function(){
+      if(!el.isConnected)return;
+      const viewport=Math.max(1,box.clientWidth);
+      const content=Math.max(1,el.scrollWidth,Math.ceil(el.getBoundingClientRect().width));
+      if(!text||!viewport||!content)return;
+      const from=viewport;
+      const to=-content;
+      const distance=from-to;
+      const duration=Math.max(2800,Math.min(10000,distance/90*1000));
+      el.style.transform='translateX('+from+'px)';
+      const a=el.animate(
+        [{transform:'translateX('+from+'px)'},{transform:'translateX('+to+'px)'}],
+        {duration:duration,iterations:Infinity,easing:'linear'}
+      );
+      animations.set(el,a);
+    });
+  }
+  function attach(el){
+    if(!el||el.dataset.tigerMarqueeV3==='1'){if(el)animateName(el);return}
+    el.dataset.tigerMarqueeV3='1';
+    const observer=new MutationObserver(function(){animateName(el)});
+    observer.observe(el,{childList:true,subtree:true,characterData:true});
+    if(typeof ResizeObserver!=='undefined'){
+      const box=el.id==='liveHostName'?el.closest('.live-host-profile-info'):el.parentElement;
+      if(box)new ResizeObserver(function(){animateName(el)}).observe(box);
+    }
+    animateName(el);
+  }
+  function scan(){ids.forEach(function(id){attach(document.getElementById(id))})}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',scan);
+  else scan();
+  const bodyObserver=new MutationObserver(function(){scan()});
+  if(document.body)bodyObserver.observe(document.body,{childList:true,subtree:true});
+  document.addEventListener('click',function(e){
+    if(e.target.closest('#liveModePicker,[onclick*="joinLiveRoom"]'))setTimeout(scan,80);
+  });
+  window.addEventListener('resize',scan);
+})();
+</script>
+
 </body></html>
