@@ -1190,6 +1190,20 @@ html:has(#bigoHomeHub),body:has(#bigoHomeHub){overflow:auto!important;overscroll
 .flow-agency-empty{padding:5px 12px;font-size:12px;opacity:.9}
 @keyframes flowAgencyTickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.flow-agency-ticker-track.is-scrolling{animation:none}}
+</style>
+<style id="tiger-live-home-light-bg-v1">
+/* Remove the dark purple/black home canvas only; keep all home controls and cards. */
+body:has(#homePage.active){background:#f1f2f6!important;color:#29232b!important}
+#homePage{background:#f1f2f6!important;color:#29232b!important}
+#homePage .bigo-home-hub,
+#homePage #tigerLiveDiscovery,
+#homePage .tiger-live-discovery{background:#f1f2f6!important;background-image:none!important;border:0!important;box-shadow:none!important;color:#29232b!important}
+#homePage #tigerLiveDiscovery{padding:4px 12px 16px!important;margin:0!important;border-radius:0!important}
+#homePage .home-section-head h3{color:#b92361!important;text-shadow:none!important}
+#homePage .section-kicker{color:#a33c70!important}
+#homePage .live-search-wrap{background:#fff!important;color:#39313a!important;border-color:#e6b1c9!important;box-shadow:none!important}
+#homePage #liveSearch{background:#fff!important;color:#29232b!important;border-color:#e6b1c9!important;box-shadow:none!important}
+#homePage #liveSearch::placeholder{color:#8b7b85!important}
 </style></style></head>
 <body><div class="container">
 
