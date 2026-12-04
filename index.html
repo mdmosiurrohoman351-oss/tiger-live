@@ -1202,7 +1202,7 @@ body:has(#liveRoomStage:not(.hidden)) #liveRoomActionBar{z-index:2147482000!impo
 </nav>
 </section><footer>TIGER LIVE • বাংলা • English</footer></div>
 <style id="tiger-live-vip-frame-display-fix">
-/* VIP frame sits above the avatar; screen blend makes black pixels transparent */
+/* VIP frame is a transparent decorative ring; avatar stays clear in the centre. */
 #dashboard .avatar,
 #tigerLivePublicProfile .tl-profile-avatar,
 #liveRoomStage .live-participant-avatar{
@@ -2010,24 +2010,45 @@ async function tigerLiveOwnerRemoveVipFrame(){
  }catch(e){msg("tigerVipAssignMessage","Frame খোলা যায়নি: "+e.message,true)}
  finally{btn.disabled=false}
 }
+async function tigerLivePrepareVipFrame(file){
+  // Convert static frames to transparent PNG: clear the avatar window and black matte.
+  if(file.type==="image/gif")return {blob:file,ext:"gif",type:"image/gif"};
+  const bitmap=await createImageBitmap(file),canvas=document.createElement("canvas");
+  canvas.width=bitmap.width;canvas.height=bitmap.height;
+  const ctx=canvas.getContext("2d",{willReadFrequently:true});ctx.drawImage(bitmap,0,0);
+  const image=ctx.getImageData(0,0,canvas.width,canvas.height),p=image.data;
+  const cx=canvas.width/2,cy=canvas.height/2,inner=Math.min(canvas.width,canvas.height)*.36,inner2=inner*inner;
+  for(let y=0;y<canvas.height;y++)for(let x=0;x<canvas.width;x++){
+   const i=(y*canvas.width+x)*4,max=Math.max(p[i],p[i+1],p[i+2]);
+   if((x-cx)*(x-cx)+(y-cy)*(y-cy)<inner2){p[i+3]=0;continue}
+   if(max<34){p[i+3]=0;continue}
+   if(max<72)p[i+3]=Math.round(p[i+3]*(max-34)/38);
+  }
+  ctx.putImageData(image,0,0);
+  const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error("PNG তৈরি করা যায়নি")),"image/png"));
+  bitmap.close?.();return {blob,ext:"png",type:"image/png"};
+}
 async function tigerLiveOwnerUploadVipFrame(){
- if(!currentUser||!isOwner)return msg("tigerVipFrameUploadMessage","শুধু Master Owner আপলোড করতে পারবেন।",true);
- const name=$("tigerVipFrameName").value.trim(),category=$("tigerVipFrameCategory").value,file=$("tigerVipFrameFile").files?.[0];
- if(name.length<2)return msg("tigerVipFrameUploadMessage","ফ্রেমের নাম কমপক্ষে ২ অক্ষরের হতে হবে।",true);
- if(!file)return msg("tigerVipFrameUploadMessage","Gallery থেকে একটি ছবি বেছে নিন।",true);
- const types={"image/png":"png","image/jpeg":"jpg","image/webp":"webp","image/gif":"gif"};
- if(!types[file.type])return msg("tigerVipFrameUploadMessage","শুধু PNG, JPG, WEBP বা GIF দেওয়া যাবে।",true);
- if(file.size>8*1024*1024)return msg("tigerVipFrameUploadMessage","ছবির সাইজ ৮ MB-এর বেশি।",true);
- const btn=$("tigerVipFrameUploadButton");btn.disabled=true;btn.textContent="Uploading…";let path=null;
- try{
-  path=currentUser.id+"/"+crypto.randomUUID()+"."+types[file.type];
-  const up=await supabaseClient.storage.from("tiger-live-vip-frames").upload(path,file,{contentType:file.type,upsert:false});
-  if(up.error)throw up.error;
-  const saved=await supabaseClient.from("tiger_live_vip_frames").insert({frame_name:name,frame_category:category,storage_path:path,created_by:currentUser.id});
-  if(saved.error){await supabaseClient.storage.from("tiger-live-vip-frames").remove([path]);throw saved.error;}
-  $("tigerVipFrameName").value="";$("tigerVipFrameFile").value="";msg("tigerVipFrameUploadMessage","ফ্রেম সফলভাবে আপলোড হয়েছে।");await tigerLiveLoadVipFrames();
- }catch(e){msg("tigerVipFrameUploadMessage","আপলোড হয়নি: "+e.message,true);}
- finally{btn.disabled=false;btn.textContent="Upload VIP Frame";}
+  if(!currentUser||!isOwner)return msg("tigerVipFrameUploadMessage","শুধু Master Owner আপলোড করতে পারবেন।",true);
+  const name=$("tigerVipFrameName").value.trim(),category=$("tigerVipFrameCategory").value,file=$("tigerVipFrameFile").files?.[0];
+  if(name.length<2)return msg("tigerVipFrameUploadMessage","ফ্রেমের নাম কমপক্ষে ২ অক্ষরের হতে হবে।",true);
+  if(!file)return msg("tigerVipFrameUploadMessage","Gallery থেকে একটি ছবি বেছে নিন।",true);
+  const types={"image/png":1,"image/jpeg":1,"image/webp":1,"image/gif":1};
+  if(!types[file.type])return msg("tigerVipFrameUploadMessage","শুধু PNG, JPG, WEBP বা GIF দেওয়া যাবে।",true);
+  if(file.size>8*1024*1024)return msg("tigerVipFrameUploadMessage","ছবির সাইজ ৮ MB-এর বেশি।",true);
+  const btn=$("tigerVipFrameUploadButton");btn.disabled=true;btn.textContent="Preparing frame…";let path=null;
+  try{
+   const prepared=await tigerLivePrepareVipFrame(file);
+   if(prepared.blob.size>8*1024*1024)throw new Error("স্বচ্ছ PNG তৈরি হওয়ার পর ফাইল ৮ MB ছাড়িয়েছে। ছোট ছবি ব্যবহার করুন।");
+   btn.textContent="Uploading…";
+   path=currentUser.id+"/"+crypto.randomUUID()+"."+prepared.ext;
+   const up=await supabaseClient.storage.from("tiger-live-vip-frames").upload(path,prepared.blob,{contentType:prepared.type,upsert:false});
+   if(up.error)throw up.error;
+   const saved=await supabaseClient.from("tiger_live_vip_frames").insert({frame_name:name,frame_category:category,storage_path:path,created_by:currentUser.id});
+   if(saved.error){await supabaseClient.storage.from("tiger-live-vip-frames").remove([path]);throw saved.error;}
+   $("tigerVipFrameName").value="";$("tigerVipFrameFile").value="";msg("tigerVipFrameUploadMessage","ফ্রেম আপলোড হয়েছে—কালো ব্যাকগ্রাউন্ড ও মাঝের অংশ স্বচ্ছ করা হয়েছে।");await tigerLiveLoadVipFrames();
+  }catch(e){msg("tigerVipFrameUploadMessage","আপলোড হয়নি: "+e.message,true);}
+  finally{btn.disabled=false;btn.textContent="Upload VIP Frame";}
 }
 async function tigerLiveOwnerToggleVipFrame(id,active){
  if(!isOwner)return;const r=await supabaseClient.from("tiger_live_vip_frames").update({is_active:active}).eq("id",id);
