@@ -1137,7 +1137,42 @@ html:has(#bigoHomeHub),body:has(#bigoHomeHub){overflow:auto!important;overscroll
 #bigoHomeHub .tiger-home-carousel .banner-fallback{background:linear-gradient(130deg,#6d249d,#c23bb5 55%,#38124f)!important;color:transparent!important;font-size:0!important}
 #bigoHomeHub .tiger-home-carousel .banner-fallback small{display:none!important}
 #homePage>.page-header{display:none!important}
-</style></head>
+<style id="tiger-live-flow-reference-v1">
+:root{--flow-pink:#e91e63;--flow-hot:#f02b70}
+#homePage>.page-banner{display:none!important}
+#bigoHomeHub.tiger-rooms-only-home{gap:10px!important;padding:0 0 12px!important}
+#bigoHomeHub .tiger-home-carousel{margin:0 0 10px!important;border-radius:0 0 16px 16px!important}
+#tigerLiveDiscovery{background:#f2f3f7!important;color:#27232b!important;border-radius:0!important;padding:10px 12px 16px!important}
+.flow-home-tabs{display:flex;gap:8px;overflow-x:auto;margin:0 0 12px;padding:2px 0 8px}
+.flow-home-tabs button{flex:1;min-width:max-content;border:1px solid #e4a6bf;border-radius:24px;background:#fff;color:#bf2862;padding:10px 17px;font-weight:700}
+.flow-home-tabs button.active{background:#e91e63;color:white;border-color:#e91e63}
+.flow-top-gifter{display:flex;flex-direction:column;gap:4px;min-height:104px;justify-content:center;padding:14px 16px;margin:0 0 10px;border-radius:14px;color:#fff;background:linear-gradient(115deg,#77145c,#ed2d79 52%,#6f174e);box-shadow:0 5px 14px #7a17402a}
+.flow-top-gifter small{font-size:10px;letter-spacing:1px;opacity:.85}.flow-top-gifter strong{font-size:20px}.flow-top-gifter span{font-size:12px;opacity:.85}
+.flow-agency-card{display:flex;align-items:center;gap:12px;width:100%;padding:13px;margin:0 0 14px;border:0;border-radius:14px;text-align:left;color:#fff;background:linear-gradient(110deg,#f15d49,#a92830)}
+.flow-agency-icon{font-size:28px}.flow-agency-card span:nth-child(2){display:flex;flex-direction:column;gap:3px;flex:1}.flow-agency-card b{font-size:15px}.flow-agency-card small{font-size:11px;opacity:.9}.flow-agency-arrow{font-size:26px}
+#tigerLiveDiscovery .home-section-head h3{color:#bd235f!important}
+#homePage #liveRoomFeed.discovery-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+#homePage #liveRoomFeed .discovery-card{border-radius:16px!important;overflow:hidden}
+#profilePage>.page-banner{display:none!important}
+#profilePage #profileVisualHub{margin:0!important;padding:16px 14px 20px!important;background:#f1f2f6!important}
+.flow-profile-card{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px 8px 16px;color:#20202a}
+.flow-profile-avatar{width:116px;height:116px;border-radius:50%;display:grid;place-items:center;margin:0 auto 12px;border:4px solid #e91e63;background:#fff;overflow:hidden;font-size:46px}
+.flow-profile-avatar img{width:100%;height:100%;object-fit:cover}
+.flow-profile-name{font-size:21px;font-weight:800;overflow-wrap:anywhere}
+.flow-profile-email{font-size:13px;color:#555;margin-top:4px;overflow-wrap:anywhere}
+.flow-profile-id{font-size:14px;color:#555;margin:10px 0}
+.flow-profile-pills{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.flow-profile-pills button{border:0;border-radius:24px;background:#e91e63;color:#fff;padding:8px 14px;font-weight:700}
+.flow-profile-pills button:nth-child(2){background:#ed9b16}.flow-profile-pills button:nth-child(3){background:#47a85d}
+.flow-profile-social{display:grid;grid-template-columns:repeat(3,1fr);width:100%;gap:8px;margin-top:16px}
+.flow-profile-social div{display:flex;flex-direction:column;align-items:center;gap:2px}
+.flow-profile-social b{font-size:20px}.flow-profile-social small{font-size:12px;color:#777}
+.flow-profile-menu{display:flex;flex-direction:column;overflow:hidden;border-radius:16px;background:#e91e63;color:#fff;box-shadow:0 6px 18px #9e164522}
+.flow-profile-menu button{display:flex;align-items:center;gap:14px;min-height:72px;padding:12px 17px;border:0;border-bottom:1px solid #ffffff35;background:transparent;color:#fff;text-align:left}
+.flow-profile-menu button span{width:40px;height:40px;display:grid;place-items:center;background:#fff;color:#e91e63;font-size:22px}
+.flow-profile-menu button b{flex:1;font-size:16px;font-weight:600}.flow-profile-menu button i{font-size:27px;font-style:normal}
+@media(max-width:380px){.flow-profile-menu button{min-height:64px}.flow-profile-name{font-size:18px}}
+</style></style></head>
 <body><div class="container">
 
 <section id="authPanel" class="panel"><h2 id="authTitle">TIGER LIVE Login</h2><label class="muted" for="countryCode">Country / দেশ</label><select id="countryCode"><option value="880">Bangladesh (+880)</option><option value="964">Iraq (+964)</option><option value="44">United Kingdom (+44)</option></select><input id="phone" type="tel" inputmode="tel" placeholder="Phone Number"><input id="password" type="password" autocomplete="current-password" placeholder="Password"><button id="authSubmit" type="button" class="full" onclick="window.submitAuth && window.submitAuth()">Login</button><button id="modeButton" class="full secondary" onclick="toggleAuthMode()">Create New Account / Register</button><p style="text-align:center;color:#aaa">OR</p><button class="full secondary" onclick="googleLogin()">Continue with Google</button><p id="authMessage" class="muted" role="status"></p><p class="muted">ফোন নম্বরের জন্য internal Email Alias ব্যবহৃত হয়। এটি ফোন নম্বর যাচাই করে না; SMS OTP/Twilio চালু নেই।</p></section>
@@ -1352,23 +1387,24 @@ function ensureBottomNavigation(){
  const liveButton=nav.querySelector(".live-main");if(liveButton&&!liveButton.dataset.tigerLiveClickBound){liveButton.dataset.tigerLiveClickBound="1";liveButton.addEventListener("click",function(event){event.preventDefault();event.stopPropagation();showLivePicker()})}nav.style.setProperty("display","grid","important");nav.style.setProperty("visibility","visible","important");nav.style.setProperty("opacity","1","important");
  return nav;
 }
-function buildBigoHome(){const section=document.createElement("section");section.id="bigoHomeHub";section.className="bigo-home-hub tiger-rooms-only-home";section.innerHTML="<div id=\"tigerHomeBannerCarousel\" class=\"tiger-home-carousel\" aria-label=\"TIGER LIVE featured banners\"><div class=\"banner-fallback\" aria-hidden=\"true\"></div><div class=\"tiger-banner-dots\"></div><span class=\"tiger-banner-count\">1 / 4</span></div><section id=\"tigerLiveDiscovery\" class=\"tiger-live-discovery\"><div class=\"home-section-head\"><div><small class=\"section-kicker\">ROOMS</small><h3>🔴 LIVE NOW</h3></div><button class=\"feed-refresh\" onclick=\"loadLiveRooms()\">↻ Refresh</button></div><div class=\"live-filter-chips\"><button type=\"button\" class=\"active\" data-live-filter=\"all\" onclick=\"filterLiveRooms('all',this)\">✨ All LIVE</button><button type=\"button\" data-live-filter=\"video\" onclick=\"filterLiveRooms('video',this)\">📹 Video</button><button type=\"button\" data-live-filter=\"audio\" onclick=\"filterLiveRooms('audio',this)\">🎙 Audio</button></div><label class=\"live-search-wrap\"><span>⌕</span><input id=\"liveSearch\" type=\"search\" placeholder=\"রুম বা হোস্টের নাম খুঁজুন…\" oninput=\"filterLiveRooms()\"></label><div id=\"liveRoomFeed\" class=\"discovery-grid\"><p class=\"muted\">সক্রিয় লাইভ রুম খোঁজা হচ্ছে…</p></div><p id=\"liveFeedMessage\" class=\"home-disclaimer\">এখানে বর্তমানে সক্রিয় লাইভ রুমগুলো দেখানো হবে।</p></section>";return section;}
+function buildBigoHome(){const section=document.createElement("section");section.id="bigoHomeHub";section.className="bigo-home-hub tiger-rooms-only-home";section.innerHTML="<div id=\"tigerHomeBannerCarousel\" class=\"tiger-home-carousel\" aria-label=\"TIGER LIVE featured banners\"><div class=\"banner-fallback\" aria-hidden=\"true\"></div><div class=\"tiger-banner-dots\"></div><span class=\"tiger-banner-count\">1 / 4</span></div><section id=\"tigerLiveDiscovery\" class=\"tiger-live-discovery\"><div class=\"flow-home-tabs\"><button type=\"button\" class=\"active\" onclick=\"filterLiveRooms('all',this)\">All</button><button type=\"button\" onclick=\"filterLiveRooms('all',this)\">Following</button><button type=\"button\" onclick=\"filterLiveRooms('video',this)\">Video</button><button type=\"button\" onclick=\"filterLiveRooms('audio',this)\">Audio</button></div><div class=\"flow-top-gifter\"><small>🐯 TIGER LIVE • COMMUNITY</small><strong>Top Gifters</strong><span>Gift ranking will appear here</span></div><button type=\"button\" class=\"flow-agency-card\" onclick=\"go('agencySection')\"><span class=\"flow-agency-icon\">🏆</span><span><b>Agency Center</b><small>Explore TIGER LIVE agencies</small></span><span class=\"flow-agency-arrow\">›</span></button><div class=\"home-section-head\"><div><small class=\"section-kicker\">LIVE COMMUNITY</small><h3>🔴 LIVE NOW</h3></div><button class=\"feed-refresh\" onclick=\"loadLiveRooms()\">↻ Refresh</button></div><label class=\"live-search-wrap\"><span>⌕</span><input id=\"liveSearch\" type=\"search\" placeholder=\"রুম বা হোস্টের নাম খুঁজুন…\" oninput=\"filterLiveRooms()\"></label><div id=\"liveRoomFeed\" class=\"discovery-grid\"><p class=\"muted\">সক্রিয় লাইভ রুম খোঁজা হচ্ছে…</p></div><p id=\"liveFeedMessage\" class=\"home-disclaimer\">এখানে বর্তমানে সক্রিয় লাইভ রুমগুলো দেখানো হবে।</p></section>";return section;}
 function buildProfileHub(){
  const box=document.createElement("section");box.id="profileVisualHub";
  box.innerHTML=`
- <div class="profile-hero">
-  <div class="profile-hero-top"><div class="avatar" id="visualAvatar">🐯</div><div style="min-width:0;flex:1"><div class="profile-hero-name" id="visualProfileName">TIGER LIVE User</div><div class="profile-hero-meta" id="visualProfileId">TIGER ID: Loading…</div><div class="profile-hero-meta" id="visualProfileLevel">⭐ Recharge VIP Level: 0</div><div class="profile-hero-meta" id="visualProfileCountry">🌐 TIGER LIVE Member</div></div><button class="profile-edit-short" aria-label="Edit Profile" onclick="go('profileSection')">✎</button></div>
-  <div class="profile-stats"><div class="profile-stat"><b>—</b><small>Follow</small></div><div class="profile-stat"><b>—</b><small>Fans</small></div><div class="profile-stat"><b>—</b><small>Visitors</small></div></div>
+ <div class="flow-profile-card">
+  <div class="flow-profile-avatar" id="visualAvatar">🐯</div>
+  <div class="flow-profile-name" id="visualProfileName">TIGER LIVE User</div>
+  <div class="flow-profile-email" id="visualProfileEmail">TIGER LIVE Member</div>
+  <div class="flow-profile-id" id="visualProfileId">ID: Loading…</div>
+  <div class="flow-profile-pills"><button onclick="go('diamondSection')">💎 <span id="profileDiamondValue">0</span></button><button onclick="go('vipFuture')">⭐ VIP 0</button><button> L.V. 0</button></div>
+  <div class="flow-profile-social"><div><b>—</b><small>Friends</small></div><div><b>—</b><small>Followers</small></div><div><b>—</b><small>Following</small></div></div>
  </div>
- <div class="profile-money-grid">
-  <button class="profile-money-card" onclick="go('diamondSection')"><h3>My Wallet</h3><span class="money-icon">👛</span><strong>💎 <span id="profileDiamondValue">0</span></strong></button>
-  <button class="profile-money-card" onclick="go('walletFuture')"><h3>My Earning</h3><span class="money-icon">🔷</span><strong>⭐ <span id="profileEarningValue">0</span></strong></button>
- </div>
- <div class="profile-shortcuts">
-  <button class="profile-shortcut" onclick="go('walletFuture')"><span>▣</span><b>Store</b></button>
-  <button class="profile-shortcut" onclick="go('rankingFuture')"><span>〽</span><b>CP</b></button>
-  <button class="profile-shortcut" onclick="go('rankingFuture')"><span>LV</span><b>Level</b></button>
-  <button class="profile-shortcut" onclick="go('vipFuture')"><span>V</span><b>VIP</b></button>
+ <div class="flow-profile-menu">
+  <button onclick="go('profileSection')"><span>⚙️</span><b>Account</b><i>›</i></button>
+  <button onclick="go('diamondSection')"><span>👛</span><b>Wallet</b><i>›</i></button>
+  <button onclick="go('friendsSection')"><span>🚫</span><b>Block List</b><i>›</i></button>
+  <button onclick="go('notificationSection')"><span>🕘</span><b>History & Activity</b><i>›</i></button>
+  <button onclick="go('walletFuture')"><span>💸</span><b>Withdraw</b><i>›</i></button>
  </div>`;
  return box;
 }
