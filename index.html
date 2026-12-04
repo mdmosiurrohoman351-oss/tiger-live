@@ -241,7 +241,26 @@ button{background:linear-gradient(135deg,#ffe38b,#f4a6ed);color:#321044;border-r
 #liveGuestCallButton{position:relative!important}
 .live-call-alert-badge{position:absolute;top:-8px;right:-7px;z-index:3;color:#ff334f;font-size:12px;line-height:1}
 .live-call-alert-badge b{display:inline-block;background:#e7193f;color:white;border:2px solid #fff;border-radius:14px;padding:2px 5px;font-size:10px;box-shadow:0 2px 8px #0008}
-\n/* Home feed: fill the dashboard instead of leaving a blank dark panel */\n.bigo-home-hub{display:block;padding-bottom:18px}.tiger-live-discovery{display:block!important;margin:16px 0 8px;padding:14px;border:1px solid #e1a2ff;border-radius:18px;background:linear-gradient(145deg,#32104d,#180d2a);box-shadow:0 8px 24px #08001488}.live-empty-state{grid-column:1/-1;min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;text-align:center;border:1px dashed #d58af0;border-radius:14px;background:#ffffff0b;color:#fff}.live-empty-state>div{font-size:34px}.live-empty-state b{color:#ffe7a6;font-size:14px}.live-empty-state p{margin:0;color:#e4c9f0;font-size:12px}\n</style>
+\n/* Home feed: fill the dashboard instead of leaving a blank dark panel */\n.bigo-home-hub{display:block;padding-bottom:18px}.tiger-live-discovery{display:block!important;margin:16px 0 8px;padding:14px;border:1px solid #e1a2ff;border-radius:18px;background:linear-gradient(145deg,#32104d,#180d2a);box-shadow:0 8px 24px #08001488}.live-empty-state{grid-column:1/-1;min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;text-align:center;border:1px dashed #d58af0;border-radius:14px;background:#ffffff0b;color:#fff}.live-empty-state>div{font-size:34px}.live-empty-state b{color:#ffe7a6;font-size:14px}.live-empty-state p{margin:0;color:#e4c9f0;font-size:12px}\n
+/* TIGER LIVE VIP frame preview gallery */
+.tiger-vip-frame-showcase{margin:14px 0;padding:15px;border:1px solid #a96bd0;border-radius:18px;background:linear-gradient(145deg,#21102f,#11101d 72%);box-shadow:0 10px 28px #0006}
+.tiger-vip-frame-showcase h3{margin:0 0 7px;color:#ffe2a2}
+.tiger-vip-frame-showcase>p{font-size:12px;line-height:1.55;margin:0 0 14px}
+.tiger-vip-frame-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tiger-vip-frame-card{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px 8px 12px;border:1px solid #ffffff24;border-radius:15px;background:linear-gradient(150deg,#ffffff12,#ffffff04);text-align:center}
+.tiger-vip-frame-card strong{font-size:12px;letter-spacing:1px;color:#ffe6ad}
+.tiger-vip-frame-card small{font-size:10px;color:#d8c8e7}
+.tiger-vip-avatar-frame{--frame-a:#f9d36d;--frame-b:#a66b16;position:relative;width:92px;height:92px;padding:6px;border-radius:50%;display:grid;place-items:center;margin:8px 0 5px;background:conic-gradient(from 20deg,var(--frame-a),var(--frame-b),#fff0a5,var(--frame-a));box-shadow:0 0 0 3px #130c1d,0 0 16px color-mix(in srgb,var(--frame-a) 55%,transparent)}
+.tiger-vip-avatar-frame:before{content:"";position:absolute;inset:-5px;border:2px solid var(--frame-a);border-radius:50%;opacity:.8}
+.tiger-vip-avatar-frame .frame-avatar{width:100%;height:100%;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 25%,#694b79,#21142d 72%);border:3px solid #160d20;font-size:35px;position:relative;z-index:1}
+.tiger-vip-avatar-frame .frame-crown{position:absolute;z-index:2;top:-15px;left:50%;transform:translateX(-50%);font-size:21px;line-height:1.1;filter:drop-shadow(0 2px 3px #000)}
+.tiger-vip-avatar-frame .frame-spark{position:absolute;z-index:2;right:-5px;bottom:8px;color:#fff6c7;font-size:19px;text-shadow:0 0 8px currentColor}
+.tiger-vip-avatar-frame.frame-gold{--frame-a:#ffe38a;--frame-b:#a96a12}
+.tiger-vip-avatar-frame.frame-royal{--frame-a:#f3aaff;--frame-b:#7734d6;background:conic-gradient(from 15deg,#ffe4ff,#a85aff,#f3aaff,#6d3ac7,#ffe4ff);box-shadow:0 0 0 3px #130c1d,0 0 18px #bd71ff99}
+.tiger-vip-avatar-frame.frame-tiger{--frame-a:#ffb34d;--frame-b:#9d2d12;background:repeating-conic-gradient(#ffca65 0deg 12deg,#6e2515 12deg 22deg,#f07824 22deg 34deg);box-shadow:0 0 0 3px #130c1d,0 0 18px #ff762c88}
+.tiger-vip-avatar-frame.frame-diamond{--frame-a:#baf4ff;--frame-b:#5485d7;background:conic-gradient(from 20deg,#fff,#70dfff,#668be9,#e7ffff,#75caff,#fff);box-shadow:0 0 0 3px #130c1d,0 0 18px #7bdfff99}
+@media(max-width:380px){.tiger-vip-frame-card{padding:12px 5px}.tiger-vip-avatar-frame{width:82px;height:82px}}
+</style>
 <style id="tiger-live-home-redesign-v2">
 #homePage>.page-banner{display:none!important}
 #homePage #bigoHomeHub{display:flex;flex-direction:column;gap:16px;padding:4px 0 22px}
@@ -1089,6 +1108,28 @@ body:has(#liveRoomStage:not(.hidden)) #liveRoomActionBar{z-index:2147482000!impo
 </section><section id="giftFuture" class="future-section"><h2>🎁 Gifts</h2><p class="muted">Gift collection and sending — COMING SOON.</p></section><section id="vipFuture" class="future-section">
 <h2>👑 TIGER LIVE VIP Membership</h2>
 <p class="note">User VIP, Agency VIP এবং Hosting VIP আলাদা। Hosting VIP Agency Host অনুমোদনের মাধ্যমে স্বয়ংক্রিয়ভাবে চালু/বন্ধ হবে।</p>
+<div class="tiger-vip-frame-showcase" id="tigerVipFrameShowcase">
+  <h3>✨ VIP Profile Frame Preview</h3>
+  <p class="muted">নিচের ফ্রেমগুলো দেখে পছন্দের ডিজাইনটি জানান। এগুলো এখন শুধু Preview; আপনার পছন্দ নিশ্চিত হলে সেটি প্রোফাইলে যুক্ত করা হবে।</p>
+  <div class="tiger-vip-frame-grid">
+    <article class="tiger-vip-frame-card">
+      <div class="tiger-vip-avatar-frame frame-gold"><span class="frame-crown">♛</span><div class="frame-avatar">👤</div><span class="frame-spark">✦</span></div>
+      <strong>GOLD VIP</strong><small>Gold Crown Frame</small>
+    </article>
+    <article class="tiger-vip-frame-card">
+      <div class="tiger-vip-avatar-frame frame-royal"><span class="frame-crown">♛</span><div class="frame-avatar">👤</div><span class="frame-spark">✧</span></div>
+      <strong>ROYAL VIP</strong><small>Purple Crystal Frame</small>
+    </article>
+    <article class="tiger-vip-frame-card">
+      <div class="tiger-vip-avatar-frame frame-tiger"><span class="frame-crown">🐯</span><div class="frame-avatar">👤</div><span class="frame-spark">✦</span></div>
+      <strong>TIGER VIP</strong><small>Tiger Flame Frame</small>
+    </article>
+    <article class="tiger-vip-frame-card">
+      <div class="tiger-vip-avatar-frame frame-diamond"><span class="frame-crown">💎</span><div class="frame-avatar">👤</div><span class="frame-spark">✧</span></div>
+      <strong>DIAMOND VIP</strong><small>Ice Diamond Frame</small>
+    </article>
+  </div>
+</div>
 <div id="tigerVipOwnerTools" class="panel hidden">
 <h3>👑 Owner VIP Control</h3>
 <label class="muted" for="tigerVipSubjectType">কাকে VIP দেবেন?</label><select id="tigerVipSubjectType"><option value="user">User VIP</option><option value="agency">Agency VIP</option></select>
