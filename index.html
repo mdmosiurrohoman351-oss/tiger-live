@@ -1144,6 +1144,19 @@ body:has(#liveRoomStage:not(.hidden)) #liveRoomActionBar{z-index:2147482000!impo
 </div>
 <div id="tigerVipOwnerTools" class="panel hidden">
 <h3>👑 Owner VIP Control</h3>
+<div class="panel" id="tigerVipFrameUploadPanel">
+<h3>🖼️ Owner VIP Frame Upload</h3>
+<p class="muted">শুধু Master Owner ফোনের Gallery থেকে ছবি আপলোড, পরিবর্তন ও মুছতে পারবেন। অন্য Admin/Agency Admin পারবেন না। PNG, JPG, WEBP বা GIF • সর্বোচ্চ 8 MB।</p>
+<label class="muted" for="tigerVipFrameName">ফ্রেমের নাম</label><input id="tigerVipFrameName" maxlength="60" placeholder="যেমন: Royal Tiger Flower Frame">
+<label class="muted" for="tigerVipFrameCategory">কোন VIP-এর ফ্রেম?</label>
+<select id="tigerVipFrameCategory">
+<option value="vip_level_1">VIP Level 1</option><option value="vip_level_2">VIP Level 2</option><option value="vip_level_3">VIP Level 3</option><option value="vip_level_4">VIP Level 4</option><option value="vip_level_5">VIP Level 5</option><option value="vip_level_6">VIP Level 6</option><option value="vip_level_7">VIP Level 7</option><option value="vip_level_8">VIP Level 8</option><option value="vip_level_9">VIP Level 9</option><option value="vip_level_10">VIP Level 10</option><option value="ats_vip">ATS VIP</option><option value="ssc_vip">SSC VIP</option>
+</select>
+<label class="muted" for="tigerVipFrameFile">ফোনের Gallery থেকে ছবি নির্বাচন করুন</label><input id="tigerVipFrameFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+<button id="tigerVipFrameUploadButton" class="full" type="button" onclick="tigerLiveOwnerUploadVipFrame()">Upload VIP Frame</button>
+<p id="tigerVipFrameUploadMessage" class="muted" aria-live="polite"></p>
+</div>
+<div class="panel"><h3>🗂️ Uploaded VIP Frames</h3><div id="tigerVipFrameOwnerList" class="muted">ফ্রেম লোড হচ্ছে…</div></div>
 <label class="muted" for="tigerVipSubjectType">কাকে VIP দেবেন?</label><select id="tigerVipSubjectType"><option value="user">User VIP</option><option value="agency">Agency VIP</option></select>
 <label class="muted" for="tigerVipIdentifier">TIGER ID / Agency Code</label>
 <input id="tigerVipIdentifier" autocomplete="off" placeholder="User-এর TIGER ID লিখুন">
@@ -1156,6 +1169,7 @@ body:has(#liveRoomStage:not(.hidden)) #liveRoomActionBar{z-index:2147482000!impo
 <p id="tigerVipOwnerMessage" class="muted" aria-live="polite"></p>
 <p class="muted">Owner এখানে User-এর General VIP এবং Agency VIP পরিচালনা করবেন। Hosting VIP অনুমোদিত Host membership অনুযায়ী স্বয়ংক্রিয়ভাবে নিয়ন্ত্রিত হবে।</p>
 </div>
+<div class="panel" id="tigerVipUploadedPublicPanel"><h3>🌸 Available VIP Profile Frames</h3><div id="tigerVipUploadedPublicList" class="tiger-vip-frame-grid"><p class="muted">VIP ফ্রেম লোড হচ্ছে…</p></div></div>
 <div class="panel"><h3>🌟 আপনার VIP</h3><button class="secondary" onclick="tigerLiveLoadMyVips()">Refresh VIP</button><div id="tigerVipMyList" class="muted" aria-live="polite">VIP তথ্য লোড হয়নি।</div></div>
 </section><section id="gamesFuture" class="future-section"><h2>🎮 Games</h2><p class="muted">Mini Games and Rewards — COMING SOON.</p></section><section id="rankingFuture" class="future-section"><h2>🏆 Ranking</h2><p class="muted">Top Users, Hosts, Agencies — COMING SOON.</p></section><section id="supportFuture" class="future-section"><h2>🎧 Support</h2><p class="muted">Help Center and Reports — COMING SOON.</p></section><section id="settingsFuture" class="future-section"><h2>⚙️ Settings</h2><p class="muted">Privacy and language settings — COMING SOON.</p></section>
 <section id="ownerPanel" class="panel hidden"><h2>👑 TIGER LIVE — OWNER CONTROL</h2><p class="note">শুধু যাচাইকৃত Master Super Owner-এর জন্য। প্রতিটি গুরুত্বপূর্ণ কাজ Supabase Owner permission দিয়ে যাচাই করা হয়।</p>
@@ -1322,7 +1336,7 @@ async function loadMyPublicProfile(){if(!currentUser)return;const {data,error}=a
 async function saveFirstProfileSetup(){if(!currentUser)return;const name=$("firstProfileName").value.trim(),file=$("firstProfileAvatarFile").files?.[0],button=$("firstProfileSaveButton"),status=$("firstProfileSetupMessage");if(!name)return status.textContent="আপনার নাম লিখুন।";if(!file)return status.textContent="প্রোফাইল ছবি নির্বাচন করুন।";if(!["image/jpeg","image/png","image/webp"].includes(file.type))return status.textContent="JPG, PNG অথবা WEBP ছবি নির্বাচন করুন।";if(file.size>5*1024*1024)return status.textContent="ছবির সাইজ ৫ MB-এর কম হতে হবে।";button.disabled=true;button.textContent="Saving…";status.textContent="প্রোফাইল সংরক্ষণ হচ্ছে…";try{const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg",path=currentUser.id+"/"+crypto.randomUUID()+"."+ext;const {error:uploadError}=await supabaseClient.storage.from("tiger-live-avatars").upload(path,file,{contentType:file.type,upsert:true,cacheControl:"3600"});if(uploadError)throw uploadError;const {data:urlData}=supabaseClient.storage.from("tiger-live-avatars").getPublicUrl(path);const avatarUrl=urlData?.publicUrl;if(!avatarUrl)throw new Error("ছবির URL পাওয়া যায়নি।");const {data:serial,error:saveError}=await supabaseClient.rpc("tiger_live_save_my_profile",{p_display_name:name,p_avatar_url:avatarUrl});if(saveError)throw saveError;const {data:userData,error:userError}=await supabaseClient.auth.updateUser({data:{full_name:name,avatar_url:avatarUrl,profile_completed:true}});if(userError)throw userError;currentUser=userData.user;$("firstProfileSetup").classList.remove("active");$("userLine").textContent=name;renderProfile({...userData.user.user_metadata,full_name:name,avatar_url:avatarUrl});await loadMyPublicProfile();status.textContent="আপনার স্থায়ী ID: "+serial;await openDashboard(currentUser);activatePage("profilePage");}catch(e){status.textContent="Save হয়নি: "+(e.message||String(e));button.disabled=false;button.textContent="Save Profile";}}
 function renderProfile(m){const name=m.full_name||m.name||"TIGER LIVE User";if($("visualProfileName"))$("visualProfileName").textContent=name;if($("visualProfileId"))$("visualProfileId").textContent="ID: Loading…";if($("visualProfileCountry"))$("visualProfileCountry").textContent="";$("profileAccountName").textContent=name;$("profileAccountId").textContent="ID: Loading…";$("profilePhone").textContent="";$("profileBio").textContent=m.bio||"";setProfileAvatar($("visualAvatar"),m.avatar_url);setProfileAvatar($("avatarMark"),m.avatar_url);$("editFullName").value=name;$("editAvatar").value=m.avatar_emoji||"";if($("editBio"))$("editBio").value=m.bio||"";if($("editUsername"))$("editUsername").value=m.username||"";if($("editCity"))$("editCity").value=m.location_city||"";if($("editCountry"))$("editCountry").value=m.location_country||"";}
 async function saveProfile(){if(!currentUser)return;const name=$("editFullName").value.trim(),city=$("editCity").value.trim(),country=$("editCountry").value.trim(),emoji=$("editAvatar").value.trim(),bio=$("editBio").value.trim();if(!name)return msg("profileMessage","নাম লিখুন।",true);const {data:existing,error:readError}=await supabaseClient.from("profiles").select("avatar_url").eq("id",currentUser.id).maybeSingle();if(readError)return msg("profileMessage",readError.message,true);if(!existing?.avatar_url)return msg("profileMessage","প্রথমে প্রোফাইল ছবি নির্বাচন করুন।",true);const {data:serial,error}=await supabaseClient.rpc("tiger_live_save_my_profile",{p_display_name:name,p_avatar_url:existing.avatar_url});if(error)return msg("profileMessage",error.message,true);const {data:userData,error:userError}=await supabaseClient.auth.updateUser({data:{full_name:name,location_city:city,location_country:country,avatar_emoji:emoji,bio}});if(userError)return msg("profileMessage",userError.message,true);currentUser=userData.user;renderProfile({...userData.user.user_metadata,full_name:name,avatar_url:existing.avatar_url});$("userLine").textContent=name;await loadMyPublicProfile();msg("profileMessage","Profile update হয়েছে • ID: "+serial);await loadLiveRooms();}
-async function checkOwner(){const {data,error}=await supabaseClient.rpc("is_tiger_live_owner");isOwner=!error&&data===true;$("ownerStatus").textContent=isOwner?"👑 MASTER SUPER OWNER":"MEMBER";$("ownerPanel").classList.toggle("hidden",!isOwner);$("adminNav").classList.toggle("hidden",!isOwner);if($("ownerShortcut"))$("ownerShortcut").classList.toggle("hidden",!isOwner);if($("tigerVipOwnerTools"))$("tigerVipOwnerTools").classList.toggle("hidden",!isOwner);if(!isOwner&&$("ownerPage")?.classList.contains("active"))activatePage("homePage");await Promise.allSettled([loadHomeAnnouncements(),loadHomeAgencyLeaderboard()]);if(!agencyLeaderboardRefreshTimer)agencyLeaderboardRefreshTimer=setInterval(()=>{if(currentUser)loadHomeAgencyLeaderboard()},30000);if(isOwner)await Promise.allSettled([loadOwnerDiamondHistory(),loadAdminUsers(),loadAdmins(),loadOwnerAgencies(),loadOwnerAnnouncements()])}
+async function checkOwner(){const {data,error}=await supabaseClient.rpc("is_tiger_live_owner");isOwner=!error&&data===true;$("ownerStatus").textContent=isOwner?"👑 MASTER SUPER OWNER":"MEMBER";$("ownerPanel").classList.toggle("hidden",!isOwner);$("adminNav").classList.toggle("hidden",!isOwner);if($("ownerShortcut"))$("ownerShortcut").classList.toggle("hidden",!isOwner);if($("tigerVipOwnerTools"))$("tigerVipOwnerTools").classList.toggle("hidden",!isOwner);await tigerLiveLoadVipFrames();if(!isOwner&&$("ownerPage")?.classList.contains("active"))activatePage("homePage");await Promise.allSettled([loadHomeAnnouncements(),loadHomeAgencyLeaderboard()]);if(!agencyLeaderboardRefreshTimer)agencyLeaderboardRefreshTimer=setInterval(()=>{if(currentUser)loadHomeAgencyLeaderboard()},30000);if(isOwner)await Promise.allSettled([loadOwnerDiamondHistory(),loadAdminUsers(),loadAdmins(),loadOwnerAgencies(),loadOwnerAnnouncements()])}
 async function loadDiamondData(){await Promise.allSettled([loadWallet(),loadDiamondTransactions(),loadWalletTransactions()])}
 async function loadWallet(){
  const {data,error}=await supabaseClient.rpc("tiger_live_get_my_wallet");
@@ -1887,6 +1901,59 @@ $("tigerVipSubjectType")?.addEventListener("change",()=>{
  $("tigerVipIdentifier").placeholder=agency?"Agency Code অথবা Agency UUID লিখুন":"User-এর TIGER ID লিখুন";
 });
 // ================= END VIP INTEGRATION =================
+
+
+async function tigerLiveLoadVipFrames(){
+ const ownerBox=$("tigerVipFrameOwnerList"), publicBox=$("tigerVipUploadedPublicList");
+ const {data,error}=await supabaseClient.from("tiger_live_vip_frames").select("id,frame_name,frame_category,storage_path,is_active,created_at").order("created_at",{ascending:false});
+ if(error){if(ownerBox)ownerBox.textContent="ফ্রেম লোড হয়নি: "+error.message;return}
+ const rows=Array.isArray(data)?data:[];
+ const cardFor=(v,owner)=>{
+  const card=document.createElement("article");card.className="tiger-vip-frame-card";
+  const img=document.createElement("img");img.alt=v.frame_name;img.loading="lazy";img.style.cssText="width:112px;height:112px;object-fit:contain;border-radius:50%;background:#170d24;border:3px solid #e5a5ff;padding:4px";
+  img.src=supabaseClient.storage.from("tiger-live-vip-frames").getPublicUrl(v.storage_path).data.publicUrl;
+  const title=document.createElement("strong");title.textContent=v.frame_name;
+  const cat=document.createElement("small");cat.textContent=v.frame_category.replaceAll("_"," ").toUpperCase();card.append(img,title,cat);
+  if(owner){const row=document.createElement("div");row.style.cssText="display:flex;gap:6px;margin-top:8px";
+   const toggle=document.createElement("button");toggle.className="secondary";toggle.textContent=v.is_active?"Hide":"Show";toggle.onclick=()=>tigerLiveOwnerToggleVipFrame(v.id,!v.is_active);
+   const del=document.createElement("button");del.className="danger";del.textContent="Delete";del.onclick=()=>tigerLiveOwnerDeleteVipFrame(v.id,v.storage_path);
+   row.append(toggle,del);card.append(row);}
+  return card;
+ };
+ if(ownerBox){ownerBox.replaceChildren();if(!isOwner)ownerBox.textContent="Owner permission required.";else if(!rows.length)ownerBox.textContent="এখনো কোনো ফ্রেম আপলোড করা হয়নি।";else rows.forEach(v=>ownerBox.append(cardFor(v,true)));}
+ if(publicBox){publicBox.replaceChildren();rows.filter(v=>v.is_active).forEach(v=>publicBox.append(cardFor(v,false)));}
+}
+async function tigerLiveOwnerUploadVipFrame(){
+ if(!currentUser||!isOwner)return msg("tigerVipFrameUploadMessage","শুধু Master Owner আপলোড করতে পারবেন।",true);
+ const name=$("tigerVipFrameName").value.trim(),category=$("tigerVipFrameCategory").value,file=$("tigerVipFrameFile").files?.[0];
+ if(name.length<2)return msg("tigerVipFrameUploadMessage","ফ্রেমের নাম কমপক্ষে ২ অক্ষরের হতে হবে।",true);
+ if(!file)return msg("tigerVipFrameUploadMessage","Gallery থেকে একটি ছবি বেছে নিন।",true);
+ const types={"image/png":"png","image/jpeg":"jpg","image/webp":"webp","image/gif":"gif"};
+ if(!types[file.type])return msg("tigerVipFrameUploadMessage","শুধু PNG, JPG, WEBP বা GIF দেওয়া যাবে।",true);
+ if(file.size>8*1024*1024)return msg("tigerVipFrameUploadMessage","ছবির সাইজ ৮ MB-এর বেশি।",true);
+ const btn=$("tigerVipFrameUploadButton");btn.disabled=true;btn.textContent="Uploading…";let path=null;
+ try{
+  path=currentUser.id+"/"+crypto.randomUUID()+"."+types[file.type];
+  const up=await supabaseClient.storage.from("tiger-live-vip-frames").upload(path,file,{contentType:file.type,upsert:false});
+  if(up.error)throw up.error;
+  const saved=await supabaseClient.from("tiger_live_vip_frames").insert({frame_name:name,frame_category:category,storage_path:path,created_by:currentUser.id});
+  if(saved.error){await supabaseClient.storage.from("tiger-live-vip-frames").remove([path]);throw saved.error;}
+  $("tigerVipFrameName").value="";$("tigerVipFrameFile").value="";msg("tigerVipFrameUploadMessage","ফ্রেম সফলভাবে আপলোড হয়েছে।");await tigerLiveLoadVipFrames();
+ }catch(e){msg("tigerVipFrameUploadMessage","আপলোড হয়নি: "+e.message,true);}
+ finally{btn.disabled=false;btn.textContent="Upload VIP Frame";}
+}
+async function tigerLiveOwnerToggleVipFrame(id,active){
+ if(!isOwner)return;const r=await supabaseClient.from("tiger_live_vip_frames").update({is_active:active}).eq("id",id);
+ if(r.error)return alert("Frame update failed: "+r.error.message);await tigerLiveLoadVipFrames();
+}
+async function tigerLiveOwnerDeleteVipFrame(id,path){
+ if(!isOwner||!confirm("এই VIP Frame স্থায়ীভাবে মুছে ফেলবেন?"))return;
+ const r=await supabaseClient.from("tiger_live_vip_frames").delete().eq("id",id);
+ if(r.error)return alert("Frame delete failed: "+r.error.message);
+ const s=await supabaseClient.storage.from("tiger-live-vip-frames").remove([path]);
+ if(s.error)alert("Frame record মুছে গেছে, কিন্তু image file সরানো যায়নি: "+s.error.message);
+ await tigerLiveLoadVipFrames();
+}
 
 async function initializeTigerLive(){buildAppPages();createRoomCards();const {data,error}=await supabaseClient.auth.getSession();if(error){msg("authMessage",error.message,true);return}if(data.session?.user)await openDashboard(data.session.user);supabaseClient.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_IN"&&session?.user&&!currentUser)setTimeout(()=>openDashboard(session.user),0);if(event==="SIGNED_OUT"){if(locationRefreshTimer)clearInterval(locationRefreshTimer);locationRefreshTimer=null;if(locationWatchId!==null&&navigator.geolocation)navigator.geolocation.clearWatch(locationWatchId);locationWatchId=null;if(callState)finishCallLocal("Signed out");if(callInboxWatch)supabaseClient.removeChannel(callInboxWatch);callInboxWatch=null;currentUser=null;isOwner=false;if($("ownerPanel"))$("ownerPanel").classList.add("hidden");if($("tigerVipOwnerTools"))$("tigerVipOwnerTools").classList.add("hidden");if($("adminNav"))$("adminNav").classList.add("hidden");if($("ownerShortcut"))$("ownerShortcut").classList.add("hidden");$("dashboard").classList.add("hidden");$("authPanel").classList.remove("hidden")}})}
 window.submitAuth=submitAuth;
