@@ -2234,7 +2234,7 @@ body.tiger-live-room-open #liveHostMusicButton{display:flex!important}
       const from=viewport;
       const to=-content;
       const distance=from-to;
-      const duration=Math.max(2800,Math.min(10000,distance/90*1000));
+      const duration=Math.max(5000,Math.min(18000,distance/55*1000));
       el.style.transform='translateX('+from+'px)';
       const a=el.animate(
         [{transform:'translateX('+from+'px)'},{transform:'translateX('+to+'px)'}],
@@ -2265,5 +2265,26 @@ body.tiger-live-room-open #liveHostMusicButton{display:flex!important}
   window.addEventListener('resize',scan);
 })();
 </script>
+
+
+<style id="tiger-live-host-name-medium-speed-clean-v4">
+/* Medium-speed full marquee; remove the stray underline/white strip around the moving name. */
+#liveHostProfileCard #liveHostName,
+#liveHostProfileCard .live-host-profile-info #liveHostName,
+#tigerAudioHostName{
+  text-decoration:none!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  background-image:none!important;
+  -webkit-text-decoration:none!important;
+}
+#liveHostProfileCard #liveHostName::before,
+#liveHostProfileCard #liveHostName::after,
+#tigerAudioHostName::before,
+#tigerAudioHostName::after{content:none!important;display:none!important}
+#liveHostProfileCard .live-host-profile-info{border-bottom:0!important}
+</style>
 
 </body></html>
