@@ -1236,10 +1236,26 @@ body:has(#liveRoomStage:not(.hidden)) #liveRoomActionBar{z-index:2147482000!impo
  pointer-events:none!important;
 }
 @keyframes tigerVipFramePulse{
- 0%,100%{transform:scale(1);filter:brightness(1.08) saturate(1.2) drop-shadow(0 0 4px #fff) drop-shadow(0 0 9px #ff55e8) drop-shadow(0 0 14px #38dcff)}
- 50%{transform:scale(1.045);filter:brightness(1.35) saturate(1.55) drop-shadow(0 0 7px #fff) drop-shadow(0 0 15px #ff55e8) drop-shadow(0 0 23px #38dcff)}
+ 0%,100%{transform:translate(-50%,-50%) scale(1);filter:brightness(1.08) saturate(1.2) drop-shadow(0 0 4px #fff) drop-shadow(0 0 9px #ff55e8) drop-shadow(0 0 14px #38dcff)}
+ 50%{transform:translate(-50%,-50%) scale(1.035);filter:brightness(1.28) saturate(1.45) drop-shadow(0 0 7px #fff) drop-shadow(0 0 15px #ff55e8) drop-shadow(0 0 23px #38dcff)}
 }
 @media(prefers-reduced-motion:reduce){.tiger-live-applied-vip-frame{animation:none!important}}
+/* Keep the full VIP artwork visible outside the circular avatar; preserve a centered round photo. */
+#profilePage .profile-hero{overflow:visible!important}
+#profilePage .profile-hero-top{gap:22px!important;overflow:visible!important}
+#profilePage .profile-hero .avatar,
+#dashboard .avatar,
+#tigerLivePublicProfile .tl-profile-avatar,
+#liveRoomStage .live-participant-avatar{position:relative!important;overflow:visible!important;isolation:isolate!important;flex-shrink:0}
+#profilePage .profile-hero .avatar>img:not(.tiger-live-applied-vip-frame),
+#dashboard .avatar>img:not(.tiger-live-applied-vip-frame),
+#tigerLivePublicProfile .tl-profile-avatar>img:not(.tiger-live-applied-vip-frame),
+#liveRoomStage .live-participant-avatar>img:not(.tiger-live-applied-vip-frame){position:relative!important;z-index:1!important;width:100%!important;height:100%!important;border-radius:50%!important;object-fit:cover!important;object-position:center!important}
+#profilePage .profile-hero .avatar .tiger-live-applied-vip-frame,
+#dashboard .avatar .tiger-live-applied-vip-frame,
+#tigerLivePublicProfile .tl-profile-avatar .tiger-live-applied-vip-frame,
+#liveRoomStage .live-participant-avatar .tiger-live-applied-vip-frame{position:absolute!important;left:50%!important;top:50%!important;width:148%!important;height:148%!important;object-fit:contain!important;object-position:center!important;max-width:none!important;max-height:none!important;transform:translate(-50%,-50%)!important}
+#liveRoomStage .live-room-participant{overflow:visible!important}
 </style>
 <script>
 "use strict";
@@ -1393,8 +1409,9 @@ async function tigerLiveApplyProfileFrame(userId,avatarEl){
   const frame=Array.isArray(data)?data[0]:data;if(!frame?.storage_path)return;
   const url=supabaseClient.storage.from("tiger-live-vip-frames").getPublicUrl(frame.storage_path).data.publicUrl;
   const img=document.createElement("img");img.className="tiger-live-applied-vip-frame";img.src=url;img.alt=frame.frame_name||"VIP Frame";
-  img.style.cssText="position:absolute;inset:-28%;width:156%;height:156%;object-fit:contain;pointer-events:none;z-index:20;mix-blend-mode:normal;object-fit:contain;filter:brightness(1.16) saturate(1.35) drop-shadow(0 0 5px #fff) drop-shadow(0 0 11px #ff55e8) drop-shadow(0 0 18px #38dcff);animation:tigerVipFramePulse 2.2s ease-in-out infinite;transform-origin:center center";
-  avatarEl.append(img);avatarEl.style.overflow="visible";avatarEl.style.isolation="isolate";
+  img.style.cssText="position:absolute;left:50%;top:50%;width:148%;height:148%;max-width:none;max-height:none;object-fit:contain;object-position:center center;transform:translate(-50%,-50%);transform-origin:center center;pointer-events:none;z-index:20;mix-blend-mode:normal;filter:brightness(1.12) saturate(1.28) drop-shadow(0 0 4px #fff) drop-shadow(0 0 9px #ff55e8) drop-shadow(0 0 15px #38dcff);animation:tigerVipFramePulse 2.2s ease-in-out infinite";
+  avatarEl.style.position="relative";avatarEl.style.overflow="visible";avatarEl.style.isolation="isolate";
+  avatarEl.append(img);
  }catch(e){console.warn("VIP frame display failed",e)}
 }
 async function tigerLiveLoadRechargeLevel(){
