@@ -1884,4 +1884,48 @@ document.addEventListener("DOMContentLoaded",()=>{
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bindTigerLogin,{once:true});else bindTigerLogin();
 })();
 </script>
+
+<style id="tiger-live-audio-video-transparent-bars-v1">
+/* Audio/Video live: remove only the surrounding bar/card surfaces; keep text, avatars and buttons visible. */
+body.tiger-live-room-open #liveHostProfileCard,
+body.tiger-live-room-open #liveRoomTopActions,
+body.tiger-live-room-open #liveRightControlRail,
+body.tiger-live-room-open #liveRoomActionBar,
+body.tiger-live-room-open #liveRoomStatus,
+body.tiger-live-room-open #liveRoomTitle,
+body.tiger-live-room-open .tiger-audio-host-seat,
+body.tiger-live-room-open .live-host-avatar-stack,
+body.tiger-live-room-open #liveHostViewerCount,
+body.tiger-live-room-open #liveRoomParticipants,
+body.tiger-live-room-open .live-host-viewers,
+body.tiger-live-room-open .live-host-diamond,
+body.tiger-live-room-open .live-room-stage {
+  background: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+body.tiger-live-room-open #liveRoomActionBar {
+  outline: none !important;
+}
+body.tiger-live-room-open #liveHostProfileCard,
+body.tiger-live-room-open #liveRoomTopActions,
+body.tiger-live-room-open #liveRightControlRail,
+body.tiger-live-room-open #liveRoomStatus,
+body.tiger-live-room-open #liveRoomTitle {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+/* Keep the individual round controls visible and interactive. */
+body.tiger-live-room-open #liveRoomActionBar button,
+body.tiger-live-room-open #liveRightControlRail button,
+body.tiger-live-room-open #liveRoomTopActions button {
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+</style>
+
 </body></html>
