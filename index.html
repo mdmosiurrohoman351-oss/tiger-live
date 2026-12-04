@@ -1203,6 +1203,23 @@ body:has(#liveRoomStage:not(.hidden)) #liveRoomActionBar{z-index:2147482000!impo
 </section><footer>TIGER LIVE • বাংলা • English</footer></div>
 <style id="tiger-live-vip-frame-display-fix">
 /* VIP frame is a transparent decorative ring; avatar stays clear in the centre. */
+/* Every profile photo is cropped to a perfect circle, regardless of its original shape. */
+#dashboard .avatar,
+#dashboard .avatar>img,
+#tigerLivePublicProfile .tl-profile-avatar,
+#tigerLivePublicProfile .tl-profile-avatar>img,
+#liveRoomStage .live-participant-avatar,
+#liveRoomStage .live-participant-avatar>img,
+#firstProfileSetup .setup-avatar,
+#firstProfileSetup .setup-avatar>img{
+ border-radius:50%!important;
+}
+#dashboard .avatar>img,
+#tigerLivePublicProfile .tl-profile-avatar>img,
+#liveRoomStage .live-participant-avatar>img,
+#firstProfileSetup .setup-avatar>img{
+ width:100%!important;height:100%!important;object-fit:cover!important;object-position:center center!important;
+}
 #dashboard .avatar,
 #tigerLivePublicProfile .tl-profile-avatar,
 #liveRoomStage .live-participant-avatar{
@@ -2017,10 +2034,18 @@ async function tigerLivePrepareVipFrame(file){
   canvas.width=bitmap.width;canvas.height=bitmap.height;
   const ctx=canvas.getContext("2d",{willReadFrequently:true});ctx.drawImage(bitmap,0,0);
   const image=ctx.getImageData(0,0,canvas.width,canvas.height),p=image.data;
-  const cx=canvas.width/2,cy=canvas.height/2,inner=Math.min(canvas.width,canvas.height)*.36,inner2=inner*inner;
+  const cx=canvas.width/2,cy=canvas.height/2,minSide=Math.min(canvas.width,canvas.height);
+  const inner=minSide*.36,outer=minSide*.49,feather=Math.max(2,minSide*.012);
   for(let y=0;y<canvas.height;y++)for(let x=0;x<canvas.width;x++){
-   const i=(y*canvas.width+x)*4,max=Math.max(p[i],p[i+1],p[i+2]);
-   if((x-cx)*(x-cx)+(y-cy)*(y-cy)<inner2){p[i+3]=0;continue}
+   const i=(y*canvas.width+x)*4,dx=(x-cx)/(canvas.width/2),dy=(y-cy)/(canvas.height/2);
+   const radial=Math.sqrt(dx*dx+dy*dy),max=Math.max(p[i],p[i+1],p[i+2]);
+   // Clear the profile-photo window completely.
+   if(radial<inner/(minSide/2)){p[i+3]=0;continue}
+   // Remove everything outside the round frame edge, with a soft antialiased edge.
+   const outerNorm=outer/(minSide/2);
+   if(radial>outerNorm){p[i+3]=0;continue}
+   if(radial>outerNorm-feather/(minSide/2))p[i+3]=Math.round(p[i+3]*(outerNorm-radial)/(feather/(minSide/2)));
+   // Remove black matte pixels between the avatar opening and decorative frame.
    if(max<34){p[i+3]=0;continue}
    if(max<72)p[i+3]=Math.round(p[i+3]*(max-34)/38);
   }
