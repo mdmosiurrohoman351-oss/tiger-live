@@ -1072,6 +1072,26 @@ body:has(#liveRoomStage:not(.hidden)) #liveRightControlRail button small{display
 body.tiger-live-room-open #liveRoomActionBar,
 body:has(#liveRoomStage:not(.hidden)) #liveRoomActionBar{z-index:2147482000!important}
 </style>
+
+<style id="tiger-live-vip-photo-clarity-v2">
+/* Reduce strong white VIP glow so the actual profile photo stays clear. */
+.tiger-live-applied-vip-frame{
+ filter:drop-shadow(0 0 2px #ff55e855) drop-shadow(0 0 5px #38dcff33)!important;
+ animation:tigerVipFrameSoftPulse 3.2s ease-in-out infinite!important;
+ opacity:.94!important;
+}
+@keyframes tigerVipFrameSoftPulse{
+ 0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.92}
+ 50%{transform:translate(-50%,-50%) scale(1.012);opacity:1}
+}
+#profilePage .profile-hero .avatar>img:not(.tiger-live-applied-vip-frame),
+#dashboard .avatar>img:not(.tiger-live-applied-vip-frame),
+#tigerLivePublicProfile .tl-profile-avatar>img:not(.tiger-live-applied-vip-frame),
+#liveRoomStage .live-participant-avatar>img:not(.tiger-live-applied-vip-frame){
+ filter:none!important;
+ opacity:1!important;
+}
+</style>
 </head>
 <body><div class="container">
 <header><div class="logo">🐯 TIGER LIVE</div><div class="muted">বাংলা • English | Live Community</div></header>
