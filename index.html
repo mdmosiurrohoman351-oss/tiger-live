@@ -1172,7 +1172,25 @@ html:has(#bigoHomeHub),body:has(#bigoHomeHub){overflow:auto!important;overscroll
 .flow-profile-menu button span{width:40px;height:40px;display:grid;place-items:center;background:#fff;color:#e91e63;font-size:22px}
 .flow-profile-menu button b{flex:1;font-size:16px;font-weight:600}.flow-profile-menu button i{font-size:27px;font-style:normal}
 @media(max-width:380px){.flow-profile-menu button{min-height:64px}.flow-profile-name{font-size:18px}}
-</style><style id="tiger-live-banner-remove">#tigerHomeBannerCarousel,.tiger-home-carousel{display:none!important;height:0!important;margin:0!important;padding:0!important;overflow:hidden!important}.flow-agency-ticker{margin:0 0 12px;padding:10px;border-radius:13px;background:#d91e63;color:white;overflow:hidden}.flow-agency-ticker-track{height:48px;overflow:hidden}.flow-agency-ticker-list{animation:agencyScroll var(--agency-time,16s) linear infinite}.flow-agency-ticker-item{height:44px;display:flex;align-items:center;gap:10px}.flow-agency-ticker-item b{flex:1}@keyframes agencyScroll{to{transform:translateY(calc(-1 * var(--agency-distance,0px)))}}</style></style></head>
+</style><style id="tiger-live-banner-remove">#tigerHomeBannerCarousel,.tiger-home-carousel{display:none!important;height:0!important;margin:0!important;padding:0!important;overflow:hidden!important}.flow-agency-ticker{margin:0 0 12px;padding:10px;border-radius:13px;background:#d91e63;color:white;overflow:hidden}.flow-agency-ticker-track{height:48px;overflow:hidden}.flow-agency-ticker-list{animation:agencyScroll var(--agency-time,16s) linear infinite}.flow-agency-ticker-item{height:44px;display:flex;align-items:center;gap:10px}.flow-agency-ticker-item b{flex:1}@keyframes agencyScroll{to{transform:translateY(calc(-1 * var(--agency-distance,0px)))}}</style>
+<style id="tiger-live-agency-ticker-v2">
+#homePage .tiger-home-carousel,#homePage #tigerHomeBannerCarousel{display:none!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important}
+#bigoHomeHub.tiger-rooms-only-home{padding-top:0!important;margin-top:0!important}
+#tigerLiveDiscovery{padding-top:4px!important}
+.flow-agency-ticker{width:100%;margin:0 0 10px;padding:8px 0 9px;background:linear-gradient(100deg,#7b164f,#e91e63 55%,#a51d5b);color:#fff;overflow:hidden}
+.flow-agency-ticker-label{font-size:11px;font-weight:800;letter-spacing:1px;padding:0 12px 7px}
+.flow-agency-ticker-window{width:100%;overflow:hidden}
+.flow-agency-ticker-track{display:flex;width:max-content;align-items:center}
+.flow-agency-ticker-track.is-scrolling{animation:flowAgencyTickerMove 34s linear infinite}
+.flow-agency-ticker-group{display:flex;align-items:center;gap:8px;padding:0 8px}
+.flow-agency-ticker-item{display:flex;align-items:center;gap:7px;min-width:190px;max-width:230px;padding:8px 11px;border:1px solid #ffffff55;border-radius:12px;background:#ffffff18;color:#fff;text-align:left}
+.flow-agency-rank{font-weight:900;color:#ffe18a;font-size:14px}
+.flow-agency-ticker-name{font-weight:800;font-size:13px;max-width:105px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flow-agency-code,.flow-agency-members{font-size:10px;opacity:.85;white-space:nowrap}
+.flow-agency-empty{padding:5px 12px;font-size:12px;opacity:.9}
+@keyframes flowAgencyTickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.flow-agency-ticker-track.is-scrolling{animation:none}}
+</style></style></head>
 <body><div class="container">
 
 <section id="authPanel" class="panel"><h2 id="authTitle">TIGER LIVE Login</h2><label class="muted" for="countryCode">Country / দেশ</label><select id="countryCode"><option value="880">Bangladesh (+880)</option><option value="964">Iraq (+964)</option><option value="44">United Kingdom (+44)</option></select><input id="phone" type="tel" inputmode="tel" placeholder="Phone Number"><input id="password" type="password" autocomplete="current-password" placeholder="Password"><button id="authSubmit" type="button" class="full" onclick="window.submitAuth && window.submitAuth()">Login</button><button id="modeButton" class="full secondary" onclick="toggleAuthMode()">Create New Account / Register</button><p style="text-align:center;color:#aaa">OR</p><button class="full secondary" onclick="googleLogin()">Continue with Google</button><p id="authMessage" class="muted" role="status"></p><p class="muted">ফোন নম্বরের জন্য internal Email Alias ব্যবহৃত হয়। এটি ফোন নম্বর যাচাই করে না; SMS OTP/Twilio চালু নেই।</p></section>
@@ -1485,7 +1503,8 @@ async function openDashboard(user){
   tigerLiveLoadMyVips(),
   watchIncomingCalls(),
   refreshFriendLocations(),
-  loadLiveRooms()
+  loadLiveRooms(),
+  loadHomeAgencyTicker()
  ];
  await Promise.allSettled(backgroundTasks);
  try{subscribeLiveRooms()}catch(e){console.warn("Live room subscription:",e)}
