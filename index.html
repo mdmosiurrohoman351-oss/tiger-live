@@ -2062,4 +2062,83 @@ body.tiger-live-room-open #liveHostMusicButton{display:flex!important}
 #liveRoomStage.live-video-fullscreen:not(.live-audio-mode) #liveCameraButton,
 #liveRoomStage.live-video-fullscreen:not(.live-audio-mode) #liveBeautyButton{visibility:visible}
 </style>
+
+<style id="tiger-live-audio-tiger-background-v1">
+/* Audio Live gets a bright tiger-photo theme; Video Live keeps its existing background. */
+#liveRoomStage.live-audio-mode{
+  background-color:#fff!important;
+  background-image:linear-gradient(rgba(255,255,255,.78),rgba(255,255,255,.84)),url('mosiur.jpg')!important;
+  background-position:center center!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+  color:#24152d!important;
+}
+#liveRoomStage.live-audio-mode #liveHostProfileCard,
+#liveRoomStage.live-audio-mode #liveRoomParticipants .live-room-participant,
+#liveRoomStage.live-audio-mode #liveRoomTitle,
+#liveRoomStage.live-audio-mode #liveRoomStatus{
+  color:#24152d!important;
+}
+#liveRoomStage.live-audio-mode .live-host-profile-info strong{
+  color:#24152d!important;
+}
+#liveRoomStage.live-audio-mode .live-host-profile-info span,
+#liveRoomStage.live-audio-mode .live-host-profile-info small{
+  color:#5b4564!important;
+}
+/* Long host names scroll automatically in both Audio and Video Live. */
+#liveHostProfileCard .live-host-profile-info{overflow:hidden!important;min-width:0!important}
+#liveHostProfileCard #liveHostName{
+  display:block!important;position:relative!important;width:max-content!important;max-width:none!important;
+  white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;
+}
+#liveHostProfileCard #liveHostName.tiger-name-scroll{
+  animation:tigerHostNameMarquee var(--tiger-name-duration,8s) ease-in-out infinite alternate!important;
+  will-change:transform;
+}
+@keyframes tigerHostNameMarquee{
+  from{transform:translateX(0)}
+  to{transform:translateX(calc(-1 * var(--tiger-name-overflow,0px)))}
+}
+@media(prefers-reduced-motion:reduce){
+ #liveHostProfileCard #liveHostName.tiger-name-scroll{animation:none!important;transform:none!important}
+}
+</style>
+<script id="tiger-live-host-name-auto-scroll-v1">
+(function(){
+  function updateTigerHostNameScroll(){
+    const name=document.getElementById('liveHostName');
+    const info=name&&name.closest('.live-host-profile-info');
+    if(!name||!info)return;
+    name.classList.remove('tiger-name-scroll');
+    name.style.removeProperty('--tiger-name-overflow');
+    name.style.removeProperty('--tiger-name-duration');
+    requestAnimationFrame(function(){
+      const overflow=Math.max(0,Math.ceil(name.scrollWidth-info.clientWidth));
+      if(overflow>4){
+        name.style.setProperty('--tiger-name-overflow',overflow+'px');
+        name.style.setProperty('--tiger-name-duration',Math.max(5,Math.min(16,overflow/14+5))+'s');
+        name.classList.add('tiger-name-scroll');
+      }
+    });
+  }
+  function initTigerHostNameScroll(){
+    const name=document.getElementById('liveHostName');
+    const info=name&&name.closest('.live-host-profile-info');
+    if(!name||!info)return;
+    if(name.dataset.tigerScrollReady==='1'){updateTigerHostNameScroll();return;}
+    name.dataset.tigerScrollReady='1';
+    new MutationObserver(updateTigerHostNameScroll).observe(name,{childList:true,subtree:true,characterData:true});
+    if(typeof ResizeObserver!=='undefined')new ResizeObserver(updateTigerHostNameScroll).observe(info);
+    window.addEventListener('resize',updateTigerHostNameScroll);
+    updateTigerHostNameScroll();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initTigerHostNameScroll);
+  else initTigerHostNameScroll();
+  document.addEventListener('click',function(e){
+    if(e.target.closest('#liveModePicker,[onclick*="joinLiveRoom"],#liveHostProfileCard'))setTimeout(initTigerHostNameScroll,100);
+  });
+})();
+</script>
+
 </body></html>
