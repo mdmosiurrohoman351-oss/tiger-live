@@ -1202,9 +1202,27 @@ body:has(#liveRoomStage:not(.hidden)) #liveRoomActionBar{z-index:2147482000!impo
 </nav>
 </section><footer>TIGER LIVE • বাংলা • English</footer></div>
 <style id="tiger-live-vip-frame-display-fix">
-.avatar{position:relative;overflow:visible}
-#tigerLivePublicProfile .tl-profile-avatar{position:relative;overflow:visible;border-color:transparent}
-.tiger-live-applied-vip-frame{z-index:6!important}
+/* VIP frame sits above the avatar; screen blend makes black pixels transparent */
+#dashboard .avatar,
+#tigerLivePublicProfile .tl-profile-avatar,
+#liveRoomStage .live-participant-avatar{
+ position:relative!important;
+ overflow:visible!important;
+ isolation:isolate;
+}
+#tigerLivePublicProfile .tl-profile-avatar{border-color:transparent!important}
+#tigerLivePublicProfile .tl-profile-avatar>img:not(.tiger-live-applied-vip-frame),
+#liveRoomStage .live-participant-avatar>img:not(.tiger-live-applied-vip-frame){border-radius:50%;position:relative;z-index:1}
+.tiger-live-applied-vip-frame{
+ z-index:20!important;
+ mix-blend-mode:screen;
+ pointer-events:none!important;
+}
+@keyframes tigerVipFramePulse{
+ 0%,100%{transform:scale(1);filter:brightness(1.08) saturate(1.2) drop-shadow(0 0 4px #fff) drop-shadow(0 0 9px #ff55e8) drop-shadow(0 0 14px #38dcff)}
+ 50%{transform:scale(1.045);filter:brightness(1.35) saturate(1.55) drop-shadow(0 0 7px #fff) drop-shadow(0 0 15px #ff55e8) drop-shadow(0 0 23px #38dcff)}
+}
+@media(prefers-reduced-motion:reduce){.tiger-live-applied-vip-frame{animation:none!important}}
 </style>
 <script>
 "use strict";
@@ -1358,8 +1376,8 @@ async function tigerLiveApplyProfileFrame(userId,avatarEl){
   const frame=Array.isArray(data)?data[0]:data;if(!frame?.storage_path)return;
   const url=supabaseClient.storage.from("tiger-live-vip-frames").getPublicUrl(frame.storage_path).data.publicUrl;
   const img=document.createElement("img");img.className="tiger-live-applied-vip-frame";img.src=url;img.alt=frame.frame_name||"VIP Frame";
-  img.style.cssText="position:absolute;inset:-12%;width:124%;height:124%;object-fit:contain;pointer-events:none;z-index:5;filter:drop-shadow(0 0 7px #ff75f5) drop-shadow(0 0 13px #8be7ff)";
-  avatarEl.append(img);avatarEl.style.overflow="visible";
+  img.style.cssText="position:absolute;inset:-28%;width:156%;height:156%;object-fit:contain;pointer-events:none;z-index:20;mix-blend-mode:screen;filter:brightness(1.16) saturate(1.35) drop-shadow(0 0 5px #fff) drop-shadow(0 0 11px #ff55e8) drop-shadow(0 0 18px #38dcff);animation:tigerVipFramePulse 2.2s ease-in-out infinite;transform-origin:center center";
+  avatarEl.append(img);avatarEl.style.overflow="visible";avatarEl.style.isolation="isolate";
  }catch(e){console.warn("VIP frame display failed",e)}
 }
 async function tigerLiveLoadRechargeLevel(){
