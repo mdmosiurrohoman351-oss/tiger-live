@@ -1092,6 +1092,23 @@ body:has(#liveRoomStage:not(.hidden)) #liveRoomActionBar{z-index:2147482000!impo
  opacity:1!important;
 }
 </style>
+
+<style id="tiger-live-vip-frame-full-visible-v3">
+/* Keep the whole uploaded frame visible and preserve the circular photo opening. */
+.tiger-live-applied-vip-frame{
+ width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+ object-fit:fill!important;object-position:center!important;overflow:visible!important;
+ filter:drop-shadow(0 0 2px #ff55e855) drop-shadow(0 0 4px #38dcff33)!important;
+}
+#visualProfileAvatar,#profileAvatar,.profile-avatar,.setup-avatar{
+ position:relative!important;overflow:visible!important;isolation:isolate!important;
+}
+#visualProfileAvatar .tiger-live-applied-vip-frame,
+#profileAvatar .tiger-live-applied-vip-frame,
+.profile-avatar .tiger-live-applied-vip-frame{
+ z-index:5!important;pointer-events:none!important;
+}
+</style>
 </head>
 <body><div class="container">
 <header><div class="logo">🐯 TIGER LIVE</div><div class="muted">বাংলা • English | Live Community</div></header>
@@ -1429,7 +1446,7 @@ async function tigerLiveApplyProfileFrame(userId,avatarEl){
   const frame=Array.isArray(data)?data[0]:data;if(!frame?.storage_path)return;
   const url=supabaseClient.storage.from("tiger-live-vip-frames").getPublicUrl(frame.storage_path).data.publicUrl;
   const img=document.createElement("img");img.className="tiger-live-applied-vip-frame";img.src=url;img.alt=frame.frame_name||"VIP Frame";
-  img.style.cssText="position:absolute;left:50%;top:50%;width:148%;height:148%;max-width:none;max-height:none;object-fit:contain;object-position:center center;transform:translate(-50%,-50%);transform-origin:center center;pointer-events:none;z-index:20;mix-blend-mode:normal;filter:brightness(1.12) saturate(1.28) drop-shadow(0 0 4px #fff) drop-shadow(0 0 9px #ff55e8) drop-shadow(0 0 15px #38dcff);animation:tigerVipFramePulse 2.2s ease-in-out infinite";
+  img.style.cssText="position:absolute;left:50%;top:50%;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:fill;object-position:center center;transform:translate(-50%,-50%);transform-origin:center center;pointer-events:none;z-index:20;mix-blend-mode:normal;filter:brightness(1.12) saturate(1.28) drop-shadow(0 0 4px #fff) drop-shadow(0 0 9px #ff55e8) drop-shadow(0 0 15px #38dcff);animation:tigerVipFramePulse 2.2s ease-in-out infinite";
   avatarEl.style.position="relative";avatarEl.style.overflow="visible";avatarEl.style.isolation="isolate";
   avatarEl.append(img);
  }catch(e){console.warn("VIP frame display failed",e)}
