@@ -2190,7 +2190,7 @@ async function stopLiveHostMusic(){
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&liveRoomIsHost&&liveRoomRecordId){supabaseClient.from("tiger_live_live_rooms").update({is_live:true,ended_at:null,updated_at:new Date().toISOString()}).eq("id",liveRoomRecordId).eq("host_user_id",currentUser.id).then(({error})=>{if(error)console.warn("Live room resume heartbeat failed",error)})}});
 async function retryLiveRoomConnection(){const state=liveRoomReconnectState;if(!state)return;const button=$("liveRoomReconnectButton");if(button){button.disabled=true;button.textContent="সংযোগ হচ্ছে…"}try{if(state.isHost&&state.recordId){const {error}=await supabaseClient.from("tiger_live_live_rooms").update({is_live:true,ended_at:null,updated_at:new Date().toISOString()}).eq("id",state.recordId).eq("host_user_id",currentUser.id);if(error)throw error}await joinLiveRoom(state.type,state.roomId,state.title,state.isHost,state.recordId,state.hostUserId,true);if(liveKitRoom){liveRoomReconnectState=null;$("liveRoomReconnectButton")?.remove()}}catch(e){setLiveRoomStatus("আবার সংযোগ করা যায়নি: "+(e?.message||String(e)),true);if(button){button.disabled=false;button.textContent="🔄 আবার চেষ্টা করুন"}}}
 async function stopLiveBroadcast(){
- if(!liveKitRoom||!liveRoomIsHost)return showLiveRoomToast("শুধু Host লাইভ বন্ধ করতে পারবেন।",true);
+ if(!liveRoomIsHost||(!liveKitRoom&&!liveRoomReconnectState))return showLiveRoomToast("শুধু Host লাইভ বন্ধ করতে পারবেন।",true);
  // Owner/host tapped Stop: close the broadcast immediately without a browser confirmation popup.
  const b=$("liveStopBroadcastButton");if(b){b.disabled=true;b.textContent="বন্ধ হচ্ছে…"}
  try{await stopLiveHostMusic();await leaveLiveRoom()}
