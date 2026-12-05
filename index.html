@@ -2126,7 +2126,7 @@ function renderLiveGuestSeatPanel(){
   if(v.status==="pending"){const reject=document.createElement("button");reject.type="button";reject.className="live-call-decline";reject.textContent="✕";reject.title="বাতিল";reject.onclick=()=>decideLiveGuestRequest(v.requestId,"decline");row.append(reject)}
   list.append(row);
  });
- if(!pending.length&&!active.length){const empty=document.createElement("div");empty.className="live-call-empty";empty.textContent="";list.append(empty)}
+ if(!pending.length&&!active.length){const empty=document.createElement("div");empty.className="live-call-empty";empty.textContent="এখনো কেউ কল করেননি। কলার অনুরোধ এলে এখানে দেখা যাবে।";list.append(empty)}
  box.append(list);
 }
 async function requestLiveGuestSeat(){
