@@ -1885,7 +1885,8 @@ function participantCard(identity,name,isLocal=false){const host=$("liveRoomPart
 function attachLiveTrack(track,participant,isLocal=false){
  const card=participantCard(participant.identity,participant.name,isLocal);if(!card)return;
  if(track.kind==="video"){
-  card.querySelectorAll("video").forEach(video=>{if(video.dataset.liveTrackSid===track.sid)return;video.remove()});
+  const existingVideo=card.querySelector(`video[data-live-track-sid="${track.sid||""}"]`);if(existingVideo)return;
+  card.querySelectorAll("video").forEach(video=>video.remove());
   const element=track.attach();element.autoplay=true;element.playsInline=true;element.muted=!!isLocal||participant.identity===currentUser?.id;element.setAttribute("playsinline","");
   element.dataset.liveTrackSid=track.sid||"";element.style.width="100%";element.style.maxHeight="min(62vh,520px)";element.style.objectFit="cover";element.style.display="block";
   if(participant.identity===liveRoomHostUserId)setLiveCameraOffPoster(false);
@@ -2229,6 +2230,7 @@ async function toggleLiveRoomCamera(){
    for(const pub of liveKitRoom.localParticipant.videoTrackPublications.values())if(pub.track){
     const detached=pub.track.detach();if(Array.isArray(detached))detached.forEach(el=>el?.remove?.());
    }
+   $("liveRoomParticipants")?.querySelectorAll(".live-room-local video").forEach(video=>video.remove());
   }
   $("liveCameraButton").textContent=liveCameraEnabled?"📷 Camera Off":"📷 Camera On";
   setLiveCameraOffPoster(!liveCameraEnabled);
