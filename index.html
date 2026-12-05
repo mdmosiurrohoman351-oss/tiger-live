@@ -503,6 +503,15 @@ html.tiger-live-video-open body{position:fixed!important;inset:0!important;width
 #liveRoomStage.live-video-fullscreen #liveCameraOffPosterFallback{position:relative;z-index:1;font-size:clamp(90px,28vw,220px);filter:drop-shadow(0 5px 18px #0009)}
 </style>
 
+<style id="tiger-live-host-visitor-top-card">
+#liveRoomStage .live-host-visitor-top-card{position:relative;z-index:12;display:flex;align-items:center;gap:9px;width:max-content;max-width:calc(100% - 20px);margin:8px 10px 10px auto;padding:7px 11px;border:1px solid #ffd66b;border-radius:16px;background:linear-gradient(120deg,#35104f,#6e2386);color:#fff;box-shadow:0 5px 18px #0006;text-align:left}
+#liveRoomStage .live-host-visitor-top-avatar{width:42px;height:42px;min-width:42px;overflow:hidden;border-radius:50%;border:2px solid #ffd66b;display:grid;place-items:center;font-size:24px}
+#liveRoomStage .live-host-visitor-top-avatar img{width:100%;height:100%;object-fit:cover}
+#liveRoomStage .live-host-visitor-top-meta{display:flex;flex-direction:column;gap:3px;min-width:0}
+#liveRoomStage .live-host-visitor-top-name{font-size:12px;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#liveRoomStage .live-host-visitor-top-id{font-size:10px;color:#ffe3a5}
+#liveRoomStage .live-host-visitor-top-card i{font-size:9px;font-style:normal;font-weight:900;letter-spacing:.4px;color:#321044;background:#ffd66b;padding:4px 6px;border-radius:10px}
+</style>
 <style id="tiger-live-room-profile-follow-camera-v2">
 #liveRoomStage #liveHostProfileCard{gap:9px!important;align-items:center!important}
 #liveRoomStage .live-host-avatar-stack{display:flex;flex-direction:column;align-items:center;gap:5px;flex:0 0 auto}
@@ -1871,6 +1880,7 @@ async function loadLiveParticipantIdentity(identity,name,button){
    badge.className="live-host-visitor-badge";
    badge.textContent=identity===currentUser?.id&&!liveRoomIsHost?"🎙 HOST • VISITOR":"🎙 HOST";
    button.prepend(badge);
+   renderLiveHostVisitorTopCard(identity,displayName,p.avatar_url||"",p.tiger_serial_id);
   }
   const avatar=button.querySelector(".live-participant-avatar");
   if(avatar&&p.avatar_url){
@@ -1880,6 +1890,31 @@ async function loadLiveParticipantIdentity(identity,name,button){
    await tigerLiveApplyProfileFrame(identity,avatar);
   }
  }catch(e){label.textContent="TIGER LIVE Member";console.warn("Participant identity load failed",e)}
+}
+function renderLiveHostVisitorTopCard(identity,displayName,avatarUrl,tigerId){
+ if(identity===liveRoomHostUserId)return;
+ const stage=$("liveRoomStage");if(!stage)return;
+ const id="liveHostVisitorTop_"+String(identity).replace(/[^a-zA-Z0-9_-]/g,"_");
+ let card=$(id);
+ if(!card){
+  card=document.createElement("button");card.type="button";card.id=id;card.className="live-host-visitor-top-card";
+  card.addEventListener("click",()=>openTigerLivePublicProfile(identity,card.dataset.profileName||"TIGER LIVE Host"));
+  const avatar=document.createElement("span");avatar.className="live-host-visitor-top-avatar";
+  const meta=document.createElement("span");meta.className="live-host-visitor-top-meta";
+  const name=document.createElement("b");name.className="live-host-visitor-top-name";
+  const serial=document.createElement("small");serial.className="live-host-visitor-top-id";
+  const badge=document.createElement("i");badge.textContent="HOST VISITOR";
+  meta.append(name,serial);card.append(avatar,meta,badge);
+  const profile=$("liveHostProfileCard");(profile||stage).insertAdjacentElement(profile?"afterend":"afterbegin",card);
+ }
+ card.dataset.profileName=displayName||"TIGER LIVE Host";
+ card.querySelector(".live-host-visitor-top-name").textContent=displayName||"TIGER LIVE Host";
+ card.querySelector(".live-host-visitor-top-id").textContent="TIGER ID: "+String(tigerId||"—");
+ const avatar=card.querySelector(".live-host-visitor-top-avatar");
+ if(avatarUrl){
+  let img=avatar.querySelector("img");if(!img){img=document.createElement("img");avatar.replaceChildren(img)}
+  img.src=avatarUrl;img.alt=displayName||"Host";
+ }else avatar.textContent="🐯";
 }
 function participantCard(identity,name,isLocal=false){const host=$("liveRoomParticipants");if(!host)return null;let card=document.getElementById("liveParticipant_"+String(identity).replace(/[^a-zA-Z0-9_-]/g,"_"));if(card)return card;card=document.createElement("div");card.className="live-room-participant"+(isLocal?" live-room-local":"")+(identity===liveRoomHostUserId?" live-room-main-host":"")+(liveGuestSpeakers.has(identity)?" live-room-speaker":"");card.id="liveParticipant_"+String(identity).replace(/[^a-zA-Z0-9_-]/g,"_");const profileButton=document.createElement("button");profileButton.type="button";profileButton.className="live-participant-identity";profileButton.innerHTML='<span class="live-participant-avatar">🐯</span><span class="live-participant-meta"><b></b><small>TIGER ID: …</small></span>';profileButton.querySelector("b").textContent=(isLocal?"You • ":"")+String(name||identity||"Participant");profileButton.addEventListener("click",()=>openTigerLivePublicProfile(identity,profileButton.dataset.profileName||name||"TIGER LIVE User"));card.append(profileButton);host.append(card);loadLiveParticipantIdentity(identity,name,profileButton);return card}
 function attachLiveTrack(track,participant,isLocal=false){
@@ -1897,7 +1932,7 @@ function attachLiveTrack(track,participant,isLocal=false){
   const play=()=>element.play().catch(err=>console.warn("Live audio autoplay blocked; waiting for user interaction",err));play();element.addEventListener("canplay",play,{once:true});window.addEventListener("pointerdown",play,{once:true,passive:true});
  }
 }
-function removeLiveParticipant(identity){const id="liveParticipant_"+String(identity).replace(/[^a-zA-Z0-9_-]/g,"_");const card=$(id);if(card)card.remove()}
+function removeLiveParticipant(identity){const id="liveParticipant_"+String(identity).replace(/[^a-zA-Z0-9_-]/g,"_");const card=$(id);if(card)card.remove();const visitor=$("liveHostVisitorTop_"+String(identity).replace(/[^a-zA-Z0-9_-]/g,"_"));if(visitor)visitor.remove()}
 function showLivePicker(){
  try{
   const old=document.getElementById("tigerLiveModeOverlay");if(old)old.remove();
