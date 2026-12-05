@@ -1280,6 +1280,25 @@ body:has(#homePage.active){background:#f3f4f7!important;color:#252532!important}
 #homePage .tiger-flow-fixed-head .flow-home-tabs{margin:0;padding:8px 0 7px;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain}
 #homePage .tiger-flow-fixed-head .flow-home-tabs::-webkit-scrollbar{display:none}
 </style>
+
+<style id="tiger-live-true-fixed-home-header-v2">
+/* Pin the complete Home header to the viewport. Only the feed below it scrolls. */
+#homePage .tiger-flow-fixed-head{
+ position:fixed!important;top:0!important;top:env(safe-area-inset-top,0px)!important;
+ left:50%!important;right:auto!important;transform:translateX(-50%)!important;
+ width:min(100%,820px)!important;box-sizing:border-box!important;
+ z-index:100500!important;display:flex!important;flex-direction:column!important;
+ gap:0!important;margin:0!important;padding:0 10px 6px!important;
+ background:#f3f4f7!important;box-shadow:0 4px 12px #25111d18!important;
+}
+#homePage .tiger-flow-fixed-head .tiger-flow-topbar{margin:0 -10px!important;min-height:68px!important;padding:7px 14px!important}
+#homePage .tiger-flow-fixed-head .tiger-flow-notice{margin:0 -10px!important;min-height:38px!important}
+#homePage .tiger-flow-fixed-head .flow-home-tabs{margin:0!important;padding:6px 0 2px!important;flex-wrap:nowrap!important;overflow-x:auto!important;overscroll-behavior-x:contain!important}
+#homePage .tiger-flow-fixed-head .flow-home-tabs::-webkit-scrollbar{display:none!important}
+#homePage .tiger-flow-fixed-head + #flowAgencyTicker{margin-top:158px!important;scroll-margin-top:170px!important}
+#homePage #tigerLiveDiscovery{overflow:visible!important}
+@media(max-width:380px){#homePage .tiger-flow-fixed-head .tiger-flow-topbar{min-height:62px!important}#homePage .tiger-flow-fixed-head + #flowAgencyTicker{margin-top:152px!important}}
+</style>
 </head>
 <body><div class="container">
 
