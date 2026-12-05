@@ -1824,7 +1824,43 @@ function closeTigerLivePublicProfile(){const modal=$("tigerLivePublicProfile");i
 let tigerLiveViewedProfileId=null,tigerLiveViewedProfileFollowing=false;
 async function openTigerLivePublicProfile(userId,fallbackName="TIGER LIVE User"){if(!userId||!currentUser)return;const modal=ensureTigerLiveProfileModal(),avatar=$("tlPublicAvatar"),name=$("tlPublicName"),id=$("tlPublicId"),joined=$("tlPublicJoined"),follow=$("tlPublicFollowButton");tigerLiveViewedProfileId=userId;name.textContent=fallbackName||"TIGER LIVE User";id.textContent="TIGER ID: লোড হচ্ছে…";joined.textContent="";avatar.textContent="🐯";["tlPublicDiamonds","tlPublicFollowers","tlPublicFollowing"].forEach(k=>$(k).textContent="…");follow.style.display=userId===currentUser.id?"none":"block";follow.disabled=true;follow.textContent="লোড হচ্ছে…";modal.classList.add("active");try{const {data,error}=await supabaseClient.rpc("tiger_live_get_public_profile",{p_user_id:userId});if(error)throw error;const p=Array.isArray(data)?data[0]:data;if(!p)throw new Error("প্রোফাইল পাওয়া যায়নি");name.textContent=p.display_name||fallbackName||"TIGER LIVE User";id.textContent="TIGER ID: "+String(p.tiger_serial_id??"—");if(p.avatar_url){const img=document.createElement("img");img.src=p.avatar_url;img.alt=name.textContent;img.style.cssText="width:100%;height:100%;object-fit:cover";avatar.replaceChildren(img)}await tigerLiveApplyProfileFrame(userId,avatar);if(p.joined_at){const d=new Date(p.joined_at);joined.textContent="Joined "+d.toLocaleDateString()}const {data:s,error:se}=await supabaseClient.rpc("tiger_live_get_public_profile_stats",{p_user_id:userId});if(se)throw se;const stats=Array.isArray(s)?s[0]:s;if(!stats)throw new Error("Profile stats unavailable");$("tlPublicDiamonds").textContent=Number(stats.diamond_balance||0).toLocaleString();$("tlPublicFollowers").textContent=Number(stats.follower_count||0).toLocaleString();$("tlPublicFollowing").textContent=Number(stats.following_count||0).toLocaleString();tigerLiveViewedProfileFollowing=!!stats.is_following;follow.textContent=tigerLiveViewedProfileFollowing?"✓ Following":"＋ Follow";follow.disabled=false}catch(e){id.textContent="প্রোফাইল লোড করা যায়নি";follow.style.display="none";console.warn("Public profile load failed",e)}}
 async function toggleTigerLiveProfileFollow(){const id=tigerLiveViewedProfileId,button=$("tlPublicFollowButton");if(!id||!currentUser||id===currentUser.id||!button)return;button.disabled=true;try{const fn=tigerLiveViewedProfileFollowing?"tiger_live_unfollow_user":"tiger_live_follow_user";const {error}=await supabaseClient.rpc(fn,{p_target_user_id:id});if(error)throw error;tigerLiveViewedProfileFollowing=!tigerLiveViewedProfileFollowing;button.textContent=tigerLiveViewedProfileFollowing?"✓ Following":"＋ Follow";await openTigerLivePublicProfile(id,$("tlPublicName").textContent)}catch(e){button.disabled=false;showLiveRoomToast("Follow আপডেট হয়নি: "+e.message,true)}}
-async function loadLiveParticipantIdentity(identity,name,button){if(!button||button.dataset.profileLoaded==="yes")return;button.dataset.profileLoaded="yes";const label=button.querySelector(".live-participant-meta small");if(!label)return;label.textContent="TIGER ID: …";if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(String(identity))) {label.textContent="লাইভ অংশগ্রহণকারী";return}try{const {data,error}=await supabaseClient.rpc("tiger_live_get_public_profile",{p_user_id:identity});if(error)throw error;const p=Array.isArray(data)?data[0]:data;if(!p){label.textContent="প্রোফাইল পাওয়া যায়নি";return}label.textContent="TIGER ID: "+String(p.tiger_serial_id??"—");button.dataset.profileName=p.display_name||name||"TIGER LIVE User";button.dataset.profileAvatar=p.avatar_url||"";const avatar=button.querySelector(".live-participant-avatar");if(avatar&&p.avatar_url){const img=document.createElement("img");img.src=p.avatar_url;img.alt="";img.style.cssText="width:100%;height:100%;object-fit:cover";avatar.replaceChildren(img);await tigerLiveApplyProfileFrame(identity,avatar)}}catch(e){label.textContent="TIGER LIVE Member";console.warn("Participant identity load failed",e)}}
+async function loadLiveParticipantIdentity(identity,name,button){
+ if(!button||button.dataset.profileLoaded==="yes")return;
+ button.dataset.profileLoaded="yes";
+ const label=button.querySelector(".live-participant-meta small");
+ if(!label)return;
+ label.textContent="TIGER ID: …";
+ if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(String(identity))){
+  label.textContent="লাইভ অংশগ্রহণকারী";return;
+ }
+ try{
+  const {data,error}=await supabaseClient.rpc("tiger_live_get_public_profile",{p_user_id:identity});
+  if(error)throw error;
+  const p=Array.isArray(data)?data[0]:data;
+  if(!p){label.textContent="প্রোফাইল পাওয়া যায়নি";return}
+  const displayName=p.display_name||name||"TIGER LIVE User";
+  label.textContent="TIGER ID: "+String(p.tiger_serial_id??"—");
+  button.dataset.profileName=displayName;
+  button.dataset.profileAvatar=p.avatar_url||"";
+  const role=String(p.role||p.account_role||p.user_role||p.live_role||"").toLowerCase().replace(/[_-]+/g," ");
+  const isHostAccount=/\b(host|super master admin|super admin|owner)\b/.test(role);
+  if(isHostAccount){
+   button.classList.add("live-host-visitor-identity");
+   button.dataset.accountRole="host";
+   const badge=document.createElement("span");
+   badge.className="live-host-visitor-badge";
+   badge.textContent="🎙 HOST";
+   button.prepend(badge);
+  }
+  const avatar=button.querySelector(".live-participant-avatar");
+  if(avatar&&p.avatar_url){
+   const img=document.createElement("img");img.src=p.avatar_url;img.alt=displayName;
+   img.style.cssText="width:100%;height:100%;object-fit:cover";
+   avatar.replaceChildren(img);
+   await tigerLiveApplyProfileFrame(identity,avatar);
+  }
+ }catch(e){label.textContent="TIGER LIVE Member";console.warn("Participant identity load failed",e)}
+}
 function participantCard(identity,name,isLocal=false){const host=$("liveRoomParticipants");if(!host)return null;let card=document.getElementById("liveParticipant_"+String(identity).replace(/[^a-zA-Z0-9_-]/g,"_"));if(card)return card;card=document.createElement("div");card.className="live-room-participant"+(isLocal?" live-room-local":"")+(identity===liveRoomHostUserId?" live-room-main-host":"")+(liveGuestSpeakers.has(identity)?" live-room-speaker":"");card.id="liveParticipant_"+String(identity).replace(/[^a-zA-Z0-9_-]/g,"_");const profileButton=document.createElement("button");profileButton.type="button";profileButton.className="live-participant-identity";profileButton.innerHTML='<span class="live-participant-avatar">🐯</span><span class="live-participant-meta"><b></b><small>TIGER ID: …</small></span>';profileButton.querySelector("b").textContent=(isLocal?"You • ":"")+String(name||identity||"Participant");profileButton.addEventListener("click",()=>openTigerLivePublicProfile(identity,profileButton.dataset.profileName||name||"TIGER LIVE User"));card.append(profileButton);host.append(card);loadLiveParticipantIdentity(identity,name,profileButton);return card}
 function attachLiveTrack(track,participant,isLocal=false){const card=participantCard(participant.identity,participant.name,isLocal);if(!card)return;const element=track.attach();if(track.kind==="video"){element.autoplay=true;element.playsInline=true;element.style.width="100%";element.style.maxHeight="220px";element.style.objectFit="cover";if(participant.identity===liveRoomHostUserId)setLiveCameraOffPoster(false);card.append(element)}else{element.autoplay=true;element.controls=false;element.muted=false;element.volume=1;element.playsInline=true;element.setAttribute("playsinline","");element.style.width="1px";element.style.height="1px";element.style.position="fixed";element.style.left="-10px";element.style.bottom="0";element.style.opacity="0.01";element.style.pointerEvents="none";document.body.append(element);const play=()=>element.play().catch(err=>console.warn("Live music autoplay blocked; waiting for user interaction",err));play();element.addEventListener("canplay",play,{once:true});window.addEventListener("pointerdown",play,{once:true,passive:true})}}
 function removeLiveParticipant(identity){const id="liveParticipant_"+String(identity).replace(/[^a-zA-Z0-9_-]/g,"_");const card=$(id);if(card)card.remove()}
@@ -3016,3 +3052,10 @@ body.tiger-live-room-open #liveHostMusicButton{display:flex!important}
 @media(prefers-reduced-motion:reduce){.tiger-vip-frame-card:before,.tiger-vip-avatar-frame:after{animation:none!important}}
 </style>
 \n</body></html>
+/* Host visiting another live room: prominent profile, name and TIGER ID */
+#liveRoomStage .live-host-visitor-identity{position:relative!important;flex-direction:column!important;justify-content:center!important;gap:7px!important;padding:12px 8px!important;text-align:center!important;background:linear-gradient(145deg,#35104f,#6e2386 58%,#25103b)!important;border:2px solid #ffd66b!important;box-shadow:0 0 14px #f5c45155!important}
+#liveRoomStage .live-host-visitor-identity .live-host-visitor-badge{display:block!important;align-self:center!important;padding:3px 10px!important;border-radius:20px!important;background:#ffd66b!important;color:#321044!important;font-size:10px!important;font-weight:900!important;letter-spacing:.5px!important}
+#liveRoomStage .live-host-visitor-identity .live-participant-avatar{width:68px!important;height:68px!important;min-width:68px!important;margin:auto!important}
+#liveRoomStage .live-host-visitor-identity .live-participant-meta{align-items:center!important;width:100%!important}
+#liveRoomStage .live-host-visitor-identity .live-participant-meta b{font-size:14px!important;max-width:100%!important}
+#liveRoomStage .live-host-visitor-identity .live-participant-meta small{font-size:11px!important;font-weight:800!important}
