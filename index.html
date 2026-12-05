@@ -1842,14 +1842,22 @@ async function loadLiveParticipantIdentity(identity,name,button){
   label.textContent="TIGER ID: "+String(p.tiger_serial_id??"—");
   button.dataset.profileName=displayName;
   button.dataset.profileAvatar=p.avatar_url||"";
-  const role=String(p.role||p.account_role||p.user_role||p.live_role||"").toLowerCase().replace(/[_-]+/g," ");
+  let role=String(p.role||p.account_role||p.user_role||p.live_role||"");
+  if(!role){
+   try{
+    const {data:profileRole}=await supabaseClient.from("profiles").select("role").eq("id",identity).maybeSingle();
+    role=profileRole?.role||"";
+   }catch(_){}
+  }
+  if(!role&&identity===currentUser?.id)role=String(currentUser.user_metadata?.role||currentUser.app_metadata?.role||"");
+  role=role.toLowerCase().replace(/[_-]+/g," ");
   const isHostAccount=/\b(host|super master admin|super admin|owner)\b/.test(role);
   if(isHostAccount){
    button.classList.add("live-host-visitor-identity");
    button.dataset.accountRole="host";
    const badge=document.createElement("span");
    badge.className="live-host-visitor-badge";
-   badge.textContent="🎙 HOST";
+   badge.textContent=identity===currentUser?.id&&!liveRoomIsHost?"🎙 HOST • VISITOR":"🎙 HOST";
    button.prepend(badge);
   }
   const avatar=button.querySelector(".live-participant-avatar");
