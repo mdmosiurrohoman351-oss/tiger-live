@@ -3184,7 +3184,82 @@ body.tiger-live-room-open #liveHostMusicButton{display:flex!important}
 @media(max-width:380px){.tiger-vip-avatar-frame{width:94px;height:94px}.tiger-vip-frame-card{min-height:165px}}
 @media(prefers-reduced-motion:reduce){.tiger-vip-frame-card:before,.tiger-vip-avatar-frame:after{animation:none!important}}
 </style>
-\n</body></html>
+\n
+<style id="tiger-live-audio-room-interaction-fix-v1">
+/* Audio Live is a voice lounge, not a video stage. */
+#liveRoomStage.live-audio-mode{
+  background:radial-gradient(ellipse at 50% 18%,#6e3188 0%,#35154e 48%,#160d25 100%)!important;
+  background-image:radial-gradient(ellipse at 50% 18%,#6e3188 0%,#35154e 48%,#160d25 100%)!important;
+  color:#fff!important;
+}
+#liveRoomStage.live-audio-mode #liveHostProfileCard{
+  background:linear-gradient(135deg,#4d2167,#251235)!important;
+  border:1px solid #f5c451!important;
+  color:#fff!important;
+}
+#liveRoomStage.live-audio-mode #liveHostName,
+#liveRoomStage.live-audio-mode #liveHostViewerCount,
+#liveRoomStage.live-audio-mode #liveHostTigerId{color:#fff!important}
+#liveRoomStage.live-audio-mode #liveRoomParticipants video,
+#liveRoomStage.live-audio-mode #liveCameraOffPoster{display:none!important}
+#liveRoomStage.live-audio-mode #tigerAudioSeatLayout{
+  pointer-events:none!important;
+  background:linear-gradient(180deg,#24103320,#12091b35);
+  border-radius:18px;
+}
+#liveRoomStage.live-audio-mode #tigerAudioSeatGrid,
+#liveRoomStage.live-audio-mode #tigerAudioSeatGrid .tiger-audio-seat{
+  pointer-events:auto!important;
+}
+#liveRoomStage.live-audio-mode #tigerAudioSeatGrid .tiger-audio-seat{
+  cursor:pointer!important;touch-action:manipulation;
+}
+#liveRoomStage.live-audio-mode #tigerAudioSeatGrid .tiger-audio-seat.empty:active{
+  transform:scale(.96);
+}
+#liveRoomStage.live-audio-mode #tigerAudioSeatGrid .tiger-audio-seat.empty .tiger-audio-seat-avatar{
+  border:2px dashed #f5c451!important;background:#3c2052!important;color:#ffe4a0!important;
+}
+#liveRoomStage.live-audio-mode #liveRightControlRail,
+#liveRoomStage.live-audio-mode #liveRoomActionBar,
+#liveRoomStage.live-audio-mode #liveRoomTopActions,
+#liveRoomStage.live-audio-mode #liveRoomTopActions button,
+#liveRoomStage.live-audio-mode #liveLeaveButton{
+  pointer-events:auto!important;z-index:30!important;
+}
+#liveRoomStage.live-audio-mode #liveRoomActionBar button,
+#liveRoomStage.live-audio-mode #liveRightControlRail button{touch-action:manipulation}
+</style>
+<script id="tiger-live-audio-seat-actions-v1">
+(function(){
+ function wireAudioSeats(){
+  const grid=document.getElementById("tigerAudioSeatGrid");
+  if(!grid||grid.dataset.actionsWired==="1")return;
+  grid.dataset.actionsWired="1";
+  grid.addEventListener("click",function(event){
+   const seat=event.target.closest(".tiger-audio-seat");
+   if(!seat||!seat.classList.contains("empty"))return;
+   if(typeof window.requestLiveGuestSeat==="function")window.requestLiveGuestSeat();
+  });
+  grid.addEventListener("keydown",function(event){
+   if(event.key!=="Enter"&&event.key!==" ")return;
+   const seat=event.target.closest(".tiger-audio-seat");
+   if(!seat||!seat.classList.contains("empty"))return;
+   event.preventDefault();
+   if(typeof window.requestLiveGuestSeat==="function")window.requestLiveGuestSeat();
+  });
+  grid.querySelectorAll(".tiger-audio-seat").forEach(function(seat){
+   seat.setAttribute("role","button");
+   seat.setAttribute("tabindex","0");
+   seat.setAttribute("aria-label","খালি অডিও সিটে যোগ দেওয়ার অনুরোধ");
+  });
+ }
+ const observer=new MutationObserver(wireAudioSeats);
+ function start(){wireAudioSeats();const stage=document.getElementById("liveRoomStage");if(stage)observer.observe(stage,{childList:true,subtree:true});}
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
+})();
+</script>
+</body></html>
 /* Host visiting another live room: prominent profile, name and TIGER ID */
 #liveRoomStage .live-host-visitor-identity{position:relative!important;flex-direction:column!important;justify-content:center!important;gap:7px!important;padding:12px 8px!important;text-align:center!important;background:linear-gradient(145deg,#35104f,#6e2386 58%,#25103b)!important;border:2px solid #ffd66b!important;box-shadow:0 0 14px #f5c45155!important}
 #liveRoomStage .live-host-visitor-identity .live-host-visitor-badge{display:block!important;align-self:center!important;padding:3px 10px!important;border-radius:20px!important;background:#ffd66b!important;color:#321044!important;font-size:10px!important;font-weight:900!important;letter-spacing:.5px!important}
