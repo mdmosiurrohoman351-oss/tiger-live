@@ -55,7 +55,7 @@ Deno.serve(async (req: Request) => {
       .select("id, host_user_id, is_live")
       .eq("room_id", roomId)
       .eq("is_live", true)
-      .gt("updated_at", new Date(Date.now() - 120000).toISOString())
+      .gt("updated_at", new Date(Date.now() - 10 * 60 * 1000).toISOString())
       .maybeSingle();
     if (liveRoomError) return json({ error: "Unable to verify live room" }, 503, origin);
     if (!liveRoom) return json({ error: "এই লাইভ রুমটি আর চালু নেই।" }, 404, origin);
