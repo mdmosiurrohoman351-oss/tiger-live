@@ -1843,7 +1843,7 @@ async function loadLiveParticipantIdentity(identity,name,button){
   label.textContent="লাইভ অংশগ্রহণকারী";return;
  }
  try{
-  const {data,error}=await supabaseClient.rpc("tiger_live_get_public_profile",{p_user_id:identity});
+  const {data,error}=await supabaseClient.rpc("tiger_live_get_public_profile_with_role",{p_user_id:identity});
   if(error)throw error;
   const p=Array.isArray(data)?data[0]:data;
   if(!p){label.textContent="প্রোফাইল পাওয়া যায়নি";return}
@@ -1851,26 +1851,7 @@ async function loadLiveParticipantIdentity(identity,name,button){
   label.textContent="TIGER ID: "+String(p.tiger_serial_id??"—");
   button.dataset.profileName=displayName;
   button.dataset.profileAvatar=p.avatar_url||"";
-  let role=String(p.role||p.account_role||p.user_role||p.live_role||"");
-  if(!role){
-   try{
-    const {data:profileRole}=await supabaseClient.from("profiles").select("role").eq("id",identity).maybeSingle();
-    role=profileRole?.role||"";
-   }catch(_){}
-  }
-  if(!role){
-   try{
-    const {data:assignedRole}=await supabaseClient.from("tiger_live_roles").select("role").eq("user_id",identity).maybeSingle();
-    role=assignedRole?.role||"";
-   }catch(_){}
-  }
-  if(!role){
-   try{
-    const {data:activeHost}=await supabaseClient.from("tiger_live_live_rooms").select("id").eq("host_user_id",identity).eq("is_live",true).limit(1);
-    if(activeHost?.length)role="host";
-   }catch(_){}
-  }
-  if(!role&&identity===currentUser?.id)role=String(currentUser.user_metadata?.role||currentUser.app_metadata?.role||"");
+  let role=String(p.account_role||p.role||"");
   role=role.toLowerCase().replace(/[_-]+/g," ");
   const isHostAccount=/\b(host|super master admin|super admin|owner)\b/.test(role);
   if(isHostAccount){
