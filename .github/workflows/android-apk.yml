@@ -25,7 +25,7 @@ jobs:
 
       - name: Validate inline JavaScript
         run: |
-          node -e 'const fs=require("fs"); const html=fs.readFileSync("index.html","utf8"); const scripts=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(m=>!/\bsrc\s*=/.test(m[1])&&m[2].trim()); if(!scripts.length) throw new Error("No inline JavaScript found"); scripts.forEach((m,i)=>{try{new Function(m[2]);}catch(e){console.error("Inline script "+(i+1)+" syntax error:",e.message);process.exitCode=1;}}); if(!process.exitCode) console.log("Validated "+scripts.length+" inline JavaScript blocks");'
+          node -e 'const fs=require("fs"); const html=fs.readFileSync("index.html","utf8"); const scripts=html.split("<script").slice(1).map(x=>{const p=x.indexOf(">");return {attrs:x.slice(0,p),body:x.slice(p+1).split("</script>")[0]};}).filter(x=>!x.attrs.includes("src=")&&x.body.trim()); if(!scripts.length) throw new Error("No inline JavaScript found"); scripts.forEach((m,i)=>{try{new Function(m.body);}catch(e){console.error("Inline script "+(i+1)+" syntax error:",e.message);process.exitCode=1;}}); if(!process.exitCode) console.log("Validated "+scripts.length+" inline JavaScript blocks");'
 
       - name: Setup Java
         uses: actions/setup-java@v4
