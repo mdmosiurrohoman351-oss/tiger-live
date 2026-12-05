@@ -2063,9 +2063,19 @@ function setLiveCameraOffPoster(show){
  const poster=$("liveCameraOffPoster"),image=$("liveCameraOffPosterImage"),fallback=$("liveCameraOffPosterFallback");
  if(!poster)return;
  const visible=!!show&&liveRoomType==="video";
- poster.style.display=visible?"flex":"none";
- if(image){if(liveHostAvatarUrl){image.src=liveHostAvatarUrl;image.style.display="block"}else{image.removeAttribute("src");image.style.display="none"}}
- if(fallback)fallback.style.display=liveHostAvatarUrl?"none":"block";
+ poster.style.cssText="position:absolute;inset:0;z-index:8;width:100%;height:100%;display:"+(visible?"flex":"none")+";align-items:center;justify-content:center;overflow:hidden;background:#171020;pointer-events:none";
+ if(image){
+  image.onerror=()=>{image.style.display="none";if(fallback)fallback.style.display="flex"};
+  if(liveHostAvatarUrl){
+   image.src=liveHostAvatarUrl;
+   image.alt="লাইভ হোস্টের প্রোফাইল ছবি";
+   image.style.cssText="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block";
+  }else{image.removeAttribute("src");image.style.display="none"}
+ }
+ if(fallback){
+  fallback.textContent="🐯";
+  fallback.style.cssText="position:relative;z-index:1;display:"+(liveHostAvatarUrl?"none":"flex")+";align-items:center;justify-content:center;width:100%;height:100%;font-size:clamp(100px,30vw,220px);background:radial-gradient(circle,#54236f,#171020 70%)";
+ }
 }
 async function broadcastLiveCameraState(enabled){
  if(!liveKitRoom)return;
