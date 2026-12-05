@@ -54,6 +54,31 @@ jobs:
           npx capacitor-assets generate --android
           npx cap sync android
 
+      # WebRTC camera/microphone access in Android WebView requires these
+      # manifest declarations. Capacitor's BridgeWebChromeClient then asks
+      # the user for runtime permission when getUserMedia is called.
+      - name: Add Android camera and microphone permissions
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("android/app/src/main/AndroidManifest.xml")
+          s = p.read_text()
+          marker = "    <application"
+          if marker not in s:
+              raise SystemExit("AndroidManifest.xml application tag not found")
+          permissions = """    <uses-permission android:name="android.permission.CAMERA" />
+              <uses-permission android:name="android.permission.RECORD_AUDIO" />
+              <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+              <uses-feature android:name="android.hardware.camera" android:required="false" />
+              <uses-feature android:name="android.hardware.microphone" android:required="false" />
+
+          """
+          if "android.permission.CAMERA" not in s:
+              s = s.replace(marker, permissions + marker, 1)
+          p.write_text(s)
+          print("Camera and microphone manifest permissions configured.")
+          PY
+
       - name: Build APK
         run: |
           cd android
