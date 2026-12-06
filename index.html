@@ -1746,7 +1746,13 @@ body:has(#homePage.active){background:#f3f4f7!important;color:#252532!important}
 #homePage #liveRoomFeed .discovery-card .room-avatar,
 #locationPage .location-user-avatar{position:relative!important;overflow:visible!important;isolation:isolate!important}
 </style>
-<script>
+<style id="tiger-live-vip-live-comments-v2">
+#liveRoomStage .live-participant-identity .live-participant-avatar{position:relative!important;overflow:visible!important;isolation:isolate!important}
+#liveRoomStage .live-participant-identity .tiger-vip-mini-badge{position:absolute!important;right:-8px!important;bottom:-10px!important;left:auto!important;top:auto!important;display:flex!important;width:27px!important;height:27px!important;min-width:27px!important;z-index:10000!important;border:2px solid #ffe18a!important;border-radius:50%!important;overflow:hidden!important}
+#tigerLiveOverlayComments .tiger-live-comment-avatar-wrap{display:inline-flex!important;position:relative!important;flex:0 0 28px!important;width:28px!important;height:28px!important;overflow:visible!important;isolation:isolate!important}
+#tigerLiveOverlayComments .tiger-live-comment-avatar{display:block!important;flex:0 0 28px!important;width:28px!important;height:28px!important;border-radius:50%!important;object-fit:cover!important}
+#tigerLiveOverlayComments .tiger-live-comment-avatar-wrap .tiger-vip-mini-badge{position:absolute!important;right:-7px!important;bottom:-8px!important;left:auto!important;top:auto!important;display:flex!important;width:22px!important;height:22px!important;min-width:22px!important;z-index:10000!important;border:1.5px solid #ffe18a!important;border-radius:50%!important;overflow:hidden!important}
+</style><script>
 "use strict";
 const SUPABASE_URL="https://yehheffwgloegvmexqzy.supabase.co";
 const SUPABASE_KEY="sb_publishable_tOdDjkFgQmry_2PXk3vM8Q_KZjZTwhg";
@@ -2040,7 +2046,7 @@ async function loadLiveParticipantIdentity(identity,name,button){
    avatar.replaceChildren(img);
    await tigerLiveApplyProfileFrame(identity,avatar);
   }
-  const vipLevel=await tigerLiveGetVipLevel(identity);button.closest(".live-room-participant").dataset.vipLevel=String(vipLevel);tigerLiveRenderVipBadge(button.querySelector(".live-participant-avatar"),vipLevel);tigerLiveSortRoomVipMembers();
+  const vipLevel=await tigerLiveGetVipLevel(identity);button.closest(".live-room-participant").dataset.vipLevel=String(vipLevel);const participantAvatar=button.querySelector(".live-participant-avatar");if(participantAvatar){participantAvatar.style.setProperty("position","relative","important");participantAvatar.style.setProperty("overflow","visible","important");tigerLiveRenderVipBadge(participantAvatar,vipLevel)}tigerLiveSortRoomVipMembers();
  }catch(e){label.textContent="TIGER LIVE Member";console.warn("Participant identity load failed",e)}
 }
 function renderLiveHostVisitorTopCard(identity,displayName,avatarUrl,tigerId){
@@ -2194,11 +2200,11 @@ function appendLiveRoomChat(name,message,isGift=false,profile={}){
  row.append(who,body);log.append(row);log.scrollTop=log.scrollHeight;
  const overlay=$("tigerLiveOverlayComments");if(overlay){
   const item=document.createElement("div");item.className="tiger-live-overlay-comment";
-  const avatar=document.createElement("img");avatar.className="tiger-live-comment-avatar";avatar.alt="";avatar.src=String(profile.avatarUrl||"").trim();if(!avatar.src)avatar.style.display="none";avatar.onerror=()=>{avatar.style.display="none"};
+  const avatarWrap=document.createElement("span");avatarWrap.className="tiger-live-comment-avatar-wrap";const avatar=document.createElement("img");avatar.className="tiger-live-comment-avatar";avatar.alt="";avatar.src=String(profile.avatarUrl||"").trim();if(!avatar.src)avatar.style.display="none";avatar.onerror=()=>{avatar.style.display="none"};avatarWrap.append(avatar);const commentUserId=String(profile.userId||profile.user_id||profile.id||(profile.isCurrentUser?currentUser?.id:"")||"");if(commentUserId){tigerLiveGetVipLevel(commentUserId).then(level=>{avatarWrap.style.position="relative";avatarWrap.style.overflow="visible";tigerLiveRenderVipBadge(avatarWrap,level)}).catch(e=>console.warn("Comment VIP badge load failed",e))}
   const content=document.createElement("div");content.className="tiger-live-comment-content";
   const label=document.createElement("strong");label.textContent=(isGift?"🎁 ":"")+String(name||"User");
   const text=document.createElement("span");text.textContent=String(message||"");
-  content.append(label,text);item.append(avatar,content);overlay.append(item);while(overlay.children.length>6)overlay.firstElementChild.remove();
+  content.append(label,text);item.append(avatarWrap,content);overlay.append(item);while(overlay.children.length>6)overlay.firstElementChild.remove();
  }
  while(log.children.length>80)log.firstElementChild.remove();
 }
