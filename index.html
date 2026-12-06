@@ -1647,6 +1647,47 @@ body:has(#homePage.active){background:#f3f4f7!important;color:#252532!important}
 #liveRoomStage .live-participant-avatar .tiger-live-applied-vip-frame{position:absolute!important;left:50%!important;top:50%!important;width:148%!important;height:148%!important;object-fit:contain!important;object-position:center!important;max-width:none!important;max-height:none!important;transform:translate(-50%,-50%)!important}
 #liveRoomStage .live-room-participant{overflow:visible!important}
 </style>
+<style id="tiger-live-vip-badge-final-visibility-v4">
+/* Keep uploaded tier artwork visible, with the VIP label over the circular avatar badge. */
+.tiger-vip-tier-card .tiger-vip-mini-badge{
+ background-color:#24102f!important;
+ background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;
+ width:58px!important;height:58px!important;min-width:58px!important;border-radius:50%!important;
+}
+.tiger-vip-mini-badge{
+ background-color:#24102f!important;background-size:cover!important;background-position:center!important;
+ background-repeat:no-repeat!important;border-radius:50%!important;
+}
+.tiger-vip-badge-anchor{position:relative!important;overflow:visible!important;isolation:isolate!important}
+#profilePage .profile-hero .avatar,
+#dashboard .avatar,
+#profileVisualHub .flow-profile-avatar,
+#tigerLivePublicProfile .tl-profile-avatar,
+#liveRoomStage .live-participant-avatar{
+ position:relative!important;overflow:visible!important;isolation:isolate!important;
+}
+#profilePage .profile-hero .avatar .tiger-vip-mini-badge,
+#dashboard .avatar .tiger-vip-mini-badge,
+#profileVisualHub .flow-profile-avatar .tiger-vip-mini-badge,
+#tigerLivePublicProfile .tl-profile-avatar .tiger-vip-mini-badge{
+ width:34px!important;height:34px!important;min-width:34px!important;
+ right:-7px!important;bottom:-12px!important;z-index:50!important;
+ border:2px solid #f5d47a!important;border-radius:50%!important;
+}
+#liveRoomStage .live-participant-avatar .tiger-vip-mini-badge{
+ width:28px!important;height:28px!important;min-width:28px!important;
+ right:-7px!important;bottom:-10px!important;z-index:50!important;
+ border:2px solid #f5d47a!important;border-radius:50%!important;
+}
+.tiger-vip-mini-badge .tiger-vip-word{
+ position:relative!important;z-index:2!important;display:block!important;
+ color:var(--tiger-vip-letter-color,#fff)!important;font-family:Arial Black,Arial,sans-serif!important;
+ font-weight:1000!important;font-size:9px!important;line-height:1!important;
+ text-shadow:0 1px 3px #000,0 0 5px #000!important;white-space:nowrap!important;
+}
+#liveRoomStage .tiger-vip-mini-badge .tiger-vip-word{font-size:7px!important}
+#tigerVipTransferStatus{display:block!important;min-height:22px!important;padding:7px 9px!important;margin:8px 0!important;border-radius:9px!important;background:#24102f!important;font-weight:900!important}
+</style>
 <script>
 "use strict";
 const SUPABASE_URL="https://yehheffwgloegvmexqzy.supabase.co";
@@ -2602,6 +2643,7 @@ async function tigerLiveLoadMyVips(){
 }
 function tigerLiveRenderVipBadge(anchor,level){
  if(!anchor)return;const n=Number(level)||0;
+ if(!window.tigerVipTierDesigns&&!window.tigerVipTierDesignsLoading&&window.tigerLiveLoadVipTiers){window.tigerVipTierDesignsLoading=true;window.tigerLiveLoadVipTiers().then(()=>{window.tigerVipTierDesignsLoading=false;tigerLiveRenderVipBadge(anchor,n)}).catch(e=>{window.tigerVipTierDesignsLoading=false;console.warn("VIP artwork load failed",e)})}
  anchor.querySelectorAll(":scope > .tiger-vip-mini-badge").forEach(el=>el.remove());
  if(n<1||n>15)return;anchor.classList.add("tiger-vip-badge-anchor");
  const badge=document.createElement("span");badge.className="tiger-vip-mini-badge";badge.dataset.vip=String(n);badge.title="VIP "+n;badge.setAttribute("aria-label","VIP "+n);const design=window.tigerVipTierDesigns?.[n];if(design?.frame_url){badge.style.setProperty("background-image","url("+JSON.stringify(design.frame_url)+")","important");badge.style.setProperty("background-size","cover","important");badge.style.setProperty("background-position","center","important");}if(design?.letter_color)badge.style.setProperty("--tiger-vip-letter-color",design.letter_color);
@@ -3382,10 +3424,10 @@ body.tiger-live-room-open #liveHostMusicButton{display:flex!important}
  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const tierTheme={1:"bronze",2:"silver",3:"gold",4:"ruby",5:"sapphire",6:"emerald",7:"amethyst",8:"diamond",9:"platinum",10:"black_gold",11:"royal_purple",12:"aurora_crystal",13:"celestial_gold",14:"imperial_ruby",15:"ultimate_tiger_gold"};
  window.tigerLiveLoadVipTiers=async function(){
-  const box=$id("tigerVipTierCatalog"); if(!box)return;
+  const box=$id("tigerVipTierCatalog");
   const {data,error}=await supabaseClient.from("tiger_live_vip_tiers").select("tier_number,tier_name,power_rank,theme_key,frame_url,letter_color").eq("is_active",true).order("power_rank",{ascending:false});
-  box.replaceChildren();
-  if(error){box.textContent="VIP তালিকা লোড হয়নি: "+error.message;return}
+  if(box)box.replaceChildren();
+  if(error){if(box)box.textContent="VIP তালিকা লোড হয়নি: "+error.message;console.warn("VIP tier loading failed",error.message);return}
   window.tigerVipTierDesigns=Object.fromEntries((data||[]).map(t=>[Number(t.tier_number),t]));
   (data||[]).forEach(t=>{
    const card=document.createElement("div");card.className="tiger-vip-tier-card";
@@ -3394,9 +3436,9 @@ body.tiger-live-room-open #liveHostMusicButton{display:flex!important}
    const word=document.createElement("span");word.className="tiger-vip-word";word.textContent="VIP";word.style.color=t.letter_color||"#fff";badge.append(word);
    const name=document.createElement("strong");name.textContent=t.tier_name;
    const power=document.createElement("small");power.className="muted";power.textContent="Power Rank "+t.power_rank+" • "+(t.theme_key||tierTheme[t.tier_number]);
-   card.append(badge,name,power);box.append(card);
+   card.append(badge,name,power);if(box)box.append(card);
   });
-  if(!data?.length)box.textContent="এখনো কোনো Active VIP Tier নেই।";
+  if(!data?.length&&box)box.textContent="এখনো কোনো Active VIP Tier নেই।";
  };
 
 window.tigerLiveRefreshVipBadges=async function(){
