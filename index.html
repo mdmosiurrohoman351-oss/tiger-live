@@ -1555,21 +1555,21 @@ body:has(#homePage.active){background:#f3f4f7!important;color:#252532!important}
 </div>
 </div>
 <div class="panel hidden" id="tigerVipOwnerTools">
-<h2>👑 VIP TRANSFER</h2>
+<h2>👑 VIP CONTROL CENTER</h2><p class="note">এখান থেকেই যেকোনো ব্যবহারকারীর TIGER ID-তে VIP দিন এবং ১৫টি VIP-এর ব্যাকগ্রাউন্ড ছবি/রং আপলোড ও পরিবর্তন করুন।</p><h3>🎯 যেকোনো User ID-তে VIP লাগান</h3>
 <p class="muted">শুধু Master Owner User TIGER ID দিয়ে VIP 1–15 দিতে পারবেন।</p>
 <label class="muted" for="tigerVipTransferUserId">ব্যবহারকারীর TIGER ID</label>
 <input id="tigerVipTransferUserId" autocomplete="off" placeholder="User TIGER ID লিখুন">
 <label class="muted" for="tigerVipTransferLevel">VIP নির্বাচন করুন</label>
 <select id="tigerVipTransferLevel"><option value="1">VIP 1</option><option value="2">VIP 2</option><option value="3">VIP 3</option><option value="4">VIP 4</option><option value="5">VIP 5</option><option value="6">VIP 6</option><option value="7">VIP 7</option><option value="8">VIP 8</option><option value="9">VIP 9</option><option value="10">VIP 10</option><option value="11">VIP 11</option><option value="12">VIP 12</option><option value="13">VIP 13</option><option value="14">VIP 14</option><option value="15">VIP 15</option></select>
-<button id="tigerVipTransferButton" class="full" type="button" onclick="tigerLiveOwnerTransferVip()">VIP TRANSFER</button>
+<button id="tigerVipTransferButton" class="full" type="button" onclick="tigerLiveOwnerTransferVip()">👑 নির্বাচিত User ID-তে VIP লাগান</button>
 <p id="tigerVipTransferStatus" class="muted" aria-live="polite"></p>
 <hr><h3>🎨 OWNER VIP DESIGN STUDIO</h3>
 <p class="muted">প্রতিটি VIP-এর জন্য আলাদা Tiger / Eagle / Fire ছবি আপলোড করুন। ডিজাইন শুধু Owner বদলাতে পারবেন।</p>
 <label for="tigerVipDesignTier">VIP Tier</label><select id="tigerVipDesignTier"><option value="1">VIP 1</option><option value="2">VIP 2</option><option value="3">VIP 3</option><option value="4">VIP 4</option><option value="5">VIP 5</option><option value="6">VIP 6</option><option value="7">VIP 7</option><option value="8">VIP 8</option><option value="9">VIP 9</option><option value="10">VIP 10</option><option value="11">VIP 11</option><option value="12">VIP 12</option><option value="13">VIP 13</option><option value="14">VIP 14</option><option value="15">VIP 15</option></select>
-<label for="tigerVipDesignImage">Background image</label><input id="tigerVipDesignImage" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+<label for="tigerVipDesignImage">📷 মোবাইল Gallery থেকে Tiger / Eagle / Fire Background ছবি নির্বাচন করুন</label><input id="tigerVipDesignImage" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
 <label for="tigerVipLetterColor">VIP লেখার রং</label><input id="tigerVipLetterColor" type="color" value="#ffffff">
 <div id="tigerVipDesignPreview" class="tiger-vip-design-preview"><b>VIP</b></div>
-<button id="tigerVipDesignSave" class="full" type="button" onclick="tigerLiveOwnerSaveVipDesign()">SAVE VIP DESIGN</button>
+<button id="tigerVipDesignSave" class="full" type="button" onclick="tigerLiveOwnerSaveVipDesign()">💾 VIP Background Save করুন</button>
 <p id="tigerVipDesignStatus" class="muted" aria-live="polite"></p>
 </div>
 </section><section id="gamesFuture" class="future-section"><h2>🎮 Games</h2><p class="muted">Mini Games and Rewards — COMING SOON.</p></section><section id="rankingFuture" class="future-section"><h2>🏆 Ranking</h2><p class="muted">Top Users, Hosts, Agencies — COMING SOON.</p></section><section id="supportFuture" class="future-section"><h2>🎧 Support</h2><p class="muted">Help Center and Reports — COMING SOON.</p></section><section id="settingsFuture" class="future-section"><h2>⚙️ Settings</h2><p class="muted">Privacy and language settings — COMING SOON.</p></section>
@@ -1718,7 +1718,7 @@ function buildAppPages(){const dash=$("dashboard");if(!dash)return;const nav=ens
 {id:"vipPage",icon:"👑",title:"VIP Membership",sub:"আপনার সক্রিয় VIP স্ট্যাটাস ও সদস্যপদ",items:["vipFuture"]},
 {id:"callsPage",icon:"📞",title:"Audio & Video Calls",sub:"শুধু গ্রহণ করা Friends-কে Voice অথবা Video Call করুন",items:["callSection"]},
 {id:"morePage",icon:"✨",title:"More Features",sub:"Diamonds, Agency, Rooms, RP এবং অন্যান্য অপশন",items:["dashboardHome","communityTitle","communityFeatures","homeStats","diamondSection","agencySection","rpSection","walletFuture","giftFuture","gamesFuture","rankingFuture","supportFuture","settingsFuture"]},
-{id:"ownerPage",icon:"👑",title:"Master Super Owner",sub:"শুধু অনুমোদিত Master Super Owner-এর জন্য সম্পূর্ণ নিয়ন্ত্রণ প্যানেল",items:["ownerPanel","tigerVipOwnerTools"]}
+{id:"ownerPage",icon:"👑",title:"Master Super Owner",sub:"শুধু অনুমোদিত Master Super Owner-এর জন্য সম্পূর্ণ নিয়ন্ত্রণ প্যানেল",items:["tigerVipOwnerTools","ownerPanel"]}
 ];
 for(const spec of specs){const page=document.createElement("main");page.id=spec.id;page.className="app-page";if(spec.id!=="homePage")page.appendChild(pageHeader(spec.icon,spec.title,spec.sub));if(spec.id==="morePage"){const ownerBtn=document.createElement("button");ownerBtn.id="ownerShortcut";ownerBtn.className="full secondary hidden";ownerBtn.textContent="👑 Open Master Super Owner Panel";ownerBtn.onclick=()=>goPage("ownerPage");page.appendChild(ownerBtn)}if(spec.id==="homePage")page.appendChild(buildBigoHome());if(spec.id==="profilePage")page.appendChild(buildProfileHub());if(spec.id==="momentPage"){const m=document.createElement("div");m.className="panel";m.innerHTML="<h2>✨ TIGER LIVE Moments</h2><p class=muted>Moment sharing feature শিগগিরই চালু হবে।</p>";page.appendChild(m)}for(const id of spec.items){const el=$(id);if(el){page.appendChild(el);if(spec.id==="homePage"&&id==="roomsSection")el.classList.add("hidden");}}if(nav)dash.insertBefore(page,nav);else dash.appendChild(page)}
 const home=$("homePage");if(home)home.classList.add("active");}
