@@ -1416,11 +1416,19 @@ body:has(#homePage.active){background:#f3f4f7!important;color:#252532!important}
 <style id="tiger-live-vip-lettering-owner-design-v2">
 /* VIP lettering only: transparent background so the Owner can add tiger/eagle/fire artwork behind it */
 .tiger-vip-mini-badge{
-  width:44px!important;height:27px!important;min-width:44px!important;
-  border:0!important;border-radius:0!important;background:transparent!important;
-  box-shadow:none!important;overflow:visible!important;animation:none!important;
-  perspective:180px!important;
+ width:44px!important;height:44px!important;min-width:44px!important;display:inline-flex!important;
+ align-items:center!important;justify-content:center!important;border:2px solid #f5d47a!important;
+ border-radius:50%!important;background-color:#24102f!important;background-size:cover!important;
+ background-position:center!important;background-repeat:no-repeat!important;
+ box-shadow:0 0 0 2px #3c1c51,0 2px 9px #0009!important;overflow:hidden!important;
+ animation:none!important;position:relative!important;isolation:isolate!important;perspective:180px!important;
 }
+.tiger-vip-mini-badge .tiger-vip-word{position:relative!important;z-index:1!important;
+ font-family:Arial Black,Arial,sans-serif!important;font-weight:1000!important;font-size:12px!important;
+ letter-spacing:-.6px!important;color:var(--tiger-vip-letter-color,#fff)!important;
+ -webkit-text-stroke:.45px #24102f!important;text-shadow:0 1px 3px #000,0 0 5px #000!important;white-space:nowrap!important}
+#tigerVipTierCatalog .tiger-vip-mini-badge{width:58px!important;height:58px!important;min-width:58px!important}
+#tigerVipTierCatalog .tiger-vip-mini-badge .tiger-vip-word{font-size:15px!important}
 .tiger-vip-mini-badge:before,.tiger-vip-mini-badge:after{content:none!important;display:none!important}
 .tiger-vip-mini-badge .tiger-vip-word{
   display:block!important;position:relative!important;z-index:2!important;
@@ -3472,7 +3480,11 @@ body.tiger-live-room-open #liveHostMusicButton{display:flex!important}
  }
  tier?.addEventListener("change",()=>{const d=window.tigerVipTierDesigns?.[Number(tier.value)];if(d?.letter_color)color.value=d.letter_color;refreshPreview()});
  color?.addEventListener("input",refreshPreview);
- file?.addEventListener("change",refreshPreview);
+ file?.addEventListener("change",()=>{
+  const chosen=file.files?.[0];if(!chosen){refreshPreview();return}
+  if(!/^image\/(png|jpeg|webp|gif)$/.test(chosen.type)||chosen.size>8*1024*1024){msg("tigerVipDesignStatus","PNG/JPG/WEBP/GIF ছবি দিন; সর্বোচ্চ 8 MB।",true);file.value="";refreshPreview();return}
+  const reader=new FileReader();reader.onload=()=>{preview.style.backgroundImage="url("+JSON.stringify(String(reader.result))+")"};reader.readAsDataURL(chosen);
+ });
  window.tigerLiveOwnerSaveVipDesign=async function(){
   if(!currentUser||!isOwner){msg("tigerVipDesignStatus","শুধু Master Owner ডিজাইন পরিবর্তন করতে পারবেন।",true);return}
   const n=Number(tier.value),chosen=file.files?.[0],letter=color.value;
