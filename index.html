@@ -1461,6 +1461,21 @@ body:has(#homePage.active){background:#f3f4f7!important;color:#252532!important}
     </article>
   </div>
 </div>
+
+<div class="panel" id="tigerVipRequestPanel">
+<h3>👑 VIP 1–15 নির্বাচন ও আবেদন</h3>
+<p class="muted">আপনি VIP 1 থেকে VIP 15 পর্যন্ত দেখতে ও একটি Tier-এর জন্য আবেদন করতে পারবেন। আবেদন অনুমোদন করবেন শুধু Master Owner; নিজে নিজে VIP চালু হবে না।</p>
+<div id="tigerVipTierCatalog" class="grid"><p class="muted">VIP তালিকা লোড হচ্ছে…</p></div>
+<label class="muted" for="tigerVipRequestLevel">আপনি কোন VIP চান?</label>
+<select id="tigerVipRequestLevel">
+<option value="1">VIP 1</option><option value="2">VIP 2</option><option value="3">VIP 3</option><option value="4">VIP 4</option><option value="5">VIP 5</option><option value="6">VIP 6</option><option value="7">VIP 7</option><option value="8">VIP 8</option><option value="9">VIP 9</option><option value="10">VIP 10</option><option value="11">VIP 11</option><option value="12">VIP 12</option><option value="13">VIP 13</option><option value="14">VIP 14</option><option value="15">VIP 15</option>
+</select>
+<label class="muted" for="tigerVipRequestMessage">Owner-কে বার্তা (ঐচ্ছিক)</label>
+<textarea id="tigerVipRequestMessage" maxlength="300" placeholder="আপনার আবেদন সম্পর্কে লিখুন"></textarea>
+<button class="full" id="tigerVipRequestButton" type="button" onclick="tigerLiveSubmitVipRequest()">VIP আবেদন পাঠান</button>
+<p id="tigerVipRequestMessageStatus" class="muted" aria-live="polite"></p>
+<h3>আমার VIP আবেদন</h3><div id="tigerVipRequestHistory" class="muted">আবেদনের তথ্য লোড হচ্ছে…</div>
+</div>
 <div id="tigerVipOwnerTools" class="panel hidden">
 <h3>👑 Owner VIP Control</h3>
 <div class="panel" id="tigerVipFrameUploadPanel">
@@ -1469,7 +1484,7 @@ body:has(#homePage.active){background:#f3f4f7!important;color:#252532!important}
 <label class="muted" for="tigerVipFrameName">ফ্রেমের নাম</label><input id="tigerVipFrameName" maxlength="60" placeholder="যেমন: Royal Tiger Flower Frame">
 <label class="muted" for="tigerVipFrameCategory">কোন VIP-এর ফ্রেম?</label>
 <select id="tigerVipFrameCategory">
-<option value="vip_level_1">VIP Level 1</option><option value="vip_level_2">VIP Level 2</option><option value="vip_level_3">VIP Level 3</option><option value="vip_level_4">VIP Level 4</option><option value="vip_level_5">VIP Level 5</option><option value="vip_level_6">VIP Level 6</option><option value="vip_level_7">VIP Level 7</option><option value="vip_level_8">VIP Level 8</option><option value="vip_level_9">VIP Level 9</option><option value="vip_level_10">VIP Level 10</option><option value="ats_vip">ATS VIP</option><option value="ssc_vip">SSC VIP</option>
+<option value="vip_level_1">VIP Level 1</option><option value="vip_level_2">VIP Level 2</option><option value="vip_level_3">VIP Level 3</option><option value="vip_level_4">VIP Level 4</option><option value="vip_level_5">VIP Level 5</option><option value="vip_level_6">VIP Level 6</option><option value="vip_level_7">VIP Level 7</option><option value="vip_level_8">VIP Level 8</option><option value="vip_level_9">VIP Level 9</option><option value="vip_level_10">VIP Level 10</option><option value="vip_level_11">VIP Level 11</option><option value="vip_level_12">VIP Level 12</option><option value="vip_level_13">VIP Level 13</option><option value="vip_level_14">VIP Level 14</option><option value="vip_level_15">VIP Level 15</option><option value="ats_vip">ATS VIP</option><option value="ssc_vip">SSC VIP</option>
 </select>
 <label class="muted" for="tigerVipFrameFile">ফোনের Gallery থেকে একসাথে সর্বোচ্চ ১০টি VIP ফ্রেম নির্বাচন করুন</label><input id="tigerVipFrameFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple><small class="muted">একাধিক ফ্রেম দিলে নামের শেষে স্বয়ংক্রিয়ভাবে ১, ২, ৩… যোগ হবে। সবগুলোর Category একই থাকবে।</small>
 <button id="tigerVipFrameUploadButton" class="full" type="button" onclick="tigerLiveOwnerUploadVipFrame()">Upload VIP Frame</button>
@@ -1480,13 +1495,20 @@ body:has(#homePage.active){background:#f3f4f7!important;color:#252532!important}
 <label class="muted" for="tigerVipIdentifier">TIGER ID / Agency Code</label>
 <input id="tigerVipIdentifier" autocomplete="off" placeholder="User-এর TIGER ID লিখুন">
 <label class="muted" for="tigerVipLevel">VIP Level</label>
-<select id="tigerVipLevel"><option value="1">VIP Level 1</option><option value="2">VIP Level 2</option><option value="3">VIP Level 3</option><option value="4">VIP Level 4</option><option value="5">VIP Level 5</option><option value="6">VIP Level 6</option><option value="7">VIP Level 7</option><option value="8">VIP Level 8</option><option value="9">VIP Level 9</option><option value="10">VIP Level 10</option></select>
+<select id="tigerVipLevel"><option value="1">VIP Level 1</option><option value="2">VIP Level 2</option><option value="3">VIP Level 3</option><option value="4">VIP Level 4</option><option value="5">VIP Level 5</option><option value="6">VIP Level 6</option><option value="7">VIP Level 7</option><option value="8">VIP Level 8</option><option value="9">VIP Level 9</option><option value="10">VIP Level 10</option><option value="11">VIP Level 11</option><option value="12">VIP Level 12</option><option value="13">VIP Level 13</option><option value="14">VIP Level 14</option><option value="15">VIP Level 15</option></select>
 <label class="muted" for="tigerVipDays">মেয়াদ (দিন); 0 = অনির্দিষ্ট</label>
 <input id="tigerVipDays" type="number" min="0" step="1" value="0">
 <label style="display:flex;align-items:center;gap:9px;margin:10px 0"><input id="tigerVipActive" type="checkbox" checked style="width:22px;height:22px;margin:0"> VIP Active রাখুন (টিক তুলে দিলে বন্ধ হবে)</label>
 <button id="tigerVipSaveButton" class="full" onclick="tigerLiveOwnerSaveVip()">Save VIP</button>
 <p id="tigerVipOwnerMessage" class="muted" aria-live="polite"></p>
 <p class="muted">Owner এখানে User-এর General VIP এবং Agency VIP পরিচালনা করবেন। Hosting VIP অনুমোদিত Host membership অনুযায়ী স্বয়ংক্রিয়ভাবে নিয়ন্ত্রিত হবে।</p>
+</div>
+
+<div class="panel" id="tigerVipOwnerRequests">
+<h3>📥 Pending VIP Requests</h3>
+<p class="muted">ব্যবহারকারীর আবেদন এখানে আসবে। Approve করলে নির্বাচিত VIP চালু হবে; Reject করলে আবেদন বন্ধ হবে।</p>
+<button class="secondary" type="button" onclick="tigerLiveLoadVipRequests()">Refresh Requests</button>
+<div id="tigerVipOwnerRequestList" class="muted">আবেদন লোড হচ্ছে…</div>
 </div>
 <div class="panel" id="tigerVipUploadedPublicPanel"><h3>🌸 Available VIP Profile Frames</h3><div id="tigerVipUploadedPublicList" class="tiger-vip-frame-grid"><p class="muted">VIP ফ্রেম লোড হচ্ছে…</p></div></div>
 <div class="panel" id="tigerVipFrameAssignPanel">
@@ -1752,7 +1774,7 @@ async function saveFirstProfileSetup(){if(!currentUser)return;const name=$("firs
 function renderProfile(m){const name=m.full_name||m.name||"TIGER LIVE User";if($("visualProfileName"))$("visualProfileName").textContent=name;if($("visualProfileEmail"))$("visualProfileEmail").textContent=currentUser?.email||"TIGER LIVE Member";if($("visualProfileId"))$("visualProfileId").textContent="ID: Loading…";if($("visualProfileCountry"))$("visualProfileCountry").textContent="";$("profileAccountName").textContent=name;$("profileAccountId").textContent="ID: Loading…";$("profilePhone").textContent="";$("profileBio").textContent=m.bio||"";setProfileAvatar($("visualAvatar"),m.avatar_url);setProfileAvatar($("avatarMark"),m.avatar_url);$("editFullName").value=name;$("editAvatar").value=m.avatar_emoji||"";if($("editBio"))$("editBio").value=m.bio||"";if($("editUsername"))$("editUsername").value=m.username||"";if($("editCity"))$("editCity").value=m.location_city||"";if($("editCountry"))$("editCountry").value=m.location_country||"";}
 async function changeProfilePhoto(input){const file=input?.files?.[0];if(!currentUser||!file)return;if(!["image/jpeg","image/png","image/webp"].includes(file.type))return alert("JPG, PNG অথবা WEBP ছবি নির্বাচন করুন।");if(file.size>5*1024*1024)return alert("ছবির সাইজ ৫ MB-এর কম হতে হবে।");const button=document.querySelector(".profile-photo-change");if(button){button.disabled=true;button.textContent="Uploading…"}try{const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";const path=currentUser.id+"/"+crypto.randomUUID()+"."+ext;const {error:uploadError}=await supabaseClient.storage.from("tiger-live-avatars").upload(path,file,{contentType:file.type,upsert:true,cacheControl:"3600"});if(uploadError)throw uploadError;const {data:urlData}=supabaseClient.storage.from("tiger-live-avatars").getPublicUrl(path);const avatarUrl=urlData?.publicUrl;if(!avatarUrl)throw new Error("ছবির URL পাওয়া যায়নি।");const name=$("visualProfileName")?.textContent||$("profileAccountName")?.textContent||"TIGER LIVE User";const {data:serial,error:saveError}=await supabaseClient.rpc("tiger_live_save_my_profile",{p_display_name:name,p_avatar_url:avatarUrl});if(saveError)throw saveError;const {data:userData,error:userError}=await supabaseClient.auth.updateUser({data:{avatar_url:avatarUrl}});if(userError)throw userError;currentUser=userData.user;renderProfile({...userData.user.user_metadata,full_name:name,avatar_url:avatarUrl});await loadMyPublicProfile();await loadLiveRooms();if(button)button.textContent="✓ Photo Updated";}catch(e){alert("প্রোফাইল ছবি পরিবর্তন হয়নি: "+(e.message||String(e)));if(button)button.textContent="📷 Change Profile Photo"}finally{if(button)button.disabled=false;input.value=""}}
 async function saveProfile(){if(!currentUser)return;const name=$("editFullName").value.trim(),city=$("editCity").value.trim(),country=$("editCountry").value.trim(),emoji=$("editAvatar").value.trim(),bio=$("editBio").value.trim();if(!name)return msg("profileMessage","নাম লিখুন।",true);const {data:existing,error:readError}=await supabaseClient.from("profiles").select("avatar_url").eq("id",currentUser.id).maybeSingle();if(readError)return msg("profileMessage",readError.message,true);if(!existing?.avatar_url)return msg("profileMessage","প্রথমে প্রোফাইল ছবি নির্বাচন করুন।",true);const {data:serial,error}=await supabaseClient.rpc("tiger_live_save_my_profile",{p_display_name:name,p_avatar_url:existing.avatar_url});if(error)return msg("profileMessage",error.message,true);const {data:userData,error:userError}=await supabaseClient.auth.updateUser({data:{full_name:name,location_city:city,location_country:country,avatar_emoji:emoji,bio}});if(userError)return msg("profileMessage",userError.message,true);currentUser=userData.user;renderProfile({...userData.user.user_metadata,full_name:name,avatar_url:existing.avatar_url});$("userLine").textContent=name;await loadMyPublicProfile();msg("profileMessage","Profile update হয়েছে • ID: "+serial);await loadLiveRooms();}
-async function checkOwner(){const {data,error}=await supabaseClient.rpc("is_tiger_live_owner");isOwner=!error&&data===true;$("ownerStatus").textContent=isOwner?"👑 MASTER SUPER OWNER":"MEMBER";$("ownerPanel").classList.toggle("hidden",!isOwner);$("adminNav").classList.toggle("hidden",!isOwner);if($("ownerShortcut"))$("ownerShortcut").classList.toggle("hidden",!isOwner);if($("tigerVipOwnerTools"))$("tigerVipOwnerTools").classList.toggle("hidden",!isOwner);await tigerLiveLoadVipFrames();if(!isOwner&&$("ownerPage")?.classList.contains("active"))activatePage("homePage");await Promise.allSettled([loadHomeAnnouncements(),loadHomeBanners(),loadHomeAgencyLeaderboard()]);if(!agencyLeaderboardRefreshTimer)agencyLeaderboardRefreshTimer=setInterval(()=>{if(currentUser)loadHomeAgencyLeaderboard()},30000);if(isOwner)await Promise.allSettled([loadOwnerDiamondHistory(),loadAdminUsers(),loadAdmins(),loadOwnerAgencies(),loadOwnerAnnouncements(),loadOwnerHomeBanners()])}
+async function checkOwner(){const {data,error}=await supabaseClient.rpc("is_tiger_live_owner");isOwner=!error&&data===true;$("ownerStatus").textContent=isOwner?"👑 MASTER SUPER OWNER":"MEMBER";$("ownerPanel").classList.toggle("hidden",!isOwner);$("adminNav").classList.toggle("hidden",!isOwner);if($("ownerShortcut"))$("ownerShortcut").classList.toggle("hidden",!isOwner);if($("tigerVipOwnerTools"))$("tigerVipOwnerTools").classList.toggle("hidden",!isOwner);await tigerLiveLoadVipFrames();await tigerLiveLoadVipTiers();await tigerLiveLoadVipRequests();if(!isOwner&&$("ownerPage")?.classList.contains("active"))activatePage("homePage");await Promise.allSettled([loadHomeAnnouncements(),loadHomeBanners(),loadHomeAgencyLeaderboard()]);if(!agencyLeaderboardRefreshTimer)agencyLeaderboardRefreshTimer=setInterval(()=>{if(currentUser)loadHomeAgencyLeaderboard()},30000);if(isOwner)await Promise.allSettled([loadOwnerDiamondHistory(),loadAdminUsers(),loadAdmins(),loadOwnerAgencies(),loadOwnerAnnouncements(),loadOwnerHomeBanners()])}
 async function loadDiamondData(){await Promise.allSettled([loadWallet(),loadDiamondTransactions(),loadWalletTransactions()])}
 async function loadWallet(){
  const {data,error}=await supabaseClient.rpc("tiger_live_get_my_wallet");
@@ -2541,7 +2563,7 @@ async function tigerLiveOwnerSaveVip(){
  const days=Number($("tigerVipDays").value);
  const active=$("tigerVipActive").checked;
  if(!identifier)return msg("tigerVipOwnerMessage","TIGER ID অথবা Agency Code লিখুন।",true);
- if(!Number.isInteger(level)||level<1||level>10)return msg("tigerVipOwnerMessage","VIP Level 1 থেকে 10 হতে হবে।",true);
+ if(!Number.isInteger(level)||level<1||level>15)return msg("tigerVipOwnerMessage","VIP Level 1 থেকে 15 হতে হবে।",true);
  if(!Number.isSafeInteger(days)||days<0)return msg("tigerVipOwnerMessage","মেয়াদ 0 অথবা ধনাত্মক পূর্ণসংখ্যা হতে হবে।",true);
  const button=$("tigerVipSaveButton");button.disabled=true;button.textContent="Saving…";
  msg("tigerVipOwnerMessage","VIP পরিবর্তন করা হচ্ছে…");
@@ -3267,6 +3289,91 @@ body.tiger-live-room-open #liveHostMusicButton{display:flex!important}
  const observer=new MutationObserver(wireAudioSeats);
  function start(){wireAudioSeats();const stage=document.getElementById("liveRoomStage");if(stage)observer.observe(stage,{childList:true,subtree:true});}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
+})();
+</script>
+
+<script id="tiger-live-vip-15-integration">
+(function(){
+ const $id=id=>document.getElementById(id);
+ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const tierTheme={1:"bronze",2:"silver",3:"gold",4:"ruby",5:"sapphire",6:"emerald",7:"amethyst",8:"diamond",9:"platinum",10:"black_gold",11:"royal_purple",12:"aurora_crystal",13:"celestial_gold",14:"imperial_ruby",15:"ultimate_tiger_gold"};
+ window.tigerLiveLoadVipTiers=async function(){
+  const box=$id("tigerVipTierCatalog"); if(!box)return;
+  const {data,error}=await supabaseClient.from("tiger_live_vip_tiers").select("tier_number,tier_name,power_rank,theme_key").eq("is_active",true).order("power_rank",{ascending:false});
+  box.replaceChildren();
+  if(error){box.textContent="VIP তালিকা লোড হয়নি: "+error.message;return}
+  (data||[]).forEach(t=>{
+   const card=document.createElement("div");card.className="tile";
+   const name=document.createElement("strong");name.textContent=t.tier_name;
+   const power=document.createElement("small");power.className="muted";power.textContent="Power Rank "+t.power_rank+" • "+(t.theme_key||tierTheme[t.tier_number]);
+   card.append(name,power);box.append(card);
+  });
+  if(!data?.length)box.textContent="এখনো কোনো Active VIP Tier নেই।";
+ };
+ window.tigerLiveSubmitVipRequest=async function(){
+  if(!window.currentUser)return msg("tigerVipRequestMessageStatus","আবেদন করতে আগে লগইন করুন।",true);
+  const level=Number($id("tigerVipRequestLevel")?.value),message=$id("tigerVipRequestMessage")?.value?.trim()||"";
+  if(!Number.isInteger(level)||level<1||level>15)return msg("tigerVipRequestMessageStatus","VIP 1 থেকে VIP 15 নির্বাচন করুন।",true);
+  const button=$id("tigerVipRequestButton");button.disabled=true;
+  try{
+   const {error}=await supabaseClient.from("tiger_live_vip_requests").insert({user_id:currentUser.id,requested_level:level,message:message||null});
+   if(error)throw error;
+   msg("tigerVipRequestMessageStatus","আপনার VIP "+level+" আবেদন Owner-এর কাছে পাঠানো হয়েছে। Owner অনুমোদন না করা পর্যন্ত VIP চালু হবে না।");
+   $id("tigerVipRequestMessage").value="";
+   await tigerLiveLoadVipRequests();
+  }catch(e){msg("tigerVipRequestMessageStatus","আবেদন পাঠানো যায়নি: "+e.message,true)}
+  finally{button.disabled=false}
+ };
+ window.tigerLiveLoadVipRequests=async function(){
+  if(!window.currentUser)return;
+  const history=$id("tigerVipRequestHistory"),ownerBox=$id("tigerVipOwnerRequestList");
+  if(history){
+   const {data,error}=await supabaseClient.from("tiger_live_vip_requests").select("id,requested_level,status,message,created_at,reviewed_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(20);
+   history.replaceChildren();
+   if(error){history.textContent="আবেদন লোড হয়নি: "+error.message}
+   else if(!data?.length){history.textContent="আপনি এখনো কোনো VIP আবেদন করেননি।"}
+   else data.forEach(r=>{const row=document.createElement("div");row.className="row";row.textContent="VIP "+r.requested_level+" • "+r.status.toUpperCase()+" • "+new Date(r.created_at).toLocaleString()+(r.message?" • "+r.message:"");history.append(row)});
+  }
+  if(!ownerBox||!window.isOwner)return;
+  const {data,error}=await supabaseClient.from("tiger_live_vip_requests").select("id,user_id,requested_level,message,created_at").eq("status","pending").order("created_at",{ascending:true}).limit(100);
+  ownerBox.replaceChildren();
+  if(error){ownerBox.textContent="Owner request list লোড হয়নি: "+error.message;return}
+  if(!data?.length){ownerBox.textContent="এখন কোনো Pending VIP আবেদন নেই।";return}
+  const ids=[...new Set(data.map(r=>r.user_id))];
+  const profileResult=await supabaseClient.from("profiles").select("id,display_name,tiger_id,tiger_serial_id").in("id",ids);
+  const profiles=new Map((profileResult.data||[]).map(p=>[p.id,p]));
+  data.forEach(r=>{
+   const p=profiles.get(r.user_id)||{};
+   const card=document.createElement("div");card.className="row";
+   const title=document.createElement("strong");title.className="gold";title.textContent=(p.display_name||"TIGER LIVE User")+" • VIP "+r.requested_level;
+   const detail=document.createElement("p");detail.className="muted";detail.textContent="TIGER ID: "+(p.tiger_id||p.tiger_serial_id||"Not available")+" • User UUID: "+r.user_id+" • "+new Date(r.created_at).toLocaleString()+(r.message?" • "+r.message:"");
+   const actions=document.createElement("div");actions.style.cssText="display:flex;gap:8px;margin-top:8px";
+   const approve=document.createElement("button");approve.textContent="Approve";approve.onclick=()=>tigerLiveReviewVipRequest(r.id,true);
+   const reject=document.createElement("button");reject.className="danger";reject.textContent="Reject";reject.onclick=()=>tigerLiveReviewVipRequest(r.id,false);
+   actions.append(approve,reject);card.append(title,detail,actions);ownerBox.append(card);
+  });
+ };
+ window.tigerLiveReviewVipRequest=async function(id,approve){
+  if(!window.isOwner)return;
+  const {error}=await supabaseClient.rpc("tiger_live_owner_review_vip_request",{p_request_id:id,p_approve:approve,p_days:0,p_details:approve?"Approved by Super Master Owner":"Rejected by Super Master Owner"});
+  if(error){alert("VIP আবেদন আপডেট হয়নি: "+error.message);return}
+  await Promise.allSettled([tigerLiveLoadVipRequests(),tigerLiveLoadMyVips()]);
+  alert(approve?"VIP আবেদন অনুমোদিত এবং VIP চালু হয়েছে।":"VIP আবেদন Reject করা হয়েছে।");
+ };
+ const baseLoadMyVips=window.tigerLiveLoadMyVips;
+ if(typeof baseLoadMyVips==="function"){
+  window.tigerLiveLoadMyVips=async function(){
+   await baseLoadMyVips();
+   const {data,error}=await supabaseClient.rpc("tiger_live_get_my_vips");
+   const host=document.querySelector("#profilePage .profile-hero");
+   if(!host)return;
+   let tag=host.querySelector(".tiger-vip-profile-tag");
+   if(!tag){tag=document.createElement("div");tag.className="tiger-vip-profile-tag";tag.style.cssText="display:inline-block;margin-top:10px;padding:6px 12px;border-radius:20px;background:linear-gradient(120deg,#ffe38b,#ef91e7);color:#351044;font-weight:900;font-size:12px";host.append(tag)}
+   const active=(data||[]).filter(v=>v.subject_type==="user"&&v.vip_type==="general"&&v.is_active).sort((a,b)=>b.vip_level-a.vip_level);
+   if(error||!active.length){tag.hidden=true;return}
+   tag.hidden=false;tag.textContent="👑 VIP "+active[0].vip_level;
+  };
+ }
 })();
 </script>
 </body></html>
