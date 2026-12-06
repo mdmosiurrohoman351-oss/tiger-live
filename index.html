@@ -2596,7 +2596,7 @@ function tigerLiveRenderVipBadge(anchor,level){
  if(!anchor)return;const n=Number(level)||0;
  anchor.querySelectorAll(":scope > .tiger-vip-mini-badge").forEach(el=>el.remove());
  if(n<1||n>15)return;anchor.classList.add("tiger-vip-badge-anchor");
- const badge=document.createElement("span");badge.className="tiger-vip-mini-badge";badge.dataset.vip=String(n);badge.title="VIP "+n;badge.setAttribute("aria-label","VIP "+n);
+ const badge=document.createElement("span");badge.className="tiger-vip-mini-badge";badge.dataset.vip=String(n);badge.title="VIP "+n;badge.setAttribute("aria-label","VIP "+n);const design=window.tigerVipTierDesigns?.[n];if(design?.frame_url)badge.style.backgroundImage="url("+JSON.stringify(design.frame_url)+")";
  const label=document.createElement("span");label.className="tiger-vip-word";label.textContent="VIP";badge.append(label);anchor.append(badge);
 }
 async function tigerLiveGetVipLevel(userId){
