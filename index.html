@@ -1555,6 +1555,14 @@ body:has(#homePage.active){background:#f3f4f7!important;color:#252532!important}
 <select id="tigerVipTransferLevel"><option value="1">VIP 1</option><option value="2">VIP 2</option><option value="3">VIP 3</option><option value="4">VIP 4</option><option value="5">VIP 5</option><option value="6">VIP 6</option><option value="7">VIP 7</option><option value="8">VIP 8</option><option value="9">VIP 9</option><option value="10">VIP 10</option><option value="11">VIP 11</option><option value="12">VIP 12</option><option value="13">VIP 13</option><option value="14">VIP 14</option><option value="15">VIP 15</option></select>
 <button id="tigerVipTransferButton" class="full" type="button" onclick="tigerLiveOwnerTransferVip()">VIP TRANSFER</button>
 <p id="tigerVipTransferStatus" class="muted" aria-live="polite"></p>
+<hr><h3>🎨 OWNER VIP DESIGN STUDIO</h3>
+<p class="muted">প্রতিটি VIP-এর জন্য আলাদা Tiger / Eagle / Fire ছবি আপলোড করুন। ডিজাইন শুধু Owner বদলাতে পারবেন।</p>
+<label for="tigerVipDesignTier">VIP Tier</label><select id="tigerVipDesignTier"><option value="1">VIP 1</option><option value="2">VIP 2</option><option value="3">VIP 3</option><option value="4">VIP 4</option><option value="5">VIP 5</option><option value="6">VIP 6</option><option value="7">VIP 7</option><option value="8">VIP 8</option><option value="9">VIP 9</option><option value="10">VIP 10</option><option value="11">VIP 11</option><option value="12">VIP 12</option><option value="13">VIP 13</option><option value="14">VIP 14</option><option value="15">VIP 15</option></select>
+<label for="tigerVipDesignImage">Background image</label><input id="tigerVipDesignImage" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+<label for="tigerVipLetterColor">VIP লেখার রং</label><input id="tigerVipLetterColor" type="color" value="#ffffff">
+<div id="tigerVipDesignPreview" class="tiger-vip-design-preview"><b>VIP</b></div>
+<button id="tigerVipDesignSave" class="full" type="button" onclick="tigerLiveOwnerSaveVipDesign()">SAVE VIP DESIGN</button>
+<p id="tigerVipDesignStatus" class="muted" aria-live="polite"></p>
 </div>
 </section><section id="gamesFuture" class="future-section"><h2>🎮 Games</h2><p class="muted">Mini Games and Rewards — COMING SOON.</p></section><section id="rankingFuture" class="future-section"><h2>🏆 Ranking</h2><p class="muted">Top Users, Hosts, Agencies — COMING SOON.</p></section><section id="supportFuture" class="future-section"><h2>🎧 Support</h2><p class="muted">Help Center and Reports — COMING SOON.</p></section><section id="settingsFuture" class="future-section"><h2>⚙️ Settings</h2><p class="muted">Privacy and language settings — COMING SOON.</p></section>
 <section id="ownerPanel" class="panel hidden"><h2>👑 TIGER LIVE — OWNER CONTROL</h2><p class="note">শুধু যাচাইকৃত Master Super Owner-এর জন্য। প্রতিটি গুরুত্বপূর্ণ কাজ Supabase Owner permission দিয়ে যাচাই করা হয়।</p>
@@ -3366,14 +3374,18 @@ body.tiger-live-room-open #liveHostMusicButton{display:flex!important}
  const tierTheme={1:"bronze",2:"silver",3:"gold",4:"ruby",5:"sapphire",6:"emerald",7:"amethyst",8:"diamond",9:"platinum",10:"black_gold",11:"royal_purple",12:"aurora_crystal",13:"celestial_gold",14:"imperial_ruby",15:"ultimate_tiger_gold"};
  window.tigerLiveLoadVipTiers=async function(){
   const box=$id("tigerVipTierCatalog"); if(!box)return;
-  const {data,error}=await supabaseClient.from("tiger_live_vip_tiers").select("tier_number,tier_name,power_rank,theme_key").eq("is_active",true).order("power_rank",{ascending:false});
+  const {data,error}=await supabaseClient.from("tiger_live_vip_tiers").select("tier_number,tier_name,power_rank,theme_key,frame_url,letter_color").eq("is_active",true).order("power_rank",{ascending:false});
   box.replaceChildren();
   if(error){box.textContent="VIP তালিকা লোড হয়নি: "+error.message;return}
+  window.tigerVipTierDesigns=Object.fromEntries((data||[]).map(t=>[Number(t.tier_number),t]));
   (data||[]).forEach(t=>{
-   const card=document.createElement("div");card.className="tile";
+   const card=document.createElement("div");card.className="tiger-vip-tier-card";
+   const badge=document.createElement("span");badge.className="tiger-vip-mini-badge";badge.dataset.vip=String(t.tier_number);
+   if(t.frame_url)badge.style.backgroundImage="url("+JSON.stringify(t.frame_url)+")";
+   const word=document.createElement("span");word.className="tiger-vip-word";word.textContent="VIP";word.style.color=t.letter_color||"#fff";badge.append(word);
    const name=document.createElement("strong");name.textContent=t.tier_name;
    const power=document.createElement("small");power.className="muted";power.textContent="Power Rank "+t.power_rank+" • "+(t.theme_key||tierTheme[t.tier_number]);
-   card.append(name,power);box.append(card);
+   card.append(badge,name,power);box.append(card);
   });
   if(!data?.length)box.textContent="এখনো কোনো Active VIP Tier নেই।";
  };
@@ -3441,6 +3453,52 @@ body.tiger-live-room-open #liveHostMusicButton{display:flex!important}
    tag.hidden=false;tag.textContent="👑 VIP "+active[0].vip_level;
   };
  }
+})();
+</script>
+<style id="tiger-live-vip-design-studio-v1">
+.tiger-vip-mini-badge{background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}
+.tiger-vip-design-preview{height:110px;width:100%;display:flex;align-items:center;justify-content:center;margin:10px 0;border:1px dashed #d8b45b;border-radius:12px;background:#180d27 center/cover no-repeat}
+.tiger-vip-design-preview b{font:1000 30px Arial Black,Arial,sans-serif;color:#fff;-webkit-text-stroke:1px #111;text-shadow:0 2px 8px #000;animation:tigerVipLetterOrbitScroll 2.8s ease-in-out infinite alternate}
+</style>
+<script id="tiger-live-vip-design-studio-v1">
+(function(){
+ const $=id=>document.getElementById(id);
+ const bucket="tiger-live-vip-frames";
+ const tier=$("tigerVipDesignTier"),file=$("tigerVipDesignImage"),color=$("tigerVipLetterColor"),preview=$("tigerVipDesignPreview");
+ function refreshPreview(){
+  const n=Number(tier?.value||1),design=window.tigerVipTierDesigns?.[n];
+  preview.style.backgroundImage=design?.frame_url?"url("+JSON.stringify(design.frame_url)+")":"none";
+  preview.querySelector("b").style.color=color.value;
+ }
+ tier?.addEventListener("change",()=>{const d=window.tigerVipTierDesigns?.[Number(tier.value)];if(d?.letter_color)color.value=d.letter_color;refreshPreview()});
+ color?.addEventListener("input",refreshPreview);
+ file?.addEventListener("change",refreshPreview);
+ window.tigerLiveOwnerSaveVipDesign=async function(){
+  if(!currentUser||!isOwner){msg("tigerVipDesignStatus","শুধু Master Owner ডিজাইন পরিবর্তন করতে পারবেন।",true);return}
+  const n=Number(tier.value),chosen=file.files?.[0],letter=color.value;
+  if(!Number.isInteger(n)||n<1||n>15){msg("tigerVipDesignStatus","VIP 1–15 নির্বাচন করুন।",true);return}
+  if(!/^#[0-9a-f]{6}$/i.test(letter)){msg("tigerVipDesignStatus","সঠিক রং নির্বাচন করুন।",true);return}
+  const button=$("tigerVipDesignSave");button.disabled=true;
+  try{
+   let frameUrl=window.tigerVipTierDesigns?.[n]?.frame_url||null;
+   if(chosen){
+    if(!/^image\/(png|jpeg|webp|gif)$/.test(chosen.type)||chosen.size>8*1024*1024)throw new Error("PNG/JPG/WEBP/GIF ছবি দিন; সর্বোচ্চ 8 MB।");
+    const ext=chosen.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g,"")||"png";
+    const path="vip-tier-"+n+"-"+Date.now()+"."+ext;
+    const {error:uploadError}=await supabaseClient.storage.from(bucket).upload(path,chosen,{upsert:true,contentType:chosen.type});
+    if(uploadError)throw uploadError;
+    const {data}=supabaseClient.storage.from(bucket).getPublicUrl(path);frameUrl=data.publicUrl;
+   }
+   const update={letter_color:letter,frame_url:frameUrl};
+   const {error}=await supabaseClient.from("tiger_live_vip_tiers").update(update).eq("tier_number",n);
+   if(error)throw error;
+   msg("tigerVipDesignStatus","VIP "+n+" ডিজাইন সংরক্ষণ হয়েছে।");
+   file.value="";await window.tigerLiveLoadVipTiers();refreshPreview();
+  }catch(e){msg("tigerVipDesignStatus","সংরক্ষণ হয়নি: "+e.message,true)}
+  finally{button.disabled=false}
+ };
+ document.addEventListener("DOMContentLoaded",refreshPreview);
+ setTimeout(refreshPreview,0);
 })();
 </script>
 </body></html>
