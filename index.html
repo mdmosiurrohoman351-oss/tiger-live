@@ -1688,6 +1688,45 @@ body:has(#homePage.active){background:#f3f4f7!important;color:#252532!important}
 #liveRoomStage .tiger-vip-mini-badge .tiger-vip-word{font-size:7px!important}
 #tigerVipTransferStatus{display:block!important;min-height:22px!important;padding:7px 9px!important;margin:8px 0!important;border-radius:9px!important;background:#24102f!important;font-weight:900!important}
 </style>
+<style id="tiger-live-vip-neck-position-v5">
+/* The badge is a second small roundel attached to the lower-right edge of the profile photo. */
+#profilePage #visualAvatar,
+#profilePage #avatarMark,
+#profileVisualHub .flow-profile-avatar,
+#tigerLivePublicProfile .tl-profile-avatar,
+#dashboard .avatar,
+#liveRoomStage .live-participant-avatar{
+ position:relative!important;overflow:visible!important;clip-path:none!important;
+ isolation:isolate!important;
+}
+#profilePage #visualAvatar>img:not(.tiger-live-applied-vip-frame),
+#profilePage #avatarMark>img:not(.tiger-live-applied-vip-frame),
+#profileVisualHub .flow-profile-avatar>img:not(.tiger-live-applied-vip-frame),
+#tigerLivePublicProfile .tl-profile-avatar>img:not(.tiger-live-applied-vip-frame),
+#dashboard .avatar>img:not(.tiger-live-applied-vip-frame),
+#liveRoomStage .live-participant-avatar>img:not(.tiger-live-applied-vip-frame){
+ border-radius:50%!important;clip-path:circle(50%)!important;
+}
+.tiger-vip-badge-anchor>.tiger-vip-mini-badge{
+ position:absolute!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ right:-8px!important;bottom:-13px!important;left:auto!important;top:auto!important;
+ width:36px!important;height:36px!important;min-width:36px!important;
+ border:2px solid #ffe18a!important;border-radius:50%!important;
+ background-color:#271039!important;background-size:cover!important;background-position:center!important;
+ background-repeat:no-repeat!important;box-shadow:0 2px 8px #000b,0 0 0 2px #6c3b82!important;
+ z-index:999!important;overflow:hidden!important;pointer-events:none!important;
+}
+#liveRoomStage .tiger-vip-badge-anchor>.tiger-vip-mini-badge{
+ width:27px!important;height:27px!important;min-width:27px!important;right:-7px!important;bottom:-9px!important;
+}
+.tiger-vip-badge-anchor>.tiger-vip-mini-badge>.tiger-vip-word{
+ display:block!important;position:relative!important;z-index:2!important;
+ font-family:Arial Black,Arial,sans-serif!important;font-size:9px!important;font-weight:1000!important;
+ line-height:1!important;color:var(--tiger-vip-letter-color,#fff)!important;
+ text-shadow:0 1px 3px #000,0 0 4px #000!important;white-space:nowrap!important;
+}
+#liveRoomStage .tiger-vip-badge-anchor>.tiger-vip-mini-badge>.tiger-vip-word{font-size:7px!important}
+</style>
 <script>
 "use strict";
 const SUPABASE_URL="https://yehheffwgloegvmexqzy.supabase.co";
