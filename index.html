@@ -3311,7 +3311,7 @@ body.tiger-live-room-open #liveHostMusicButton{display:flex!important}
   if(!data?.length)box.textContent="এখনো কোনো Active VIP Tier নেই।";
  };
  window.tigerLiveSubmitVipRequest=async function(){
-  if(!window.currentUser)return msg("tigerVipRequestMessageStatus","আবেদন করতে আগে লগইন করুন।",true);
+  if(typeof currentUser==="undefined"||!currentUser)return msg("tigerVipRequestMessageStatus","আবেদন করতে আগে লগইন করুন।",true);
   const level=Number($id("tigerVipRequestLevel")?.value),message=$id("tigerVipRequestMessage")?.value?.trim()||"";
   if(!Number.isInteger(level)||level<1||level>15)return msg("tigerVipRequestMessageStatus","VIP 1 থেকে VIP 15 নির্বাচন করুন।",true);
   const button=$id("tigerVipRequestButton");button.disabled=true;
@@ -3325,7 +3325,7 @@ body.tiger-live-room-open #liveHostMusicButton{display:flex!important}
   finally{button.disabled=false}
  };
  window.tigerLiveLoadVipRequests=async function(){
-  if(!window.currentUser)return;
+  if(typeof currentUser==="undefined"||!currentUser)return;
   const history=$id("tigerVipRequestHistory"),ownerBox=$id("tigerVipOwnerRequestList");
   if(history){
    const {data,error}=await supabaseClient.from("tiger_live_vip_requests").select("id,requested_level,status,message,created_at,reviewed_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(20);
@@ -3334,7 +3334,7 @@ body.tiger-live-room-open #liveHostMusicButton{display:flex!important}
    else if(!data?.length){history.textContent="আপনি এখনো কোনো VIP আবেদন করেননি।"}
    else data.forEach(r=>{const row=document.createElement("div");row.className="row";row.textContent="VIP "+r.requested_level+" • "+r.status.toUpperCase()+" • "+new Date(r.created_at).toLocaleString()+(r.message?" • "+r.message:"");history.append(row)});
   }
-  if(!ownerBox||!window.isOwner)return;
+  if(!ownerBox||!isOwner)return;
   const {data,error}=await supabaseClient.from("tiger_live_vip_requests").select("id,user_id,requested_level,message,created_at").eq("status","pending").order("created_at",{ascending:true}).limit(100);
   ownerBox.replaceChildren();
   if(error){ownerBox.textContent="Owner request list লোড হয়নি: "+error.message;return}
@@ -3354,7 +3354,7 @@ body.tiger-live-room-open #liveHostMusicButton{display:flex!important}
   });
  };
  window.tigerLiveReviewVipRequest=async function(id,approve){
-  if(!window.isOwner)return;
+  if(!isOwner)return;
   const {error}=await supabaseClient.rpc("tiger_live_owner_review_vip_request",{p_request_id:id,p_approve:approve,p_days:0,p_details:approve?"Approved by Super Master Owner":"Rejected by Super Master Owner"});
   if(error){alert("VIP আবেদন আপডেট হয়নি: "+error.message);return}
   await Promise.allSettled([tigerLiveLoadVipRequests(),tigerLiveLoadMyVips()]);
