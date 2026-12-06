@@ -254,6 +254,22 @@ button{background:linear-gradient(135deg,#ffe38b,#f4a6ed);color:#321044;border-r
 .tiger-vip-frame-card:nth-child(4) .tiger-vip-avatar-frame:before{border-style:double;animation-duration:7s}
 @media(prefers-reduced-motion:reduce){.tiger-vip-avatar-frame,.tiger-vip-avatar-frame:before,.tiger-vip-avatar-frame .frame-spark{animation:none!important}}
 
+/* TIGER LIVE VIP Family polish: compact 15-tier catalog and animated frame gallery */
+#tigerVipRequestPanel{border:1px solid #b86be0;background:linear-gradient(145deg,#241033,#120d1d)}
+#tigerVipTierCatalog{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#tigerVipTierCatalog .tile{position:relative;overflow:hidden;min-height:74px;background:linear-gradient(145deg,#38204c,#17101f);border-color:#a75ed0;animation:tigerVipTileFloat 3.2s ease-in-out infinite}
+#tigerVipTierCatalog .tile:nth-child(3n+2){animation-delay:.35s}
+#tigerVipTierCatalog .tile:nth-child(3n){animation-delay:.7s}
+#tigerVipTierCatalog .tile strong{font-size:16px}
+#tigerVipUploadedPublicPanel{border:1px solid #d18af0;background:linear-gradient(145deg,#28113c,#100d19)}
+#tigerVipUploadedPublicList .tiger-vip-frame-card{animation:tigerVipTileFloat 3.4s ease-in-out infinite;border-color:#d88af0;background:linear-gradient(145deg,#49205e88,#21142d)}
+#tigerVipUploadedPublicList .tiger-vip-frame-card:nth-child(even){animation-delay:.55s}
+#tigerVipUploadedPublicList img{animation:tigerVipImageGlow 2.2s ease-in-out infinite;filter:drop-shadow(0 0 8px #e18bff99)}
+#tigerVipOwnerTools #tigerVipFrameUploadPanel{border-color:#bd79e8}
+@keyframes tigerVipTileFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes tigerVipImageGlow{0%,100%{filter:drop-shadow(0 0 5px #e18bff66) brightness(1)}50%{filter:drop-shadow(0 0 16px #f5c451cc) brightness(1.16)}}
+@media(max-width:360px){#tigerVipTierCatalog{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){#tigerVipTierCatalog .tile,#tigerVipUploadedPublicList .tiger-vip-frame-card,#tigerVipUploadedPublicList img{animation:none!important}}
 /* TIGER LIVE VIP frame preview gallery */
 .tiger-vip-frame-showcase{margin:14px 0;padding:15px;border:1px solid #a96bd0;border-radius:18px;background:linear-gradient(145deg,#21102f,#11101d 72%);box-shadow:0 10px 28px #0006}
 .tiger-vip-frame-showcase h3{margin:0 0 7px;color:#ffe2a2}
@@ -1464,7 +1480,7 @@ body:has(#homePage.active){background:#f3f4f7!important;color:#252532!important}
 
 <div class="panel" id="tigerVipRequestPanel">
 <h3>👑 VIP 1–15 নির্বাচন ও আবেদন</h3>
-<p class="muted">আপনি VIP 1 থেকে VIP 15 পর্যন্ত দেখতে ও একটি Tier-এর জন্য আবেদন করতে পারবেন। আবেদন অনুমোদন করবেন শুধু Master Owner; নিজে নিজে VIP চালু হবে না।</p>
+<p class="muted">VIP 1–15-এর সব Tier দেখুন এবং একটি Tier-এর জন্য আবেদন করুন। অনুমোদন শুধু Master Owner দেবেন; নিজে থেকে VIP চালু হবে না।</p>
 <div id="tigerVipTierCatalog" class="grid"><p class="muted">VIP তালিকা লোড হচ্ছে…</p></div>
 <label class="muted" for="tigerVipRequestLevel">আপনি কোন VIP চান?</label>
 <select id="tigerVipRequestLevel">
@@ -1480,7 +1496,7 @@ body:has(#homePage.active){background:#f3f4f7!important;color:#252532!important}
 <h3>👑 Owner VIP Control</h3>
 <div class="panel" id="tigerVipFrameUploadPanel">
 <h3>🖼️ Owner VIP Frame Upload</h3>
-<p class="muted">শুধু Master Owner ফোনের Gallery থেকে ছবি আপলোড, পরিবর্তন ও মুছতে পারবেন। অন্য Admin/Agency Admin পারবেন না। PNG, JPG, WEBP বা GIF • সর্বোচ্চ 8 MB।</p>
+<p class="muted">শুধু Master Owner ফ্রেম আপলোড, পরিবর্তন ও মুছতে পারবেন। অন্য Admin/Agency Admin পারবেন না। PNG, JPG, WEBP বা GIF • সর্বোচ্চ 8 MB।</p>
 <label class="muted" for="tigerVipFrameName">ফ্রেমের নাম</label><input id="tigerVipFrameName" maxlength="60" placeholder="যেমন: Royal Tiger Flower Frame">
 <label class="muted" for="tigerVipFrameCategory">কোন VIP-এর ফ্রেম?</label>
 <select id="tigerVipFrameCategory">
@@ -1510,7 +1526,7 @@ body:has(#homePage.active){background:#f3f4f7!important;color:#252532!important}
 <button class="secondary" type="button" onclick="tigerLiveLoadVipRequests()">Refresh Requests</button>
 <div id="tigerVipOwnerRequestList" class="muted">আবেদন লোড হচ্ছে…</div>
 </div>
-<div class="panel" id="tigerVipUploadedPublicPanel"><h3>🌸 Available VIP Profile Frames</h3><div id="tigerVipUploadedPublicList" class="tiger-vip-frame-grid"><p class="muted">VIP ফ্রেম লোড হচ্ছে…</p></div></div>
+<div class="panel" id="tigerVipUploadedPublicPanel"><h3>🌸 VIP Family — Available Profile Frames</h3><div id="tigerVipUploadedPublicList" class="tiger-vip-frame-grid"><p class="muted">VIP ফ্রেম লোড হচ্ছে…</p></div></div>
 <div class="panel" id="tigerVipFrameAssignPanel">
 <h3>🎯 Owner VIP Frame Assignment</h3>
 <p class="muted">শুধু Master Owner TIGER ID দিয়ে ব্যবহারকারীর প্রোফাইলে আপলোড করা ফ্রেম লাগাতে বা খুলে দিতে পারবেন। এটি Recharge VIP Level থেকে সম্পূর্ণ আলাদা।</p>
