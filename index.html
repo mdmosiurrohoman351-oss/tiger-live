@@ -1406,6 +1406,52 @@ body:has(#homePage.active){background:#f3f4f7!important;color:#252532!important}
  width:62px!important;max-width:62px!important;height:62px!important;
  justify-self:center!important;align-self:center!important;margin-top:-18px!important;
 }
+
+</style>
+<style id="tiger-live-vip-lettering-owner-design-v2">
+/* VIP lettering only: transparent background so the Owner can add tiger/eagle/fire artwork behind it */
+.tiger-vip-mini-badge{
+  width:44px!important;height:27px!important;min-width:44px!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;overflow:visible!important;animation:none!important;
+  perspective:180px!important;
+}
+.tiger-vip-mini-badge:before,.tiger-vip-mini-badge:after{content:none!important;display:none!important}
+.tiger-vip-mini-badge .tiger-vip-word{
+  display:block!important;position:relative!important;z-index:2!important;
+  font-family:Arial Black,Arial,sans-serif!important;font-size:11px!important;
+  font-weight:1000!important;line-height:1!important;letter-spacing:.2px!important;
+  -webkit-text-stroke:.35px rgba(0,0,0,.72)!important;
+  text-shadow:0 1px 0 #000,0 2px 0 rgba(0,0,0,.8),0 0 5px currentColor,0 0 10px currentColor!important;
+  transform-style:preserve-3d!important;
+  animation:tigerVipLetterOrbitScroll 2.8s ease-in-out infinite alternate!important;
+}
+@keyframes tigerVipLetterOrbitScroll{
+  0%{transform:translateY(5px) rotateX(0deg) rotateY(0deg) rotateZ(-8deg) scale(.92);opacity:.82}
+  25%{transform:translateY(1px) rotateX(90deg) rotateY(90deg) rotateZ(75deg) scale(1.12);opacity:1}
+  50%{transform:translateY(-3px) rotateX(180deg) rotateY(180deg) rotateZ(180deg) scale(1.08);opacity:1}
+  75%{transform:translateY(-1px) rotateX(270deg) rotateY(270deg) rotateZ(285deg) scale(1.12);opacity:1}
+  100%{transform:translateY(-5px) rotateX(360deg) rotateY(360deg) rotateZ(352deg) scale(.96);opacity:.86}
+}
+/* Fifteen distinct VIP word colors; badge artwork/background remains transparent */
+.tiger-vip-mini-badge[data-vip="1"] .tiger-vip-word{color:#fff!important}
+.tiger-vip-mini-badge[data-vip="2"] .tiger-vip-word{color:#ffe34d!important}
+.tiger-vip-mini-badge[data-vip="3"] .tiger-vip-word{color:#ff3535!important}
+.tiger-vip-mini-badge[data-vip="4"] .tiger-vip-word{color:#171717!important;-webkit-text-stroke:1px #fff!important}
+.tiger-vip-mini-badge[data-vip="5"] .tiger-vip-word{color:#ff9b22!important}
+.tiger-vip-mini-badge[data-vip="6"] .tiger-vip-word{color:#39d8ff!important}
+.tiger-vip-mini-badge[data-vip="7"] .tiger-vip-word{color:#b86bff!important}
+.tiger-vip-mini-badge[data-vip="8"] .tiger-vip-word{color:#ff65b8!important}
+.tiger-vip-mini-badge[data-vip="9"] .tiger-vip-word{color:#8cff45!important}
+.tiger-vip-mini-badge[data-vip="10"] .tiger-vip-word{color:#c7d0df!important}
+.tiger-vip-mini-badge[data-vip="11"] .tiger-vip-word{color:#b87333!important}
+.tiger-vip-mini-badge[data-vip="12"] .tiger-vip-word{color:#00e6c3!important}
+.tiger-vip-mini-badge[data-vip="13"] .tiger-vip-word{color:#ffdf9b!important}
+.tiger-vip-mini-badge[data-vip="14"] .tiger-vip-word{color:#e6e6fa!important}
+.tiger-vip-mini-badge[data-vip="15"] .tiger-vip-word{color:#ff2d00!important;text-shadow:0 1px 0 #000,0 2px 0 #000,0 0 7px #ff3b00,0 0 14px #ffb000!important}
+#liveRoomStage .tiger-vip-mini-badge{width:34px!important;height:22px!important;min-width:34px!important;right:-8px!important;bottom:-8px!important}
+#liveRoomStage .tiger-vip-mini-badge .tiger-vip-word{font-size:8px!important}
+@media(prefers-reduced-motion:reduce){.tiger-vip-mini-badge .tiger-vip-word{animation:none!important}}
 </style>
 <style id="tiger-live-animated-vip-badge-v1">
 .tiger-vip-badge-anchor{position:relative!important;overflow:visible!important;isolation:isolate!important}
@@ -2538,7 +2584,7 @@ function tigerLiveRenderVipBadge(anchor,level){
  anchor.querySelectorAll(":scope > .tiger-vip-mini-badge").forEach(el=>el.remove());
  if(n<1||n>15)return;anchor.classList.add("tiger-vip-badge-anchor");
  const badge=document.createElement("span");badge.className="tiger-vip-mini-badge";badge.dataset.vip=String(n);badge.title="VIP "+n;badge.setAttribute("aria-label","VIP "+n);
- const eagle=document.createElement("span");eagle.className="tiger-vip-eagle";eagle.textContent="🦅";eagle.setAttribute("aria-hidden","true");const label=document.createElement("span");label.className="tiger-vip-word";label.textContent="VIP";badge.append(label,eagle);anchor.append(badge);
+ const label=document.createElement("span");label.className="tiger-vip-word";label.textContent="VIP";badge.append(label);anchor.append(badge);
 }
 async function tigerLiveGetVipLevel(userId){
  if(!userId||!supabaseClient)return 0;
