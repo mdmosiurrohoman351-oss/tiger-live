@@ -1453,92 +1453,18 @@ body:has(#homePage.active){background:#f3f4f7!important;color:#252532!important}
 <button class="secondary" onclick="loadWalletTransactions()">Refresh History</button>
 <div id="walletTransactions" class="muted">লেনদেনের রেকর্ড লোড হচ্ছে…</div>
 </section><section id="giftFuture" class="future-section"><h2>🎁 Gifts</h2><p class="muted">Gift collection and sending — COMING SOON.</p></section><section id="vipFuture" class="future-section">
-<h2>👑 TIGER LIVE VIP Membership</h2>
-<p class="note">User VIP, Agency VIP এবং Hosting VIP আলাদা। Hosting VIP Agency Host অনুমোদনের মাধ্যমে স্বয়ংক্রিয়ভাবে চালু/বন্ধ হবে।</p>
-<div class="tiger-vip-frame-showcase" id="tigerVipFrameShowcase">
-  <h3>✨ VIP Profile Frame Preview</h3>
-  <p class="muted">নতুন Premium VIP Frame Collection — গোল্ড, রয়্যাল ক্রিস্টাল, টাইগার ফায়ার ও আইস ডায়মন্ড ডিজাইন। এগুলো এখন ডিজাইন প্রিভিউ; বাস্তব প্রোফাইলে চালু করতে VIP frame assignment যুক্ত করতে হবে।</p>
-  <div class="tiger-vip-frame-grid">
-    <article class="tiger-vip-frame-card">
-      <div class="tiger-vip-avatar-frame frame-gold"><span class="frame-crown">♛</span><div class="frame-avatar">👤</div><span class="frame-spark">✦</span></div>
-      <strong>GOLD VIP</strong><small>Gold Crown Frame</small>
-    </article>
-    <article class="tiger-vip-frame-card">
-      <div class="tiger-vip-avatar-frame frame-royal"><span class="frame-crown">♛</span><div class="frame-avatar">👤</div><span class="frame-spark">✧</span></div>
-      <strong>ROYAL VIP</strong><small>Purple Crystal Frame</small>
-    </article>
-    <article class="tiger-vip-frame-card">
-      <div class="tiger-vip-avatar-frame frame-tiger"><span class="frame-crown">🐯</span><div class="frame-avatar">👤</div><span class="frame-spark">✦</span></div>
-      <strong>TIGER VIP</strong><small>Tiger Flame Frame</small>
-    </article>
-    <article class="tiger-vip-frame-card">
-      <div class="tiger-vip-avatar-frame frame-diamond"><span class="frame-crown">💎</span><div class="frame-avatar">👤</div><span class="frame-spark">✧</span></div>
-      <strong>DIAMOND VIP</strong><small>Ice Diamond Frame</small>
-    </article>
-  </div>
-</div>
-
-<div class="panel" id="tigerVipRequestPanel">
-<h3>👑 VIP 1–15 নির্বাচন ও আবেদন</h3>
-<p class="muted">VIP 1–15-এর সব Tier দেখুন এবং একটি Tier-এর জন্য আবেদন করুন। অনুমোদন শুধু Master Owner দেবেন; নিজে থেকে VIP চালু হবে না।</p>
-<div id="tigerVipTierCatalog" class="grid"><p class="muted">VIP তালিকা লোড হচ্ছে…</p></div>
-<label class="muted" for="tigerVipRequestLevel">আপনি কোন VIP চান?</label>
-<select id="tigerVipRequestLevel">
+<div class="panel" id="tigerVipOwnerTools">
+<h2>👑 VIP TRANSFER</h2>
+<p class="muted">শুধু Master Owner ব্যবহার করতে পারবেন। User TIGER ID দিয়ে VIP 1–15 ট্রান্সফার করুন।</p>
+<label class="muted" for="tigerVipTransferUserId">ব্যবহারকারীর TIGER ID</label>
+<input id="tigerVipTransferUserId" autocomplete="off" placeholder="User TIGER ID লিখুন">
+<label class="muted" for="tigerVipTransferLevel">VIP নির্বাচন করুন</label>
+<select id="tigerVipTransferLevel">
 <option value="1">VIP 1</option><option value="2">VIP 2</option><option value="3">VIP 3</option><option value="4">VIP 4</option><option value="5">VIP 5</option><option value="6">VIP 6</option><option value="7">VIP 7</option><option value="8">VIP 8</option><option value="9">VIP 9</option><option value="10">VIP 10</option><option value="11">VIP 11</option><option value="12">VIP 12</option><option value="13">VIP 13</option><option value="14">VIP 14</option><option value="15">VIP 15</option>
 </select>
-<label class="muted" for="tigerVipRequestMessage">Owner-কে বার্তা (ঐচ্ছিক)</label>
-<textarea id="tigerVipRequestMessage" maxlength="300" placeholder="আপনার আবেদন সম্পর্কে লিখুন"></textarea>
-<button class="full" id="tigerVipRequestButton" type="button" onclick="tigerLiveSubmitVipRequest()">VIP আবেদন পাঠান</button>
-<p id="tigerVipRequestMessageStatus" class="muted" aria-live="polite"></p>
-<h3>আমার VIP আবেদন</h3><div id="tigerVipRequestHistory" class="muted">আবেদনের তথ্য লোড হচ্ছে…</div>
+<button id="tigerVipTransferButton" class="full" type="button" onclick="tigerLiveOwnerTransferVip()">VIP TRANSFER</button>
+<p id="tigerVipTransferStatus" class="muted" aria-live="polite"></p>
 </div>
-<div id="tigerVipOwnerTools" class="panel hidden">
-<h3>👑 Owner VIP Control</h3>
-<div class="panel" id="tigerVipFrameUploadPanel">
-<h3>🖼️ Owner VIP Frame Upload</h3>
-<p class="muted">শুধু Master Owner ফ্রেম আপলোড, পরিবর্তন ও মুছতে পারবেন। অন্য Admin/Agency Admin পারবেন না। PNG, JPG, WEBP বা GIF • সর্বোচ্চ 8 MB।</p>
-<label class="muted" for="tigerVipFrameName">ফ্রেমের নাম</label><input id="tigerVipFrameName" maxlength="60" placeholder="যেমন: Royal Tiger Flower Frame">
-<label class="muted" for="tigerVipFrameCategory">কোন VIP-এর ফ্রেম?</label>
-<select id="tigerVipFrameCategory">
-<option value="vip_level_1">VIP Level 1</option><option value="vip_level_2">VIP Level 2</option><option value="vip_level_3">VIP Level 3</option><option value="vip_level_4">VIP Level 4</option><option value="vip_level_5">VIP Level 5</option><option value="vip_level_6">VIP Level 6</option><option value="vip_level_7">VIP Level 7</option><option value="vip_level_8">VIP Level 8</option><option value="vip_level_9">VIP Level 9</option><option value="vip_level_10">VIP Level 10</option><option value="vip_level_11">VIP Level 11</option><option value="vip_level_12">VIP Level 12</option><option value="vip_level_13">VIP Level 13</option><option value="vip_level_14">VIP Level 14</option><option value="vip_level_15">VIP Level 15</option><option value="ats_vip">ATS VIP</option><option value="ssc_vip">SSC VIP</option>
-</select>
-<label class="muted" for="tigerVipFrameFile">ফোনের Gallery থেকে একসাথে সর্বোচ্চ ১০টি VIP ফ্রেম নির্বাচন করুন</label><input id="tigerVipFrameFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple><small class="muted">একাধিক ফ্রেম দিলে নামের শেষে স্বয়ংক্রিয়ভাবে ১, ২, ৩… যোগ হবে। সবগুলোর Category একই থাকবে।</small>
-<button id="tigerVipFrameUploadButton" class="full" type="button" onclick="tigerLiveOwnerUploadVipFrame()">Upload VIP Frame</button>
-<p id="tigerVipFrameUploadMessage" class="muted" aria-live="polite"></p>
-</div>
-<div class="panel"><h3>🗂️ Uploaded VIP Frames</h3><div id="tigerVipFrameOwnerList" class="muted">ফ্রেম লোড হচ্ছে…</div></div>
-<label class="muted" for="tigerVipSubjectType">কাকে VIP দেবেন?</label><select id="tigerVipSubjectType"><option value="user">User VIP</option><option value="agency">Agency VIP</option></select>
-<label class="muted" for="tigerVipIdentifier">TIGER ID / Agency Code</label>
-<input id="tigerVipIdentifier" autocomplete="off" placeholder="User-এর TIGER ID লিখুন">
-<label class="muted" for="tigerVipLevel">VIP Level</label>
-<select id="tigerVipLevel"><option value="1">VIP Level 1</option><option value="2">VIP Level 2</option><option value="3">VIP Level 3</option><option value="4">VIP Level 4</option><option value="5">VIP Level 5</option><option value="6">VIP Level 6</option><option value="7">VIP Level 7</option><option value="8">VIP Level 8</option><option value="9">VIP Level 9</option><option value="10">VIP Level 10</option><option value="11">VIP Level 11</option><option value="12">VIP Level 12</option><option value="13">VIP Level 13</option><option value="14">VIP Level 14</option><option value="15">VIP Level 15</option></select>
-<label class="muted" for="tigerVipDays">মেয়াদ (দিন); 0 = অনির্দিষ্ট</label>
-<input id="tigerVipDays" type="number" min="0" step="1" value="0">
-<label style="display:flex;align-items:center;gap:9px;margin:10px 0"><input id="tigerVipActive" type="checkbox" checked style="width:22px;height:22px;margin:0"> VIP Active রাখুন (টিক তুলে দিলে বন্ধ হবে)</label>
-<button id="tigerVipSaveButton" class="full" onclick="tigerLiveOwnerSaveVip()">Save VIP</button>
-<p id="tigerVipOwnerMessage" class="muted" aria-live="polite"></p>
-<p class="muted">Owner এখানে User-এর General VIP এবং Agency VIP পরিচালনা করবেন। Hosting VIP অনুমোদিত Host membership অনুযায়ী স্বয়ংক্রিয়ভাবে নিয়ন্ত্রিত হবে।</p>
-</div>
-
-<div class="panel" id="tigerVipOwnerRequests">
-<h3>📥 Pending VIP Requests</h3>
-<p class="muted">ব্যবহারকারীর আবেদন এখানে আসবে। Approve করলে নির্বাচিত VIP চালু হবে; Reject করলে আবেদন বন্ধ হবে।</p>
-<button class="secondary" type="button" onclick="tigerLiveLoadVipRequests()">Refresh Requests</button>
-<div id="tigerVipOwnerRequestList" class="muted">আবেদন লোড হচ্ছে…</div>
-</div>
-<div class="panel" id="tigerVipUploadedPublicPanel"><h3>🌸 VIP Family — Available Profile Frames</h3><div id="tigerVipUploadedPublicList" class="tiger-vip-frame-grid"><p class="muted">VIP ফ্রেম লোড হচ্ছে…</p></div></div>
-<div class="panel" id="tigerVipFrameAssignPanel">
-<h3>🎯 Owner VIP Frame Assignment</h3>
-<p class="muted">শুধু Master Owner TIGER ID দিয়ে ব্যবহারকারীর প্রোফাইলে আপলোড করা ফ্রেম লাগাতে বা খুলে দিতে পারবেন। এটি Recharge VIP Level থেকে সম্পূর্ণ আলাদা।</p>
-<label class="muted" for="tigerVipAssignIdentifier">ব্যবহারকারীর TIGER ID</label>
-<input id="tigerVipAssignIdentifier" autocomplete="off" placeholder="যে User-এর প্রোফাইলে Frame লাগাবেন">
-<label class="muted" for="tigerVipAssignFrame">আপলোড করা Frame নির্বাচন করুন</label>
-<select id="tigerVipAssignFrame"><option value="">প্রথমে Frame Upload করুন</option></select>
-<button id="tigerVipAssignButton" class="full" type="button" onclick="tigerLiveOwnerAssignVipFrame()">এই User ID-তে Frame লাগান</button>
-<button id="tigerVipRemoveButton" class="secondary full" type="button" onclick="tigerLiveOwnerRemoveVipFrame()">User-এর Frame খুলে দিন</button>
-<p id="tigerVipAssignMessage" class="muted" aria-live="polite"></p>
-</div>
-<div class="panel"><h3>🌟 আপনার VIP</h3><button class="secondary" onclick="tigerLiveLoadMyVips()">Refresh VIP</button><div id="tigerVipMyList" class="muted" aria-live="polite">VIP তথ্য লোড হয়নি।</div></div>
 </section><section id="gamesFuture" class="future-section"><h2>🎮 Games</h2><p class="muted">Mini Games and Rewards — COMING SOON.</p></section><section id="rankingFuture" class="future-section"><h2>🏆 Ranking</h2><p class="muted">Top Users, Hosts, Agencies — COMING SOON.</p></section><section id="supportFuture" class="future-section"><h2>🎧 Support</h2><p class="muted">Help Center and Reports — COMING SOON.</p></section><section id="settingsFuture" class="future-section"><h2>⚙️ Settings</h2><p class="muted">Privacy and language settings — COMING SOON.</p></section>
 <section id="ownerPanel" class="panel hidden"><h2>👑 TIGER LIVE — OWNER CONTROL</h2><p class="note">শুধু যাচাইকৃত Master Super Owner-এর জন্য। প্রতিটি গুরুত্বপূর্ণ কাজ Supabase Owner permission দিয়ে যাচাই করা হয়।</p>
 <div class="feature-grid" aria-label="Owner quick controls">
@@ -2571,6 +2497,27 @@ async function tigerLiveLoadMyVips(){
   card.append(title,level,expiry);list.append(card);
  });
 }
+async function tigerLiveOwnerTransferVip(){
+ if(!isOwner)return msg("tigerVipTransferStatus","শুধু Master Owner এই কাজ করতে পারবেন।",true);
+ const identifier=$("tigerVipTransferUserId").value.trim();
+ const level=Number($("tigerVipTransferLevel").value);
+ if(!identifier)return msg("tigerVipTransferStatus","ব্যবহারকারীর TIGER ID লিখুন।",true);
+ if(!Number.isInteger(level)||level<1||level>15)return msg("tigerVipTransferStatus","VIP 1 থেকে 15 নির্বাচন করুন।",true);
+ const button=$("tigerVipTransferButton");button.disabled=true;button.textContent="Transferring…";
+ msg("tigerVipTransferStatus","VIP ট্রান্সফার করা হচ্ছে…");
+ try{
+  const {error}=await supabaseClient.rpc("tiger_live_owner_set_vip_by_identifier",{
+   p_subject_type:"user",p_identifier:identifier,p_vip_type:"general",
+   p_level:level,p_days:0,p_active:true,p_details:"Owner VIP transfer by TIGER ID"
+  });
+  if(error)throw error;
+  msg("tigerVipTransferStatus","VIP "+level+" সফলভাবে User-কে দেওয়া হয়েছে।");
+  $("tigerVipTransferUserId").value="";
+  await tigerLiveLoadMyVips();
+ }catch(e){msg("tigerVipTransferStatus","VIP Transfer ব্যর্থ: "+e.message,true)}
+ finally{button.disabled=false;button.textContent="VIP TRANSFER"}
+}
+
 async function tigerLiveOwnerSaveVip(){
  if(!isOwner)return msg("tigerVipOwnerMessage","শুধু Owner এই কাজ করতে পারবেন।",true);
  const type=$("tigerVipSubjectType").value;
