@@ -2604,7 +2604,7 @@ function tigerLiveRenderVipBadge(anchor,level){
  if(!anchor)return;const n=Number(level)||0;
  anchor.querySelectorAll(":scope > .tiger-vip-mini-badge").forEach(el=>el.remove());
  if(n<1||n>15)return;anchor.classList.add("tiger-vip-badge-anchor");
- const badge=document.createElement("span");badge.className="tiger-vip-mini-badge";badge.dataset.vip=String(n);badge.title="VIP "+n;badge.setAttribute("aria-label","VIP "+n);const design=window.tigerVipTierDesigns?.[n];if(design?.frame_url)badge.style.backgroundImage="url("+JSON.stringify(design.frame_url)+")";if(design?.letter_color)badge.style.setProperty("--tiger-vip-letter-color",design.letter_color);
+ const badge=document.createElement("span");badge.className="tiger-vip-mini-badge";badge.dataset.vip=String(n);badge.title="VIP "+n;badge.setAttribute("aria-label","VIP "+n);const design=window.tigerVipTierDesigns?.[n];if(design?.frame_url){badge.style.setProperty("background-image","url("+JSON.stringify(design.frame_url)+")","important");badge.style.setProperty("background-size","cover","important");badge.style.setProperty("background-position","center","important");}if(design?.letter_color)badge.style.setProperty("--tiger-vip-letter-color",design.letter_color);
  const label=document.createElement("span");label.className="tiger-vip-word";label.textContent="VIP";badge.append(label);anchor.append(badge);
 }
 async function tigerLiveGetVipLevel(userId){
@@ -2634,7 +2634,8 @@ async function tigerLiveOwnerTransferVip(){
   msg("tigerVipTransferStatus","VIP "+level+" সফলভাবে User-কে দেওয়া হয়েছে।");
   $("tigerVipTransferUserId").value="";
   await tigerLiveLoadMyVips();
- }catch(e){msg("tigerVipTransferStatus","VIP Transfer ব্যর্থ: "+e.message,true)}
+  if(window.tigerLiveRefreshVipBadges)await window.tigerLiveRefreshVipBadges();
+ }catch(e){msg("tigerVipTransferStatus","VIP Transfer ব্যর্থ: "+(e.message||String(e)),true)}
  finally{button.disabled=false;button.textContent="VIP TRANSFER"}
 }
 
@@ -3389,7 +3390,7 @@ body.tiger-live-room-open #liveHostMusicButton{display:flex!important}
   (data||[]).forEach(t=>{
    const card=document.createElement("div");card.className="tiger-vip-tier-card";
    const badge=document.createElement("span");badge.className="tiger-vip-mini-badge";badge.dataset.vip=String(t.tier_number);
-   if(t.frame_url)badge.style.backgroundImage="url("+JSON.stringify(t.frame_url)+")";
+   if(t.frame_url){badge.style.setProperty("background-image","url("+JSON.stringify(t.frame_url)+")","important");badge.style.setProperty("background-size","cover","important");badge.style.setProperty("background-position","center","important");}
    const word=document.createElement("span");word.className="tiger-vip-word";word.textContent="VIP";word.style.color=t.letter_color||"#fff";badge.append(word);
    const name=document.createElement("strong");name.textContent=t.tier_name;
    const power=document.createElement("small");power.className="muted";power.textContent="Power Rank "+t.power_rank+" • "+(t.theme_key||tierTheme[t.tier_number]);
@@ -3397,6 +3398,16 @@ body.tiger-live-room-open #liveHostMusicButton{display:flex!important}
   });
   if(!data?.length)box.textContent="এখনো কোনো Active VIP Tier নেই।";
  };
+
+window.tigerLiveRefreshVipBadges=async function(){
+ await window.tigerLiveLoadVipTiers?.();
+ const badges=[...document.querySelectorAll(".tiger-vip-mini-badge[data-vip]")];
+ badges.forEach(b=>{
+  const d=window.tigerVipTierDesigns?.[Number(b.dataset.vip)];
+  if(d?.frame_url){b.style.setProperty("background-image","url("+JSON.stringify(d.frame_url)+")","important");b.style.setProperty("background-size","cover","important");b.style.setProperty("background-position","center","important");}
+  if(d?.letter_color)b.style.setProperty("--tiger-vip-letter-color",d.letter_color);
+ });
+};
  window.tigerLiveSubmitVipRequest=async function(){
   if(typeof currentUser==="undefined"||!currentUser)return msg("tigerVipRequestMessageStatus","আবেদন করতে আগে লগইন করুন।",true);
   const level=Number($id("tigerVipRequestLevel")?.value),message=$id("tigerVipRequestMessage")?.value?.trim()||"";
@@ -3501,6 +3512,7 @@ body.tiger-live-room-open #liveHostMusicButton{display:flex!important}
     if(uploadError)throw uploadError;
     const {data}=supabaseClient.storage.from(bucket).getPublicUrl(path);frameUrl=data.publicUrl;
    }
+   if(chosen&&!frameUrl)throw new Error("ছবি Storage-এ আপলোড হলেও URL তৈরি হয়নি।");
    const update={letter_color:letter,frame_url:frameUrl};
    const {error}=await supabaseClient.from("tiger_live_vip_tiers").update(update).eq("tier_number",n);
    if(error)throw error;
