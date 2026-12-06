@@ -1727,6 +1727,25 @@ body:has(#homePage.active){background:#f3f4f7!important;color:#252532!important}
 }
 #liveRoomStage .tiger-vip-badge-anchor>.tiger-vip-mini-badge>.tiger-vip-word{font-size:7px!important}
 </style>
+<style id="tiger-live-vip-room-comment-home-v1">
+/* VIP badge on live room visitor cards and comment avatars; preserve avatar circle. */
+#liveRoomStage .live-host-visitor-top-avatar,
+#liveRoomStage .live-participant-avatar,
+#tigerLiveOverlayComments .tiger-live-comment-avatar{
+ position:relative!important;overflow:visible!important;isolation:isolate!important;
+}
+#tigerLiveOverlayComments .tiger-live-comment-avatar{display:inline-flex!important;flex:0 0 28px!important;width:28px!important;height:28px!important}
+#tigerLiveOverlayComments .tiger-live-comment-avatar .tiger-vip-mini-badge{
+ width:23px!important;height:23px!important;min-width:23px!important;right:-7px!important;bottom:-7px!important;
+ border:1.5px solid #ffe18a!important;z-index:999!important
+}
+#liveRoomStage .live-host-visitor-top-avatar .tiger-vip-mini-badge{
+ width:27px!important;height:27px!important;min-width:27px!important;right:-7px!important;bottom:-9px!important
+}
+#homePage #liveRoomFeed .discovery-card .room-host-avatar,
+#homePage #liveRoomFeed .discovery-card .room-avatar,
+#locationPage .location-user-avatar{position:relative!important;overflow:visible!important;isolation:isolate!important}
+</style>
 <script>
 "use strict";
 const SUPABASE_URL="https://yehheffwgloegvmexqzy.supabase.co";
@@ -2047,7 +2066,8 @@ function renderLiveHostVisitorTopCard(identity,displayName,avatarUrl,tigerId){
  if(avatarUrl){
   let img=avatar.querySelector("img");if(!img){img=document.createElement("img");avatar.replaceChildren(img)}
   img.src=avatarUrl;img.alt=displayName||"Host";
- }else avatar.textContent="🐯";
+ }else if(!avatar.querySelector("img"))avatar.textContent="🐯";
+ tigerLiveGetVipLevel(identity).then(level=>tigerLiveRenderVipBadge(avatar,level)).catch(e=>console.warn("Host visitor VIP badge failed",e));
 }
 function participantCard(identity,name,isLocal=false){const host=$("liveRoomParticipants");if(!host)return null;let card=document.getElementById("liveParticipant_"+String(identity).replace(/[^a-zA-Z0-9_-]/g,"_"));if(card)return card;card=document.createElement("div");card.className="live-room-participant"+(isLocal?" live-room-local":"")+(identity===liveRoomHostUserId?" live-room-main-host":"")+(liveGuestSpeakers.has(identity)?" live-room-speaker":"");card.id="liveParticipant_"+String(identity).replace(/[^a-zA-Z0-9_-]/g,"_");const profileButton=document.createElement("button");profileButton.type="button";profileButton.className="live-participant-identity";profileButton.innerHTML='<span class="live-participant-avatar">🐯</span><span class="live-participant-meta"><b></b><small>TIGER ID: …</small></span>';profileButton.querySelector("b").textContent=(isLocal?"You • ":"")+String(name||identity||"Participant");profileButton.addEventListener("click",()=>openTigerLivePublicProfile(identity,profileButton.dataset.profileName||name||"TIGER LIVE User"));card.append(profileButton);host.append(card);loadLiveParticipantIdentity(identity,name,profileButton);return card}
 function attachLiveTrack(track,participant,isLocal=false){
