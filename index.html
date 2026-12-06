@@ -1419,6 +1419,20 @@ body:has(#homePage.active){background:#f3f4f7!important;color:#252532!important}
 #liveRoomStage .tiger-vip-mini-badge{width:27px!important;height:27px!important;min-width:27px!important;right:-8px!important;bottom:-9px!important}
 #liveRoomStage .tiger-vip-mini-badge span{font-size:7px!important}
 @media(prefers-reduced-motion:reduce){.tiger-vip-mini-badge,.tiger-vip-mini-badge:before,.tiger-vip-mini-badge:after,.tiger-vip-mini-badge span{animation:none!important}}
+</style><style id="tiger-live-vip-membership-page-v2">
+#vipPage #vipFuture{display:block!important}
+.tiger-vip-membership-panel{background:linear-gradient(145deg,#170e22,#28133b 55%,#100c18)!important;border:1px solid #bd8a40!important;border-radius:20px!important}
+.tiger-vip-tier-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.tiger-vip-tier-card{min-width:0;min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:10px 5px;border-radius:16px;border:1px solid #b88a48;background:linear-gradient(145deg,#21152c,#100d18);box-shadow:0 0 12px #bd8a4033;animation:tigerVipTierFloat 3s ease-in-out infinite}
+.tiger-vip-tier-card:nth-child(3n+2){animation-delay:.35s}.tiger-vip-tier-card:nth-child(3n){animation-delay:.7s}
+.tiger-vip-tier-card strong{font-size:13px;color:#ffe5a3}.tiger-vip-tier-card small{font-size:10px;color:#d6c3e5}
+.tiger-vip-tier-card .tiger-vip-mini-badge{position:relative!important;right:auto!important;bottom:auto!important;width:43px!important;height:43px!important;min-width:43px!important}
+.tiger-vip-my-status{padding:12px;border-radius:14px;background:#0d0a14;border:1px solid #8d6caa;min-height:42px}
+.tiger-vip-my-status .tiger-vip-my-card{display:flex;align-items:center;gap:12px;padding:8px 0}
+.tiger-vip-my-card .tiger-vip-mini-badge{position:relative!important;right:auto!important;bottom:auto!important;flex:none!important}
+@keyframes tigerVipTierFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media(max-width:360px){.tiger-vip-tier-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.tiger-vip-tier-card{animation:none!important}}
 </style></head>
 <body><div class="container">
 
@@ -1465,15 +1479,23 @@ body:has(#homePage.active){background:#f3f4f7!important;color:#252532!important}
 <button class="secondary" onclick="loadWalletTransactions()">Refresh History</button>
 <div id="walletTransactions" class="muted">লেনদেনের রেকর্ড লোড হচ্ছে…</div>
 </section><section id="giftFuture" class="future-section"><h2>🎁 Gifts</h2><p class="muted">Gift collection and sending — COMING SOON.</p></section><section id="vipFuture" class="future-section">
-<div class="panel" id="tigerVipOwnerTools">
+<div class="panel tiger-vip-membership-panel">
+<h2>👑 VIP Membership</h2>
+<p class="muted">VIP 1–15 দেখুন। প্রতিটি VIP-এর নিজস্ব রং, শক্তি ও অ্যানিমেটেড গোল ব্যাজ আছে।</p>
+<h3>🌟 আপনার সক্রিয় VIP</h3>
+<div id="tigerVipMyList" class="tiger-vip-my-status">VIP তথ্য লোড হচ্ছে…</div>
+<h3>🏆 VIP 1–15 • Power Series</h3>
+<div id="tigerVipTierCatalog" class="tiger-vip-tier-grid">
+<div class="tiger-vip-tier-card" data-vip="1"><span class="tiger-vip-mini-badge"><span>VIP</span></span><strong>VIP 1</strong><small>Power Rank 1</small></div><div class="tiger-vip-tier-card" data-vip="2"><span class="tiger-vip-mini-badge"><span>VIP</span></span><strong>VIP 2</strong><small>Power Rank 2</small></div><div class="tiger-vip-tier-card" data-vip="3"><span class="tiger-vip-mini-badge"><span>VIP</span></span><strong>VIP 3</strong><small>Power Rank 3</small></div><div class="tiger-vip-tier-card" data-vip="4"><span class="tiger-vip-mini-badge"><span>VIP</span></span><strong>VIP 4</strong><small>Power Rank 4</small></div><div class="tiger-vip-tier-card" data-vip="5"><span class="tiger-vip-mini-badge"><span>VIP</span></span><strong>VIP 5</strong><small>Power Rank 5</small></div><div class="tiger-vip-tier-card" data-vip="6"><span class="tiger-vip-mini-badge"><span>VIP</span></span><strong>VIP 6</strong><small>Power Rank 6</small></div><div class="tiger-vip-tier-card" data-vip="7"><span class="tiger-vip-mini-badge"><span>VIP</span></span><strong>VIP 7</strong><small>Power Rank 7</small></div><div class="tiger-vip-tier-card" data-vip="8"><span class="tiger-vip-mini-badge"><span>VIP</span></span><strong>VIP 8</strong><small>Power Rank 8</small></div><div class="tiger-vip-tier-card" data-vip="9"><span class="tiger-vip-mini-badge"><span>VIP</span></span><strong>VIP 9</strong><small>Power Rank 9</small></div><div class="tiger-vip-tier-card" data-vip="10"><span class="tiger-vip-mini-badge"><span>VIP</span></span><strong>VIP 10</strong><small>Power Rank 10</small></div><div class="tiger-vip-tier-card" data-vip="11"><span class="tiger-vip-mini-badge"><span>VIP</span></span><strong>VIP 11</strong><small>Power Rank 11</small></div><div class="tiger-vip-tier-card" data-vip="12"><span class="tiger-vip-mini-badge"><span>VIP</span></span><strong>VIP 12</strong><small>Power Rank 12</small></div><div class="tiger-vip-tier-card" data-vip="13"><span class="tiger-vip-mini-badge"><span>VIP</span></span><strong>VIP 13</strong><small>Power Rank 13</small></div><div class="tiger-vip-tier-card" data-vip="14"><span class="tiger-vip-mini-badge"><span>VIP</span></span><strong>VIP 14</strong><small>Power Rank 14</small></div><div class="tiger-vip-tier-card" data-vip="15"><span class="tiger-vip-mini-badge"><span>VIP</span></span><strong>VIP 15</strong><small>Power Rank 15</small></div>
+</div>
+</div>
+<div class="panel hidden" id="tigerVipOwnerTools">
 <h2>👑 VIP TRANSFER</h2>
-<p class="muted">শুধু Master Owner ব্যবহার করতে পারবেন। User TIGER ID দিয়ে VIP 1–15 ট্রান্সফার করুন।</p>
+<p class="muted">শুধু Master Owner User TIGER ID দিয়ে VIP 1–15 দিতে পারবেন।</p>
 <label class="muted" for="tigerVipTransferUserId">ব্যবহারকারীর TIGER ID</label>
 <input id="tigerVipTransferUserId" autocomplete="off" placeholder="User TIGER ID লিখুন">
 <label class="muted" for="tigerVipTransferLevel">VIP নির্বাচন করুন</label>
-<select id="tigerVipTransferLevel">
-<option value="1">VIP 1</option><option value="2">VIP 2</option><option value="3">VIP 3</option><option value="4">VIP 4</option><option value="5">VIP 5</option><option value="6">VIP 6</option><option value="7">VIP 7</option><option value="8">VIP 8</option><option value="9">VIP 9</option><option value="10">VIP 10</option><option value="11">VIP 11</option><option value="12">VIP 12</option><option value="13">VIP 13</option><option value="14">VIP 14</option><option value="15">VIP 15</option>
-</select>
+<select id="tigerVipTransferLevel"><option value="1">VIP 1</option><option value="2">VIP 2</option><option value="3">VIP 3</option><option value="4">VIP 4</option><option value="5">VIP 5</option><option value="6">VIP 6</option><option value="7">VIP 7</option><option value="8">VIP 8</option><option value="9">VIP 9</option><option value="10">VIP 10</option><option value="11">VIP 11</option><option value="12">VIP 12</option><option value="13">VIP 13</option><option value="14">VIP 14</option><option value="15">VIP 15</option></select>
 <button id="tigerVipTransferButton" class="full" type="button" onclick="tigerLiveOwnerTransferVip()">VIP TRANSFER</button>
 <p id="tigerVipTransferStatus" class="muted" aria-live="polite"></p>
 </div>
@@ -1728,7 +1750,7 @@ async function saveFirstProfileSetup(){if(!currentUser)return;const name=$("firs
 function renderProfile(m){const name=m.full_name||m.name||"TIGER LIVE User";if($("visualProfileName"))$("visualProfileName").textContent=name;if($("visualProfileEmail"))$("visualProfileEmail").textContent=currentUser?.email||"TIGER LIVE Member";if($("visualProfileId"))$("visualProfileId").textContent="ID: Loading…";if($("visualProfileCountry"))$("visualProfileCountry").textContent="";$("profileAccountName").textContent=name;$("profileAccountId").textContent="ID: Loading…";$("profilePhone").textContent="";$("profileBio").textContent=m.bio||"";setProfileAvatar($("visualAvatar"),m.avatar_url);setProfileAvatar($("avatarMark"),m.avatar_url);$("editFullName").value=name;$("editAvatar").value=m.avatar_emoji||"";if($("editBio"))$("editBio").value=m.bio||"";if($("editUsername"))$("editUsername").value=m.username||"";if($("editCity"))$("editCity").value=m.location_city||"";if($("editCountry"))$("editCountry").value=m.location_country||"";}
 async function changeProfilePhoto(input){const file=input?.files?.[0];if(!currentUser||!file)return;if(!["image/jpeg","image/png","image/webp"].includes(file.type))return alert("JPG, PNG অথবা WEBP ছবি নির্বাচন করুন।");if(file.size>5*1024*1024)return alert("ছবির সাইজ ৫ MB-এর কম হতে হবে।");const button=document.querySelector(".profile-photo-change");if(button){button.disabled=true;button.textContent="Uploading…"}try{const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";const path=currentUser.id+"/"+crypto.randomUUID()+"."+ext;const {error:uploadError}=await supabaseClient.storage.from("tiger-live-avatars").upload(path,file,{contentType:file.type,upsert:true,cacheControl:"3600"});if(uploadError)throw uploadError;const {data:urlData}=supabaseClient.storage.from("tiger-live-avatars").getPublicUrl(path);const avatarUrl=urlData?.publicUrl;if(!avatarUrl)throw new Error("ছবির URL পাওয়া যায়নি।");const name=$("visualProfileName")?.textContent||$("profileAccountName")?.textContent||"TIGER LIVE User";const {data:serial,error:saveError}=await supabaseClient.rpc("tiger_live_save_my_profile",{p_display_name:name,p_avatar_url:avatarUrl});if(saveError)throw saveError;const {data:userData,error:userError}=await supabaseClient.auth.updateUser({data:{avatar_url:avatarUrl}});if(userError)throw userError;currentUser=userData.user;renderProfile({...userData.user.user_metadata,full_name:name,avatar_url:avatarUrl});await loadMyPublicProfile();await loadLiveRooms();if(button)button.textContent="✓ Photo Updated";}catch(e){alert("প্রোফাইল ছবি পরিবর্তন হয়নি: "+(e.message||String(e)));if(button)button.textContent="📷 Change Profile Photo"}finally{if(button)button.disabled=false;input.value=""}}
 async function saveProfile(){if(!currentUser)return;const name=$("editFullName").value.trim(),city=$("editCity").value.trim(),country=$("editCountry").value.trim(),emoji=$("editAvatar").value.trim(),bio=$("editBio").value.trim();if(!name)return msg("profileMessage","নাম লিখুন।",true);const {data:existing,error:readError}=await supabaseClient.from("profiles").select("avatar_url").eq("id",currentUser.id).maybeSingle();if(readError)return msg("profileMessage",readError.message,true);if(!existing?.avatar_url)return msg("profileMessage","প্রথমে প্রোফাইল ছবি নির্বাচন করুন।",true);const {data:serial,error}=await supabaseClient.rpc("tiger_live_save_my_profile",{p_display_name:name,p_avatar_url:existing.avatar_url});if(error)return msg("profileMessage",error.message,true);const {data:userData,error:userError}=await supabaseClient.auth.updateUser({data:{full_name:name,location_city:city,location_country:country,avatar_emoji:emoji,bio}});if(userError)return msg("profileMessage",userError.message,true);currentUser=userData.user;renderProfile({...userData.user.user_metadata,full_name:name,avatar_url:existing.avatar_url});$("userLine").textContent=name;await loadMyPublicProfile();msg("profileMessage","Profile update হয়েছে • ID: "+serial);await loadLiveRooms();}
-async function checkOwner(){const {data,error}=await supabaseClient.rpc("is_tiger_live_owner");isOwner=!error&&data===true;$("ownerStatus").textContent=isOwner?"👑 MASTER SUPER OWNER":"MEMBER";$("ownerPanel").classList.toggle("hidden",!isOwner);$("adminNav").classList.toggle("hidden",!isOwner);if($("ownerShortcut"))$("ownerShortcut").classList.toggle("hidden",!isOwner);if($("tigerVipOwnerTools"))$("tigerVipOwnerTools").classList.toggle("hidden",!isOwner);await tigerLiveLoadVipFrames();await tigerLiveLoadVipTiers();await tigerLiveLoadVipRequests();if(!isOwner&&$("ownerPage")?.classList.contains("active"))activatePage("homePage");await Promise.allSettled([loadHomeAnnouncements(),loadHomeBanners(),loadHomeAgencyLeaderboard()]);if(!agencyLeaderboardRefreshTimer)agencyLeaderboardRefreshTimer=setInterval(()=>{if(currentUser)loadHomeAgencyLeaderboard()},30000);if(isOwner)await Promise.allSettled([loadOwnerDiamondHistory(),loadAdminUsers(),loadAdmins(),loadOwnerAgencies(),loadOwnerAnnouncements(),loadOwnerHomeBanners()])}
+async function checkOwner(){const {data,error}=await supabaseClient.rpc("is_tiger_live_owner");isOwner=!error&&data===true;$("ownerStatus").textContent=isOwner?"👑 MASTER SUPER OWNER":"MEMBER";$("ownerPanel").classList.toggle("hidden",!isOwner);$("adminNav").classList.toggle("hidden",!isOwner);if($("ownerShortcut"))$("ownerShortcut").classList.toggle("hidden",!isOwner);if($("tigerVipOwnerTools"))$("tigerVipOwnerTools").classList.toggle("hidden",!isOwner);if(!isOwner&&$("ownerPage")?.classList.contains("active"))activatePage("homePage");await Promise.allSettled([loadHomeAnnouncements(),loadHomeBanners(),loadHomeAgencyLeaderboard()]);if(!agencyLeaderboardRefreshTimer)agencyLeaderboardRefreshTimer=setInterval(()=>{if(currentUser)loadHomeAgencyLeaderboard()},30000);if(isOwner)await Promise.allSettled([loadOwnerDiamondHistory(),loadAdminUsers(),loadAdmins(),loadOwnerAgencies(),loadOwnerAnnouncements(),loadOwnerHomeBanners()])}
 async function loadDiamondData(){await Promise.allSettled([loadWallet(),loadDiamondTransactions(),loadWalletTransactions()])}
 async function loadWallet(){
  const {data,error}=await supabaseClient.rpc("tiger_live_get_my_wallet");
@@ -2494,21 +2516,16 @@ async function ownerDeleteAnnouncement(id){
 }
 // ================= TIGER LIVE VIP INTEGRATION =================
 async function tigerLiveLoadMyVips(){
- const list=$("tigerVipMyList");
- if(!list||!currentUser)return;
+ const list=$("tigerVipMyList");if(!list)return;if(!currentUser){list.textContent="লগইন করলে আপনার VIP স্ট্যাটাস দেখা যাবে।";return}
  list.textContent="VIP তথ্য লোড হচ্ছে…";
- const {data,error}=await supabaseClient.rpc("tiger_live_get_my_vips");
- list.replaceChildren();
+ const {data,error}=await supabaseClient.rpc("tiger_live_get_my_vips");list.replaceChildren();
  if(error){list.textContent="VIP তথ্য পাওয়া যায়নি: "+error.message;return}
- if(!Array.isArray(data)||data.length===0){list.textContent="আপনার অ্যাকাউন্টে বর্তমানে কোনো Active VIP নেই।";return}
- const labels={general:"User VIP",agency:"Agency VIP",hosting:"Hosting VIP"};
- data.forEach(v=>{
-  const card=document.createElement("div");card.className="row";
-  const title=document.createElement("strong");title.className="gold";title.textContent=labels[v.vip_type]||v.vip_type||"VIP";
-  const level=document.createElement("p");level.textContent="VIP Level: "+String(v.vip_level??"-");
-  const expiry=document.createElement("small");expiry.className="muted";expiry.textContent=v.expires_at?"মেয়াদ শেষ: "+new Date(v.expires_at).toLocaleString():"মেয়াদ: অনির্দিষ্ট";
-  card.append(title,level,expiry);list.append(card);
- });
+ const rows=Array.isArray(data)?data.filter(v=>v.is_active&&v.subject_type==="user"&&v.vip_type==="general"):[];
+ if(!rows.length){list.textContent="আপনার অ্যাকাউন্টে বর্তমানে কোনো Active VIP নেই।";return}
+ rows.sort((a,b)=>Number(b.vip_level)-Number(a.vip_level));
+ rows.forEach(v=>{const n=Number(v.vip_level)||0;const card=document.createElement("div");card.className="tiger-vip-my-card";
+ const badge=document.createElement("span");badge.className="tiger-vip-mini-badge";badge.dataset.vip=String(n);const label=document.createElement("span");label.textContent="VIP";badge.append(label);
+ const details=document.createElement("div");const title=document.createElement("strong");title.textContent="VIP "+n+" • Power Rank "+n;const expiry=document.createElement("small");expiry.className="muted";expiry.textContent=v.expires_at?"মেয়াদ শেষ: "+new Date(v.expires_at).toLocaleString():"মেয়াদ: অনির্দিষ্ট";details.append(title,document.createElement("br"),expiry);card.append(badge,details);list.append(card)});
 }
 function tigerLiveRenderVipBadge(anchor,level){
  if(!anchor)return;const n=Number(level)||0;
