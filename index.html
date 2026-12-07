@@ -2265,11 +2265,14 @@ let tigerLiveLikeCount=0,tigerLiveLoveCount=0;
 const tigerLiveReactionSeen=new Map();
 function showLiveRoomReactionAnimation(kind){
  const layer=$("tigerLiveHeartLayer");if(!layer)return;
- const icon=document.createElement("span");icon.className="tiger-live-floating-heart "+(kind==="love"?"tiger-live-love-float":"tiger-live-like-float");
- icon.textContent=kind==="love"?["❤️","💖","💕","💗"][Math.floor(Math.random()*4)]:["👍","💙","✨"][Math.floor(Math.random()*3)];
- icon.style.left=(4+Math.random()*88)+"%";icon.style.right="auto";icon.style.bottom=(5+Math.random()*15)+"%";
- icon.style.animationDuration=(2.1+Math.random()*1.2)+"s";icon.style.fontSize=(25+Math.random()*24)+"px";
- layer.append(icon);setTimeout(()=>icon.remove(),3600);
+ const symbols=kind==="love"?["❤️","💖","💕","💗","💘"]:["👍","💙","✨","💫"];
+ for(let i=0;i<9;i++){
+  const icon=document.createElement("span");icon.className="tiger-live-floating-heart "+(kind==="love"?"tiger-live-love-float":"tiger-live-like-float");
+  icon.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  icon.style.left=(3+Math.random()*92)+"%";icon.style.right="auto";icon.style.bottom=(3+Math.random()*17)+"%";
+  icon.style.animationDuration=(2.1+Math.random()*1.5)+"s";icon.style.animationDelay=(Math.random()*.45)+"s";icon.style.fontSize=(23+Math.random()*27)+"px";
+  layer.append(icon);setTimeout(()=>icon.remove(),4300);
+ }
 }
 function renderLiveRoomReactionCard(kind,profile){
  const feed=$("tigerLiveReactionFeed");if(!feed)return;
