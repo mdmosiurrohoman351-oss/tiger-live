@@ -1564,6 +1564,35 @@ body:has(#homePage.active){background:#f3f4f7!important;color:#252532!important}
 #liveRoomStage .live-room-participant video{display:block!important;position:relative!important;z-index:1!important;width:100%!important;max-height:min(62vh,520px)!important;object-fit:cover!important}
 #homePage #liveRoomFeed .live-host-room-card[data-live-state="ended"]{display:none!important}
 </style>
+
+<style id="tiger-live-video-viewer-reaction-profile-v2">
+/* Viewer identity is shown as a compact overlay at the bottom of the live video. */
+#liveRoomStage #liveRoomParticipants .live-room-participant .live-participant-identity{
+ position:absolute!important;left:10px!important;bottom:calc(76px + env(safe-area-inset-bottom))!important;
+ z-index:100028!important;width:min(72vw,290px)!important;max-width:calc(100% - 20px)!important;
+ display:flex!important;visibility:visible!important;opacity:1!important;
+ align-items:center!important;gap:8px!important;padding:6px 10px 6px 6px!important;
+ border:1px solid #ffd66b!important;border-radius:24px!important;
+ background:linear-gradient(110deg,#190d27ed,#4b1c5bed)!important;
+ box-shadow:0 3px 14px #0009,0 0 9px #ffc85b55!important;
+}
+#liveRoomStage #liveRoomParticipants .live-room-participant .live-participant-identity .live-participant-avatar{
+ width:38px!important;height:38px!important;min-width:38px!important;flex:0 0 38px!important;
+ border-radius:50%!important;overflow:visible!important;border:2px solid #ffd66b!important;
+}
+#liveRoomStage #liveRoomParticipants .live-room-participant .live-participant-identity .live-participant-meta{min-width:0!important;flex:1 1 auto!important;overflow:hidden!important}
+#liveRoomStage #liveRoomParticipants .live-room-participant .live-participant-meta b{display:block!important;overflow:hidden!important;white-space:nowrap!important;text-overflow:clip!important}
+#liveRoomStage #liveRoomParticipants .live-room-participant .tl-live-participant-name-track{display:inline-block!important;min-width:max-content!important;animation:tlParticipantNameMarquee 8s linear infinite,tlHomeHostNameGlow 1.8s ease-in-out infinite alternate!important}
+#liveRoomStage #tigerLiveReactionFeed{bottom:calc(122px + env(safe-area-inset-bottom))!important;width:min(64vw,250px)!important;max-height:38vh!important;overflow:hidden!important}
+#liveRoomStage .tl-live-reaction-user{min-height:42px!important;max-width:100%!important;background:linear-gradient(110deg,#170b27ed,#4b1c5bed)!important;border:1px solid #ffd66b!important}
+#liveRoomStage .tl-live-reaction-avatar{width:34px!important;height:34px!important;flex-basis:34px!important;overflow:visible!important}
+#liveRoomStage .tl-live-reaction-meta .tl-reaction-name-marquee{width:112px!important;max-width:112px!important}
+#liveRoomStage .tl-live-reaction-meta .tl-live-reaction-vip{display:block!important;color:#ffcf67!important;font-size:9px!important;font-weight:950!important}
+@media(max-width:390px){
+ #liveRoomStage #liveRoomParticipants .live-room-participant .live-participant-identity{left:7px!important;bottom:calc(72px + env(safe-area-inset-bottom))!important;width:min(74vw,260px)!important}
+ #liveRoomStage #tigerLiveReactionFeed{bottom:calc(116px + env(safe-area-inset-bottom))!important;width:min(64vw,220px)!important}
+}
+</style>
 </head>
 <body><div class="container">
 
@@ -2327,7 +2356,7 @@ function renderLiveRoomReactionCard(kind,profile){
  if(existing){const n=Number(existing.dataset.reactionCount||1)+1;existing.dataset.reactionCount=String(n);const count=existing.querySelector(".tl-reaction-count");if(count)count.textContent="×"+n;existing.classList.remove("pulse");void existing.offsetWidth;existing.classList.add("pulse");return}
  const item=document.createElement("div");item.className="tl-live-reaction-user";item.dataset.reactionKey=key;item.dataset.reactionCount="1";
  const avatar=document.createElement("span");avatar.className="tl-live-reaction-avatar";avatar.textContent="🐯";
- if(profile.avatarUrl){const img=document.createElement("img");img.src=profile.avatarUrl;img.alt=profile.name||"User";img.onerror=()=>{img.remove()};avatar.replaceChildren(img)}
+ if(profile.avatarUrl){const img=document.createElement("img");img.src=profile.avatarUrl;img.alt=profile.name||"User";img.onerror=()=>{img.remove()};avatar.replaceChildren(img);tigerLiveApplyProfileFrame(userId,avatar).catch(e=>console.warn("Reaction profile frame failed",e))}
  const meta=document.createElement("span");meta.className="tl-live-reaction-meta";
  const name=document.createElement("span");name.className="tl-reaction-name-marquee";const nameTrack=document.createElement("span");nameTrack.textContent=String(profile.name||"TIGER LIVE User")+"　　"+String(profile.name||"TIGER LIVE User")+"　　";name.append(nameTrack);
  const id=document.createElement("small");id.textContent="TIGER ID: "+String(profile.tigerId||"—");
