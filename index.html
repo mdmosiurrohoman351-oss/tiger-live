@@ -3861,15 +3861,15 @@ window.tigerLiveRefreshVipBadges=async function(){
    ticker=document.createElement("div");ticker.className="tl-live-bottom-ticker";ticker.setAttribute("aria-label","Live host and audience reactions");
    const track=document.createElement("div");track.className="tl-live-bottom-track";ticker.append(track);root.append(ticker);
   }
-  const profile=window.liveRoomHostProfile||{};
-  const uid=String(window.liveRoomHostUserId||"");
+  const profile=typeof liveRoomHostProfile!=="undefined"?(liveRoomHostProfile||{}):{};
+  const uid=String(typeof liveRoomHostUserId!=="undefined"?liveRoomHostUserId:"");
   const hostName=profile.host_name||document.getElementById("liveHostName")?.textContent||"TIGER LIVE Host";
-  const hostAvatar=profile.host_avatar_url||window.liveHostAvatarUrl||"";
+  const hostAvatar=profile.host_avatar_url||(typeof liveHostAvatarUrl!=="undefined"?liveHostAvatarUrl:"")||"";
   const hostId=profile.host_serial_id||document.getElementById("liveHostTigerId")?.textContent?.replace(/^ID:\s*/,"")||"—";
   const key=uid+"|"+hostName+"|"+hostAvatar;
   if(key!==hostKey){
    hostKey=key;items=[];
-   let vip=0;try{if(uid&&typeof window.tigerLiveGetVipLevel==="function")vip=await window.tigerLiveGetVipLevel(uid)}catch(_){}
+   let vip=0;try{if(uid&&typeof tigerLiveGetVipLevel==="function")vip=await tigerLiveGetVipLevel(uid)}catch(_){}
    items.unshift(itemHTML({name:hostName,avatarUrl:hostAvatar,tigerId:hostId,vipLevel:vip},"host"));
    render();
   }
@@ -3880,7 +3880,7 @@ window.tigerLiveRefreshVipBadges=async function(){
    const result=await original.apply(this,arguments);
    try{
     const userId=String(packet?.senderId||participant?.identity||"");
-    const profile=await window.resolveLiveReactionProfile(userId,packet||{},participant||null);
+    const profile=await resolveLiveReactionProfile(userId,packet||{},participant||null);
     await addReaction(kind,profile);
    }catch(e){console.warn("Live ticker identity unavailable",e)}
    return result;
