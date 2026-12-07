@@ -1593,6 +1593,19 @@ body:has(#homePage.active){background:#f3f4f7!important;color:#252532!important}
  #liveRoomStage #tigerLiveReactionFeed{bottom:calc(116px + env(safe-area-inset-bottom))!important;width:min(64vw,220px)!important}
 }
 </style>
+
+<style id="tiger-live-camera-off-profile-and-visitor-style-v1">
+#liveRoomStage #liveCameraOffPoster{background:#171020!important}
+#liveRoomStage #liveCameraOffPosterImage{display:block!important;object-fit:cover!important;object-position:center!important}
+#liveRoomStage #liveCameraOffPosterFallback{background:radial-gradient(circle,#54236f,#171020 70%)!important}
+#liveRoomStage .live-host-visitor-identity{position:relative!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:7px!important;padding:12px 8px!important;text-align:center!important;background:linear-gradient(145deg,#35104f,#6e2386 58%,#25103b)!important;border:2px solid #ffd66b!important;border-radius:16px!important;box-shadow:0 0 14px #f5c45155!important}
+#liveRoomStage .live-host-visitor-identity .live-host-visitor-badge{display:block!important;align-self:center!important;padding:3px 10px!important;border-radius:20px!important;background:#ffd66b!important;color:#321044!important;font-size:10px!important;font-weight:900!important;letter-spacing:.5px!important}
+#liveRoomStage .live-host-visitor-identity .live-participant-avatar{width:68px!important;height:68px!important;min-width:68px!important;margin:auto!important;flex:0 0 68px!important}
+#liveRoomStage .live-host-visitor-identity .live-participant-meta{align-items:center!important;width:100%!important}
+#liveRoomStage .live-host-visitor-identity .live-participant-meta b{font-size:14px!important;max-width:100%!important}
+#liveRoomStage .live-host-visitor-identity .live-participant-meta small{font-size:11px!important;font-weight:800!important}
+#liveRoomStage .live-host-visitor-identity .tl-live-participant-name-track{animation:tlParticipantNameMarquee 8s linear infinite,tlHomeHostNameGlow 1.8s ease-in-out infinite alternate!important}
+</style>
 </head>
 <body><div class="container">
 
@@ -2412,6 +2425,7 @@ async function sendLiveRoomChat(){
  }catch(e){showLiveRoomToast("Message পাঠানো যায়নি: "+e.message,true)}
 }
 function setLiveCameraOffPoster(show){
+ if(show&&liveRoomIsHost&&currentUser?.id){const hostAvatar=document.querySelector("#liveRoomParticipants .live-room-main-host .live-participant-avatar img");if(hostAvatar&&hostAvatar.src)liveHostAvatarUrl=hostAvatar.src;}
  const poster=$("liveCameraOffPoster"),image=$("liveCameraOffPosterImage"),fallback=$("liveCameraOffPosterFallback");
  if(!poster)return;
  const visible=!!show&&liveRoomType==="video";
