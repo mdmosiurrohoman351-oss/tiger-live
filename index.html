@@ -3836,4 +3836,21 @@ window.tigerLiveRefreshVipBadges=async function(){
 </style>
 
 
+<style id="tiger-live-home-header-top-gap-fix-v1">
+/* Remove the empty strip above the fixed Home brand/notice/category header on mobile. */
+#homePage .tiger-flow-fixed-head{
+ top:0!important;
+ padding-top:0!important;
+ margin-top:0!important;
+}
+#homePage .tiger-flow-fixed-head .tiger-flow-topbar{
+ margin-top:0!important;
+ padding-top:5px!important;
+}
+@media(max-width:600px){
+ #homePage .tiger-flow-fixed-head{top:0!important}
+}
+</style>
+
+
 </body></html>
