@@ -1713,6 +1713,23 @@ body:has(#homePage.active){background:#f3f4f7!important;color:#252532!important}
 <button class="feature-card" onclick="go('walletFuture')"><span>👛</span><strong>Wallet View</strong><small>Read only • No recharge</small></button>
 <button class="feature-card" onclick="go('supportFuture')"><span>🎧</span><strong>Support</strong><small>Coming soon</small></button>
 </div>
+<div class="panel" id="ownerAgencyDiamondManager" style="border:2px solid #ffd66b;background:linear-gradient(145deg,#35104f,#170d29)">
+<h3>🏦 Agency Diamond Management</h3>
+<p class="muted">শুধু Main Owner দেখতে ও ব্যবহার করতে পারবেন। এখানে শুধু Host Hosting থেকে Agency-র নামে জমা হওয়া Diamond দেখাবে; Agency Owner-এর Recharge Diamond এতে অন্তর্ভুক্ত নয়।</p>
+<div class="grid"><div class="tile">Total Agencies<strong id="ownerAgencyDiamondCount">—</strong></div><div class="tile">Total Available<strong id="ownerAgencyDiamondAvailable">💎 —</strong></div></div>
+<button class="full secondary" type="button" onclick="loadOwnerAgencyDiamondBalances()">↻ Refresh Agency Balances</button>
+<div id="ownerAgencyDiamondList" class="muted">Agency হিসাব লোড হয়নি।</div>
+<hr>
+<h3>💎 Collect Hosting Diamonds to Owner ID</h3>
+<label for="ownerAgencyDiamondSelect">Agency নির্বাচন করুন</label><select id="ownerAgencyDiamondSelect"><option value="">প্রথমে Agency List Refresh করুন</option></select>
+<p id="ownerAgencyDiamondAvailableHint" class="note">নির্বাচিত Agency-র Available Hosting Diamond এখানে দেখাবে।</p>
+<label for="ownerAgencyCollectAmount">কত Diamond সংগ্রহ করবেন</label><input id="ownerAgencyCollectAmount" type="number" min="1" step="1" placeholder="Diamond amount">
+<label for="ownerAgencyCollectNote">নোট (ঐচ্ছিক)</label><input id="ownerAgencyCollectNote" maxlength="200" placeholder="Collection note">
+<p class="muted">সংগ্রহ করা Diamond আপনার লগইন করা Main Owner-এর Wallet-এ যোগ হবে। Host-এর নিজের Diamond Balance কমবে না; Agency-র Available Hosting Diamond কমবে।</p>
+<button class="full" id="ownerAgencyCollectButton" type="button" onclick="ownerCollectAgencyDiamonds()">Collect to My Owner Wallet</button>
+<p id="ownerAgencyCollectMessage" class="muted" aria-live="polite"></p>
+<h3>📜 Agency Collection History</h3><button class="full secondary" type="button" onclick="loadOwnerAgencyDiamondHistory()">↻ Refresh Collection History</button><div id="ownerAgencyDiamondHistory"></div>
+</div>
 <h3>💎 Send Diamonds</h3><input id="diamondTargetId" placeholder="Recipient User ID / TIGER ID"><input id="diamondSendAmount" type="number" min="1" max="1000000000" step="1" placeholder="Diamond amount"><input id="diamondSendNote" maxlength="200" placeholder="Note (optional)"><button id="sendDiamondButton" class="full" onclick="ownerSendDiamonds()">Send Diamonds</button><p id="ownerDiamondMessage" class="muted"></p><h3>Owner Diamond History</h3><button class="secondary" onclick="loadOwnerDiamondHistory()">Refresh History</button><div id="ownerDiamondHistory"></div><hr><h3>User Management</h3><button onclick="loadAdminUsers()">Refresh Users</button><div id="ownerUsers"></div><h3>Admin Management</h3><input id="adminTigerId" placeholder="Admin TIGER ID"><button onclick="assignAdmin()">Make Admin</button><p id="adminMessage" class="muted"></p><div id="adminList"></div><h3>Admin Permissions</h3><div id="adminPermissions" class="muted">প্রথমে Admin নির্বাচন করুন।</div><button class="danger" onclick="removeSelectedAdmin()">Remove Selected Admin</button><h3>🏢 Create Agency from User ID</h3><p class="muted">একজন User নির্বাচন করলেই সিস্টেম নিজে Agency ID তৈরি করবে।</p><label for="ownerAgencyUserSelect">User নির্বাচন করুন</label><select id="ownerAgencyUserSelect" class="full"><option value="">User list লোড হচ্ছে…</option></select><button class="full" onclick="createAgency()">👑 Create Agency</button><p id="ownerAgencyMessage" class="muted"></p><h3>🏅 Agency VIP Control (1–16)</h3><p class="muted">প্রতিটি Agency-র জন্য আলাদা VIP 1–16 নির্বাচন করুন। Hosting অনুমোদন হলে একই VIP Host-এর ID-তে স্বয়ংক্রিয়ভাবে যুক্ত হবে।</p><div id="ownerAgencyList"></div>
 <div class="panel" id="ownerAgencyVipDesignPanel"><h3>🎨 Agency VIP Background Studio</h3><label for="ownerAgencyVipTier">Agency VIP Tier</label><select id="ownerAgencyVipTier" class="full"><option value="1">Agency VIP 1</option><option value="2">Agency VIP 2</option><option value="3">Agency VIP 3</option><option value="4">Agency VIP 4</option><option value="5">Agency VIP 5</option><option value="6">Agency VIP 6</option><option value="7">Agency VIP 7</option><option value="8">Agency VIP 8</option><option value="9">Agency VIP 9</option><option value="10">Agency VIP 10</option><option value="11">Agency VIP 11</option><option value="12">Agency VIP 12</option><option value="13">Agency VIP 13</option><option value="14">Agency VIP 14</option><option value="15">Agency VIP 15</option><option value="16">Agency VIP 16</option></select><label for="ownerAgencyVipImage">Background ছবি</label><input id="ownerAgencyVipImage" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><label for="ownerAgencyVipColor">VIP লেখার রং</label><input id="ownerAgencyVipColor" type="color" value="#ffffff"><div id="ownerAgencyVipPreview" class="tiger-vip-design-preview"><b>AGENCY VIP</b></div><button class="full" id="ownerAgencyVipSave" type="button" onclick="saveOwnerAgencyVipDesign()">Save Agency VIP Design</button><p id="ownerAgencyVipMessage" class="muted"></p></div><hr><div id="ownerBannerControls" class="panel"><h3>🖼️ Home Banner Control (1–4)</h3><p class="muted">প্রতিটি Slot-এ আলাদা ছবি নির্বাচন করে Save করুন। ছবি সব ব্যবহারকারীর Home-এ দেখা যাবে।</p><label class="muted" for="ownerBannerSlot">Banner Slot</label><select id="ownerBannerSlot"><option value="1">Banner 1</option><option value="2">Banner 2</option><option value="3">Banner 3</option><option value="4">Banner 4</option></select><label class="muted" for="ownerBannerFile">Gallery থেকে ছবি</label><input id="ownerBannerFile" type="file" accept="image/jpeg,image/png,image/webp"><button id="ownerBannerSaveButton" class="full" type="button" onclick="ownerSaveHomeBanner()">Save Banner</button><p id="ownerBannerMessage" class="muted" aria-live="polite"></p><div id="ownerBannerList"></div></div><h3>📢 Home Announcement Control</h3><p class="muted">শুধু Master Owner হোম পেজের ঘোষণা যোগ, বন্ধ বা মুছতে পারবেন।</p><input id="ownerAnnouncementText" maxlength="240" placeholder="হোম পেজে দেখানোর ঘোষণা লিখুন"><button class="full" onclick="ownerAddAnnouncement()">Add Announcement</button><p id="ownerAnnouncementMessage" class="muted"></p><div id="ownerAnnouncementList"></div></section>
 <nav class="bottom-nav" aria-label="Main navigation">
@@ -2122,7 +2139,7 @@ async function saveFirstProfileSetup(){if(!currentUser)return;const name=$("firs
 function renderProfile(m){const name=m.full_name||m.name||"TIGER LIVE User";if($("visualProfileName"))$("visualProfileName").textContent=name;if($("visualProfileEmail"))$("visualProfileEmail").textContent=currentUser?.email||"TIGER LIVE Member";if($("visualProfileId"))$("visualProfileId").textContent="ID: Loading…";if($("visualProfileCountry"))$("visualProfileCountry").textContent="";$("profileAccountName").textContent=name;$("profileAccountId").textContent="ID: Loading…";$("profilePhone").textContent="";$("profileBio").textContent=m.bio||"";setProfileAvatar($("visualAvatar"),m.avatar_url);setProfileAvatar($("avatarMark"),m.avatar_url);$("editFullName").value=name;$("editAvatar").value=m.avatar_emoji||"";if($("editBio"))$("editBio").value=m.bio||"";if($("editUsername"))$("editUsername").value=m.username||"";if($("editCity"))$("editCity").value=m.location_city||"";if($("editCountry"))$("editCountry").value=m.location_country||"";}
 async function changeProfilePhoto(input){const file=input?.files?.[0];if(!currentUser||!file)return;if(!["image/jpeg","image/png","image/webp"].includes(file.type))return alert("JPG, PNG অথবা WEBP ছবি নির্বাচন করুন।");if(file.size>5*1024*1024)return alert("ছবির সাইজ ৫ MB-এর কম হতে হবে।");const button=document.querySelector(".profile-photo-change");if(button){button.disabled=true;button.textContent="Uploading…"}try{const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";const path=currentUser.id+"/"+crypto.randomUUID()+"."+ext;const {error:uploadError}=await supabaseClient.storage.from("tiger-live-avatars").upload(path,file,{contentType:file.type,upsert:true,cacheControl:"3600"});if(uploadError)throw uploadError;const {data:urlData}=supabaseClient.storage.from("tiger-live-avatars").getPublicUrl(path);const avatarUrl=urlData?.publicUrl;if(!avatarUrl)throw new Error("ছবির URL পাওয়া যায়নি।");const name=$("visualProfileName")?.textContent||$("profileAccountName")?.textContent||"TIGER LIVE User";const {data:serial,error:saveError}=await supabaseClient.rpc("tiger_live_save_my_profile",{p_display_name:name,p_avatar_url:avatarUrl});if(saveError)throw saveError;const {data:userData,error:userError}=await supabaseClient.auth.updateUser({data:{avatar_url:avatarUrl}});if(userError)throw userError;currentUser=userData.user;renderProfile({...userData.user.user_metadata,full_name:name,avatar_url:avatarUrl});await loadMyPublicProfile();await loadLiveRooms();if(button)button.textContent="✓ Photo Updated";}catch(e){alert("প্রোফাইল ছবি পরিবর্তন হয়নি: "+(e.message||String(e)));if(button)button.textContent="📷 Change Profile Photo"}finally{if(button)button.disabled=false;input.value=""}}
 async function saveProfile(){if(!currentUser)return;const name=$("editFullName").value.trim(),city=$("editCity").value.trim(),country=$("editCountry").value.trim(),emoji=$("editAvatar").value.trim(),bio=$("editBio").value.trim();if(!name)return msg("profileMessage","নাম লিখুন।",true);const {data:existing,error:readError}=await supabaseClient.from("profiles").select("avatar_url").eq("id",currentUser.id).maybeSingle();if(readError)return msg("profileMessage",readError.message,true);if(!existing?.avatar_url)return msg("profileMessage","প্রথমে প্রোফাইল ছবি নির্বাচন করুন।",true);const {data:serial,error}=await supabaseClient.rpc("tiger_live_save_my_profile",{p_display_name:name,p_avatar_url:existing.avatar_url});if(error)return msg("profileMessage",error.message,true);const {data:userData,error:userError}=await supabaseClient.auth.updateUser({data:{full_name:name,location_city:city,location_country:country,avatar_emoji:emoji,bio}});if(userError)return msg("profileMessage",userError.message,true);currentUser=userData.user;renderProfile({...userData.user.user_metadata,full_name:name,avatar_url:existing.avatar_url});$("userLine").textContent=name;await loadMyPublicProfile();msg("profileMessage","Profile update হয়েছে • ID: "+serial);await loadLiveRooms();}
-async function checkOwner(){const {data,error}=await supabaseClient.rpc("is_tiger_live_owner");isOwner=!error&&data===true;$("ownerStatus").textContent=isOwner?"👑 MASTER SUPER OWNER":"MEMBER";$("ownerPanel").classList.toggle("hidden",!isOwner);$("adminNav").classList.toggle("hidden",!isOwner);if($("ownerShortcut"))$("ownerShortcut").classList.toggle("hidden",!isOwner);if($("tigerVipOwnerTools"))$("tigerVipOwnerTools").classList.toggle("hidden",!isOwner);if(window.tigerLiveLoadVipTiers)await window.tigerLiveLoadVipTiers();if(!isOwner&&$("ownerPage")?.classList.contains("active"))activatePage("homePage");await Promise.allSettled([loadHomeAnnouncements(),loadHomeBanners(),loadHomeAgencyLeaderboard()]);if(!agencyLeaderboardRefreshTimer)agencyLeaderboardRefreshTimer=setInterval(()=>{if(currentUser)loadHomeAgencyLeaderboard()},30000);if(isOwner)await Promise.allSettled([loadOwnerDiamondHistory(),loadAdminUsers(),loadAdmins(),loadOwnerAgencies(),loadOwnerAgencyCandidates(),loadOwnerAnnouncements(),loadOwnerHomeBanners()])}
+async function checkOwner(){const {data,error}=await supabaseClient.rpc("is_tiger_live_owner");isOwner=!error&&data===true;$("ownerStatus").textContent=isOwner?"👑 MASTER SUPER OWNER":"MEMBER";$("ownerPanel").classList.toggle("hidden",!isOwner);$("adminNav").classList.toggle("hidden",!isOwner);if($("ownerShortcut"))$("ownerShortcut").classList.toggle("hidden",!isOwner);if($("tigerVipOwnerTools"))$("tigerVipOwnerTools").classList.toggle("hidden",!isOwner);if(window.tigerLiveLoadVipTiers)await window.tigerLiveLoadVipTiers();if(!isOwner&&$("ownerPage")?.classList.contains("active"))activatePage("homePage");await Promise.allSettled([loadHomeAnnouncements(),loadHomeBanners(),loadHomeAgencyLeaderboard()]);if(!agencyLeaderboardRefreshTimer)agencyLeaderboardRefreshTimer=setInterval(()=>{if(currentUser)loadHomeAgencyLeaderboard()},30000);if(isOwner)await Promise.allSettled([loadOwnerDiamondHistory(),loadOwnerAgencyDiamondBalances(),loadOwnerAgencyDiamondHistory(),loadAdminUsers(),loadAdmins(),loadOwnerAgencies(),loadOwnerAgencyCandidates(),loadOwnerAnnouncements(),loadOwnerHomeBanners()])}
 async function loadDiamondData(){await Promise.allSettled([loadWallet(),loadDiamondTransactions(),loadWalletTransactions()])}
 async function loadWallet(){
  const {data,error}=await supabaseClient.rpc("tiger_live_get_my_wallet");
@@ -2432,11 +2449,11 @@ function renderLiveRoomCards(rows){
 }
 async function loadHomeAgencyTicker(){
  const track=$("flowAgencyTickerTrack");if(!track)return;
- const {data,error}=await supabaseClient.rpc("tiger_live_public_agency_leaderboard");
+ const {data,error}=await supabaseClient.rpc("tiger_live_public_agency_leaderboard_v2");
  if(error){track.textContent="এজেন্সি তালিকা এখন পাওয়া যাচ্ছে না।";return;}
  const agencies=(data||[]).filter(a=>a&&a.agency_id&&a.agency_name);
  if(!agencies.length){track.textContent="এখনো কোনো সক্রিয় এজেন্সি নেই।";return;}
- const makeItem=(a,i)=>{const row=document.createElement("div");row.className="flow-agency-ticker-item";const rank=document.createElement("b");rank.textContent="#"+Number(a.rank_no||i+1);const name=document.createElement("span");name.textContent=a.agency_name;const code=document.createElement("small");code.textContent=a.agency_code||"";const members=document.createElement("small");members.textContent=Number(a.member_count||0)+" hosts";row.append(rank,name,code,members);return row;};
+ const makeItem=(a,i)=>{const row=document.createElement("div");row.className="flow-agency-ticker-item";const rank=document.createElement("b");rank.textContent="#"+Number(a.rank_no||i+1);const name=document.createElement("span");name.textContent=a.agency_name;const owner=document.createElement("small");owner.textContent="Owner: "+(a.owner_name||"");const code=document.createElement("small");code.textContent=a.agency_code||"";const members=document.createElement("small");members.textContent=Number(a.member_count||0)+" Active Hosts";const diamonds=document.createElement("small");diamonds.textContent="💎 "+Number(a.diamond_total||0).toLocaleString();row.append(rank,name,owner,code,members,diamonds);return row;};
  const items=agencies.map(makeItem);track.replaceChildren(...items);
  if(agencies.length>1){track.classList.add("flow-agency-ticker-list");track.style.setProperty("--agency-distance",(agencies.length*48)+"px");track.style.setProperty("--agency-time",Math.max(12,agencies.length*4)+"s");track.append(...agencies.map(makeItem));}
  else{track.classList.remove("flow-agency-ticker-list");track.style.removeProperty("--agency-distance");track.style.removeProperty("--agency-time");}
@@ -2941,6 +2958,54 @@ async function createAgency(){
  }catch(e){msg("ownerAgencyMessage",e.message||String(e),true)}
  finally{if(b){b.disabled=false;b.textContent="👑 Create Agency"}}
 }
+async function loadOwnerAgencyDiamondBalances(){
+ if(!isOwner)return;
+ const box=$("ownerAgencyDiamondList"),picker=$("ownerAgencyDiamondSelect");if(!box||!picker)return;
+ box.textContent="Agency Diamond হিসাব লোড হচ্ছে…";picker.replaceChildren();
+ const first=document.createElement("option");first.value="";first.textContent="Agency নির্বাচন করুন";picker.append(first);
+ try{
+  const {data,error}=await supabaseClient.rpc("tiger_live_owner_list_agency_diamond_balances");if(error)throw error;
+  const rows=Array.isArray(data)?data:[];box.replaceChildren();
+  let total=0;rows.forEach(x=>{total+=Number(x.available_diamonds||0);
+   const option=document.createElement("option");option.value=x.agency_id;option.textContent=(x.agency_name||"Agency")+" • "+(x.agency_code||"")+" • Available "+Number(x.available_diamonds||0).toLocaleString()+" 💎";option.dataset.available=String(x.available_diamonds||0);option.dataset.code=x.agency_code||"";picker.append(option);
+   const card=document.createElement("div");card.className="row";
+   const heading=document.createElement("b");heading.textContent="#"+x.rank_no+" "+(x.agency_name||"Agency")+" • "+(x.agency_code||"");
+   const owner=document.createElement("p");owner.className="muted";owner.textContent="Owner: "+(x.agency_owner_name||"Unknown")+" • Active Hosts: "+Number(x.active_hosts||0).toLocaleString();
+   const earned=document.createElement("p");earned.textContent="Earned: "+Number(x.earned_diamonds||0).toLocaleString()+" 💎";
+   const collected=document.createElement("p");collected.className="muted";collected.textContent="আগে সংগ্রহ: "+Number(x.collected_diamonds||0).toLocaleString()+" 💎";
+   const available=document.createElement("strong");available.className="gold";available.textContent="Available: "+Number(x.available_diamonds||0).toLocaleString()+" 💎";
+   card.append(heading,owner,earned,collected,available);box.append(card);
+  });
+  $("ownerAgencyDiamondCount").textContent=rows.length.toLocaleString();$("ownerAgencyDiamondAvailable").textContent="💎 "+total.toLocaleString();
+  if(!rows.length)box.textContent="কোনো Active Agency পাওয়া যায়নি।";
+  picker.onchange=()=>{const o=picker.selectedOptions[0];$("ownerAgencyDiamondAvailableHint").textContent=o?.value?"এই Agency-র Available Hosting Diamond: "+Number(o.dataset.available||0).toLocaleString()+" 💎":"Agency নির্বাচন করুন।";$("ownerAgencyCollectAmount").max=o?.dataset.available||"0";};
+  picker.dispatchEvent(new Event("change"));
+ }catch(e){box.textContent=e.message||String(e)}
+}
+async function ownerCollectAgencyDiamonds(){
+ if(!isOwner)return msg("ownerAgencyCollectMessage","Owner permission নেই।",true);
+ const agencyId=$("ownerAgencyDiamondSelect")?.value,amount=Number($("ownerAgencyCollectAmount")?.value),note=$("ownerAgencyCollectNote")?.value.trim()||null;
+ if(!agencyId)return msg("ownerAgencyCollectMessage","প্রথমে Agency নির্বাচন করুন।",true);
+ if(!Number.isSafeInteger(amount)||amount<1||amount>1e9)return msg("ownerAgencyCollectMessage","সঠিক Diamond amount লিখুন।",true);
+ const option=$("ownerAgencyDiamondSelect").selectedOptions[0],available=Number(option?.dataset.available||0);
+ if(amount>available)return msg("ownerAgencyCollectMessage","Available Hosting Diamond-এর বেশি সংগ্রহ করা যাবে না।",true);
+ if(!confirm((option?.textContent||"Agency")+" থেকে "+amount.toLocaleString()+" Hosting Diamond আপনার Owner Wallet-এ সংগ্রহ করবেন?"))return;
+ busy("ownerAgencyCollectButton",true,"সংগ্রহ হচ্ছে…");
+ try{
+  const {data,error}=await supabaseClient.rpc("tiger_live_owner_collect_agency_diamonds",{p_agency_id:agencyId,p_diamonds:amount,p_request_key:requestKey(),p_note:note});if(error)throw error;
+  msg("ownerAgencyCollectMessage","সফলভাবে Owner Wallet-এ যোগ হয়েছে। Reference: "+String(data||""));
+  $("ownerAgencyCollectAmount").value="";$("ownerAgencyCollectNote").value="";
+  await Promise.allSettled([loadOwnerAgencyDiamondBalances(),loadOwnerAgencyDiamondHistory(),loadDiamondData(),loadHomeAgencyLeaderboard(),loadHomeAgencyTicker()]);
+ }catch(e){msg("ownerAgencyCollectMessage",e.message||String(e),true)}
+ finally{busy("ownerAgencyCollectButton",false,"Collect to My Owner Wallet")}
+}
+async function loadOwnerAgencyDiamondHistory(){
+ if(!isOwner)return;const box=$("ownerAgencyDiamondHistory");if(!box)return;box.textContent="History লোড হচ্ছে…";
+ try{const {data,error}=await supabaseClient.rpc("tiger_live_owner_agency_diamond_history");if(error)throw error;box.replaceChildren();
+  if(!data?.length){box.textContent="এখনো কোনো Agency Diamond collection নেই।";return}
+  data.forEach(x=>{const row=document.createElement("div");row.className="row";row.textContent=(x.agency_name||"Agency")+" • "+(x.agency_code||"")+" • "+Number(x.diamonds||0).toLocaleString()+" 💎 • "+(x.note||"No note")+" • "+(x.created_at?new Date(x.created_at).toLocaleString():"");box.append(row)});
+ }catch(e){box.textContent=e.message||String(e)}
+}
 async function loadOwnerAgencies(){
  if(!isOwner)return;const {data,error}=await supabaseClient.rpc("tiger_live_owner_list_agencies"),box=$("ownerAgencyList");if(!box)return;box.replaceChildren();
  if(error){box.textContent=error.message;return}if(!data?.length){box.textContent="কোনো Agency নেই।";return}
@@ -2978,7 +3043,7 @@ async function loadHomeAgencyLeaderboard(){
   const row=document.createElement("div");row.className="agency-rank-row";
   const rank=document.createElement("div");rank.className="agency-rank-no";rank.textContent="#"+x.rank_no;
   const details=document.createElement("div");const name=document.createElement("div");name.className="agency-rank-name";name.textContent=x.agency_name||"Agency";
-  const meta=document.createElement("div");meta.className="agency-rank-meta";meta.textContent=String(x.agency_code||"")+" • "+Number(x.member_count||0).toLocaleString()+" Members";details.append(name,meta);
+  const meta=document.createElement("div");meta.className="agency-rank-meta";meta.textContent=(x.owner_name||"Agency Owner")+" • "+String(x.agency_code||"")+" • "+Number(x.member_count||0).toLocaleString()+" Active Hosts";details.append(name,meta);
   const diamonds=document.createElement("div");diamonds.className="agency-rank-diamonds";diamonds.textContent="💎 "+Number(x.diamond_total||0).toLocaleString();
   row.append(rank,details,diamonds);box.append(row);
  });
