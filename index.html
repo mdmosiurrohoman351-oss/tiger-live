@@ -2163,6 +2163,8 @@ async function loadAgencyDirectory(){
   data.forEach(a=>{
    const row=document.createElement("div");row.className="panel";
    const name=document.createElement("h3");name.textContent=a.agency_name||"Agency";
+   const code=document.createElement("p");code.className="muted";code.textContent="Agency ID: "+(a.agency_code||"");
+   const vip=document.createElement("span");vip.className="tiger-vip-mini-badge";vip.dataset.vip=String(a.agency_vip_level||1);vip.dataset.vipType="agency";vip.textContent="AGENCY VIP "+(a.agency_vip_level||1);
    const select=document.createElement("button");select.className="full secondary";select.type="button";select.textContent="Select";
    select.onclick=()=>{
     const picker=$("hostAgencySelect");if(!picker)return;
@@ -2174,7 +2176,7 @@ async function loadAgencyDirectory(){
     const message=$("hostApplyMessage");if(message)message.textContent="";
     document.querySelectorAll('input[name="hostLiveType"]').forEach(r=>r.checked=false);
    };
-   row.append(name,select);box.append(row);
+   row.append(name,vip,code,select);box.append(row);
   });
  }catch(e){box.textContent="Agency List লোড করা যায়নি: "+(e.message||e)}
 }
@@ -3060,14 +3062,23 @@ async function tigerLiveLoadMyVips(){
  const details=document.createElement("div");const title=document.createElement("strong");title.textContent="VIP "+n+" • Power Rank "+n;const expiry=document.createElement("small");expiry.className="muted";expiry.textContent=v.expires_at?"মেয়াদ শেষ: "+new Date(v.expires_at).toLocaleString():"মেয়াদ: অনির্দিষ্ট";details.append(title,document.createElement("br"),expiry);card.append(badge,details);list.append(card)});
 }
 function tigerLiveRenderVipBadge(anchor,level){
- if(!anchor)return;const n=Number(level)||0;
- if(!window.tigerVipTierDesigns&&!window.tigerVipTierDesignsLoading&&window.tigerLiveLoadVipTiers){window.tigerVipTierDesignsLoading=true;window.tigerLiveLoadVipTiers().then(()=>{window.tigerVipTierDesignsLoading=false;tigerLiveRenderVipBadge(anchor,n)}).catch(e=>{window.tigerVipTierDesignsLoading=false;console.warn("VIP artwork load failed",e)})}
+ if(!anchor)return;const raw=Number(level)||0;
+ const isAgency=raw>=101&&raw<=116,n=isAgency?raw-100:raw;
+ if(isAgency&&!window.tigerAgencyVipDesigns&&!window.tigerAgencyVipDesignsLoading&&window.tigerLiveLoadAgencyVipDesigns){
+  window.tigerAgencyVipDesignsLoading=true;
+  window.tigerLiveLoadAgencyVipDesigns().then(()=>{window.tigerAgencyVipDesignsLoading=false;tigerLiveRenderVipBadge(anchor,raw)}).catch(e=>{window.tigerAgencyVipDesignsLoading=false;console.warn("Agency VIP artwork load failed",e)});
+ }
+ if(!isAgency&&!window.tigerVipTierDesigns&&!window.tigerVipTierDesignsLoading&&window.tigerLiveLoadVipTiers){
+  window.tigerVipTierDesignsLoading=true;
+  window.tigerLiveLoadVipTiers().then(()=>{window.tigerVipTierDesignsLoading=false;tigerLiveRenderVipBadge(anchor,raw)}).catch(e=>{window.tigerVipTierDesignsLoading=false;console.warn("VIP artwork load failed",e)});
+ }
  anchor.querySelectorAll(":scope > .tiger-vip-mini-badge").forEach(el=>el.remove());
- const isAgency=n>=101&&n<=116,level=isAgency?n-100:n;
- if(level<1||level>(isAgency?16:15))return;anchor.classList.add("tiger-vip-badge-anchor");
- const badge=document.createElement("span");badge.className="tiger-vip-mini-badge";badge.dataset.vip=String(level);badge.dataset.vipType=isAgency?"agency":"general";badge.title=(isAgency?"Agency VIP ":"VIP ")+level;badge.setAttribute("aria-label",badge.title);
- const design=isAgency?window.tigerAgencyVipDesigns?.[level]:window.tigerVipTierDesigns?.[level];
- if(design?.frame_url){badge.style.setProperty("background-image","url("+JSON.stringify(design.frame_url)+")","important");badge.style.setProperty("background-size","cover","important");badge.style.setProperty("background-position","center","important");}
+ if(n<1||n>(isAgency?16:15))return;
+ anchor.classList.add("tiger-vip-badge-anchor");
+ const badge=document.createElement("span");badge.className="tiger-vip-mini-badge";badge.dataset.vip=String(n);badge.dataset.vipType=isAgency?"agency":"general";
+ badge.title=(isAgency?"Agency VIP ":"VIP ")+n;badge.setAttribute("aria-label",badge.title);
+ const design=isAgency?window.tigerAgencyVipDesigns?.[n]:window.tigerVipTierDesigns?.[n];
+ if(design?.frame_url){badge.style.setProperty("background-image","url("+JSON.stringify(design.frame_url)+")","important");badge.style.setProperty("background-size","cover","important");badge.style.setProperty("background-position","center","important")}
  if(design?.letter_color)badge.style.setProperty("--tiger-vip-letter-color",design.letter_color);
  const label=document.createElement("span");label.className="tiger-vip-word";label.textContent=isAgency?"AGENCY VIP":"VIP";badge.append(label);anchor.append(badge);
 }
@@ -3946,11 +3957,11 @@ window.tigerLiveRefreshVipBadges=async function(){
 <script id="tiger-live-agency-vip-studio-v1">
 (function(){
  const $=id=>document.getElementById(id),bucket="tiger-live-vip-frames";
- async function loadDesigns(){
+ window.tigerLiveLoadAgencyVipDesigns=async function(){
   const {data,error}=await supabaseClient.from("tiger_live_agency_vip_designs").select("tier_number,frame_url,letter_color").order("tier_number");
   if(error){console.warn("Agency VIP designs unavailable",error.message);return}
   window.tigerAgencyVipDesigns=Object.fromEntries((data||[]).map(x=>[Number(x.tier_number),x]));preview();
- }
+ };
  function preview(){
   const n=Number($("ownerAgencyVipTier")?.value||1),d=window.tigerAgencyVipDesigns?.[n],p=$("ownerAgencyVipPreview");
   if(!p)return;p.style.backgroundImage=d?.frame_url?"url("+JSON.stringify(d.frame_url)+")":"none";
@@ -3969,14 +3980,14 @@ window.tigerLiveRefreshVipBadges=async function(){
     frameUrl=supabaseClient.storage.from(bucket).getPublicUrl(path).data.publicUrl;
    }
    const {error}=await supabaseClient.from("tiger_live_agency_vip_designs").upsert({tier_number:n,frame_url:frameUrl,letter_color:color,updated_by:currentUser.id,updated_at:new Date().toISOString()},{onConflict:"tier_number"});if(error)throw error;
-   msg("ownerAgencyVipMessage","Agency VIP "+n+" background সংরক্ষণ হয়েছে।");$("ownerAgencyVipImage").value="";await loadDesigns();
+   msg("ownerAgencyVipMessage","Agency VIP "+n+" background সংরক্ষণ হয়েছে।");$("ownerAgencyVipImage").value="";await window.tigerLiveLoadAgencyVipDesigns();
   }catch(e){msg("ownerAgencyVipMessage",e.message||String(e),true)}
   finally{button.disabled=false}
  };
  $("ownerAgencyVipTier")?.addEventListener("change",()=>{const d=window.tigerAgencyVipDesigns?.[Number($("ownerAgencyVipTier").value)];if(d?.letter_color)$("ownerAgencyVipColor").value=d.letter_color;preview()});
  $("ownerAgencyVipColor")?.addEventListener("input",preview);
  $("ownerAgencyVipImage")?.addEventListener("change",()=>{const f=$("ownerAgencyVipImage").files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{$("ownerAgencyVipPreview").style.backgroundImage="url("+JSON.stringify(String(r.result))+")"};r.readAsDataURL(f)});
- document.addEventListener("DOMContentLoaded",()=>{if(window.supabaseClient)loadDesigns()});
+ document.addEventListener("DOMContentLoaded",()=>{if(window.supabaseClient)window.tigerLiveLoadAgencyVipDesigns()});
  setTimeout(()=>{if(window.supabaseClient)loadDesigns()},0);
 })();
 </script>
