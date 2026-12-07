@@ -3063,9 +3063,13 @@ function tigerLiveRenderVipBadge(anchor,level){
  if(!anchor)return;const n=Number(level)||0;
  if(!window.tigerVipTierDesigns&&!window.tigerVipTierDesignsLoading&&window.tigerLiveLoadVipTiers){window.tigerVipTierDesignsLoading=true;window.tigerLiveLoadVipTiers().then(()=>{window.tigerVipTierDesignsLoading=false;tigerLiveRenderVipBadge(anchor,n)}).catch(e=>{window.tigerVipTierDesignsLoading=false;console.warn("VIP artwork load failed",e)})}
  anchor.querySelectorAll(":scope > .tiger-vip-mini-badge").forEach(el=>el.remove());
- if(n<1||n>15)return;anchor.classList.add("tiger-vip-badge-anchor");
- const badge=document.createElement("span");badge.className="tiger-vip-mini-badge";badge.dataset.vip=String(n);badge.title="VIP "+n;badge.setAttribute("aria-label","VIP "+n);const design=window.tigerVipTierDesigns?.[n];if(design?.frame_url){badge.style.setProperty("background-image","url("+JSON.stringify(design.frame_url)+")","important");badge.style.setProperty("background-size","cover","important");badge.style.setProperty("background-position","center","important");}if(design?.letter_color)badge.style.setProperty("--tiger-vip-letter-color",design.letter_color);
- const label=document.createElement("span");label.className="tiger-vip-word";label.textContent="VIP";badge.append(label);anchor.append(badge);
+ const isAgency=n>=101&&n<=116,level=isAgency?n-100:n;
+ if(level<1||level>(isAgency?16:15))return;anchor.classList.add("tiger-vip-badge-anchor");
+ const badge=document.createElement("span");badge.className="tiger-vip-mini-badge";badge.dataset.vip=String(level);badge.dataset.vipType=isAgency?"agency":"general";badge.title=(isAgency?"Agency VIP ":"VIP ")+level;badge.setAttribute("aria-label",badge.title);
+ const design=isAgency?window.tigerAgencyVipDesigns?.[level]:window.tigerVipTierDesigns?.[level];
+ if(design?.frame_url){badge.style.setProperty("background-image","url("+JSON.stringify(design.frame_url)+")","important");badge.style.setProperty("background-size","cover","important");badge.style.setProperty("background-position","center","important");}
+ if(design?.letter_color)badge.style.setProperty("--tiger-vip-letter-color",design.letter_color);
+ const label=document.createElement("span");label.className="tiger-vip-word";label.textContent=isAgency?"AGENCY VIP":"VIP";badge.append(label);anchor.append(badge);
 }
 async function tigerLiveGetVipLevel(userId){
  if(!userId||!supabaseClient)return 0;
