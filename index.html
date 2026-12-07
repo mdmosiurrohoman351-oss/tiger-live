@@ -1546,6 +1546,17 @@ body:has(#homePage.active){background:#f3f4f7!important;color:#252532!important}
 #liveRoomStage .tl-live-reaction-user.fade{opacity:1!important;transform:none!important}
 @media(max-width:390px){#liveRoomStage #tigerLiveReactionFeed{width:min(55vw,180px)!important;bottom:calc(108px + env(safe-area-inset-bottom))!important}}
 </style>
+
+<style id="tiger-live-name-marquee-shimmer-v1">
+#homePage #liveRoomFeed .live-host-room-name{display:block!important;position:relative!important;overflow:hidden!important;white-space:nowrap!important;text-overflow:clip!important;color:#8a3cff!important;font-weight:950!important;text-shadow:0 0 4px #bd83ff,0 0 9px #8a3cff66!important}
+#homePage #liveRoomFeed .tl-home-host-name-track{display:inline-block;min-width:max-content;padding-left:100%;animation:tlHomeHostNameMarquee 10s linear infinite,tlHomeHostNameGlow 1.8s ease-in-out infinite alternate}
+#liveRoomStage .live-participant-meta b{display:block!important;max-width:210px!important;overflow:hidden!important;white-space:nowrap!important;text-overflow:clip!important;color:#fff2a8!important;text-shadow:0 0 5px #ffc84a,0 0 10px #ff8c28!important}
+#liveRoomStage .tl-live-participant-name-track{display:inline-block;min-width:max-content;animation:tlParticipantNameMarquee 9s linear infinite,tlHomeHostNameGlow 1.8s ease-in-out infinite alternate}
+@keyframes tlHomeHostNameMarquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes tlParticipantNameMarquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes tlHomeHostNameGlow{0%{filter:brightness(1);text-shadow:0 0 3px #ffc84a}100%{filter:brightness(1.65);text-shadow:0 0 7px #ffe27a,0 0 15px #ff8c28}}
+@media(prefers-reduced-motion:reduce){#homePage #liveRoomFeed .tl-home-host-name-track,#liveRoomStage .tl-live-participant-name-track{animation:none!important;transform:none!important}}
+</style>
 </head>
 <body><div class="container">
 
@@ -2156,7 +2167,7 @@ function renderLiveHostVisitorTopCard(identity,displayName,avatarUrl,tigerId){
  }else if(!avatar.querySelector("img"))avatar.textContent="🐯";
  tigerLiveGetVipLevel(identity).then(level=>tigerLiveRenderVipBadge(avatar,level)).catch(e=>console.warn("Host visitor VIP badge failed",e));
 }
-function participantCard(identity,name,isLocal=false){const host=$("liveRoomParticipants");if(!host)return null;let card=document.getElementById("liveParticipant_"+String(identity).replace(/[^a-zA-Z0-9_-]/g,"_"));if(card)return card;card=document.createElement("div");card.className="live-room-participant"+(isLocal?" live-room-local":"")+(identity===liveRoomHostUserId?" live-room-main-host":"")+(liveGuestSpeakers.has(identity)?" live-room-speaker":"");card.id="liveParticipant_"+String(identity).replace(/[^a-zA-Z0-9_-]/g,"_");const profileButton=document.createElement("button");profileButton.type="button";profileButton.className="live-participant-identity";profileButton.innerHTML='<span class="live-participant-avatar">🐯</span><span class="live-participant-meta"><b></b><small>TIGER ID: …</small></span>';profileButton.querySelector("b").textContent=(isLocal?"You • ":"")+String(name||identity||"Participant");profileButton.addEventListener("click",()=>openTigerLivePublicProfile(identity,profileButton.dataset.profileName||name||"TIGER LIVE User"));card.append(profileButton);host.append(card);loadLiveParticipantIdentity(identity,name,profileButton);return card}
+function participantCard(identity,name,isLocal=false){const host=$("liveRoomParticipants");if(!host)return null;let card=document.getElementById("liveParticipant_"+String(identity).replace(/[^a-zA-Z0-9_-]/g,"_"));if(card)return card;card=document.createElement("div");card.className="live-room-participant"+(isLocal?" live-room-local":"")+(identity===liveRoomHostUserId?" live-room-main-host":"")+(liveGuestSpeakers.has(identity)?" live-room-speaker":"");card.id="liveParticipant_"+String(identity).replace(/[^a-zA-Z0-9_-]/g,"_");const profileButton=document.createElement("button");profileButton.type="button";profileButton.className="live-participant-identity";profileButton.innerHTML='<span class="live-participant-avatar">🐯</span><span class="live-participant-meta"><b></b><small>TIGER ID: …</small></span>';const nameTrack=document.createElement("span");nameTrack.className="tl-live-participant-name-track";const participantName=(isLocal?"You • ":"")+String(name||identity||"Participant");nameTrack.textContent=participantName+"　✦　"+participantName+"　✦　";profileButton.querySelector("b").replaceChildren(nameTrack);profileButton.addEventListener("click",()=>openTigerLivePublicProfile(identity,profileButton.dataset.profileName||name||"TIGER LIVE User"));card.append(profileButton);host.append(card);loadLiveParticipantIdentity(identity,name,profileButton);return card}
 function attachLiveTrack(track,participant,isLocal=false){
  const card=participantCard(participant.identity,participant.name,isLocal);if(!card)return;
  if(track.kind==="video"){
@@ -2221,7 +2232,7 @@ function renderLiveRoomCards(rows){
   const live=document.createElement("span");live.className="room-live-badge";live.textContent="● LIVE";
   const type=document.createElement("small");type.className="room-type-label";type.textContent=room.room_type==="audio"?"🎙 AUDIO LIVE":"📹 VIDEO LIVE";
   const title=document.createElement("strong");title.className="live-host-room-title";title.textContent=room.room_title||"Live Room";
-  const host=document.createElement("span");host.className="live-host-room-name";host.textContent=room.host_display_name||"TIGER LIVE User";
+  const host=document.createElement("span");host.className="live-host-room-name";const hostTrack=document.createElement("span");hostTrack.className="tl-home-host-name-track";const hostName=String(room.host_display_name||"TIGER LIVE User");hostTrack.textContent=hostName+"　✦　"+hostName+"　✦　";host.append(hostTrack);
   const id=document.createElement("small");id.className="live-host-room-id";id.textContent="ID: "+String(room.host_tiger_id||room.host_serial_id||room.host_username||"—");
   const frameLabel=document.createElement("small");frameLabel.className="live-host-vip-label";frameLabel.textContent=room.vip_frame_name||"";
   art.style.position="relative";art.style.overflow="visible";
