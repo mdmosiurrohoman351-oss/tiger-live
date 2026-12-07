@@ -1533,6 +1533,19 @@ body:has(#homePage.active){background:#f3f4f7!important;color:#252532!important}
 #homePage #liveRoomFeed .live-host-vip-label{margin:2px 7px 0!important;font-size:8px!important}
 @media(max-width:390px){#homePage #liveRoomFeed{gap:6px!important}#homePage #liveRoomFeed .live-host-photo{height:clamp(84px,27vw,112px)!important}}
 </style>
+<style id="tiger-live-reaction-compact-side-v2">
+#liveRoomStage #tigerLiveHeartLayer{display:none!important}
+#liveRoomStage #tigerLiveReactionFeed{left:8px!important;right:auto!important;bottom:calc(112px + env(safe-area-inset-bottom))!important;width:min(52vw,205px)!important;max-height:42vh!important;overflow:hidden!important;gap:4px!important}
+#liveRoomStage .tl-live-reaction-user{gap:5px!important;max-width:100%!important;padding:3px 6px 3px 3px!important;border-radius:18px!important;box-shadow:0 2px 8px #0006!important;animation:none!important}
+#liveRoomStage .tl-live-reaction-avatar{width:25px!important;height:25px!important;flex-basis:25px!important;font-size:13px!important;border-width:1px!important}
+#liveRoomStage .tl-live-reaction-avatar>.tiger-vip-mini-badge{width:14px!important;height:14px!important;min-width:14px!important;right:-4px!important;bottom:-4px!important}
+#liveRoomStage #tigerLiveReactionFeed .tl-live-reaction-meta .tl-reaction-name-marquee{width:82px!important;max-width:82px!important;font-size:9px!important}
+#liveRoomStage .tl-live-reaction-meta small{font-size:7px!important}
+#liveRoomStage .tl-live-reaction-kind{font-size:8px!important}
+#liveRoomStage .tl-reaction-count{font-size:8px!important}
+#liveRoomStage .tl-live-reaction-user.fade{opacity:1!important;transform:none!important}
+@media(max-width:390px){#liveRoomStage #tigerLiveReactionFeed{width:min(55vw,180px)!important;bottom:calc(108px + env(safe-area-inset-bottom))!important}}
+</style>
 </head>
 <body><div class="container">
 
@@ -2286,15 +2299,8 @@ async function publishLiveRoomData(payload){
 let tigerLiveLikeCount=0,tigerLiveLoveCount=0;
 const tigerLiveReactionSeen=new Map();
 function showLiveRoomReactionAnimation(kind){
- const layer=$("tigerLiveHeartLayer");if(!layer)return;
- const symbols=kind==="love"?["❤️","💖","💕","💗","💘"]:["👍","💙","✨","💫"];
- for(let i=0;i<9;i++){
-  const icon=document.createElement("span");icon.className="tiger-live-floating-heart "+(kind==="love"?"tiger-live-love-float":"tiger-live-like-float");
-  icon.textContent=symbols[Math.floor(Math.random()*symbols.length)];
-  icon.style.left=(3+Math.random()*92)+"%";icon.style.right="auto";icon.style.bottom=(Math.random()*4)+"%";
-  icon.style.animationDuration=(2.1+Math.random()*1.5)+"s";icon.style.animationDelay=(Math.random()*.45)+"s";icon.style.fontSize=(23+Math.random()*27)+"px";
-  layer.append(icon);setTimeout(()=>icon.remove(),4300);
- }
+ // Floating full-screen reactions are intentionally disabled; identity feed remains active.
+ const layer=$("tigerLiveHeartLayer");if(layer)layer.replaceChildren();
 }
 function renderLiveRoomReactionCard(kind,profile){
  const feed=$("tigerLiveReactionFeed");if(!feed)return;
@@ -2314,7 +2320,7 @@ function renderLiveRoomReactionCard(kind,profile){
  item.append(avatar,meta,action,count);feed.append(item);
  if(Number(profile.vipLevel)>0){avatar.style.position="relative";avatar.style.overflow="visible";tigerLiveRenderVipBadge(avatar,profile.vipLevel)}
  while(feed.children.length>5)feed.firstElementChild.remove();
- setTimeout(()=>{if(item.isConnected)item.classList.add("fade")},4300);setTimeout(()=>item.remove(),5000);
+ // Keep the reaction identity visible in the side feed until the live room is closed.
 }
 async function resolveLiveReactionProfile(userId,packet={},participant=null){
  const meta=currentUser?.user_metadata||{};
