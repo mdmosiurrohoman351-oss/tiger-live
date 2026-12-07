@@ -1631,6 +1631,12 @@ body:has(#homePage.active){background:#f3f4f7!important;color:#252532!important}
 <section id="callSection" class="panel section"><h2>📞 Audio / Video Calls</h2><p class="note">শুধু accepted Friends-কে কল করা যাবে। কলের জন্য Microphone/Camera permission লাগবে। কলের অডিও/ভিডিও WebRTC দিয়ে সরাসরি দুই ফোনের মধ্যে যায়; নেটওয়ার্ক বা TURN server না থাকলে কিছু নেটওয়ার্কে কল সংযোগ নাও হতে পারে।</p><div id="incomingCallBox" class="hidden panel"><strong id="incomingCallText">Incoming call</strong><div class="call-actions"><button onclick="acceptIncomingCall()">Accept</button><button class="danger" onclick="declineIncomingCall()">Decline</button></div></div><div id="activeCallBox" class="hidden"><p id="callStatus" class="gold">Call connecting…</p><div class="call-video-grid"><div><small class="muted">আপনার ক্যামেরা</small><video id="localCallVideo" autoplay playsinline muted></video></div><div><small class="muted">অন্য পক্ষ</small><video id="remoteCallVideo" autoplay playsinline></video></div></div><div class="call-actions"><button class="secondary" onclick="toggleCallMute()">Mute / Unmute</button><button class="secondary" onclick="toggleCallCamera()">Camera On / Off</button><button class="danger" onclick="endCall()">End Call</button></div></div><p id="callMessage" class="muted" aria-live="polite">Friends তালিকা থেকে Voice Call বা Video Call চাপুন।</p></section>
 <section id="chatSection" class="panel section"><h2>💬 Private Chat</h2><p class="muted">প্রথমে Friends তালিকা থেকে Chat চাপুন।</p><p id="chatPartner" class="gold">কোনো বন্ধু নির্বাচন করা হয়নি।</p><div id="chatMessages" style="max-height:320px;overflow:auto"></div><textarea id="chatText" maxlength="2000" placeholder="আপনার মেসেজ লিখুন..."></textarea><button class="full" onclick="sendMessage()">Send Message</button><button class="full secondary" onclick="loadMessages()">Refresh Messages</button><p id="chatMessage" class="muted"></p></section>
 <section id="notificationSection" class="panel section"><h2>🔔 Notifications</h2><button onclick="loadNotifications()" class="secondary">Refresh</button><button onclick="markAllNotificationsRead()" class="secondary">Mark All Read</button><div id="notificationsList"></div></section>
+<section id="agencyListSection" class="panel section">
+ <h2>📋 Agency List</h2>
+ <p class="muted">TIGER LIVE-এ নিবন্ধিত Agency-গুলোর নাম ও Agency ID এখানে দেখুন।</p>
+ <button class="full secondary" type="button" onclick="loadAgencyDirectory()">Refresh Agency List</button>
+ <div id="agencyDirectoryList"><p class="muted">Agency list লোড হচ্ছে…</p></div>
+</section>
 <section id="agencySection" class="panel section">
  <h2>🏢 Agency Host</h2><p id="agencySummary" class="muted">Agency তথ্য লোড হচ্ছে…</p>
  <div class="panel"><h3>🎙️ Apply for Hosting</h3>
@@ -1914,8 +1920,8 @@ function buildBigoHome(){
  return section;
 }
 function openProfileAgencyList(){
- go("agencySection");
- loadPublicAgencies();
+ goPage("agencyListPage");
+ loadAgencyDirectory();
 }
 function openProfileUtility(title,description){
  let panel=document.getElementById("tigerProfileUtilityNotice");
@@ -1968,7 +1974,8 @@ function buildAppPages(){const dash=$("dashboard");if(!dash)return;const nav=ens
 {id:"messagesPage",icon:"💬",title:"Messages & Alerts",sub:"বন্ধুদের সঙ্গে ব্যক্তিগত কথা বলুন এবং নোটিফিকেশন দেখুন",items:["chatSection","notificationSection"]},
 {id:"locationPage",icon:"📍",title:"Live Location",sub:"নিজের অবস্থান শেয়ার করুন এবং বন্ধুদের Live Location দেখুন",items:["locationSection"]},
 {id:"profilePage",icon:"👤",title:"My Profile",sub:"আপনার পরিচয়, Wallet, Earning ও VIP",items:["profileCardSection"]},
-{id:"agencyPage",icon:"🏢",title:"Agency Host",sub:"Agency নির্বাচন, Hosting আবেদন ও Agency Management",items:["agencySection"]},
+{id:"agencyListPage",icon:"📋",title:"Agency List",sub:"নিবন্ধিত Agency-গুলোর নাম ও ID দেখুন",items:["agencyListSection"]},
+{id:"agencyPage",icon:"🏢",title:"Agency Host",sub:"Hosting আবেদন, Agency Registration ও Hosting Control",items:["agencySection"]},
 {id:"settingsPage",icon:"⚙️",title:"Profile Settings",sub:"আপনার নাম, পরিচয় ও প্রোফাইল তথ্য পরিবর্তন করুন",items:["profileSection"]},
 {id:"vipPage",icon:"👑",title:"VIP Membership",sub:"আপনার সক্রিয় VIP স্ট্যাটাস ও সদস্যপদ",items:["vipFuture"]},
 {id:"callsPage",icon:"📞",title:"Audio & Video Calls",sub:"শুধু গ্রহণ করা Friends-কে Voice অথবা Video Call করুন",items:["callSection"]},
@@ -2132,6 +2139,23 @@ async function loadWalletTransactions(){
 async function loadDiamondTransactions(){const {data,error}=await supabaseClient.rpc("tiger_live_get_my_diamond_transactions");const a=$("diamondTransactions");a.replaceChildren();if(error)return a.textContent="History error: "+error.message;if(!data?.length)return a.textContent="এখনো কোনো Diamond লেনদেন নেই।";data.forEach(x=>{const d=document.createElement("div");d.className="row";d.textContent=(x.transaction_type||x.entry_type||"Transaction")+" • "+(x.amount??"")+" Diamond • "+(x.description||"")+" • "+(x.created_at?new Date(x.created_at).toLocaleString():"");a.append(d)})}
 async function ownerSendDiamonds(){if(!isOwner)return msg("ownerDiamondMessage","Owner permission নেই।",true);const target=$("diamondTargetId").value.trim(),amount=Number($("diamondSendAmount").value),description=$("diamondSendNote").value.trim()||null;if(!target)return msg("ownerDiamondMessage","প্রাপকের ID লিখুন।",true);if(!Number.isSafeInteger(amount)||amount<1||amount>1e9)return msg("ownerDiamondMessage","সঠিক পূর্ণসংখ্যা Diamond লিখুন।",true);if(!confirm(amount.toLocaleString()+" Diamond পাঠাবেন?"))return;busy("sendDiamondButton",true,"পাঠানো হচ্ছে…");try{const {data,error}=await supabaseClient.rpc("tiger_live_owner_send_diamonds",{p_target_identifier:target,p_diamonds:amount,p_request_key:requestKey(),p_description:description});if(error)throw error;msg("ownerDiamondMessage","Transfer সফল। Reference: "+String(data??""));$("diamondTargetId").value=$("diamondSendAmount").value=$("diamondSendNote").value="";await Promise.allSettled([loadOwnerDiamondHistory(),loadDiamondData()])}catch(e){msg("ownerDiamondMessage",e.message,true)}finally{busy("sendDiamondButton",false,"Send Diamonds")}}
 async function loadOwnerDiamondHistory(){if(!isOwner)return;const {data,error}=await supabaseClient.rpc("tiger_live_owner_diamond_history"),a=$("ownerDiamondHistory");a.replaceChildren();if(error)return a.textContent=error.message;if(!data?.length)return a.textContent="কোনো transfer নেই।";data.forEach(x=>{const d=document.createElement("div");d.className="row";d.textContent=(x.diamonds||0)+" Diamond sent • Recipient: "+(x.recipient_id||"")+" • "+(x.description||"")+" • "+(x.created_at?new Date(x.created_at).toLocaleString():"");a.append(d)})}
+async function loadAgencyDirectory(){
+ const box=$("agencyDirectoryList");if(!box)return;
+ box.textContent="Agency list লোড হচ্ছে…";
+ try{
+  const {data,error}=await supabaseClient.rpc("tiger_live_public_agencies");
+  if(error)throw error;
+  box.replaceChildren();
+  if(!data?.length){box.textContent="এখনো কোনো Public Agency নিবন্ধিত নেই।";return}
+  data.forEach(a=>{
+   const row=document.createElement("div");row.className="panel";
+   const name=document.createElement("h3");name.textContent=a.agency_name||"Agency";
+   const code=document.createElement("p");code.className="muted";code.textContent="Agency ID: "+(a.agency_code||"—");
+   const apply=document.createElement("button");apply.className="full secondary";apply.textContent="এই Agency-তে Hosting আবেদন";apply.onclick=()=>{goPage("agencyPage");loadPublicAgencies().then(()=>{const s=$("hostAgencySelect");if(s){s.value=a.agency_code;s.dispatchEvent(new Event("change"))}})};
+   row.append(name,code,apply);box.append(row);
+  });
+ }catch(e){box.textContent="Agency List লোড করা যায়নি: "+(e.message||e)}
+}
 async function loadPublicAgencies(){
  const select=$("hostAgencySelect");if(!select)return;
  select.replaceChildren();const first=document.createElement("option");first.value="";first.textContent="Agency নির্বাচন করুন";select.append(first);
