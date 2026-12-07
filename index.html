@@ -3813,4 +3813,87 @@ window.tigerLiveRefreshVipBadges=async function(){
  setTimeout(refreshPreview,0);
 })();
 </script>
+
+<style id="tiger-live-bottom-identity-ticker-v1">
+/* Keep camera power control out of the live UI; host video is started automatically. */
+#liveRoomStage #liveCameraButton{display:none!important;visibility:hidden!important;pointer-events:none!important}
+#liveRoomStage #liveCameraButton.hidden{display:none!important}
+#liveRoomStage .tl-live-bottom-ticker{position:absolute!important;z-index:100025!important;left:0!important;right:0!important;bottom:calc(68px + env(safe-area-inset-bottom))!important;width:100%!important;max-width:100vw!important;overflow:hidden!important;padding:7px 0!important;border-top:1px solid #ffd66b!important;border-bottom:1px solid #e89cff!important;background:linear-gradient(90deg,#160b26f2,#54206df2 50%,#160b26f2)!important;box-shadow:0 -5px 18px #0008,0 5px 18px #0008!important;pointer-events:none!important}
+#liveRoomStage .tl-live-bottom-track{display:flex!important;align-items:center!important;gap:18px!important;width:max-content!important;min-width:max-content!important;animation:tlLiveBottomMarquee 32s linear infinite!important;will-change:transform!important}
+#liveRoomStage .tl-live-bottom-item{display:flex!important;align-items:center!important;gap:7px!important;flex:0 0 auto!important;white-space:nowrap!important;color:#fff!important;font-size:12px!important;font-weight:800!important}
+#liveRoomStage .tl-live-bottom-avatar{position:relative!important;width:30px!important;height:30px!important;min-width:30px!important;border:2px solid #ffd66b!important;border-radius:50%!important;overflow:visible!important;background:#35134b!important;display:grid!important;place-items:center!important;font-size:17px!important}
+#liveRoomStage .tl-live-bottom-avatar img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important}
+#liveRoomStage .tl-live-bottom-name{color:#fff!important;max-width:150px!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#liveRoomStage .tl-live-bottom-id{font-size:9px!important;color:#ffe4a0!important}
+#liveRoomStage .tl-live-bottom-vip{font-size:9px!important;color:#ffe38b!important}
+#liveRoomStage .tl-live-bottom-action{font-size:11px!important;color:#ffd66b!important}
+@keyframes tlLiveBottomMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){#liveRoomStage .tl-live-bottom-track{animation:none!important}}
+@media(max-width:390px){#liveRoomStage .tl-live-bottom-ticker{bottom:calc(66px + env(safe-area-inset-bottom))!important;padding:6px 0!important}#liveRoomStage .tl-live-bottom-name{max-width:115px!important}}
+</style>
+<script id="tiger-live-bottom-identity-ticker-script-v1">
+(function(){
+ const stage=()=>document.getElementById("liveRoomStage");
+ let ticker=null,items=[],hostKey="";
+ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+ function itemHTML(p,kind){
+  const name=esc(p.name||"TIGER LIVE User"),id=esc(p.tigerId||"—"),vip=Number(p.vipLevel)||0;
+  const avatar=p.avatarUrl?'<img src="'+esc(p.avatarUrl)+'" alt="" onerror="this.remove()">':"🐯";
+  const action=kind==="host"?"👑 HOST":kind==="love"?"❤️ LOVE":"👍 LIKE";
+  return '<span class="tl-live-bottom-item"><span class="tl-live-bottom-avatar">'+avatar+'</span><span><span class="tl-live-bottom-name">'+name+'</span><br><small class="tl-live-bottom-id">TIGER ID: '+id+'</small></span>'+(vip>0?'<small class="tl-live-bottom-vip">👑 VIP '+vip+'</small>':"")+'<small class="tl-live-bottom-action">'+action+'</small></span>';
+ }
+ function render(){
+  if(!ticker||!ticker.isConnected)return;
+  const track=ticker.querySelector(".tl-live-bottom-track");if(!track)return;
+  const html=items.join("");
+  track.innerHTML=html+html;
+  const width=track.scrollWidth/2;
+  track.style.animationDuration=Math.max(18,Math.min(70,width/35))+"s";
+ }
+ async function addReaction(kind,profile){
+  items.push(itemHTML(profile,kind));
+  if(items.length>18)items.shift();
+  render();
+ }
+ async function mount(){
+  const root=stage();if(!root||root.classList.contains("hidden")||!document.body.classList.contains("tiger-live-room-open"))return;
+  if(!ticker||!ticker.isConnected){
+   ticker=document.createElement("div");ticker.className="tl-live-bottom-ticker";ticker.setAttribute("aria-label","Live host and audience reactions");
+   const track=document.createElement("div");track.className="tl-live-bottom-track";ticker.append(track);root.append(ticker);
+  }
+  const profile=window.liveRoomHostProfile||{};
+  const uid=String(window.liveRoomHostUserId||"");
+  const hostName=profile.host_name||document.getElementById("liveHostName")?.textContent||"TIGER LIVE Host";
+  const hostAvatar=profile.host_avatar_url||window.liveHostAvatarUrl||"";
+  const hostId=profile.host_serial_id||document.getElementById("liveHostTigerId")?.textContent?.replace(/^ID:\s*/,"")||"—";
+  const key=uid+"|"+hostName+"|"+hostAvatar;
+  if(key!==hostKey){
+   hostKey=key;items=[];
+   let vip=0;try{if(uid&&typeof window.tigerLiveGetVipLevel==="function")vip=await window.tigerLiveGetVipLevel(uid)}catch(_){}
+   items.unshift(itemHTML({name:hostName,avatarUrl:hostAvatar,tigerId:hostId,vipLevel:vip},"host"));
+   render();
+  }
+ }
+ const original=window.showLiveRoomReaction;
+ if(typeof original==="function"&&!original.__tickerWrapped){
+  const wrapped=async function(kind,packet,participant,increment){
+   const result=await original.apply(this,arguments);
+   try{
+    const userId=String(packet?.senderId||participant?.identity||"");
+    const profile=await window.resolveLiveReactionProfile(userId,packet||{},participant||null);
+    await addReaction(kind,profile);
+   }catch(e){console.warn("Live ticker identity unavailable",e)}
+   return result;
+  };
+  wrapped.__tickerWrapped=true;window.showLiveRoomReaction=wrapped;
+ }
+ const observer=new MutationObserver(()=>{if(document.body.classList.contains("tiger-live-room-open"))mount()});
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>{observer.observe(document.body,{attributes:true,attributeFilter:["class"],subtree:true,childList:true});mount()},{once:true});
+ else{observer.observe(document.body,{attributes:true,attributeFilter:["class"],subtree:true,childList:true});mount()}
+ document.addEventListener("click",e=>{if(e.target.closest("[onclick*='joinLiveRoom'],#liveModePicker"))setTimeout(mount,500)});
+ window.addEventListener("resize",()=>{if(ticker?.isConnected)render()});
+ window.addEventListener("tiger-live-room-closed",()=>{ticker?.remove();ticker=null;items=[];hostKey=""});
+})();
+</script>
+
 </body></html>
