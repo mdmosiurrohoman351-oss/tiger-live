@@ -1915,6 +1915,8 @@ async function openDashboard(user){
   }
   currentUser=user;
   buildAppPages();
+  tigerLiveCurrentPageId="homePage";
+  try{history.replaceState({tigerLivePage:"homePage",tigerLiveApp:true},"",location.href)}catch(e){console.warn("Initial page history setup failed",e)}
   activatePage("homePage");
   const {data:profileRow,error:profileError}=await supabaseClient.from("profiles").select("display_name,full_name,avatar_url,tiger_serial_id").eq("id",user.id).maybeSingle();
   if(profileError)throw new Error("Profile load failed: "+profileError.message);
