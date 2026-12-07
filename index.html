@@ -2164,7 +2164,7 @@ async function loadAgencyDirectory(){
    const row=document.createElement("div");row.className="panel";
    const name=document.createElement("h3");name.textContent=a.agency_name||"Agency";
    const code=document.createElement("p");code.className="muted";code.textContent="Agency ID: "+(a.agency_code||"");
-   const vip=document.createElement("span");vip.className="tiger-vip-mini-badge";vip.dataset.vip=String(a.agency_vip_level||1);vip.dataset.vipType="agency";vip.textContent="AGENCY VIP "+(a.agency_vip_level||1);
+   const vipAnchor=document.createElement("span");vipAnchor.className="agency-vip-badge-anchor";tigerLiveRenderVipBadge(vipAnchor,100+Number(a.agency_vip_level||1));
    const select=document.createElement("button");select.className="full secondary";select.type="button";select.textContent="Select";
    select.onclick=()=>{
     const picker=$("hostAgencySelect");if(!picker)return;
@@ -2176,7 +2176,7 @@ async function loadAgencyDirectory(){
     const message=$("hostApplyMessage");if(message)message.textContent="";
     document.querySelectorAll('input[name="hostLiveType"]').forEach(r=>r.checked=false);
    };
-   row.append(name,vip,code,select);box.append(row);
+   row.append(name,vipAnchor,code,select);box.append(row);
   });
  }catch(e){box.textContent="Agency List লোড করা যায়নি: "+(e.message||e)}
 }
@@ -3988,7 +3988,7 @@ window.tigerLiveRefreshVipBadges=async function(){
  $("ownerAgencyVipColor")?.addEventListener("input",preview);
  $("ownerAgencyVipImage")?.addEventListener("change",()=>{const f=$("ownerAgencyVipImage").files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{$("ownerAgencyVipPreview").style.backgroundImage="url("+JSON.stringify(String(r.result))+")"};r.readAsDataURL(f)});
  document.addEventListener("DOMContentLoaded",()=>{if(window.supabaseClient)window.tigerLiveLoadAgencyVipDesigns()});
- setTimeout(()=>{if(window.supabaseClient)loadDesigns()},0);
+ setTimeout(()=>{if(window.supabaseClient)window.tigerLiveLoadAgencyVipDesigns()},0);
 })();
 </script>
 <script id="tiger-live-vip-design-studio-v1">
