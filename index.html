@@ -3034,7 +3034,7 @@ async function loadHomeAnnouncements(){
 }
 async function loadHomeAgencyLeaderboard(){
  const box=$("homeAgencyLeaderboard");if(!box||!currentUser)return;
- const {data,error}=await supabaseClient.rpc("tiger_live_public_agency_leaderboard");box.replaceChildren();
+ const {data,error}=await supabaseClient.rpc("tiger_live_public_agency_leaderboard_v2");box.replaceChildren();
  if(error){box.textContent="Agency ranking পাওয়া যায়নি।";return}
  const rows=Array.isArray(data)?data:[];const total=Number(rows[0]?.total_agencies||0);
  if($("agencyTopCount"))$("agencyTopCount").textContent="মোট এজেন্সি: "+total.toLocaleString();
