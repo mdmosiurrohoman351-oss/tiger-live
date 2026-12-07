@@ -2030,6 +2030,9 @@ async function openDashboard(user){
   loadDiamondData(),
   tigerLiveLoadRechargeLevel(),
   loadMyAgency(),
+  loadPublicAgencies(),
+  loadMyHostRequests(),
+  loadAgencyHostRequests(),
   loadRpRequests(),
   loadFriendRequests(),
   loadFriends(),
@@ -2133,9 +2136,10 @@ async function loadMyHostRequests(){
  data.forEach(x=>{const p=document.createElement("p");p.textContent=x.agency_name+" ("+x.agency_code+") · "+(x.live_type==="audio"?"Audio Live":"Video Live")+" · "+x.status;box.append(p)})
 }
 async function loadAgencyHostRequests(){
- const box=$("agencyHostingRequests");if(!box)return;box.replaceChildren();
+ const box=$("agencyHostingRequests"),panel=$("agencyAdminHostingPanel");if(!box)return;box.replaceChildren();
  const {data,error}=await supabaseClient.rpc("tiger_live_agency_host_requests");
- if(error){box.textContent=error.message.includes("Agency Admin access required")?"শুধু Agency Admin-এর জন্য এই Hosting List।":error.message;return}
+ if(error){if(panel)panel.classList.add("hidden");box.textContent=error.message.includes("Agency Admin access required")?"শুধু Agency Admin-এর জন্য এই Hosting List।":error.message;return}
+ if(panel)panel.classList.remove("hidden");
  if(!data?.length){box.textContent="কোনো Pending Host request নেই।";return}
  data.forEach(x=>{
   const row=document.createElement("div");row.className="row";
