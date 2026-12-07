@@ -2343,7 +2343,7 @@ async function handleLiveRoomData(payload,participant){
  if(data.type==="camera-state-request"&&liveRoomIsHost){broadcastLiveCameraState(liveCameraEnabled);return}
  if(data.senderId===currentUser?.id)return;
  if(data.type==="chat")appendLiveRoomChat(data.name||participant?.name||"User",data.message||"",false,{avatarUrl:data.avatarUrl||participant?.metadata?.avatar_url||"",userId:data.senderId||participant?.identity||""});
- if(data.type==="reaction"&&(data.kind==="like"||data.kind==="love"))showLiveRoomReaction(data.kind,data,participant,false);if(data.type==="like")showLiveRoomReaction("like",{...data,senderId:data.senderId||participant?.identity||""},participant,false);
+ if(data.type==="reaction"&&(data.kind==="like"||data.kind==="love"))showLiveRoomReaction(data.kind,data,participant,true);if(data.type==="like")showLiveRoomReaction("like",{...data,senderId:data.senderId||participant?.identity||""},participant,true);
  if(data.type==="gift"){appendLiveRoomChat(data.name||participant?.name||"User",(data.gift||"Gift")+" sent • 💎 "+Number(data.amount||0).toLocaleString(),true,{userId:data.senderId||participant?.identity||"",avatarUrl:participant?.metadata?.avatar_url||""});showLiveRoomToast("🎁 "+(data.name||"Someone")+" sent "+(data.gift||"a gift")+"!");if(data.musicKey!==undefined)playLiveGiftMusic(data.musicKey)}
  }catch(e){console.warn("Invalid live room data packet",e)}
 }
