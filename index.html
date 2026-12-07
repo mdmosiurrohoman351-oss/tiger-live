@@ -1633,9 +1633,21 @@ body:has(#homePage.active){background:#f3f4f7!important;color:#252532!important}
 <section id="notificationSection" class="panel section"><h2>🔔 Notifications</h2><button onclick="loadNotifications()" class="secondary">Refresh</button><button onclick="markAllNotificationsRead()" class="secondary">Mark All Read</button><div id="notificationsList"></div></section>
 <section id="agencyListSection" class="panel section">
  <h2>📋 Agency List</h2>
- <p class="muted">TIGER LIVE-এ নিবন্ধিত Agency-গুলোর নাম ও Agency ID এখানে দেখুন।</p>
- <button class="full secondary" type="button" onclick="loadAgencyDirectory()">Refresh Agency List</button>
+ <p class="muted">একটি Agency সিলেক্ট করুন, তারপর Audio অথবা Video Live বেছে ADD চাপুন।</p>
+ <button class="full secondary" type="button" onclick="loadAgencyDirectory()">↻ Refresh Agency List</button>
  <div id="agencyDirectoryList"><p class="muted">Agency list লোড হচ্ছে…</p></div>
+ <select id="hostAgencySelect" style="display:none" aria-hidden="true"><option value="">Agency নির্বাচন করুন</option></select>
+ <div id="agencyHostSelection" class="panel hidden">
+  <h3 id="hostAgencyInfo">Agency নির্বাচন করুন</h3>
+  <p class="muted">Live Type নির্বাচন করুন</p>
+  <div class="grid">
+   <label class="live-mode-card"><input type="radio" name="hostLiveType" value="audio"> 🎙️ Audio Live</label>
+   <label class="live-mode-card"><input type="radio" name="hostLiveType" value="video"> 📹 Video Live</label>
+  </div>
+  <button class="full" type="button" onclick="submitHostApplication()">ADD</button>
+  <p id="hostApplyMessage" class="muted"></p>
+  <div id="myHostRequests"></div>
+ </div>
 </section>
 <section id="agencySection" class="panel section">
  <h2>🏢 Agency Host</h2><p id="agencySummary" class="muted">Agency তথ্য লোড হচ্ছে…</p>
@@ -1957,7 +1969,6 @@ function buildProfileHub(){
   <button onclick="go('notificationSection')"><span>🕘</span><b>History & Activity</b><i>›</i></button>
   <button onclick="go('walletFuture')"><span>💸</span><b>Withdraw</b><i>›</i></button>
   <button onclick="openProfileAgencyList()"><span>📋</span><b>Agency List</b><i>›</i></button>
-  <button onclick="goPage('agencyPage')"><span>🏢</span><b>Agency Host</b><i>›</i></button>
   <button onclick="go('giftFuture')"><span>🎁</span><b>Gift Received</b><i>›</i></button>
   <button onclick="openProfileUtility('Visitor List','আপনার Profile Visitor List পরবর্তী ধাপে সংযুক্ত করা হবে।')"><span>👀</span><b>Visitor List</b><i>›</i></button>
   <button onclick="openProfileUtility('My Photos','আপনার My Photos অ্যালবাম পরবর্তী ধাপে সংযুক্ত করা হবে।')"><span>🖼️</span><b>My Photos</b><i>›</i></button>
@@ -1974,7 +1985,7 @@ function buildAppPages(){const dash=$("dashboard");if(!dash)return;const nav=ens
 {id:"messagesPage",icon:"💬",title:"Messages & Alerts",sub:"বন্ধুদের সঙ্গে ব্যক্তিগত কথা বলুন এবং নোটিফিকেশন দেখুন",items:["chatSection","notificationSection"]},
 {id:"locationPage",icon:"📍",title:"Live Location",sub:"নিজের অবস্থান শেয়ার করুন এবং বন্ধুদের Live Location দেখুন",items:["locationSection"]},
 {id:"profilePage",icon:"👤",title:"My Profile",sub:"আপনার পরিচয়, Wallet, Earning ও VIP",items:["profileCardSection"]},
-{id:"agencyListPage",icon:"📋",title:"Agency List",sub:"নিবন্ধিত Agency-গুলোর নাম ও ID দেখুন",items:["agencyListSection"]},
+{id:"agencyListPage",icon:"📋",title:"Agency List",sub:"নিবন্ধিত Agency বেছে Audio বা Video Live-এর আবেদন করুন",items:["agencyListSection"]},
 {id:"agencyPage",icon:"🏢",title:"Agency Host",sub:"Hosting আবেদন, Agency Registration ও Hosting Control",items:["agencySection"]},
 {id:"settingsPage",icon:"⚙️",title:"Profile Settings",sub:"আপনার নাম, পরিচয় ও প্রোফাইল তথ্য পরিবর্তন করুন",items:["profileSection"]},
 {id:"vipPage",icon:"👑",title:"VIP Membership",sub:"আপনার সক্রিয় VIP স্ট্যাটাস ও সদস্যপদ",items:["vipFuture"]},
@@ -2142,17 +2153,27 @@ async function loadOwnerDiamondHistory(){if(!isOwner)return;const {data,error}=a
 async function loadAgencyDirectory(){
  const box=$("agencyDirectoryList");if(!box)return;
  box.textContent="Agency list লোড হচ্ছে…";
+ const selection=$("agencyHostSelection");if(selection)selection.classList.add("hidden");
  try{
   const {data,error}=await supabaseClient.rpc("tiger_live_public_agencies");
   if(error)throw error;
   box.replaceChildren();
-  if(!data?.length){box.textContent="এখনো কোনো Public Agency নিবন্ধিত নেই।";return}
+  if(!data?.length){box.textContent="এখনো কোনো Agency পাওয়া যায়নি।";return}
   data.forEach(a=>{
    const row=document.createElement("div");row.className="panel";
    const name=document.createElement("h3");name.textContent=a.agency_name||"Agency";
-   const code=document.createElement("p");code.className="muted";code.textContent="Agency ID: "+(a.agency_code||"—");
-   const apply=document.createElement("button");apply.className="full secondary";apply.textContent="এই Agency-তে Hosting আবেদন";apply.onclick=()=>{goPage("agencyPage");loadPublicAgencies().then(()=>{const s=$("hostAgencySelect");if(s){s.value=a.agency_code;s.dispatchEvent(new Event("change"))}})};
-   row.append(name,code,apply);box.append(row);
+   const select=document.createElement("button");select.className="full secondary";select.type="button";select.textContent="Select";
+   select.onclick=()=>{
+    const picker=$("hostAgencySelect");if(!picker)return;
+    picker.value=a.agency_code;
+    const info=$("hostAgencyInfo");if(info)info.textContent=a.agency_name||"Agency";
+    document.querySelectorAll('#agencyDirectoryList button').forEach(b=>{b.textContent="Select";b.classList.add("secondary")});
+    select.textContent="Selected ✓";select.classList.remove("secondary");
+    if(selection)selection.classList.remove("hidden");
+    const message=$("hostApplyMessage");if(message)message.textContent="";
+    document.querySelectorAll('input[name="hostLiveType"]').forEach(r=>r.checked=false);
+   };
+   row.append(name,select);box.append(row);
   });
  }catch(e){box.textContent="Agency List লোড করা যায়নি: "+(e.message||e)}
 }
@@ -2162,14 +2183,14 @@ async function loadPublicAgencies(){
  const {data,error}=await supabaseClient.rpc("tiger_live_public_agencies");
  if(error){select.replaceChildren();const o=document.createElement("option");o.textContent="Agency list load হয়নি: "+error.message;select.append(o);return}
  (data||[]).forEach(a=>{const o=document.createElement("option");o.value=a.agency_code;o.textContent=a.agency_name+" — ID: "+a.agency_code;o.dataset.name=a.agency_name;select.append(o)});
- select.onchange=()=>{const o=select.selectedOptions[0];$("hostAgencyInfo").textContent=o?.value?("Agency: "+o.dataset.name+" | Agency ID: "+o.value):"Agency নির্বাচন করুন।"};
+ 
 }
 async function submitHostApplication(){
  const code=$("hostAgencySelect")?.value;
  const type=document.querySelector('input[name="hostLiveType"]:checked')?.value;
  if(!code)return msg("hostApplyMessage","প্রথমে Agency নির্বাচন করুন।",true);
  if(!type)return msg("hostApplyMessage","Audio Live অথবা Video Live নির্বাচন করুন।",true);
- const b=document.querySelector('#agencySection button[onclick="submitHostApplication()"]');if(b){b.disabled=true;b.textContent="Sending…"}
+ const b=document.querySelector('#agencyListSection button[onclick="submitHostApplication()"]');if(b){b.disabled=true;b.textContent="Sending…"}
  try{
   const {error}=await supabaseClient.rpc("tiger_live_submit_host_request",{p_agency_code:code,p_live_type:type});
   if(error)throw error;
