@@ -41,11 +41,11 @@ jobs:
 
       - name: Prepare website
         run: |
-          mkdir -p www
+          mkdir -p www/assets assets
           cp index.html supabase.js www/
-          cp assets/tiger-logo.svg www/
-          mkdir -p assets
+          cp assets/tiger-logo.svg www/assets/tiger-logo.svg
           npx --yes sharp-cli -i assets/tiger-logo.svg -o assets/icon.png resize 1024 1024
+          npx --yes sharp-cli -i assets/tiger-logo.svg -o assets/splash.png resize 1024 1024
 
       - name: Create Android app
         run: |
