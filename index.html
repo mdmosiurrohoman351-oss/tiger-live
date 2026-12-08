@@ -2023,17 +2023,17 @@ function tigerLiveSetPageHistory(pageId,replace=false){
 }
 function goPage(pageId){if(pageId==="ownerPage"&&!isOwner)return;if(pageId===tigerLiveCurrentPageId){activatePage(pageId);return}activatePage(pageId);tigerLiveSetPageHistory(pageId)}
 function go(id){const target=$(id);if(!target)return;const page=target.closest(".app-page");if(page){if(page.id!==tigerLiveCurrentPageId){activatePage(page.id);tigerLiveSetPageHistory(page.id)}else activatePage(page.id);if(target!==page){setTimeout(()=>target.scrollIntoView({behavior:"smooth",block:"start"}),60)}}else target.scrollIntoView({behavior:"smooth",block:"start"})}
-if(!window.__tigerLiveBackHandlerV1){
- window.__tigerLiveBackHandlerV1=true;
+if(!window.__tigerLiveBackHandlerV2){
+ window.__tigerLiveBackHandlerV2=true;
  window.addEventListener("popstate",event=>{
   const pageId=event.state?.tigerLivePage;
   if(pageId&&$(pageId)){
    tigerLiveCurrentPageId=pageId;
    activatePage(pageId);
-   return;
   }
-  const current=$(tigerLiveCurrentPageId)||$("homePage");
-  if(current){history.pushState({tigerLivePage:current.id,tigerLiveApp:true},"",location.href);tigerLiveCurrentPageId=current.id;activatePage(current.id)}
+  // Do not push a new history entry here. At the Home page the Android
+  // WebView must be allowed to exhaust its history so the native Back
+  // action can close the app instead of trapping the user on Home.
  });
 }
 function busy(id,on,label){const b=$(id);if(b){b.disabled=on;if(label)b.textContent=label}}function phoneToInternalEmail(phone){return "p"+String(phone).replace(/\D/g,"")+"@login.tigerlive.com"}function getFullPhone(){const country=$("countryCode"),field=$("phone");if(!country||!field)throw new Error("ফোন নম্বরের ঘর পাওয়া যায়নি। পেজ Refresh করুন।");const c=String(country.value||"").replace(/\D/g,"");let d=String(field.value||"").replace(/\D/g,"");if(d.startsWith(c)&&c)d=d.slice(c.length);d=d.replace(/^0+/,"");return c+d}function requestKey(){return crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2)}
