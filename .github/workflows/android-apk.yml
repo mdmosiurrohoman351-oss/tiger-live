@@ -33,19 +33,33 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Install Capacitor
+      - name: Install Capacitor and native plugins
         run: |
           npm init -y
-          npm install @capacitor/core@7 @capacitor/android@7
-          npm install --save-dev @capacitor/cli@7 @capacitor/assets
+          npm install @capacitor/core@7 @capacitor/android@7 @capacitor/app@7 @capacitor/status-bar@7
+          npm install --save-dev @capacitor/cli@7 @capacitor/assets esbuild
 
-      - name: Prepare website
+      - name: Prepare website and bundle Android controls
         run: |
           mkdir -p www/assets assets
           cp index.html supabase.js www/
           cp assets/tiger-logo.svg www/assets/tiger-logo.svg
           npx --yes sharp-cli -i assets/tiger-logo.svg -o assets/icon.png resize 1024 1024
           npx --yes sharp-cli -i assets/tiger-logo.svg -o assets/splash.png resize 1024 1024
+          npx esbuild android-native-fixes.js --bundle --format=iife --platform=browser --outfile=www/tiger-live-native-fixes.js
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("www/index.html")
+          s = p.read_text()
+          marker = "</body>"
+          script = '<script src="./tiger-live-native-fixes.js"></script>\n'
+          if marker not in s:
+              raise SystemExit("index.html body closing tag not found")
+          if "tiger-live-native-fixes.js" not in s:
+              s = s.replace(marker, script + marker, 1)
+          p.write_text(s)
+          print("Native Android back and status-bar controls injected.")
+          PY
 
       - name: Create Android app
         run: |
@@ -54,9 +68,6 @@ jobs:
           npx capacitor-assets generate --android
           npx cap sync android
 
-      # WebRTC camera/microphone access in Android WebView requires these
-      # manifest declarations. Capacitor's BridgeWebChromeClient then asks
-      # the user for runtime permission when getUserMedia is called.
       - name: Add Android camera and microphone permissions
         run: |
           python3 - <<'PY'
