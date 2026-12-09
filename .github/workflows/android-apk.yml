@@ -1,4 +1,4 @@
-name: Build TIGER LIVE Android APK
+name: Build TIGER LIVE Android APK # refreshed for circular audio seats and restored video controls
 
 on:
   workflow_dispatch:
