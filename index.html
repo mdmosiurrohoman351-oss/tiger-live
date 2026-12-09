@@ -2259,15 +2259,20 @@ async function requestAgency(){const code=$("agencyCodeInput").value.trim();if(!
 
 function ensureTigerAudioSeatLayout(){
  const stage=$("liveRoomStage");if(!stage)return null;
- let panel=$("tigerAudioSeatLayout");if(panel)return panel;
- panel=document.createElement("div");panel.id="tigerAudioSeatLayout";panel.innerHTML='<div class="tiger-audio-host-seat"><div class="tiger-audio-seat-avatar" id="tigerAudioHostAvatar">👑</div><b id="tigerAudioHostName"></b><small id="tigerAudioHostDiamonds">💎 0</small></div><div class="tiger-audio-seat-grid" id="tigerAudioSeatGrid"></div>';
- const participants=$("liveRoomParticipants");if(participants)participants.insertAdjacentElement("afterend",panel);else stage.append(panel);
- const grid=$("tigerAudioSeatGrid");for(let i=1;i<=17;i++){const seat=document.createElement("div");seat.className="tiger-audio-seat empty";seat.dataset.seat=String(i);seat.innerHTML='<div class="tiger-audio-seat-avatar">＋</div><small>Seat '+i+'</small>';grid.append(seat)}
+ let panel=$("tigerAudioSeatLayout");
+ if(!panel){
+  panel=document.createElement("div");panel.id="tigerAudioSeatLayout";
+  panel.innerHTML='<div class="tiger-audio-host-seat"><div class="tiger-audio-seat-avatar" id="tigerAudioHostAvatar">👑</div><b id="tigerAudioHostName"></b><small id="tigerAudioHostDiamonds">💎 0</small></div><div class="tiger-audio-seat-grid" id="tigerAudioSeatGrid"></div>';
+  const grid=panel.querySelector("#tigerAudioSeatGrid");
+  for(let i=1;i<=17;i++){const seat=document.createElement("div");seat.className="tiger-audio-seat empty";seat.dataset.seat=String(i);seat.innerHTML='<div class="tiger-audio-seat-avatar" aria-label="খালি বসার সিট">🪑</div><small>Seat '+i+'</small>';grid.append(seat)}
+ }
+ if(panel.parentElement!==stage)stage.append(panel);
  return panel;
 }
 function updateTigerAudioSeats(){
- if(liveRoomType!=="audio")return;
+ if(liveRoomType!=="audio"&&!$("liveRoomStage")?.classList.contains("live-audio-mode"))return;
  const panel=ensureTigerAudioSeatLayout();if(!panel)return;
+ panel.classList.add("active");
  const grid=$("tigerAudioSeatGrid");if(!grid)return;
  const people=liveKitRoom?Array.from(liveKitRoom.remoteParticipants.values()):[];
  const meta=currentUser?.user_metadata||{},profile=liveRoomHostProfile||{};
@@ -2294,7 +2299,7 @@ function updateTigerAudioSeats(){
    if(avatarUrl){const img=document.createElement("img");img.src=avatarUrl;img.alt=name;avatar.append(img)}else avatar.textContent="🐯";
    label.textContent=name+" · 💎 "+Number(personMeta.diamonds??personMeta.diamond_balance??0).toLocaleString();
    seat.title=name;
-  }else{avatar.textContent="＋";label.textContent="Seat "+(index+1);seat.title="খালি সিট"}
+  }else{avatar.textContent="🪑";label.textContent="Seat "+(index+1);seat.title="খালি বসার সিট";avatar.setAttribute("aria-label","খালি বসার সিট")}
  });
 }
 
@@ -4938,6 +4943,19 @@ body>.container{min-height:100svh!important;box-sizing:border-box!important;disp
 #authPanel #authTitle{text-align:center!important;margin:0 0 22px!important}
 #authPanel input,#authPanel select{background:#09080a!important;color:#fff!important}
 #authPanel button{margin-top:12px}
+</style>
+
+
+<style id="tiger-live-audio-chair-seats-v12">
+#liveRoomStage.live-audio-mode #tigerAudioSeatLayout.active{display:block!important;visibility:visible!important;opacity:1!important;position:absolute!important;inset:92px 5px 138px!important;z-index:30!important;pointer-events:none!important;overflow:hidden!important}
+#liveRoomStage.live-audio-mode .tiger-audio-host-seat b,#liveRoomStage.live-audio-mode #tigerAudioHostName{display:block!important;visibility:visible!important;opacity:1!important;width:min(82vw,300px)!important;max-width:min(82vw,300px)!important;color:#fff4c8!important;font-size:17px!important;line-height:1.25!important;font-weight:950!important;text-align:center!important;white-space:normal!important;overflow-wrap:anywhere!important;text-overflow:clip!important;text-shadow:0 2px 8px #001b24!important}
+#liveRoomStage.live-audio-mode #tigerAudioHostDiamonds{font-size:12px!important;font-weight:900!important;color:#ffe39a!important}
+#liveRoomStage.live-audio-mode .tiger-audio-host-seat{gap:6px!important}
+#liveRoomStage.live-audio-mode #tigerAudioSeatGrid .tiger-audio-seat.empty .tiger-audio-seat-avatar{width:48px!important;height:48px!important;min-width:48px!important;border-radius:14px 14px 12px 12px!important;border:2px solid #55dce5!important;background:linear-gradient(145deg,#1a8294 0%,#15516d 55%,#102f50 100%)!important;color:#eaffff!important;font-size:25px!important;box-shadow:0 4px 13px #001b2b99,inset 0 1px 5px #b9ffff55!important}
+#liveRoomStage.live-audio-mode #tigerAudioSeatGrid .tiger-audio-seat.empty small{color:#e5fbff!important;font-size:9px!important;font-weight:800!important;text-shadow:0 1px 4px #001!important}
+#liveRoomStage.live-audio-mode #tigerAudioSeatGrid .tiger-audio-seat.occupied .tiger-audio-seat-avatar{border:2px solid #ffd66d!important;background:linear-gradient(145deg,#875c22,#342044)!important}
+#liveRoomStage.live-audio-mode #tigerAudioSeatLayout.active .tiger-audio-host-seat b .tiger-audio-name-loop,#liveRoomStage.live-audio-mode #tigerAudioSeatLayout.active .tiger-audio-seat small .tiger-audio-name-loop{animation:none!important;transform:none!important;white-space:normal!important}
+@media(max-width:390px){#liveRoomStage.live-audio-mode #tigerAudioSeatGrid .tiger-audio-seat.empty .tiger-audio-seat-avatar{width:42px!important;height:42px!important;min-width:42px!important;font-size:22px!important}#liveRoomStage.live-audio-mode .tiger-audio-host-seat b,#liveRoomStage.live-audio-mode #tigerAudioHostName{font-size:15px!important}}
 </style>
 
 </body>
