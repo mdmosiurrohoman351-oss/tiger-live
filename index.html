@@ -4680,7 +4680,7 @@ body.tiger-live-auth-gate #tigerLoginMethodChooser{display:flex!important;positi
  const observed=new WeakSet();
  function prepare(el){
   if(!el||!el.isConnected)return;
-  const raw=(el.dataset.tigerAudioRawName||el.textContent||'').trim();
+  const raw=(el.textContent||'').trim();
   if(!raw)return;
   let span=el.querySelector(':scope > .tiger-audio-name-loop');
   if(!span||span.textContent!==raw){
