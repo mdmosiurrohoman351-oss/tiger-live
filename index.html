@@ -4495,5 +4495,81 @@ body.tiger-live-auth-gate #tigerLoginMethodChooser{display:flex!important;positi
  min-width:0!important;flex:1 1 0!important;overflow:hidden!important;
 }
 </style>
+
+<style id="tiger-live-name-marquee-correction-v8">
+/* Keep both host-name fields visible; long names travel fully across and restart seamlessly. */
+#liveRoomStage #liveHostProfileCard #liveHostName,
+#liveRoomStage #tigerAudioHostName{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ overflow:hidden!important;white-space:nowrap!important;text-overflow:clip!important;
+ text-decoration:none!important;border:0!important;background:transparent!important;
+}
+#liveRoomStage #liveHostProfileCard #liveHostName{width:100%!important;min-width:0!important}
+#liveRoomStage #tigerAudioHostName{width:min(78vw,320px)!important;max-width:min(78vw,320px)!important;min-width:0!important}
+#liveRoomStage #liveHostProfileCard #liveHostName .tiger-name-loop,
+#liveRoomStage #tigerAudioHostName .tiger-name-loop{
+ display:inline-block!important;width:max-content!important;max-width:none!important;
+ white-space:nowrap!important;transform:translateX(0);will-change:transform;
+}
+#liveRoomStage #liveHostProfileCard #liveHostName .tiger-name-loop.is-scrolling,
+#liveRoomStage #tigerAudioHostName .tiger-name-loop.is-scrolling{
+ animation:tigerNameFullPass var(--tiger-name-loop-duration,12s) linear infinite!important;
+}
+@keyframes tigerNameFullPass{
+ from{transform:translateX(var(--tiger-name-loop-start,100%))}
+ to{transform:translateX(var(--tiger-name-loop-end,-100%))}
+}
+</style>
+<script id="tiger-live-name-marquee-correction-v8-script">
+(function(){
+ const ids=['liveHostName','tigerAudioHostName'];
+ const queued=new WeakMap();
+ function schedule(el){
+  if(!el||!el.isConnected)return;
+  const old=queued.get(el);if(old)cancelAnimationFrame(old);
+  queued.set(el,requestAnimationFrame(()=>{queued.delete(el);measure(el)}));
+ }
+ function measure(el){
+  if(!el||!el.isConnected)return;
+  const raw=(el.textContent||'').trim();
+  let span=el.querySelector(':scope > .tiger-name-loop');
+  if(!span||span.textContent!==raw){
+   span=document.createElement('span');span.className='tiger-name-loop';span.textContent=raw;el.replaceChildren(span);
+  }
+  span.classList.remove('is-scrolling');
+  span.style.removeProperty('--tiger-name-loop-start');
+  span.style.removeProperty('--tiger-name-loop-end');
+  span.style.removeProperty('--tiger-name-loop-duration');
+  requestAnimationFrame(()=>{
+   if(!el.isConnected||!span.isConnected)return;
+   const available=el.clientWidth;
+   const full=Math.max(span.scrollWidth,span.getBoundingClientRect().width);
+   if(!raw||available<8||full<=available+4)return;
+   const start=available+8,end=-(full+8);
+   const duration=Math.max(8,Math.min(28,(start-end)/34));
+   span.style.setProperty('--tiger-name-loop-start',start+'px');
+   span.style.setProperty('--tiger-name-loop-end',end+'px');
+   span.style.setProperty('--tiger-name-loop-duration',duration+'s');
+   span.classList.add('is-scrolling');
+  });
+ }
+ function bind(el){
+  if(!el)return;
+  if(el.dataset.tigerNameLoopV8!=='1'){
+   el.dataset.tigerNameLoopV8='1';
+   new MutationObserver(()=>schedule(el)).observe(el,{childList:true,subtree:true,characterData:true});
+   if(typeof ResizeObserver!=='undefined'){
+    const ro=new ResizeObserver(()=>schedule(el));ro.observe(el);
+   }
+  }
+  schedule(el);
+ }
+ function scan(){ids.forEach(id=>bind(document.getElementById(id)))}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',scan,{once:true});else scan();
+ const mo=new MutationObserver(scan);if(document.body)mo.observe(document.body,{childList:true,subtree:true});
+ window.addEventListener('resize',scan);
+ document.addEventListener('click',e=>{if(e.target.closest('#liveModePicker,[onclick*="joinLiveRoom"],#liveRoomStage'))setTimeout(scan,250)});
+})();
+</script>
 </body>
 </html>
