@@ -4615,5 +4615,110 @@ body.tiger-live-auth-gate #tigerLoginMethodChooser{display:flex!important;positi
 #liveRoomStage.live-video-fullscreen #liveRoomActionBar{z-index:100020!important;display:grid!important;visibility:visible!important;opacity:1!important}
 </style>
 
+
+<style id="tiger-live-host-details-and-audio-marquee-v10">
+/* Video live: keep host identity and live viewer count above the camera layer. */
+#liveRoomStage.live-video-fullscreen #liveHostProfileCard{
+ display:flex!important;visibility:visible!important;opacity:1!important;
+ position:fixed!important;top:calc(env(safe-area-inset-top) + 10px)!important;
+ left:10px!important;right:10px!important;width:auto!important;max-width:none!important;
+ z-index:100150!important;pointer-events:auto!important;
+ padding:8px 10px!important;gap:9px!important;
+ background:linear-gradient(90deg,#1b0d2beF,#25103ac9)!important;
+ border:1px solid #f3ce7b!important;border-radius:14px!important;
+}
+#liveRoomStage.live-video-fullscreen #liveHostProfileCard .live-host-avatar-stack,
+#liveRoomStage.live-video-fullscreen #liveHostProfileCard .live-host-profile-info,
+#liveRoomStage.live-video-fullscreen #liveHostProfileCard .live-host-live-badge{
+ display:flex!important;visibility:visible!important;opacity:1!important;
+}
+#liveRoomStage.live-video-fullscreen #liveHostProfileCard .live-host-profile-info{flex:1 1 auto!important;min-width:0!important;overflow:hidden!important}
+#liveRoomStage.live-video-fullscreen #liveHostProfileCard #liveHostName,
+#liveRoomStage.live-video-fullscreen #liveHostProfileCard #liveHostTigerId,
+#liveRoomStage.live-video-fullscreen #liveHostProfileCard #liveHostViewerCount{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ color:#fff!important;min-height:14px!important;
+}
+#liveRoomStage.live-video-fullscreen #liveHostProfileCard #liveHostName{font-size:14px!important;font-weight:900!important}
+#liveRoomStage.live-video-fullscreen #liveHostProfileCard #liveHostTigerId{font-size:10px!important;color:#ffe2a0!important}
+#liveRoomStage.live-video-fullscreen #liveHostProfileCard #liveHostViewerCount{font-size:11px!important;color:#ffe2a0!important;font-weight:800!important}
+#liveRoomStage.live-video-fullscreen #liveRoomParticipants{z-index:2!important}
+#liveRoomStage.live-video-fullscreen #liveRoomParticipants .live-room-main-host{z-index:1!important}
+
+/* Audio live: a later legacy rule hid the host name; explicitly restore it. */
+#liveRoomStage #tigerAudioSeatLayout.active .tiger-audio-host-seat b{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ width:min(78vw,320px)!important;max-width:min(78vw,320px)!important;
+ min-width:0!important;overflow:hidden!important;white-space:nowrap!important;
+ text-overflow:clip!important;text-align:center!important;
+ color:#ffe2a0!important;font-size:13px!important;font-weight:900!important;
+}
+#liveRoomStage #tigerAudioSeatLayout.active .tiger-audio-host-seat,
+#liveRoomStage #tigerAudioSeatLayout.active .tiger-audio-seat-grid .tiger-audio-seat.occupied small{
+ overflow:hidden!important;min-width:0!important;
+}
+#liveRoomStage #tigerAudioSeatLayout.active .tiger-audio-host-seat b .tiger-audio-name-loop,
+#liveRoomStage #tigerAudioSeatLayout.active .tiger-audio-seat-grid .tiger-audio-seat.occupied small .tiger-audio-name-loop{
+ display:inline-block!important;width:max-content!important;max-width:none!important;
+ white-space:nowrap!important;will-change:transform;
+}
+#liveRoomStage #tigerAudioSeatLayout.active .tiger-audio-host-seat b .tiger-audio-name-loop.is-scrolling,
+#liveRoomStage #tigerAudioSeatLayout.active .tiger-audio-seat-grid .tiger-audio-seat.occupied small .tiger-audio-name-loop.is-scrolling{
+ animation:tigerAudioNameFullPass var(--tiger-audio-name-duration,10s) linear infinite!important;
+}
+@keyframes tigerAudioNameFullPass{
+ from{transform:translateX(var(--tiger-audio-name-start,100%))}
+ to{transform:translateX(var(--tiger-audio-name-end,-100%))}
+}
+</style>
+<script id="tiger-live-host-details-and-audio-marquee-v10-script">
+(function(){
+ const selectors=[
+  '#tigerAudioSeatLayout .tiger-audio-host-seat b',
+  '#tigerAudioSeatLayout .tiger-audio-seat-grid .tiger-audio-seat.occupied small'
+ ];
+ const observed=new WeakSet();
+ function prepare(el){
+  if(!el||!el.isConnected)return;
+  const raw=(el.dataset.tigerAudioRawName||el.textContent||'').trim();
+  if(!raw)return;
+  let span=el.querySelector(':scope > .tiger-audio-name-loop');
+  if(!span||span.textContent!==raw){
+   el.dataset.tigerAudioRawName=raw;
+   span=document.createElement('span');span.className='tiger-audio-name-loop';span.textContent=raw;
+   el.replaceChildren(span);
+  }
+  span.classList.remove('is-scrolling');
+  requestAnimationFrame(()=>{
+   if(!el.isConnected||!span.isConnected)return;
+   const available=el.clientWidth;
+   const full=Math.max(span.scrollWidth,span.getBoundingClientRect().width);
+   if(available<8||full<=available+4)return;
+   const start=available+6,end=-(full+8);
+   span.style.setProperty('--tiger-audio-name-start',start+'px');
+   span.style.setProperty('--tiger-audio-name-end',end+'px');
+   span.style.setProperty('--tiger-audio-name-duration',Math.max(7,Math.min(24,(start-end)/30))+'s');
+   span.classList.add('is-scrolling');
+  });
+  if(!observed.has(el)){
+   observed.add(el);
+   new ResizeObserver(()=>prepare(el)).observe(el);
+  }
+ }
+ function scan(){
+  selectors.forEach(selector=>document.querySelectorAll(selector).forEach(prepare));
+  const viewer=document.getElementById('liveHostViewerCount');
+  if(viewer&&window.liveKitRoom&&typeof window.liveKitRoom.remoteParticipants!=='undefined'){
+   viewer.textContent='👁 '+(window.liveKitRoom.remoteParticipants.size+1).toLocaleString()+' জন দেখছেন';
+  }
+ }
+ const mo=new MutationObserver(()=>scan());
+ if(document.body)mo.observe(document.body,{childList:true,subtree:true,characterData:true});
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',scan,{once:true});else scan();
+ window.addEventListener('resize',scan);
+ document.addEventListener('click',e=>{if(e.target.closest('#liveRoomStage'))setTimeout(scan,250)});
+})();
+</script>
+
 </body>
 </html>
