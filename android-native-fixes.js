@@ -79,9 +79,4 @@ if (stage && typeof MutationObserver !== 'undefined') {
 }
 void syncLiveStatusBar();
 
-// Camera is intentionally always on for the host's video broadcast.
-// The video button is hidden; microphone, chat, gifts and sharing remain available.
-const cameraStyle = document.createElement('style');
-cameraStyle.id = 'tiger-live-android-camera-control-fix';
-cameraStyle.textContent = '#liveCameraButton{display:none!important}';
-document.head.appendChild(cameraStyle);
+// Keep the existing video camera controls visible; the host can turn the camera on/off.
