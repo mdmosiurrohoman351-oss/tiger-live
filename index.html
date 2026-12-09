@@ -4272,4 +4272,43 @@ body{background:radial-gradient(ellipse at 12% -8%,#164b78 0,transparent 34%),ra
 }
 @media(prefers-reduced-motion:reduce){#dashboard button{transition:none!important}}
 </style>
+
+<!-- TIGER LIVE: subtle electric sparkle polish -->
+<style id="tiger-live-sparkle-polish-v1">
+:root{--tl-glow:#24cfff;--tl-glow2:#6b8dff}
+@keyframes tlSparklePulse{0%,100%{opacity:.42;filter:brightness(1)}50%{opacity:1;filter:brightness(1.65)}}
+@keyframes tlShimmerSweep{0%{background-position:180% 0}100%{background-position:-80% 0}}
+/* Small, restrained glints: premium shine without visual clutter */
+#homePage .tiger-flow-logo,#homePage .tiger-flow-brand b,
+#homePage .flow-home-tabs button.active,#homePage .bottom-nav .live-btn,
+#homePage .bottom-nav button.active,#dashboard #liveRoomStage button.primary,
+#dashboard #liveHostProfileCard,.vip-badge,.vip-badge-mini{
+ position:relative;isolation:isolate;
+}
+#homePage .tiger-flow-logo:after,#homePage .bottom-nav .live-btn:after,
+#homePage .flow-home-tabs button.active:after,#dashboard #liveRoomStage button.primary:after{
+ content:"";position:absolute;right:7px;top:6px;width:4px;height:4px;border-radius:50%;
+ background:#e8fcff;box-shadow:0 0 6px 2px #27d7ff,0 0 12px 3px #527dff;
+ animation:tlSparklePulse 2.1s ease-in-out infinite;pointer-events:none;z-index:3;
+}
+#homePage .tiger-flow-logo{box-shadow:0 0 12px #1689c766,0 0 26px #2377d333, inset 0 0 12px #69eaff22!important}
+#homePage .bottom-nav .live-btn{box-shadow:0 0 13px #1ccfff88,0 0 28px #357cff55!important}
+#homePage .tiger-flow-brand b{
+ background-image:linear-gradient(100deg,#eafaff 0%,#79e8ff 32%,#fff 48%,#6caaff 65%,#eafaff 100%);
+ background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;
+ animation:tlShimmerSweep 7s linear infinite;
+}
+#homePage .discovery-card,#homePage #flowAgencyTicker,#dashboard #liveHostProfileCard{
+ box-shadow:0 0 0 1px #48cfff18,0 8px 24px #020b1b66,0 0 18px #168fd51a!important;
+}
+#homePage .discovery-card:focus-within,#homePage .discovery-card:hover{
+ box-shadow:0 0 0 1px #56dcff66,0 8px 26px #020b1b88,0 0 22px #168fd544!important;
+}
+@media(prefers-reduced-motion:reduce){
+ #homePage .tiger-flow-brand b,#homePage .tiger-flow-logo:after,
+ #homePage .bottom-nav .live-btn:after,#homePage .flow-home-tabs button.active:after,
+ #dashboard #liveRoomStage button.primary:after{animation:none!important}
+}
+</style>
+
 </body></html>
