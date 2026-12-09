@@ -4325,16 +4325,17 @@ body{background-color:var(--tl-bg)!important;color:var(--tl-text)}
   back.addEventListener("click",showChooser);
   auth.insertBefore(back,auth.firstChild);
   function showChooser(){
+   chooser.classList.remove("tl-login-chooser-hidden");
    auth.classList.remove("hidden","tl-auth-phone-mode","tl-auth-google-mode");
    auth.style.display="none";chooser.style.display="flex";
   }
   function showPhone(){
-   chooser.style.display="none";auth.style.display="block";auth.classList.remove("hidden","tl-auth-google-mode");auth.classList.add("tl-auth-phone-mode");
+   chooser.classList.add("tl-login-chooser-hidden");chooser.style.display="none";auth.style.display="block";auth.classList.remove("hidden","tl-auth-google-mode");auth.classList.add("tl-auth-phone-mode");
    const title=document.getElementById("authTitle");if(title)title.textContent="Phone Number Login";
    const msg=document.getElementById("authMessage");if(msg)msg.textContent="";
   }
   function showGoogle(){
-   chooser.style.display="none";auth.style.display="block";auth.classList.remove("hidden","tl-auth-phone-mode");auth.classList.add("tl-auth-google-mode");
+   chooser.classList.add("tl-login-chooser-hidden");chooser.style.display="none";auth.style.display="block";auth.classList.remove("hidden","tl-auth-phone-mode");auth.classList.add("tl-auth-google-mode");
    const title=document.getElementById("authTitle");if(title)title.textContent="Google Login";
    const msg=document.getElementById("authMessage");if(msg)msg.textContent="";
    if(typeof window.googleLogin==="function")window.googleLogin();
@@ -4362,7 +4363,8 @@ body.tiger-live-auth-gate .bottom-nav,
 body.tiger-live-auth-gate #tigerLiveBottomNav,
 body.tiger-live-auth-gate .tiger-live-bottom-nav{display:none!important}
 body.tiger-live-auth-gate #authPanel{display:none!important}
-body.tiger-live-auth-gate #tigerLoginMethodChooser{display:flex!important;position:relative;z-index:10}
+body.tiger-live-auth-gate #tigerLoginMethodChooser:not(.tl-login-chooser-hidden){display:flex!important;position:relative;z-index:10}
+#tigerLoginMethodChooser.tl-login-chooser-hidden{display:none!important}
 </style>
 <script id="tiger-live-auth-visibility-guard-script-v2">
 (function(){
