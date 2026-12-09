@@ -4330,6 +4330,11 @@ body{background-color:var(--tl-bg)!important;color:var(--tl-text)}
 
 <!-- TIGER LIVE: keep every authenticated app screen hidden until a session is verified -->
 <style id="tiger-live-auth-visibility-guard-v2">
+/* Hide login panel after a valid session opens the dashboard; show only one screen at a time. */
+body:not(.tiger-live-auth-gate) #authPanel,
+body:not(.tiger-live-auth-gate) #tigerLoginMethodChooser{display:none!important;visibility:hidden!important;pointer-events:none!important}
+body.tiger-live-auth-gate #authPanel{display:block!important;visibility:visible!important}
+
 body.tiger-live-auth-gate #dashboard,
 body.tiger-live-auth-gate #firstProfileSetup,
 body.tiger-live-auth-gate .bottom-nav,
