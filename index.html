@@ -2039,6 +2039,7 @@ if(!window.__tigerLiveBackHandlerV2){
 function busy(id,on,label){const b=$(id);if(b){b.disabled=on;if(label)b.textContent=label}}function phoneToInternalEmail(phone){return "p"+String(phone).replace(/\D/g,"")+"@login.tigerlive.com"}function getFullPhone(){const country=$("countryCode"),field=$("phone");if(!country||!field)throw new Error("ফোন নম্বরের ঘর পাওয়া যায়নি। পেজ Refresh করুন।");const c=String(country.value||"").replace(/\D/g,"");let d=String(field.value||"").replace(/\D/g,"");if(d.startsWith(c)&&c)d=d.slice(c.length);d=d.replace(/^0+/,"");return c+d}function requestKey(){return crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2)}
 function toggleAuthMode(){registerMode=!registerMode;$("authTitle").textContent=registerMode?"Create TIGER LIVE Account":"TIGER LIVE Login";$("authSubmit").textContent=registerMode?"Register":"Login";$("modeButton").textContent=registerMode?"Already have an account? Login":"Create New Account / Register";msg("authMessage","")}
 async function submitAuth(){const phone=getFullPhone(),password=$("password").value;if(phone.length<8)return msg("authMessage","সঠিক ফোন নম্বর লিখুন।",true);if(password.length<6)return msg("authMessage","পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।",true);busy("authSubmit",true,"অপেক্ষা করুন…");try{if(!window.supabase?.createClient)throw new Error("লগইন সার্ভিস লোড হয়নি। ইন্টারনেট চালু করে Refresh করুন।");if(registerMode){const {data,error}=await supabaseClient.auth.signUp({email:phoneToInternalEmail(phone),password,options:{data:{phone_number:"+"+phone,login_method:"phone_password"}}});if(error)throw error;if(data.session)await openDashboard(data.session.user);else msg("authMessage","অ্যাকাউন্ট তৈরি হয়েছে। ইমেইল কনফার্মেশন চালু থাকলে অ্যাকাউন্ট নিশ্চিত করতে হবে।")}else{const digits=String(phone).replace(/\D/g,"");const aliases=[phoneToInternalEmail(phone),"u"+digits+"@login.tigerlive.com","Mosiuru"+digits+"@login.tigerlive.com"];let signedIn=null,lastError=null;for(const alias of [...new Set(aliases)]){const result=await supabaseClient.auth.signInWithPassword({email:alias,password});if(!result.error){signedIn=result.data;break}lastError=result.error}if(!signedIn)throw lastError||new Error("ফোন নম্বর বা পাসওয়ার্ড সঠিক নয়।");await openDashboard(signedIn.user)}}catch(e){msg("authMessage",e.message||"লগইন করা যায়নি।",true)}finally{busy("authSubmit",false,registerMode?"Register":"Login")}}
+window.submitAuth=submitAuth;
 async function googleLogin(){msg("authMessage","Google Login খুলছে…");const {error}=await supabaseClient.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});if(error)msg("authMessage",error.message,true)}async function logout(){await leaveLiveRoom();await stopLocationSharing(true);if(callState)await endCall();const {error}=await supabaseClient.auth.signOut();if(error)return alert(error.message);currentUser=null;isOwner=false;$("dashboard").classList.add("hidden");$("authPanel").classList.remove("hidden")}
 async function openDashboard(user){
  if(dashboardLoading||!user)return;
@@ -4903,6 +4904,21 @@ body:has(#tigerLoginMethodChooser){min-height:100vh!important;background:#fff!im
  observer.observe(document.body,{childList:true,subtree:true});
 })();
 </script>
+
+
+<style id="tiger-live-login-layout-fix-v3">
+html,body:has(#tigerLoginMethodChooser){background:#fff!important;min-height:100%!important}
+#tigerLoginMethodChooser{
+ min-height:100svh!important;height:100svh!important;box-sizing:border-box!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:center!important;gap:18px!important;
+ padding:10vh 18px 7vh!important;margin:0!important;
+ background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+#tigerLoginMethodChooser .tl-login-mark{margin:0 0 4vh!important}
+#tigerLoginMethodChooser h2{margin:0!important}
+#tigerLoginMethodChooser p{margin:0 0 12px!important}
+</style>
 
 </body>
 </html>
