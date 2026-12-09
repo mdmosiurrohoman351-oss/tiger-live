@@ -2261,7 +2261,7 @@ function ensureTigerAudioSeatLayout(){
  let panel=$("tigerAudioSeatLayout");if(panel)return panel;
  panel=document.createElement("div");panel.id="tigerAudioSeatLayout";panel.innerHTML='<div class="tiger-audio-host-seat"><div class="tiger-audio-seat-avatar" id="tigerAudioHostAvatar">👑</div><b id="tigerAudioHostName"></b><small id="tigerAudioHostDiamonds">💎 0</small></div><div class="tiger-audio-seat-grid" id="tigerAudioSeatGrid"></div>';
  const participants=$("liveRoomParticipants");if(participants)participants.insertAdjacentElement("afterend",panel);else stage.append(panel);
- const grid=$("tigerAudioSeatGrid");for(let i=1;i<=18;i++){const seat=document.createElement("div");seat.className="tiger-audio-seat empty";seat.dataset.seat=String(i);seat.innerHTML='<div class="tiger-audio-seat-avatar">＋</div><small>Seat '+i+'</small>';grid.append(seat)}
+ const grid=$("tigerAudioSeatGrid");for(let i=1;i<=17;i++){const seat=document.createElement("div");seat.className="tiger-audio-seat empty";seat.dataset.seat=String(i);seat.innerHTML='<div class="tiger-audio-seat-avatar">＋</div><small>Seat '+i+'</small>';grid.append(seat)}
  return panel;
 }
 function updateTigerAudioSeats(){
@@ -4717,6 +4717,127 @@ body.tiger-live-auth-gate #tigerLoginMethodChooser{display:flex!important;positi
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',scan,{once:true});else scan();
  window.addEventListener('resize',scan);
  document.addEventListener('click',e=>{if(e.target.closest('#liveRoomStage'))setTimeout(scan,250)});
+})();
+</script>
+
+
+
+<style id="tiger-live-scenic-background-and-clear-profile-v11">
+/* Natural mountain, waterfall and river ambience behind both live modes. */
+#liveRoomStage.live-audio-mode,
+#liveRoomStage.live-video-fullscreen{
+ position:relative!important;isolation:isolate!important;
+ background:
+  radial-gradient(ellipse at 15% 28%,rgba(93,153,99,.55) 0 12%,transparent 35%),
+  radial-gradient(ellipse at 83% 24%,rgba(76,135,100,.5) 0 13%,transparent 34%),
+  linear-gradient(180deg,#162d3a 0%,#315e62 35%,#193f48 62%,#071c2a 100%)!important;
+}
+#liveRoomStage.live-audio-mode:before,
+#liveRoomStage.live-video-fullscreen:before{
+ content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+ background:
+  linear-gradient(145deg,transparent 0 20%,rgba(15,42,37,.9) 20.2% 32%,transparent 32.2%),
+  linear-gradient(220deg,transparent 0 19%,rgba(21,55,47,.95) 19.2% 34%,transparent 34.2%),
+  linear-gradient(180deg,transparent 0 43%,rgba(37,100,107,.2) 43.2% 49%,transparent 49.2%),
+  radial-gradient(ellipse at 50% 73%,rgba(108,204,206,.7),rgba(28,102,116,.75) 28%,transparent 59%),
+  linear-gradient(180deg,transparent 48%,rgba(7,36,49,.85) 100%);
+ opacity:.92;
+}
+#liveRoomStage.live-audio-mode:after,
+#liveRoomStage.live-video-fullscreen:after{
+ content:"";position:absolute;left:-20%;right:-20%;bottom:0;height:43%;z-index:0;pointer-events:none;
+ background:linear-gradient(172deg,transparent 0 20%,rgba(83,190,193,.22) 21% 25%,rgba(10,79,101,.72) 48%,rgba(6,34,52,.88) 100%);
+ background-size:100% 180%;animation:tigerRiverFlow 12s ease-in-out infinite alternate;
+}
+@keyframes tigerRiverFlow{from{background-position:0 0;transform:translateX(-1.5%)}to{background-position:0 100%;transform:translateX(1.5%)}}
+#liveRoomStage.live-audio-mode #liveHostProfileCard,
+#liveRoomStage.live-video-fullscreen #liveHostProfileCard{
+ background:transparent!important;border:0!important;box-shadow:none!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+#liveRoomStage.live-audio-mode #liveHostProfileCard .live-host-profile-info,
+#liveRoomStage.live-video-fullscreen #liveHostProfileCard .live-host-profile-info{
+ background:transparent!important;border:0!important;box-shadow:none!important;
+}
+#liveRoomStage.live-audio-mode #liveRoomTitle,
+#liveRoomStage.live-audio-mode #liveRoomStatus{position:relative;z-index:3}
+#liveRoomStage.live-video-fullscreen #liveRoomParticipants,
+#liveRoomStage.live-video-fullscreen #liveHostProfileCard,
+#liveRoomStage.live-video-fullscreen #liveRoomTopActions,
+#liveRoomStage.live-video-fullscreen #liveLeaveButton,
+#liveRoomStage.live-video-fullscreen #liveRoomActionBar,
+#liveRoomStage.live-audio-mode #tigerAudioSeatLayout,
+#liveRoomStage.live-audio-mode #liveRoomTopActions,
+#liveRoomStage.live-audio-mode #liveLeaveButton,
+#liveRoomStage.live-audio-mode #liveRoomActionBar{z-index:5!important}
+/* 17 guest seats form one ring around the host at the centre. */
+#liveRoomStage.live-audio-mode #tigerAudioSeatLayout.active{
+ display:block!important;position:absolute!important;inset:92px 5px 138px!important;
+ overflow:hidden!important;padding:0!important;border-radius:0!important;
+ background:transparent!important;z-index:4!important;
+}
+#liveRoomStage.live-audio-mode .tiger-audio-host-seat{
+ position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;
+ width:112px!important;max-width:34vw!important;display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;gap:4px!important;
+ padding:7px 4px!important;border-radius:18px!important;
+ background:rgba(9,35,43,.42)!important;border:1px solid rgba(195,239,218,.28)!important;
+ box-shadow:0 4px 22px rgba(0,0,0,.2)!important;z-index:8!important;
+}
+#liveRoomStage.live-audio-mode .tiger-audio-host-seat .tiger-audio-seat-avatar{
+ width:64px!important;height:64px!important;min-width:64px!important;border-radius:50%!important;
+}
+#liveRoomStage.live-audio-mode #tigerAudioSeatGrid{display:contents!important}
+#liveRoomStage.live-audio-mode #tigerAudioSeatGrid .tiger-audio-seat{
+ position:absolute!important;left:var(--seat-x)!important;top:var(--seat-y)!important;
+ transform:translate(-50%,-50%)!important;width:76px!important;max-width:23vw!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;gap:3px!important;
+ padding:2px!important;background:transparent!important;border:0!important;z-index:6!important;
+}
+#liveRoomStage.live-audio-mode #tigerAudioSeatGrid .tiger-audio-seat-avatar{
+ width:43px!important;height:43px!important;min-width:43px!important;border-radius:50%!important;
+ border:2px solid rgba(225,244,217,.85)!important;background:rgba(12,48,54,.72)!important;
+ box-shadow:0 3px 12px #0005!important;overflow:hidden!important;
+}
+#liveRoomStage.live-audio-mode #tigerAudioSeatGrid .tiger-audio-seat small{
+ display:block!important;width:76px!important;max-width:76px!important;min-height:12px!important;
+ overflow:hidden!important;white-space:nowrap!important;text-overflow:clip!important;
+ text-align:center!important;font-size:9px!important;line-height:1.15!important;
+ color:#fff!important;text-shadow:0 1px 4px #001!important;
+}
+#liveRoomStage.live-audio-mode #tigerAudioSeatGrid .tiger-audio-seat.occupied .tiger-audio-seat-avatar{
+ border-color:#f6d47a!important;box-shadow:0 0 12px #f6d47a66!important;
+}
+@media(max-width:390px){
+ #liveRoomStage.live-audio-mode #tigerAudioSeatLayout.active{inset:86px 2px 128px!important}
+ #liveRoomStage.live-audio-mode .tiger-audio-host-seat{width:96px!important}
+ #liveRoomStage.live-audio-mode .tiger-audio-host-seat .tiger-audio-seat-avatar{width:56px!important;height:56px!important;min-width:56px!important}
+ #liveRoomStage.live-audio-mode #tigerAudioSeatGrid .tiger-audio-seat{width:65px!important;max-width:20vw!important}
+ #liveRoomStage.live-audio-mode #tigerAudioSeatGrid .tiger-audio-seat-avatar{width:37px!important;height:37px!important;min-width:37px!important}
+ #liveRoomStage.live-audio-mode #tigerAudioSeatGrid .tiger-audio-seat small{width:65px!important;max-width:65px!important;font-size:8px!important}
+}
+</style>
+<script id="tiger-live-audio-circle-layout-v11">
+(function(){
+ function arrange(){
+  const panel=document.getElementById('tigerAudioSeatLayout');
+  const grid=document.getElementById('tigerAudioSeatGrid');
+  if(!panel||!grid)return;
+  const seats=Array.from(grid.children).slice(0,17),n=seats.length;
+  seats.forEach((seat,i)=>{
+   const angle=(-Math.PI/2)+(Math.PI*2*i/n);
+   seat.style.setProperty('--seat-x',(50+42*Math.cos(angle))+'%');
+   seat.style.setProperty('--seat-y',(50+43*Math.sin(angle))+'%');
+  });
+ }
+ const observer=new MutationObserver(arrange);
+ function start(){
+  const panel=document.getElementById('tigerAudioSeatLayout');
+  if(panel){observer.observe(panel,{childList:true,subtree:true});arrange()}
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+ window.addEventListener('resize',arrange);
+ document.addEventListener('click',e=>{if(e.target.closest('#liveModePicker'))setTimeout(arrange,250)});
 })();
 </script>
 
