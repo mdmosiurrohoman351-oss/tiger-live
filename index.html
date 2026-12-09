@@ -2055,6 +2055,8 @@ async function openDashboard(user){
    return;
   }
   currentUser=user;
+  ensureTigerLiveGiftTicker();
+  ensureTigerLiveGiftFeed().catch(e=>console.warn("Global gift feed unavailable",e));
   buildAppPages();
   tigerLiveCurrentPageId="homePage";
   try{history.replaceState({tigerLivePage:"homePage",tigerLiveApp:true},"",location.href)}catch(e){console.warn("Initial page history setup failed",e)}
@@ -2660,7 +2662,7 @@ async function handleLiveRoomData(payload,participant){
  if(data.senderId===currentUser?.id)return;
  if(data.type==="chat")appendLiveRoomChat(data.name||participant?.name||"User",data.message||"",false,{avatarUrl:data.avatarUrl||participant?.metadata?.avatar_url||"",userId:data.senderId||participant?.identity||""});
  if(data.type==="reaction"&&(data.kind==="like"||data.kind==="love"))showLiveRoomReaction(data.kind,data,participant,true);if(data.type==="like")showLiveRoomReaction("like",{...data,senderId:data.senderId||participant?.identity||""},participant,true);
- if(data.type==="gift"){appendLiveRoomChat(data.name||participant?.name||"User",(data.gift||"Gift")+" sent • 💎 "+Number(data.amount||0).toLocaleString(),true,{userId:data.senderId||participant?.identity||"",avatarUrl:participant?.metadata?.avatar_url||""});showLiveRoomToast("🎁 "+(data.name||"Someone")+" sent "+(data.gift||"a gift")+"!");if(data.musicKey!==undefined)playLiveGiftMusic(data.musicKey)}
+ if(data.type==="gift"){tigerLiveRenderGiftTicker(data);appendLiveRoomChat(data.name||participant?.name||"User",(data.gift||"Gift")+" sent to "+(data.recipientName||"Host")+" • 💎 "+Number(data.amount||0).toLocaleString(),true,{userId:data.senderId||participant?.identity||"",avatarUrl:participant?.metadata?.avatar_url||""});showLiveRoomToast("🎁 "+(data.name||"Someone")+" → "+(data.recipientName||"Host")+" কে "+(data.gift||"a gift")+"!");if(data.musicKey!==undefined)playLiveGiftMusic(data.musicKey)}
  }catch(e){console.warn("Invalid live room data packet",e)}
 }
 async function refreshLiveGuestQueue(){
@@ -2791,8 +2793,14 @@ async function sendLiveRoomGift(){
    p_amount:liveRoomSelectedGift.amount,p_idempotency_key:requestKey
   });
   if(error)throw error;
-  const meta=currentUser.user_metadata||{},name=meta.full_name||meta.name||"TIGER LIVE User";
-  const musicKey=Math.max(0,Math.min(19,Number(liveRoomSelectedGift.musicKey)||0));const musicName=TIGER_GIFT_MUSIC_NAMES[musicKey]||TIGER_GIFT_MUSIC_NAMES[0];await publishLiveRoomData({type:"gift",name,gift:liveRoomSelectedGift.name,amount:liveRoomSelectedGift.amount,musicKey,musicName,senderId:currentUser.id,eventId:data,at:Date.now()});playLiveGiftMusic(musicKey);
+  const meta=currentUser.user_metadata||{},name=String($("userLine")?.textContent||meta.full_name||meta.name||"TIGER LIVE User");
+  const recipientName=String(liveRoomHostProfile?.host_name||$("liveHostName")?.textContent||"TIGER LIVE Host");
+  const musicKey=Math.max(0,Math.min(19,Number(liveRoomSelectedGift.musicKey)||0));const musicName=TIGER_GIFT_MUSIC_NAMES[musicKey]||TIGER_GIFT_MUSIC_NAMES[0];
+  const giftPayload={type:"gift",name,recipientName,gift:liveRoomSelectedGift.name,amount:liveRoomSelectedGift.amount,musicKey,musicName,senderId:currentUser.id,eventId:String(data||requestKey),at:Date.now()};
+  await publishLiveRoomData(giftPayload);
+  tigerLiveRenderGiftTicker(giftPayload);
+  try{const feed=await ensureTigerLiveGiftFeed();await feed.send({type:"broadcast",event:"gift",payload:giftPayload})}catch(feedError){console.warn("Gift saved, but global ticker broadcast failed",feedError)}
+  playLiveGiftMusic(musicKey);
   out.textContent="🎉 "+liveRoomSelectedGift.name+" Gift সফলভাবে পাঠানো হয়েছে!";
   appendLiveRoomChat("You",liveRoomSelectedGift.name+" Gift • 💎 "+liveRoomSelectedGift.amount,true,{userId:currentUser?.id,isCurrentUser:true});
   showLiveRoomToast("🎁 Gift পাঠানো হয়েছে!");
@@ -4957,6 +4965,121 @@ body>.container{min-height:100svh!important;box-sizing:border-box!important;disp
 #liveRoomStage.live-audio-mode #tigerAudioSeatLayout.active .tiger-audio-host-seat b .tiger-audio-name-loop,#liveRoomStage.live-audio-mode #tigerAudioSeatLayout.active .tiger-audio-seat small .tiger-audio-name-loop{animation:none!important;transform:none!important;white-space:normal!important}
 @media(max-width:390px){#liveRoomStage.live-audio-mode #tigerAudioSeatGrid .tiger-audio-seat.empty .tiger-audio-seat-avatar{width:42px!important;height:42px!important;min-width:42px!important;font-size:22px!important}#liveRoomStage.live-audio-mode .tiger-audio-host-seat b,#liveRoomStage.live-audio-mode #tigerAudioHostName{font-size:15px!important}}
 </style>
+
+
+<style id="tiger-live-host-gift-ticker-v13">
+/* Host identity refinements in both audio and video rooms. */
+#liveRoomStage #liveHostProfileCard .live-host-avatar-stack .live-host-diamond{
+  transform:translateY(7px)!important;
+  margin-bottom:7px!important;
+}
+#liveRoomStage #liveHostProfileCard #liveHostName{
+  font-size:18px!important;line-height:1.2!important;font-weight:950!important;
+  letter-spacing:.15px!important;
+}
+#liveRoomStage.live-video-fullscreen #liveHostProfileCard #liveHostName{
+  font-size:18px!important;line-height:1.2!important;font-weight:950!important;
+}
+#liveRoomStage.live-audio-mode .tiger-audio-host-seat b,
+#liveRoomStage.live-audio-mode #tigerAudioHostName{
+  font-size:17px!important;line-height:1.25!important;font-weight:950!important;
+}
+.tiger-live-gift-ticker{
+  display:none;position:relative;overflow:hidden;height:36px;align-items:center;
+  border:1px solid #ffd66b;border-radius:11px;
+  background:linear-gradient(90deg,#21100deF,#4c1d42eF,#21100deF);
+  color:#fff3c5;box-shadow:0 4px 14px #0006;
+  font-size:12px;font-weight:900;letter-spacing:.1px;
+}
+.tiger-live-gift-ticker.has-gift{display:flex}
+.tiger-live-gift-ticker .ticker-track{
+  display:flex;align-items:center;width:max-content;min-width:200%;
+  white-space:nowrap;will-change:transform;
+  animation:tigerGiftTickerScroll 22s linear infinite;
+}
+.tiger-live-gift-ticker .ticker-message{display:inline-block;padding:0 28px}
+@keyframes tigerGiftTickerScroll{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+#tigerHomeGiftTicker{width:100%;margin:7px 0 12px}
+#liveRoomStage #tigerLiveGiftTicker{
+  position:absolute!important;top:calc(env(safe-area-inset-top) + 76px)!important;
+  left:10px!important;right:10px!important;width:auto!important;
+  z-index:100160!important;pointer-events:none!important;
+}
+#liveRoomStage.live-audio-mode #tigerLiveGiftTicker{top:78px!important;z-index:100160!important}
+#liveRoomStage.live-video-fullscreen #tigerLiveGiftTicker{top:calc(env(safe-area-inset-top) + 76px)!important}
+@media(max-width:390px){
+ #liveRoomStage #liveHostProfileCard #liveHostName,
+ #liveRoomStage.live-video-fullscreen #liveHostProfileCard #liveHostName{font-size:17px!important}
+ .tiger-live-gift-ticker{height:33px;font-size:11px}
+}
+</style>
+<script id="tiger-live-global-gift-feed-v13">
+let tigerLiveGiftFeedChannel=null;
+let tigerLiveGiftFeedReady=null;
+const tigerLiveGiftSeen=new Set();
+function tigerLiveEnsureTickerElement(id,host,position){
+ if(!host)return null;
+ let el=document.getElementById(id);
+ if(!el){
+  el=document.createElement("div");el.id=id;el.className="tiger-live-gift-ticker";
+  el.setAttribute("aria-live","polite");el.setAttribute("aria-label","Live Gift Activity");
+  const track=document.createElement("div");track.className="ticker-track";el.append(track);
+  if(position==="before")host.insertAdjacentElement("beforebegin",el);
+  else if(position==="inside-before")host.insertBefore(el,host.firstChild);
+  else host.append(el);
+ }
+ return el;
+}
+function ensureTigerLiveGiftTicker(){
+ const stats=document.getElementById("homeStats");
+ if(stats)tigerLiveEnsureTickerElement("tigerHomeGiftTicker",stats,"before");
+ const stage=document.getElementById("liveRoomStage");
+ if(stage){
+  const ticker=tigerLiveEnsureTickerElement("tigerLiveGiftTicker",stage,"inside-before");
+  const profile=document.getElementById("liveHostProfileCard");
+  if(ticker&&profile&&ticker.previousElementSibling!==profile)profile.insertAdjacentElement("afterend",ticker);
+ }
+}
+function tigerLiveRenderGiftTicker(data){
+ if(!data)return;
+ const eventKey=String(data.eventId||[data.senderId,data.recipientName,data.gift,data.at].join(":"));
+ if(tigerLiveGiftSeen.has(eventKey))return;
+ tigerLiveGiftSeen.add(eventKey);if(tigerLiveGiftSeen.size>120)tigerLiveGiftSeen.delete(tigerLiveGiftSeen.values().next().value);
+ ensureTigerLiveGiftTicker();
+ const sender=String(data.name||"TIGER LIVE User");
+ const recipient=String(data.recipientName||"TIGER LIVE Host");
+ const gift=String(data.gift||"Gift");
+ const message="🎁 "+sender+"  ➜  "+recipient+"-কে "+gift+" গিফট করেছেন";
+ ["tigerHomeGiftTicker","tigerLiveGiftTicker"].forEach(id=>{
+  const box=document.getElementById(id);if(!box)return;
+  const track=box.querySelector(".ticker-track");if(!track)return;
+  const safe=document.createElement("span");safe.className="ticker-message";safe.textContent=message;
+  const repeat=safe.cloneNode(true);track.replaceChildren(safe,repeat);
+  track.style.animation="none";void track.offsetWidth;track.style.animation="";
+  box.classList.add("has-gift");
+ });
+}
+async function ensureTigerLiveGiftFeed(){
+ if(tigerLiveGiftFeedChannel)return tigerLiveGiftFeedChannel;
+ if(tigerLiveGiftFeedReady)return tigerLiveGiftFeedReady;
+ tigerLiveGiftFeedReady=new Promise((resolve,reject)=>{
+  const channel=supabaseClient.channel("tiger-live-gift-feed",{config:{broadcast:{self:false}}})
+   .on("broadcast",{event:"gift"},({payload})=>tigerLiveRenderGiftTicker(payload));
+  tigerLiveGiftFeedChannel=channel;
+  channel.subscribe(status=>{
+   if(status==="SUBSCRIBED")resolve(channel);
+   else if(status==="CHANNEL_ERROR"||status==="TIMED_OUT"||status==="CLOSED"){
+    tigerLiveGiftFeedChannel=null;tigerLiveGiftFeedReady=null;
+    reject(new Error("Gift feed realtime connection: "+status));
+   }
+  });
+ });
+ return tigerLiveGiftFeedReady;
+}
+</script>
 
 </body>
 </html>
