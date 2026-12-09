@@ -2275,7 +2275,10 @@ function updateTigerAudioSeats(){
  if(liveRoomType!=="audio"&&!$("liveRoomStage")?.classList.contains("live-audio-mode"))return;
  const panel=ensureTigerAudioSeatLayout();if(!panel)return;
  panel.classList.add("active");
+ panel.style.setProperty("display","flex","important");panel.style.setProperty("flex-direction","column","important");panel.style.setProperty("visibility","visible","important");panel.style.setProperty("opacity","1","important");panel.style.setProperty("z-index","10020","important");panel.style.setProperty("pointer-events","auto","important");
+ const participants=$("liveRoomParticipants");if(participants)participants.style.setProperty("display","none","important");
  const grid=$("tigerAudioSeatGrid");if(!grid)return;
+ grid.style.setProperty("display","grid","important");grid.style.setProperty("grid-template-columns","repeat(3,minmax(0,1fr))","important");grid.style.setProperty("width","100%","important");
  const people=liveKitRoom?Array.from(liveKitRoom.remoteParticipants.values()):[];
  const meta=currentUser?.user_metadata||{},profile=liveRoomHostProfile||{};
  const hostName=String(profile.host_name||profile.display_name||$("liveHostName")?.textContent?.trim()||meta.full_name||meta.name||"TIGER LIVE User");
@@ -5100,5 +5103,12 @@ async function ensureTigerLiveGiftFeed(){
 @media(max-width:390px){#liveRoomStage #liveHostName{font-size:19px!important}#liveRoomStage #liveHostProfileCard{gap:9px!important;padding:12px 10px 17px!important}#liveRoomStage .live-host-avatar-stack{gap:11px!important}#liveRoomStage .live-host-visitor-top-name{max-width:92px!important}}
 </style>
 
+<style id="tiger-live-android-audio-seat-webview-fix-v15">
+#liveRoomStage #tigerAudioSeatLayout.active{display:flex!important;visibility:visible!important;opacity:1!important;position:absolute!important;inset:100px 10px 150px!important;flex-direction:column!important;align-items:center!important;gap:16px!important;z-index:10020!important;overflow-y:auto!important;overflow-x:hidden!important}
+#liveRoomStage #tigerAudioSeatLayout.active #tigerAudioSeatGrid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;justify-items:center!important;width:100%!important;max-width:460px!important}
+#liveRoomStage #tigerAudioSeatLayout.active .tiger-audio-seat-avatar{display:flex!important;width:54px!important;height:54px!important;min-width:54px!important;border-radius:50%!important;visibility:visible!important}
+#liveRoomStage #tigerAudioSeatLayout.active .tiger-audio-seat{display:flex!important;visibility:visible!important;opacity:1!important}
+@media(max-width:390px){#liveRoomStage #tigerAudioSeatLayout.active{inset:92px 6px 140px!important}#liveRoomStage #tigerAudioSeatLayout.active .tiger-audio-seat-avatar{width:48px!important;height:48px!important;min-width:48px!important}}
+</style>
 </body>
 </html>
