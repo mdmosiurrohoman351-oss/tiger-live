@@ -9,7 +9,7 @@ async function syncLiveStatusBar() {
   try {
     await StatusBar.setOverlaysWebView({ overlay: isVideoRoom });
     await StatusBar.setBackgroundColor({ color: '#050308' });
-    await StatusBar.setStyle({ style: Style.Dark });
+    await StatusBar.setStyle({ style: Style.Light });
   } catch (error) {
     console.debug('Status bar mode unchanged:', error);
   }
