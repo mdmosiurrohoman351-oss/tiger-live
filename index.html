@@ -4534,3 +4534,37 @@ body{background-color:var(--tl-bg)!important;color:var(--tl-text)}
 </script>
 
 </body></html>
+
+
+<!-- TIGER LIVE: keep every authenticated app screen hidden until a session is verified -->
+<style id="tiger-live-auth-visibility-guard-v2">
+body.tiger-live-auth-gate #dashboard,
+body.tiger-live-auth-gate #firstProfileSetup,
+body.tiger-live-auth-gate .bottom-nav,
+body.tiger-live-auth-gate #tigerLiveBottomNav,
+body.tiger-live-auth-gate .tiger-live-bottom-nav{display:none!important}
+body.tiger-live-auth-gate #authPanel{display:none!important}
+body.tiger-live-auth-gate #tigerLoginMethodChooser{display:flex!important;position:relative;z-index:10}
+</style>
+<script id="tiger-live-auth-visibility-guard-script-v2">
+(function(){
+ const body=document.body, dashboard=document.getElementById('dashboard');
+ if(!body||!dashboard)return;
+ function sync(){
+  const authenticated=!dashboard.classList.contains('hidden');
+  body.classList.toggle('tiger-live-auth-gate',!authenticated);
+  const chooser=document.getElementById('tigerLoginMethodChooser');
+  if(chooser)chooser.style.display=authenticated?'none':'flex';
+ }
+ sync();
+ new MutationObserver(sync).observe(dashboard,{attributes:true,attributeFilter:['class','style']});
+ const auth=document.getElementById('authPanel');
+ if(auth)new MutationObserver(function(){
+  if(auth.classList.contains('hidden')===false && dashboard.classList.contains('hidden'))sync();
+ }).observe(auth,{attributes:true,attributeFilter:['class','style']});
+ document.addEventListener('click',function(e){
+  if(e.target.closest('#tigerLoginBack'))sync();
+ });
+ window.addEventListener('pageshow',sync);
+})();
+</script>
