@@ -4841,5 +4841,68 @@ body.tiger-live-auth-gate #tigerLoginMethodChooser{display:flex!important;positi
 })();
 </script>
 
+
+<style id="tiger-live-login-white-screen-v2">
+html,body:has(#tigerLoginMethodChooser){background:#fff!important}
+body:has(#tigerLoginMethodChooser){min-height:100vh!important;background:#fff!important}
+#tigerLoginMethodChooser{
+ min-height:100svh!important;height:100svh!important;box-sizing:border-box!important;
+ justify-content:flex-start!important;padding:clamp(150px,24vh,220px) 18px 36px!important;
+ margin:0!important;border:0!important;border-radius:0!important;
+ background:#fff!important;box-shadow:none!important;color:#172033!important;
+}
+#tigerLoginMethodChooser .tl-login-mark{color:#1677e8!important;filter:drop-shadow(0 2px 5px #9bcaff)!important}
+#tigerLoginMethodChooser h2{color:#142b49!important}
+#tigerLoginMethodChooser p{color:#53657b!important}
+#tigerLoginMethodChooser .tl-login-choice{box-shadow:0 5px 16px #164b8b18!important}
+#authPanel.tl-auth-phone-mode{
+ background:#fff!important;color:#18283b!important;border:0!important;box-shadow:none!important;
+ margin:0 auto!important;padding:24px 18px!important;
+}
+#authPanel.tl-auth-phone-mode h2,
+#authPanel.tl-auth-phone-mode label,
+#authPanel.tl-auth-phone-mode .muted{color:#26384d!important}
+#authPanel.tl-auth-phone-mode input,
+#authPanel.tl-auth-phone-mode select{
+ background:#fff!important;color:#172033!important;border:1px solid #b9c6d5!important;
+}
+#authPanel.tl-auth-phone-mode #authSubmit{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:9999!important;pointer-events:auto!important}
+</style>
+<script id="tiger-live-phone-login-click-repair-v2">
+(function(){
+ function repair(){
+  const button=document.getElementById('authSubmit');
+  const phone=document.getElementById('phone'),password=document.getElementById('password');
+  if(!button)return;
+  button.type='button';button.disabled=false;
+  button.onclick=function(ev){
+   if(ev){ev.preventDefault();ev.stopPropagation();}
+   const status=document.getElementById('authMessage');
+   if(typeof window.submitAuth!=='function'){
+    if(status){status.textContent='Phone login script is unavailable. Please refresh and try again.';status.style.display='block';}
+    return false;
+   }
+   if(button.dataset.phoneLoginBusy==='1')return false;
+   button.dataset.phoneLoginBusy='1';button.disabled=true;button.textContent='Please wait…';
+   Promise.resolve().then(()=>window.submitAuth()).catch(err=>{
+    if(status){status.textContent=err&&err.message?err.message:'Phone login failed. Please try again.';status.style.display='block';}
+   }).finally(()=>{
+    button.dataset.phoneLoginBusy='0';button.disabled=false;button.textContent='Login';
+   });
+   return false;
+  };
+  [phone,password].forEach(el=>{
+   if(el&&!el.dataset.phoneEnterBound){
+    el.dataset.phoneEnterBound='1';
+    el.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();button.click();}});
+   }
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',repair,{once:true});else repair();
+ const observer=new MutationObserver(repair);
+ observer.observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+
 </body>
 </html>
