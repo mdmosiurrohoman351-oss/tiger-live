@@ -3631,42 +3631,7 @@ body.tiger-live-room-open #liveHostMusicButton{display:flex!important}
  #liveHostProfileCard #liveHostName.tiger-name-scroll{animation:none!important;transform:none!important}
 }
 </style>
-<script id="tiger-live-host-name-auto-scroll-v1">
-(function(){
-  function updateTigerHostNameScroll(){
-    const name=document.getElementById('liveHostName');
-    const info=name&&name.closest('.live-host-profile-info');
-    if(!name||!info)return;
-    name.classList.remove('tiger-name-scroll');
-    name.style.removeProperty('--tiger-name-overflow');
-    name.style.removeProperty('--tiger-name-duration');
-    requestAnimationFrame(function(){
-      const overflow=Math.max(0,Math.ceil(name.scrollWidth-info.clientWidth));
-      if(overflow>4){
-        name.style.setProperty('--tiger-name-overflow',overflow+'px');
-        name.style.setProperty('--tiger-name-duration',Math.max(5,Math.min(16,overflow/14+5))+'s');
-        name.classList.add('tiger-name-scroll');
-      }
-    });
-  }
-  function initTigerHostNameScroll(){
-    const name=document.getElementById('liveHostName');
-    const info=name&&name.closest('.live-host-profile-info');
-    if(!name||!info)return;
-    if(name.dataset.tigerScrollReady==='1'){updateTigerHostNameScroll();return;}
-    name.dataset.tigerScrollReady='1';
-    new MutationObserver(updateTigerHostNameScroll).observe(name,{childList:true,subtree:true,characterData:true});
-    if(typeof ResizeObserver!=='undefined')new ResizeObserver(updateTigerHostNameScroll).observe(info);
-    window.addEventListener('resize',updateTigerHostNameScroll);
-    updateTigerHostNameScroll();
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initTigerHostNameScroll);
-  else initTigerHostNameScroll();
-  document.addEventListener('click',function(e){
-    if(e.target.closest('#liveModePicker,[onclick*="joinLiveRoom"],#liveHostProfileCard'))setTimeout(initTigerHostNameScroll,100);
-  });
-})();
-</script>
+<script id="tiger-live-host-name-auto-scroll-v1">/* superseded by unified marquee controller */</script>
 
 
 <style id="tiger-live-host-name-full-loop-v2">
@@ -3685,43 +3650,7 @@ body.tiger-live-room-open #liveHostMusicButton{display:flex!important}
  #liveHostProfileCard #liveHostName.tiger-name-scroll{animation:none!important;transform:none!important}
 }
 </style>
-<script id="tiger-live-host-name-full-loop-script-v2">
-(function(){
-  function refreshFullLoop(){
-    const name=document.getElementById('liveHostName');
-    const box=name&&name.closest('.live-host-profile-info');
-    if(!name||!box)return;
-    name.classList.remove('tiger-name-scroll');
-    requestAnimationFrame(function(){
-      const overflow=Math.max(0,Math.ceil(name.scrollWidth-box.clientWidth));
-      if(overflow>4){
-        name.style.setProperty('--tiger-name-overflow',overflow+'px');
-        name.style.setProperty('--tiger-name-duration',Math.max(6,Math.min(24,(name.scrollWidth+box.clientWidth)/35))+'s');
-        name.classList.add('tiger-name-scroll');
-      }else{
-        name.style.removeProperty('--tiger-name-overflow');
-        name.style.removeProperty('--tiger-name-duration');
-      }
-    });
-  }
-  function start(){
-    const name=document.getElementById('liveHostName');
-    const box=name&&name.closest('.live-host-profile-info');
-    if(!name||!box)return;
-    if(name.dataset.tigerFullLoopReady==='1'){refreshFullLoop();return;}
-    name.dataset.tigerFullLoopReady='1';
-    new MutationObserver(refreshFullLoop).observe(name,{childList:true,subtree:true,characterData:true});
-    if(typeof ResizeObserver!=='undefined')new ResizeObserver(refreshFullLoop).observe(box);
-    window.addEventListener('resize',refreshFullLoop);
-    refreshFullLoop();
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);
-  else start();
-  document.addEventListener('click',function(e){
-    if(e.target.closest('#liveModePicker,[onclick*="joinLiveRoom"],#liveHostProfileCard'))setTimeout(start,120);
-  });
-})();
-</script>
+<script id="tiger-live-host-name-full-loop-script-v2">/* superseded by unified marquee controller */</script>
 
 
 <style id="tiger-live-host-name-waapi-marquee-v3">
@@ -3735,63 +3664,7 @@ body.tiger-live-room-open #liveHostMusicButton{display:flex!important}
 }
 #liveHostProfileCard #liveHostName.tiger-name-scroll{animation:none!important}
 </style>
-<script id="tiger-live-host-name-waapi-marquee-script-v3">
-(function(){
-  const ids=['liveHostName','tigerAudioHostName'];
-  const animations=new WeakMap();
-  function animateName(el){
-    if(!el||!el.isConnected)return;
-    const box=el.id==='liveHostName'?el.closest('.live-host-profile-info'):el.parentElement;
-    if(!box)return;
-    const text=(el.textContent||'').trim();
-    const old=animations.get(el);
-    if(old){old.cancel();animations.delete(el)}
-    el.classList.remove('tiger-name-scroll');
-    el.style.animation='none';
-    el.style.transform='translateX(0px)';
-    el.style.display='block';
-    el.style.width='max-content';
-    el.style.maxWidth='none';
-    el.style.whiteSpace='nowrap';
-    requestAnimationFrame(function(){
-      if(!el.isConnected)return;
-      const viewport=Math.max(1,box.clientWidth);
-      const content=Math.max(1,el.scrollWidth,Math.ceil(el.getBoundingClientRect().width));
-      if(!text||!viewport||!content)return;
-      const from=viewport;
-      const to=-content;
-      const distance=from-to;
-      const duration=Math.max(5000,Math.min(18000,distance/55*1000));
-      el.style.transform='translateX('+from+'px)';
-      const a=el.animate(
-        [{transform:'translateX('+from+'px)'},{transform:'translateX('+to+'px)'}],
-        {duration:duration,iterations:Infinity,easing:'linear'}
-      );
-      animations.set(el,a);
-    });
-  }
-  function attach(el){
-    if(!el||el.dataset.tigerMarqueeV3==='1'){if(el)animateName(el);return}
-    el.dataset.tigerMarqueeV3='1';
-    const observer=new MutationObserver(function(){animateName(el)});
-    observer.observe(el,{childList:true,subtree:true,characterData:true});
-    if(typeof ResizeObserver!=='undefined'){
-      const box=el.id==='liveHostName'?el.closest('.live-host-profile-info'):el.parentElement;
-      if(box)new ResizeObserver(function(){animateName(el)}).observe(box);
-    }
-    animateName(el);
-  }
-  function scan(){ids.forEach(function(id){attach(document.getElementById(id))})}
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',scan);
-  else scan();
-  const bodyObserver=new MutationObserver(function(){scan()});
-  if(document.body)bodyObserver.observe(document.body,{childList:true,subtree:true});
-  document.addEventListener('click',function(e){
-    if(e.target.closest('#liveModePicker,[onclick*="joinLiveRoom"]'))setTimeout(scan,80);
-  });
-  window.addEventListener('resize',scan);
-})();
-</script>
+<script id="tiger-live-host-name-waapi-marquee-script-v3">/* superseded by unified marquee controller */</script>
 
 
 <style id="tiger-live-host-name-medium-speed-clean-v4">
@@ -4415,63 +4288,7 @@ body{background-color:var(--tl-bg)!important;color:var(--tl-text)}
  #liveRoomStage #liveHostName,#tigerAudioHostName{transform:none!important}
 }
 </style>
-<script id="tiger-live-profile-face-marquee-script-v5">
-(function(){
- const ids=['liveHostName','tigerAudioHostName'];
- const controllers=new WeakMap();
- function run(el){
-  if(!el||!el.isConnected)return;
-  const box=el.id==='liveHostName'?el.closest('.live-host-profile-info'):el.parentElement;
-  if(!box)return;
-  const prior=controllers.get(el);
-  if(prior){prior.cancel();controllers.delete(el)}
-  el.getAnimations().forEach(function(a){try{a.cancel()}catch(_){}});
-  el.style.animation='none';
-  el.style.transform='translateX(0px)';
-  el.style.display='block';
-  el.style.width='max-content';
-  el.style.maxWidth='none';
-  el.style.whiteSpace='nowrap';
-  requestAnimationFrame(function(){
-   if(!el.isConnected||!box.isConnected)return;
-   const label=(el.textContent||'').trim();
-   const viewport=Math.max(1,box.clientWidth);
-   const content=Math.max(1,el.scrollWidth,Math.ceil(el.getBoundingClientRect().width));
-   if(!label||content<=viewport+4){el.style.transform='translateX(0px)';return}
-   /* Start fully outside the right edge; travel past the entire name and exit left.
-      Pause only at the two endpoints, never in the middle of the name. */
-   const from=viewport+8,to=-content-8,distance=from-to;
-   const travel=Math.max(5000,Math.min(30000,distance/42*1000));
-   const pause=850,total=travel+pause*2;
-   const animation=el.animate([
-    {transform:'translateX('+from+'px)',offset:0},
-    {transform:'translateX('+from+'px)',offset:pause/total},
-    {transform:'translateX('+to+'px)',offset:(pause+travel)/total},
-    {transform:'translateX('+to+'px)',offset:1}
-   ],{duration:total,iterations:Infinity,easing:'linear'});
-   controllers.set(el,animation);
-  });
- }
- function bind(el){
-  if(!el)return;
-  if(el.dataset.tigerMarqueeV5!=='1'){
-   el.dataset.tigerMarqueeV5='1';
-   new MutationObserver(function(){run(el)}).observe(el,{childList:true,subtree:true,characterData:true});
-   const box=el.id==='liveHostName'?el.closest('.live-host-profile-info'):el.parentElement;
-   if(box&&typeof ResizeObserver!=='undefined')new ResizeObserver(function(){run(el)}).observe(box);
-  }
-  run(el);
- }
- function scan(){ids.forEach(function(id){bind(document.getElementById(id))})}
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',scan);else scan();
- const observer=new MutationObserver(scan);
- if(document.body)observer.observe(document.body,{childList:true,subtree:true});
- window.addEventListener('resize',scan);
- document.addEventListener('click',function(e){
-  if(e.target.closest('#liveModePicker,[onclick*="joinLiveRoom"]'))setTimeout(scan,150);
- });
-})();
-</script>
+<script id="tiger-live-profile-face-marquee-script-v5">/* superseded by unified marquee controller */</script>
 
 
 <style id="tiger-live-login-method-chooser-v1">
@@ -4566,5 +4383,55 @@ body.tiger-live-auth-gate #tigerLoginMethodChooser{display:flex!important;positi
   if(e.target.closest('#tigerLoginBack'))sync();
  });
  window.addEventListener('pageshow',sync);
+})();
+</script>
+
+
+<style id="tiger-live-marquee-final-v6">
+#liveHostProfileCard .live-host-profile-info{flex:1 1 0%!important;width:0!important;min-width:0!important;max-width:100%!important;overflow:hidden!important;position:relative!important}
+#liveHostProfileCard #liveHostName,#tigerAudioHostName{display:block!important;position:relative!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow:hidden!important;white-space:nowrap!important;text-overflow:clip!important;flex:0 1 auto!important;transform:none!important;animation:none!important;text-decoration:none!important;border:0!important;background:transparent!important;box-shadow:none!important}
+#liveHostProfileCard #liveHostName .tiger-marquee-text,#tigerAudioHostName .tiger-marquee-text{display:inline-block!important;width:max-content!important;max-width:none!important;white-space:nowrap!important;will-change:transform!important;transform:translateX(0);animation:none}
+#liveHostProfileCard #liveHostName .tiger-marquee-text.is-moving,#tigerAudioHostName .tiger-marquee-text.is-moving{animation:tigerLiveNameSweep var(--tiger-marquee-duration,10s) linear infinite!important}
+@keyframes tigerLiveNameSweep{0%,8%{transform:translateX(var(--tiger-marquee-start,100%))}92%,100%{transform:translateX(var(--tiger-marquee-end,-100%))}}
+@media(prefers-reduced-motion:reduce){#liveHostProfileCard #liveHostName .tiger-marquee-text.is-moving,#tigerAudioHostName .tiger-marquee-text.is-moving{animation:none!important;transform:none!important}}
+</style>
+<script id="tiger-live-marquee-final-script-v6">
+(function(){
+ const ids=['liveHostName','tigerAudioHostName'];
+ const pending=new WeakMap();
+ function measure(el){
+  if(!el||!el.isConnected)return;
+  const box=el.id==='liveHostName'?el.closest('.live-host-profile-info'):el.parentElement;
+  if(!box)return;
+  const raw=(el.textContent||'').trim();
+  let span=el.querySelector(':scope > .tiger-marquee-text');
+  if(!span||span.textContent!==raw){span=document.createElement('span');span.className='tiger-marquee-text';span.textContent=raw;el.replaceChildren(span)}
+  span.classList.remove('is-moving');
+  span.style.removeProperty('--tiger-marquee-start');span.style.removeProperty('--tiger-marquee-end');span.style.removeProperty('--tiger-marquee-duration');
+  requestAnimationFrame(function(){
+   if(!el.isConnected||!span.isConnected)return;
+   const available=Math.max(0,el.clientWidth),full=Math.max(span.scrollWidth,span.getBoundingClientRect().width),overflow=full-available;
+   if(!raw||available<8||overflow<=6)return;
+   const start=available+12,end=-(full+12),distance=start-end,duration=Math.max(7,Math.min(22,distance/38));
+   span.style.setProperty('--tiger-marquee-start',start+'px');span.style.setProperty('--tiger-marquee-end',end+'px');span.style.setProperty('--tiger-marquee-duration',duration+'s');
+   span.classList.add('is-moving');
+  });
+ }
+ function schedule(el){if(!el)return;if(pending.has(el))cancelAnimationFrame(pending.get(el));pending.set(el,requestAnimationFrame(()=>{pending.delete(el);measure(el)}))}
+ function bind(el){
+  if(!el)return;
+  if(el.dataset.tigerMarqueeFinal!=='1'){
+   el.dataset.tigerMarqueeFinal='1';
+   new MutationObserver(()=>schedule(el)).observe(el,{childList:true,subtree:true,characterData:true});
+   const box=el.id==='liveHostName'?el.closest('.live-host-profile-info'):el.parentElement;
+   if(box&&typeof ResizeObserver!=='undefined')new ResizeObserver(()=>schedule(el)).observe(box);
+  }
+  schedule(el);
+ }
+ function scan(){ids.forEach(id=>bind(document.getElementById(id)))}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',scan,{once:true});else scan();
+ const bodyObserver=new MutationObserver(scan);if(document.body)bodyObserver.observe(document.body,{childList:true,subtree:true});
+ window.addEventListener('resize',scan);
+ document.addEventListener('click',e=>{if(e.target.closest('#liveModePicker,[onclick*="joinLiveRoom"],#liveRoomStage'))setTimeout(scan,200)});
 })();
 </script>
