@@ -4306,49 +4306,22 @@ body{background-color:var(--tl-bg)!important;color:var(--tl-text)}
 @media(max-width:420px){#tigerLoginMethodChooser{min-height:62vh;padding:24px 14px}#tigerLoginMethodChooser h2{font-size:23px}}
 </style>
 <script id="tiger-live-login-method-chooser-script-v1">
+/* Login method chooser removed: restore the original single phone + Google login panel. */
 (function(){
- function initTigerLoginChooser(){
-  const auth=document.getElementById("authPanel"),dashboard=document.getElementById("dashboard");
-  if(!auth||document.getElementById("tigerLoginMethodChooser"))return;
-  const chooser=document.createElement("section");
-  chooser.id="tigerLoginMethodChooser";chooser.className="panel";
-  chooser.innerHTML='<div class="tl-login-mark">🐯</div><h2>TIGER LIVE</h2><p>আপনার লগইন পদ্ধতি নির্বাচন করুন</p><button type="button" class="tl-login-choice google" id="tigerChooseGoogle">G&nbsp;&nbsp; Google দিয়ে লগইন</button><button type="button" class="tl-login-choice" id="tigerChoosePhone">☎&nbsp;&nbsp; Phone Number দিয়ে লগইন</button>';
-  auth.parentNode.insertBefore(chooser,auth);
-  const googleButton=auth.querySelector('button[onclick*="googleLogin"]');
-  if(googleButton){googleButton.classList.add("tl-google-login-button");}
-  const orText=[...auth.querySelectorAll("p")].find(p=>p.textContent.trim()==="OR");
-  if(orText)orText.classList.add("tl-auth-or");
-  const disclaimer=[...auth.querySelectorAll("p")].find(p=>p.textContent.includes("internal Email Alias"));
-  if(disclaimer)disclaimer.classList.add("tl-phone-disclaimer");
-  const back=document.createElement("button");
-  back.type="button";back.id="tigerLoginBack";back.className="full secondary";back.textContent="← পদ্ধতি পরিবর্তন করুন";
-  back.addEventListener("click",showChooser);
-  auth.insertBefore(back,auth.firstChild);
-  function showChooser(){
-   chooser.classList.remove("tl-login-chooser-hidden");
-   auth.classList.remove("hidden","tl-auth-phone-mode","tl-auth-google-mode");
-   auth.style.display="none";chooser.style.display="flex";
+ function restoreLogin(){
+  const chooser=document.getElementById("tigerLoginMethodChooser");
+  if(chooser)chooser.remove();
+  const auth=document.getElementById("authPanel");
+  if(auth){
+   auth.classList.remove("tl-auth-phone-mode","tl-auth-google-mode","hidden");
+   auth.style.display="";
+   const back=document.getElementById("tigerLoginBack");
+   if(back)back.remove();
+   const title=document.getElementById("authTitle");
+   if(title)title.textContent="TIGER LIVE Login";
   }
-  function showPhone(){
-   chooser.classList.add("tl-login-chooser-hidden");chooser.style.display="none";auth.style.display="block";auth.classList.remove("hidden","tl-auth-google-mode");auth.classList.add("tl-auth-phone-mode");
-   const title=document.getElementById("authTitle");if(title)title.textContent="Phone Number Login";
-   const msg=document.getElementById("authMessage");if(msg)msg.textContent="";
-  }
-  function showGoogle(){
-   chooser.classList.add("tl-login-chooser-hidden");chooser.style.display="none";auth.style.display="block";auth.classList.remove("hidden","tl-auth-phone-mode");auth.classList.add("tl-auth-google-mode");
-   const title=document.getElementById("authTitle");if(title)title.textContent="Google Login";
-   const msg=document.getElementById("authMessage");if(msg)msg.textContent="";
-   if(typeof window.googleLogin==="function")window.googleLogin();
-  }
-  document.getElementById("tigerChoosePhone").addEventListener("click",showPhone);
-  document.getElementById("tigerChooseGoogle").addEventListener("click",showGoogle);
-  const originalLogout=window.logout;
-  if(typeof originalLogout==="function")window.logout=async function(){await originalLogout();showChooser();};
-  const originalOpenDashboard=window.openDashboard;
-  if(typeof originalOpenDashboard==="function")window.openDashboard=async function(){chooser.style.display="none";return await originalOpenDashboard.apply(this,arguments);};
-  if(!dashboard||dashboard.classList.contains("hidden"))showChooser();else chooser.style.display="none";
  }
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initTigerLoginChooser,{once:true});else initTigerLoginChooser();
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",restoreLogin,{once:true});else restoreLogin();
 })();
 </script>
 
@@ -4909,17 +4882,13 @@ body:has(#tigerLoginMethodChooser){min-height:100vh!important;background:#fff!im
 
 
 <style id="tiger-live-login-layout-fix-v3">
-html,body:has(#tigerLoginMethodChooser){background:#fff!important;min-height:100%!important}
-#tigerLoginMethodChooser{
- min-height:100svh!important;height:100svh!important;box-sizing:border-box!important;
- display:flex!important;flex-direction:column!important;align-items:center!important;
- justify-content:center!important;gap:18px!important;
- padding:10vh 18px 7vh!important;margin:0!important;
- background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important;
-}
-#tigerLoginMethodChooser .tl-login-mark{margin:0 0 4vh!important}
-#tigerLoginMethodChooser h2{margin:0!important}
-#tigerLoginMethodChooser p{margin:0 0 12px!important}
+html,body{background:#fff!important;min-height:100%!important}
+body{min-height:100svh!important;margin:0!important;background:#fff!important}
+body>.container{min-height:100svh!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;padding:9vh 18px 5vh!important;background:#fff!important}
+#authPanel{display:block!important;visibility:visible!important;width:min(100%,440px)!important;margin:0 auto!important;background:#fff!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:20px 18px!important;transform:translateY(3vh)!important}
+#authPanel #authTitle{text-align:center!important;margin:0 0 22px!important;color:#172033!important}
+#authPanel input,#authPanel select{background:#fff!important;color:#172033!important}
+#authPanel button{margin-top:12px}
 </style>
 
 </body>
