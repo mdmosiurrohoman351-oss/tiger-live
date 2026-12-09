@@ -4473,4 +4473,64 @@ body{background-color:var(--tl-bg)!important;color:var(--tl-text)}
 })();
 </script>
 
+
+<style id="tiger-live-login-method-chooser-v1">
+#tigerLoginMethodChooser{min-height:68vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px 18px;text-align:center;border:1px solid #267de9;border-radius:26px;background:radial-gradient(circle at 50% 0%,#173b70 0%,#0b1730 48%,#080d1b 100%);box-shadow:0 18px 55px #001b45a8}
+#tigerLoginMethodChooser .tl-login-mark{font-size:52px;filter:drop-shadow(0 0 14px #38a9ff)}
+#tigerLoginMethodChooser h2{margin:0;color:#fff;font-size:26px;font-weight:950;letter-spacing:.5px}
+#tigerLoginMethodChooser p{margin:0 0 8px;color:#b9d9ff;font-size:14px}
+#tigerLoginMethodChooser .tl-login-choice{width:min(100%,360px);min-height:58px;border:1px solid #4ba7ff;border-radius:16px;background:linear-gradient(110deg,#1266c5,#183e83 60%,#5726a4);color:#fff;font-size:17px;font-weight:900;box-shadow:0 8px 25px #0878ff42}
+#tigerLoginMethodChooser .tl-login-choice.google{background:linear-gradient(110deg,#fff,#e9f2ff);color:#172b49;border-color:#b8d7ff}
+#tigerLoginBack{width:100%;margin:4px 0 12px!important;border:1px solid #4ba7ff!important;background:#12294b!important;color:#d8ebff!important}
+#authPanel.tl-auth-phone-mode,#authPanel.tl-auth-google-mode{display:block!important}
+#authPanel.tl-auth-google-mode #countryCode,#authPanel.tl-auth-google-mode label[for="countryCode"],#authPanel.tl-auth-google-mode #phone,#authPanel.tl-auth-google-mode #password,#authPanel.tl-auth-google-mode #authSubmit,#authPanel.tl-auth-google-mode #modeButton,#authPanel.tl-auth-google-mode .tl-phone-disclaimer,#authPanel.tl-auth-google-mode .tl-auth-or{display:none!important}
+#authPanel.tl-auth-phone-mode .tl-google-login-button,#authPanel.tl-auth-phone-mode .tl-auth-or{display:none!important}
+@media(max-width:420px){#tigerLoginMethodChooser{min-height:62vh;padding:24px 14px}#tigerLoginMethodChooser h2{font-size:23px}}
+</style>
+<script id="tiger-live-login-method-chooser-script-v1">
+(function(){
+ function initTigerLoginChooser(){
+  const auth=document.getElementById("authPanel"),dashboard=document.getElementById("dashboard");
+  if(!auth||document.getElementById("tigerLoginMethodChooser"))return;
+  const chooser=document.createElement("section");
+  chooser.id="tigerLoginMethodChooser";chooser.className="panel";
+  chooser.innerHTML='<div class="tl-login-mark">🐯</div><h2>TIGER LIVE</h2><p>আপনার লগইন পদ্ধতি নির্বাচন করুন</p><button type="button" class="tl-login-choice google" id="tigerChooseGoogle">G&nbsp;&nbsp; Google দিয়ে লগইন</button><button type="button" class="tl-login-choice" id="tigerChoosePhone">☎&nbsp;&nbsp; Phone Number দিয়ে লগইন</button>';
+  auth.parentNode.insertBefore(chooser,auth);
+  const googleButton=auth.querySelector('button[onclick*="googleLogin"]');
+  if(googleButton){googleButton.classList.add("tl-google-login-button");}
+  const orText=[...auth.querySelectorAll("p")].find(p=>p.textContent.trim()==="OR");
+  if(orText)orText.classList.add("tl-auth-or");
+  const disclaimer=[...auth.querySelectorAll("p")].find(p=>p.textContent.includes("internal Email Alias"));
+  if(disclaimer)disclaimer.classList.add("tl-phone-disclaimer");
+  const back=document.createElement("button");
+  back.type="button";back.id="tigerLoginBack";back.className="full secondary";back.textContent="← পদ্ধতি পরিবর্তন করুন";
+  back.addEventListener("click",showChooser);
+  auth.insertBefore(back,auth.firstChild);
+  function showChooser(){
+   auth.classList.remove("hidden","tl-auth-phone-mode","tl-auth-google-mode");
+   auth.style.display="none";chooser.style.display="flex";
+  }
+  function showPhone(){
+   chooser.style.display="none";auth.style.display="block";auth.classList.remove("hidden","tl-auth-google-mode");auth.classList.add("tl-auth-phone-mode");
+   const title=document.getElementById("authTitle");if(title)title.textContent="Phone Number Login";
+   const msg=document.getElementById("authMessage");if(msg)msg.textContent="";
+  }
+  function showGoogle(){
+   chooser.style.display="none";auth.style.display="block";auth.classList.remove("hidden","tl-auth-phone-mode");auth.classList.add("tl-auth-google-mode");
+   const title=document.getElementById("authTitle");if(title)title.textContent="Google Login";
+   const msg=document.getElementById("authMessage");if(msg)msg.textContent="";
+   if(typeof window.googleLogin==="function")window.googleLogin();
+  }
+  document.getElementById("tigerChoosePhone").addEventListener("click",showPhone);
+  document.getElementById("tigerChooseGoogle").addEventListener("click",showGoogle);
+  const originalLogout=window.logout;
+  if(typeof originalLogout==="function")window.logout=async function(){await originalLogout();showChooser();};
+  const originalOpenDashboard=window.openDashboard;
+  if(typeof originalOpenDashboard==="function")window.openDashboard=async function(){chooser.style.display="none";return await originalOpenDashboard.apply(this,arguments);};
+  if(!dashboard||dashboard.classList.contains("hidden"))showChooser();else chooser.style.display="none";
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initTigerLoginChooser,{once:true});else initTigerLoginChooser();
+})();
+</script>
+
 </body></html>
