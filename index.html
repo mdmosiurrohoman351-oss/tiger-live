@@ -4144,4 +4144,132 @@ window.tigerLiveRefreshVipBadges=async function(){
 </style>
 
 
+
+<style id="tiger-live-nextgen-polish-v1">
+/* TIGER LIVE — unified next-generation visual system. Presentation only; app logic untouched. */
+:root{
+ --bg:#07111f;--panel:#101e31;--gold:#f5cb72;--muted:#a9bbd0;--line:#243b57;
+ --tiger-blue:#48b8ff;--tiger-cyan:#7ce7ff;--tiger-violet:#927bff;
+ color-scheme:dark;
+}
+body{background:radial-gradient(ellipse at 12% -8%,#164b78 0,transparent 34%),radial-gradient(ellipse at 92% 18%,#33245f 0,transparent 30%),linear-gradient(160deg,#07111f 0%,#0a1425 52%,#10152c 100%)!important;color:#edf6ff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:.05px}
+#dashboard .app-page{padding-top:8px}
+#dashboard .panel,#dashboard .future-section,#dashboard .profile-card{
+ background:linear-gradient(145deg,rgba(19,38,61,.96),rgba(10,23,40,.97))!important;
+ border:1px solid rgba(106,174,225,.22)!important;border-radius:20px!important;
+ box-shadow:0 12px 32px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.035)!important;
+}
+#dashboard h2,#dashboard h3{color:#e8f5ff}
+#dashboard .gold,#dashboard .profile-info strong{color:#8bdcff}
+#dashboard .muted,#dashboard .profile-info small{color:#9db3ca}
+#dashboard input,#dashboard select,#dashboard textarea{
+ background:#0a1728!important;border:1px solid #294663!important;border-radius:13px!important;color:#f4f9ff!important;
+}
+#dashboard input:focus,#dashboard select:focus,#dashboard textarea:focus{outline:2px solid #48b8ff55;border-color:#48b8ff!important}
+#dashboard button{border-radius:13px;transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+#dashboard button:active{transform:scale(.97)}
+#dashboard button:not(.secondary):not(.danger):not(.bottom-nav button){
+ background:linear-gradient(120deg,#8be7ff,#62aaff 58%,#a7a0ff)!important;color:#061426!important;
+ box-shadow:0 5px 16px #348bd533;
+}
+#dashboard button.secondary{background:#142943!important;color:#dff5ff!important;border:1px solid #365b7c!important}
+#dashboard button.danger{background:linear-gradient(120deg,#ff6e83,#d83b67)!important;color:#fff!important}
+#homePage{background:transparent!important;color:#edf6ff!important}
+#homePage #bigoHomeHub,#homePage #tigerLiveDiscovery{background:transparent!important;color:#edf6ff!important;border:0!important;box-shadow:none!important}
+#homePage .tiger-flow-fixed-head{
+ background:rgba(7,17,31,.96)!important;border-bottom:1px solid #294765!important;
+ box-shadow:0 8px 24px #02081388!important;backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;
+}
+#homePage .tiger-flow-fixed-head .tiger-flow-topbar{
+ min-height:68px!important;padding:8px 14px!important;
+ background:linear-gradient(100deg,#0c2742,#10243d 60%,#172447)!important;
+ border-bottom:1px solid #315675!important;
+}
+#homePage .tiger-flow-brand b{color:#f1f8ff!important;font-size:22px!important;letter-spacing:1.25px!important}
+#homePage .tiger-flow-brand small{color:#9bc8e8!important;letter-spacing:1.4px!important}
+#homePage .tiger-flow-logo{
+ width:48px!important;height:48px!important;border:1px solid #72d9ff!important;border-radius:15px!important;
+ background:linear-gradient(145deg,#e8faff,#65bfff 55%,#315cba)!important;
+ box-shadow:0 0 22px #38baff55!important;overflow:hidden!important;
+}
+#homePage .tiger-flow-logo img{width:100%!important;height:100%!important;object-fit:cover!important}
+#homePage .tiger-flow-actions button{
+ width:40px!important;height:40px!important;border:1px solid #3b6689!important;border-radius:14px!important;
+ background:linear-gradient(145deg,#183a5a,#10253e)!important;color:#dff7ff!important;
+}
+#homePage .tiger-flow-notice{
+ min-height:36px!important;background:linear-gradient(90deg,#123654,#16233d)!important;
+ border-top:1px solid #254c6c!important;border-bottom:1px solid #254c6c!important;
+ color:#d8efff!important;font-size:11px!important;letter-spacing:.25px!important;
+}
+#homePage .flow-home-tabs{gap:8px!important;padding:8px 0 3px!important}
+#homePage .flow-home-tabs button{
+ min-width:0!important;padding:8px 14px!important;border:1px solid #315777!important;border-radius:22px!important;
+ background:#10243a!important;color:#b8d5ed!important;font-size:12px!important;
+}
+#homePage .flow-home-tabs button.active{background:linear-gradient(110deg,#50c8ff,#668dff)!important;border-color:#8de7ff!important;color:#061729!important;box-shadow:0 4px 16px #48b8ff44!important}
+#homePage #flowAgencyTicker{
+ margin:10px 0 16px!important;padding:13px 14px!important;border:1px solid #426c8b!important;border-radius:18px!important;
+ background:linear-gradient(120deg,#102d48,#172846 65%,#24264c)!important;
+ box-shadow:0 10px 25px #020b1680!important;color:#edf8ff!important;
+}
+#homePage .flow-agency-ticker-label{color:#8be4ff!important;font-weight:900!important;letter-spacing:1.1px!important;font-size:11px!important}
+#homePage .flow-agency-ticker-item{border-color:#355675!important}
+#homePage .flow-agency-rank{color:#f5cf7b!important}
+#homePage .home-section-head{margin:20px 3px 11px!important}
+#homePage .home-section-head h3{color:#eff8ff!important;font-size:18px!important;letter-spacing:.2px!important}
+#homePage .section-kicker{color:#75d8ff!important;letter-spacing:1.5px!important;font-weight:800!important}
+#homePage .feed-refresh{background:#142b45!important;color:#aeeaff!important;border:1px solid #3d6689!important}
+#homePage .live-search-wrap{background:#0d1c30!important;border:1px solid #294b69!important;border-radius:15px!important;color:#7fdcff!important}
+#homePage .live-search-wrap input{background:transparent!important;border:0!important;box-shadow:none!important}
+#homePage .discovery-grid{gap:12px!important}
+#homePage .discovery-card{
+ overflow:hidden!important;border:1px solid #345b7c!important;border-radius:18px!important;
+ background:linear-gradient(145deg,#142b45,#0b1b2e)!important;color:#eff8ff!important;
+ box-shadow:0 9px 24px #02081366!important;text-align:left!important;
+}
+#homePage .discovery-card .art{border-radius:13px!important}
+#homePage .discovery-card strong,#homePage .discovery-card b{color:#f1f8ff!important}
+#homePage .discovery-card small{color:#9fc6e3!important}
+#dashboard .bottom-nav{
+ background:rgba(6,16,29,.96)!important;border-top:1px solid #31516f!important;
+ box-shadow:0 -8px 28px #02081399!important;backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;
+ padding-top:8px!important;
+}
+#dashboard .bottom-nav button{background:transparent!important;color:#8fa9c3!important;box-shadow:none!important}
+#dashboard .bottom-nav button span{font-size:21px!important}
+#dashboard .bottom-nav button.active{background:#15324e!important;color:#8de5ff!important}
+#dashboard .bottom-nav button.live-main{
+ width:58px!important;height:58px!important;border:3px solid #c5f5ff!important;
+ background:linear-gradient(145deg,#6be0ff,#568cff 65%,#9a8cff)!important;color:#071629!important;
+ box-shadow:0 0 0 5px #48b8ff22,0 8px 22px #348bd566!important;
+}
+#dashboard #profileVisualHub .flow-profile-card{
+ background:radial-gradient(circle at 85% 10%,#315c88 0,transparent 35%),linear-gradient(145deg,#142e4a,#0b192d)!important;
+ border:1px solid #47769a!important;border-radius:24px!important;box-shadow:0 14px 32px #02081388!important;
+}
+#dashboard #profileVisualHub .flow-profile-name{color:#f3f9ff!important}
+#dashboard #profileVisualHub .flow-profile-id{color:#8bdcff!important}
+#dashboard #profileVisualHub .flow-profile-pills button{background:#163653!important;color:#c7efff!important;border:1px solid #3b6b8d!important}
+#dashboard #profileVisualHub .flow-profile-menu button{
+ background:#10243a!important;color:#e7f4ff!important;border:1px solid #284968!important;border-radius:14px!important;
+}
+#dashboard #liveRoomStage{
+ border:1px solid #376384!important;border-radius:22px!important;
+ background:linear-gradient(145deg,#102842,#0a1729)!important;box-shadow:0 14px 34px #02081399!important;
+}
+#dashboard .live-mode-card{background:linear-gradient(145deg,#163b5c,#17264b)!important;color:#eaf8ff!important;border:1px solid #4b83aa!important}
+#dashboard #liveHostProfileCard{background:#0b1c30!important;border:1px solid #315574!important;border-radius:17px!important}
+#dashboard #liveHostName{color:#f1f8ff!important}
+#dashboard #liveRoomStatus{color:#9ec8e5!important}
+#dashboard .live-room-participant{background:#0d2035!important;border:1px solid #315574!important;border-radius:15px!important}
+@media(max-width:600px){
+ body{padding-left:9px!important;padding-right:9px!important}
+ #homePage .tiger-flow-fixed-head{width:100%!important}
+ #homePage .tiger-flow-brand b{font-size:20px!important}
+ #homePage .flow-home-tabs button{padding:8px 11px!important}
+ #homePage .discovery-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(prefers-reduced-motion:reduce){#dashboard button{transition:none!important}}
+</style>
 </body></html>
