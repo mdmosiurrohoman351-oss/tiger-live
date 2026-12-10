@@ -3180,19 +3180,34 @@ async function loadHomeAgencyLeaderboard(){
 
 let tigerHomeBanners=[],tigerHomeBannerIndex=0,tigerHomeBannerTimer=null,tigerHomeBannerTouchX=null;
 function tigerRenderHomeBanners(){
- const root=$("tigerHomeBannerCarousel");if(!root)return;const dots=root.querySelector(".tiger-banner-dots"),count=root.querySelector(".tiger-banner-count");root.querySelectorAll("img").forEach(n=>n.remove());dots.replaceChildren();
+ const root=$("tigerHomeBannerCarousel");if(!root)return;
+ const dots=root.querySelector(".tiger-banner-dots"),count=root.querySelector(".tiger-banner-count");
+ const oldTrack=root.querySelector(".tiger-banner-track");if(oldTrack)oldTrack.remove();
+ dots.replaceChildren();
  const list=tigerHomeBanners.filter(x=>x&&x.image_url).slice(0,4);
  if(!list.length){const fallback=root.querySelector(".banner-fallback");if(fallback)fallback.style.display="grid";count.textContent="1 / 4";return}
  const fallback=root.querySelector(".banner-fallback");if(fallback)fallback.style.display="none";
- list.forEach((item,i)=>{const img=document.createElement("img");img.src=item.image_url;img.alt="TIGER LIVE Banner "+item.slot;img.loading=i===0?"eager":"lazy";img.className=i===tigerHomeBannerIndex?"active":"";root.insertBefore(img,dots);const dot=document.createElement("button");dot.type="button";dot.className=i===tigerHomeBannerIndex?"active":"";dot.setAttribute("aria-label","Banner "+(i+1));dot.onclick=()=>tigerShowHomeBanner(i);dots.append(dot)});
- tigerHomeBannerIndex=Math.min(tigerHomeBannerIndex,list.length-1);root.querySelectorAll("img").forEach((img,i)=>img.classList.toggle("active",i===tigerHomeBannerIndex));dots.querySelectorAll("button").forEach((b,i)=>b.classList.toggle("active",i===tigerHomeBannerIndex));count.textContent=(tigerHomeBannerIndex+1)+" / "+list.length;
+ const track=document.createElement("div");track.className="tiger-banner-track";
+ list.forEach((item,i)=>{
+  const img=document.createElement("img");img.src=item.image_url;img.alt="TIGER LIVE Banner "+item.slot;img.loading=i===0?"eager":"lazy";track.append(img);
+  const dot=document.createElement("button");dot.type="button";dot.className=i===tigerHomeBannerIndex?"active":"";dot.setAttribute("aria-label","Banner "+(i+1));dot.onclick=()=>tigerShowHomeBanner(i);dots.append(dot);
+ });
+ tigerHomeBannerIndex=Math.min(tigerHomeBannerIndex,list.length-1);
+ track.style.transform="translate3d(-"+(tigerHomeBannerIndex*100)+"%,0,0)";
+ root.insertBefore(track,dots);
+ dots.querySelectorAll("button").forEach((b,i)=>b.classList.toggle("active",i===tigerHomeBannerIndex));
+ count.textContent=(tigerHomeBannerIndex+1)+" / "+list.length;
 }
-function tigerShowHomeBanner(index){const list=tigerHomeBanners.filter(x=>x&&x.image_url).slice(0,4);if(!list.length)return;tigerHomeBannerIndex=(index+list.length)%list.length;tigerRenderHomeBanners()}
+function tigerShowHomeBanner(index){
+ const list=tigerHomeBanners.filter(x=>x&&x.image_url).slice(0,4);if(!list.length)return;
+ tigerHomeBannerIndex=(index+list.length)%list.length;tigerRenderHomeBanners();
+}
 async function loadHomeBanners(){
  const {data,error}=await supabaseClient.from("tiger_live_home_banners").select("id,slot,image_url,storage_path,is_active").eq("is_active",true).order("slot",{ascending:true}).limit(4);
  if(error){console.warn("Home banners:",error.message);return}
  tigerHomeBanners=data||[];tigerHomeBannerIndex=0;tigerRenderHomeBanners();
- if(tigerHomeBannerTimer)clearInterval(tigerHomeBannerTimer);if(tigerHomeBanners.length>1)tigerHomeBannerTimer=setInterval(()=>tigerShowHomeBanner(tigerHomeBannerIndex+1),4500);
+ if(tigerHomeBannerTimer)clearInterval(tigerHomeBannerTimer);
+ if(tigerHomeBanners.length>1)tigerHomeBannerTimer=setInterval(()=>tigerShowHomeBanner(tigerHomeBannerIndex+1),4500);
  const root=$("tigerHomeBannerCarousel");if(root&&!root.dataset.swipeBound){root.dataset.swipeBound="1";root.addEventListener("touchstart",e=>{tigerHomeBannerTouchX=e.touches&&e.touches[0]?e.touches[0].clientX:null},{passive:true});root.addEventListener("touchend",e=>{if(tigerHomeBannerTouchX===null)return;const end=e.changedTouches&&e.changedTouches[0]?e.changedTouches[0].clientX:tigerHomeBannerTouchX;const dx=end-tigerHomeBannerTouchX;if(Math.abs(dx)>35)tigerShowHomeBanner(tigerHomeBannerIndex+(dx<0?1:-1));tigerHomeBannerTouchX=null},{passive:true})}
 }
 async function loadOwnerHomeBanners(){
@@ -5257,5 +5272,24 @@ async function ensureTigerLiveGiftFeed(){
 }
 </style>
 
+
+<style id="tiger-live-banner-horizontal-slide-v4">
+#homePage #bigoHomeHub #tigerLiveDiscovery .tiger-flow-fixed-head #tigerHomeBannerCarousel{touch-action:pan-y!important}
+#homePage #bigoHomeHub #tigerHomeBannerCarousel .tiger-banner-track{
+ position:absolute!important;inset:0!important;display:flex!important;flex-direction:row!important;
+ width:100%!important;height:100%!important;will-change:transform!important;
+ transition:transform 680ms cubic-bezier(.35,.05,.2,1)!important;
+}
+#homePage #bigoHomeHub #tigerHomeBannerCarousel .tiger-banner-track img{
+ position:relative!important;inset:auto!important;display:block!important;
+ flex:0 0 100%!important;width:100%!important;height:100%!important;min-width:100%!important;
+ object-fit:cover!important;opacity:1!important;transform:none!important;
+ transition:none!important;
+}
+#homePage #bigoHomeHub #tigerHomeBannerCarousel .tiger-banner-dots button{transition:width .25s ease,background .25s ease!important}
+@media(prefers-reduced-motion:reduce){
+ #homePage #bigoHomeHub #tigerHomeBannerCarousel .tiger-banner-track{transition:none!important}
+}
+</style>
 </body>
 </html>
