@@ -5365,5 +5365,42 @@ async function ensureTigerLiveGiftFeed(){
 }
 </style>
 
+
+<style id="tiger-live-final-live-identity-layout-v18">
+/* Top visitor strip: circular avatar only; VIP badge remains attached to the photo. */
+#liveRoomStage .live-host-visitor-top-card{
+ display:inline-flex!important;vertical-align:top!important;position:relative!important;
+ align-items:center!important;justify-content:center!important;
+ width:50px!important;height:50px!important;min-width:50px!important;max-width:50px!important;
+ padding:3px!important;margin:7px 5px 8px!important;border:0!important;
+ border-radius:50%!important;background:transparent!important;box-shadow:none!important;
+ overflow:visible!important;
+}
+#liveRoomStage .live-host-visitor-top-avatar{
+ position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ width:42px!important;height:42px!important;min-width:42px!important;
+ margin:0!important;border:2px solid #ffd66b!important;border-radius:50%!important;
+ overflow:visible!important;background:#24102f!important;
+}
+#liveRoomStage .live-host-visitor-top-avatar img{
+ display:block!important;width:100%!important;height:100%!important;
+ object-fit:cover!important;border-radius:50%!important;overflow:hidden!important;
+}
+#liveRoomStage .live-host-visitor-top-meta,
+#liveRoomStage .live-host-visitor-top-card>i{display:none!important}
+/* Full identity stays in the lower participant list, including name, TIGER ID and VIP. */
+#liveRoomStage #liveRoomParticipants .live-participant-identity{display:flex!important;visibility:visible!important}
+#liveRoomStage #liveRoomParticipants .live-participant-meta{display:flex!important;flex-direction:column!important}
+#liveRoomStage #liveRoomParticipants .live-participant-meta b,
+#liveRoomStage #liveRoomParticipants .live-participant-meta small{display:block!important;visibility:visible!important;opacity:1!important}
+/* Keep host name, Diamond balance, Follow control and elapsed timer visible. */
+#liveRoomStage #liveHostProfileCard,
+#liveRoomStage #liveHostName,
+#liveRoomStage .live-host-diamond,
+#liveRoomStage #liveFollowButton,
+#liveRoomStage #tigerLiveElapsedTimer{visibility:visible!important;opacity:1!important}
+#liveRoomStage #liveHostProfileCard{display:flex!important}
+</style>
+
 </body>
 </html>
