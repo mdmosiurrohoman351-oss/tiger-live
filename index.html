@@ -2920,6 +2920,7 @@ function selectLiveRoomGift(button){
  liveRoomSelectedGift={name:button.dataset.gift,amount:Number(button.dataset.amount),musicKey};
  const hint=$("liveGiftMusicHint");
  if(hint)hint.textContent="🎵 "+TIGER_GIFT_MUSIC_NAMES[musicKey]+" — এই Gift-এর জন্য অটোমেটিক নির্ধারিত মিউজিক।";
+ updateLiveGiftSelectionSummary();
 }
 const TIGER_GIFT_MUSIC_NAMES=["বাংলা প্রেমের সুর • Instrumental","বাংলা বাউল ফিউশন • Instrumental","বাংলা আধুনিক সুর • Instrumental","বাংলা উৎসব • Instrumental","বাংলা মেলোডি • Instrumental","বাংলা লোকসুর • Instrumental","হিন্দি রোমান্টিক • Instrumental","হিন্দি ক্লাসিক • Instrumental","হিন্দি ডান্স বিট • Instrumental","হিন্দি সিনেমাটিক • Instrumental","বাংলা বাঁশি • Instrumental","হিন্দি বাঁশি • Instrumental","বাংলা পিয়ানো • Instrumental","হিন্দি পিয়ানো • Instrumental","বাংলা সেতার • Instrumental","হিন্দি সেতার • Instrumental","বাংলা সফট মেলোডি • Instrumental","হিন্দি সফট মেলোডি • Instrumental","বাংলা গ্র্যান্ড ফিনালে • Instrumental","হিন্দি গ্র্যান্ড ফিনালে • Instrumental"];
 function playLiveGiftMusic(key){
@@ -2951,7 +2952,7 @@ async function sendLiveRoomGift(){
  const button=$("liveRoomGiftSend"),out=$("liveRoomGiftMessage");
  if(!liveKitRoom||!liveRoomHostUserId)return out.textContent="Live Room তথ্য পাওয়া যায়নি।";
  if(!liveRoomSelectedGift?.name||!Number.isSafeInteger(liveRoomSelectedGift.amount))return out.textContent="একটি Gift নির্বাচন করুন।";
- const recipientIds=[...liveGiftSelectedRecipients].filter(id=>id!==currentUser?.id&&liveGiftRecipientProfiles.has(id));
+ const recipientIds=[...liveGiftSelectedRecipients].filter(id=>id!==currentUser?.id&&liveGiftRecipientProfiles.has(id)).sort();
  if(!recipientIds.length)return out.textContent="Gift পাঠানোর জন্য অন্তত একজন লাইভ ইউজার নির্বাচন করুন।";
  if(recipientIds.length>12)return out.textContent="একসঙ্গে সর্বোচ্চ ১২ জনকে Gift পাঠানো যাবে।";
  const total=recipientIds.length*liveRoomSelectedGift.amount;
