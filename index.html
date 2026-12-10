@@ -2001,7 +2001,7 @@ function buildBigoHome(){
  const section=document.createElement("section");
  section.id="bigoHomeHub";
  section.className="bigo-home-hub tiger-rooms-only-home";
- section.innerHTML="<section id=\"tigerLiveDiscovery\" class=\"tiger-live-discovery\"><div class=\"tiger-flow-fixed-head\"><div class=\"tiger-flow-topbar\"><div class=\"tiger-flow-brand\"><span class=\"tiger-flow-logo\"><img src=\"assets/tiger-logo.svg\" alt=\"TIGER LIVE tiger logo\"></span><div><b>TIGER LIVE</b><small>বাংলা • English</small></div></div><div class=\"tiger-flow-actions\"><button type=\"button\" aria-label=\"Notifications\" onclick=\"go('notificationSection')\">🔔</button><button type=\"button\" aria-label=\"VIP\" onclick=\"go('vipFuture')\">👑</button></div></div><div class=\"tiger-flow-notice\"><span>📢</span><div>Welcome To TIGER LIVE • বাংলা • English • Live Community</div></div><div class=\"flow-home-tabs\"><button type=\"button\" class=\"active\" onclick=\"filterLiveRooms('all',this)\">▣ All</button><button type=\"button\" onclick=\"filterLiveRooms('all',this)\">💗 Following</button><button type=\"button\" onclick=\"filterLiveRooms('video',this)\">📹 Video</button><button type=\"button\" onclick=\"filterLiveRooms('audio',this)\">🎙 Audio</button></div></div><div id=\"flowAgencyTicker\" class=\"flow-agency-ticker\"><div class=\"flow-agency-ticker-label\">🏆 ACTIVE AGENCIES</div><div class=\"flow-agency-ticker-window\"><div id=\"flowAgencyTickerTrack\" class=\"flow-agency-ticker-track\">সক্রিয় এজেন্সি লোড হচ্ছে…</div></div></div><div class=\"home-section-head\"><div><small class=\"section-kicker\">LIVE COMMUNITY</small><h3>🔴 LIVE NOW</h3></div><button class=\"feed-refresh\" onclick=\"loadLiveRooms()\">↻ Refresh</button></div><label class=\"live-search-wrap\"><span>⌕</span><input id=\"liveSearch\" type=\"search\" placeholder=\"রুম বা হোস্টের নাম খুঁজুন…\" oninput=\"filterLiveRooms()\"></label><div id=\"liveRoomFeed\" class=\"discovery-grid\"></div></section>"
+ section.innerHTML="<section id=\"tigerLiveDiscovery\" class=\"tiger-live-discovery\"><div class=\"tiger-flow-fixed-head\"><div class=\"tiger-flow-topbar\"><div class=\"tiger-flow-brand\"><span class=\"tiger-flow-logo\"><img src=\"assets/tiger-logo.svg\" alt=\"TIGER LIVE tiger logo\"></span><div><b>TIGER LIVE</b><small>বাংলা • English</small></div></div><div class=\"tiger-flow-actions\"><button type=\"button\" aria-label=\"Notifications\" onclick=\"go('notificationSection')\">🔔</button><button type=\"button\" aria-label=\"VIP\" onclick=\"go('vipFuture')\">👑</button></div></div><div class=\"tiger-flow-notice\"><span>📢</span><div>Welcome To TIGER LIVE • বাংলা • English • Live Community</div></div><div id=\"tigerHomeBannerCarousel\" class=\"tiger-home-carousel\" role=\"region\" aria-label=\"TIGER LIVE promotional banners\"><div class=\"banner-fallback\">TIGER LIVE<small>OFFERS • EVENTS • LIVE COMMUNITY</small></div><div class=\"tiger-banner-dots\" aria-label=\"Banner navigation\"></div><div class=\"tiger-banner-count\">1 / 4</div></div><div class=\"flow-home-tabs\"><button type=\"button\" class=\"active\" onclick=\"filterLiveRooms('all',this)\">▣ All</button><button type=\"button\" onclick=\"filterLiveRooms('all',this)\">💗 Following</button><button type=\"button\" onclick=\"filterLiveRooms('video',this)\">📹 Video</button><button type=\"button\" onclick=\"filterLiveRooms('audio',this)\">🎙 Audio</button></div></div><div id=\"flowAgencyTicker\" class=\"flow-agency-ticker\"><div class=\"flow-agency-ticker-label\">🏆 ACTIVE AGENCIES</div><div class=\"flow-agency-ticker-window\"><div id=\"flowAgencyTickerTrack\" class=\"flow-agency-ticker-track\">সক্রিয় এজেন্সি লোড হচ্ছে…</div></div></div><div class=\"home-section-head\"><div><small class=\"section-kicker\">LIVE COMMUNITY</small><h3>🔴 LIVE NOW</h3></div><button class=\"feed-refresh\" onclick=\"loadLiveRooms()\">↻ Refresh</button></div><label class=\"live-search-wrap\"><span>⌕</span><input id=\"liveSearch\" type=\"search\" placeholder=\"রুম বা হোস্টের নাম খুঁজুন…\" oninput=\"filterLiveRooms()\"></label><div id=\"liveRoomFeed\" class=\"discovery-grid\"></div></section>"
  return section;
 }
 function openProfileAgencyList(){
@@ -5226,5 +5226,36 @@ async function ensureTigerLiveGiftFeed(){
  #liveRoomStage #tigerAudioSeatLayout.active #tigerAudioSeatGrid .tiger-audio-seat-avatar{width:44px!important;height:44px!important;min-width:44px!important}
 }
 </style>
+
+<style id="tiger-live-home-banner-visible-v3">
+#homePage #bigoHomeHub #tigerLiveDiscovery .tiger-flow-fixed-head #tigerHomeBannerCarousel{
+ display:block!important;position:relative!important;flex:0 0 auto!important;
+ width:100%!important;aspect-ratio:16/7!important;min-height:132px!important;
+ max-height:190px!important;height:auto!important;margin:10px 0 12px!important;
+ padding:0!important;overflow:hidden!important;border-radius:16px!important;
+ border:1px solid #d7a64b!important;
+ background:linear-gradient(120deg,#17152b,#49245f 55%,#a13b82)!important;
+ box-shadow:0 7px 20px #140b2850!important;visibility:visible!important;opacity:1!important;
+}
+#homePage #bigoHomeHub #tigerHomeBannerCarousel .banner-fallback{
+ display:grid;place-content:center;gap:7px;text-align:center;color:#fff!important;
+ font-size:clamp(20px,5vw,27px);font-weight:900;letter-spacing:2px;
+ background:radial-gradient(circle at 85% 15%,#e8b75b55,transparent 38%),linear-gradient(120deg,#17152b,#49245f 55%,#a13b82);
+}
+#homePage #bigoHomeHub #tigerHomeBannerCarousel .banner-fallback small{
+ display:block;font-size:10px;letter-spacing:1.5px;color:#f4dba7;
+}
+#homePage #bigoHomeHub #tigerHomeBannerCarousel img{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ object-fit:cover!important;opacity:0!important;transition:opacity .5s ease!important;
+}
+#homePage #bigoHomeHub #tigerHomeBannerCarousel img.active{opacity:1!important}
+#homePage #bigoHomeHub #tigerHomeBannerCarousel .tiger-banner-dots{bottom:8px!important}
+#homePage #bigoHomeHub #tigerHomeBannerCarousel .tiger-banner-count{top:8px!important}
+@media(prefers-reduced-motion:reduce){
+ #homePage #bigoHomeHub #tigerHomeBannerCarousel img{transition:none!important}
+}
+</style>
+
 </body>
 </html>
