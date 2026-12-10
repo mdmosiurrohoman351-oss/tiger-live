@@ -2901,9 +2901,10 @@ async function sendLiveRoomGift(){
   const recipientName=String(liveRoomHostProfile?.host_name||$("liveHostName")?.textContent||"TIGER LIVE Host");
   const musicKey=Math.max(0,Math.min(19,Number(liveRoomSelectedGift.musicKey)||0));const musicName=TIGER_GIFT_MUSIC_NAMES[musicKey]||TIGER_GIFT_MUSIC_NAMES[0];
   const giftPayload={type:"gift",name,recipientName,gift:liveRoomSelectedGift.name,amount:liveRoomSelectedGift.amount,musicKey,musicName,senderId:currentUser.id,eventId:String(data||requestKey),at:Date.now()};
-  await publishLiveRoomData(giftPayload);
+  // Wallet transaction is authoritative. Realtime animation failures must not report a failed gift.
+  try{await publishLiveRoomData(giftPayload)}catch(roomBroadcastError){console.warn("Gift transaction saved; room animation broadcast failed",roomBroadcastError)}
   tigerLiveRenderGiftTicker(giftPayload);
-  try{const feed=await ensureTigerLiveGiftFeed();await feed.send({type:"broadcast",event:"gift",payload:giftPayload})}catch(feedError){console.warn("Gift saved, but global ticker broadcast failed",feedError)}
+  try{const feed=await ensureTigerLiveGiftFeed();await feed.send({type:"broadcast",event:"gift",payload:giftPayload})}catch(feedError){console.warn("Gift transaction saved; global ticker broadcast failed",feedError)}
   playLiveGiftMusic(musicKey);
   out.textContent="🎉 "+liveRoomSelectedGift.name+" Gift সফলভাবে পাঠানো হয়েছে!";
   appendLiveRoomChat("You",liveRoomSelectedGift.name+" Gift • 💎 "+liveRoomSelectedGift.amount,true,{userId:currentUser?.id,isCurrentUser:true});
@@ -5400,6 +5401,48 @@ async function ensureTigerLiveGiftFeed(){
 #liveRoomStage #liveFollowButton,
 #liveRoomStage #tigerLiveElapsedTimer{visibility:visible!important;opacity:1!important}
 #liveRoomStage #liveHostProfileCard{display:flex!important}
+</style>
+
+
+<style id="tiger-live-bigo-room-compact-v19">
+/* Visitor strip: small circular photos only; keep VIP badges visible. */
+#liveRoomStage .live-host-visitor-top-card{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ width:46px!important;height:46px!important;min-width:46px!important;max-width:46px!important;
+ padding:2px!important;margin:4px 3px!important;border:0!important;border-radius:50%!important;
+ background:transparent!important;box-shadow:none!important;overflow:visible!important;
+}
+#liveRoomStage .live-host-visitor-top-avatar{
+ width:40px!important;height:40px!important;min-width:40px!important;
+ border:2px solid #f4c45a!important;border-radius:50%!important;overflow:visible!important;
+}
+#liveRoomStage .live-host-visitor-top-meta,
+#liveRoomStage .live-host-visitor-top-card>i{display:none!important}
+#liveRoomStage .live-host-visitor-top-avatar img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important}
+/* Compact caller list, like the reference live-room call sheet. */
+#liveGuestSeatPanel{
+ left:50%!important;right:auto!important;top:calc(env(safe-area-inset-top) + 88px)!important;
+ transform:translateX(-50%)!important;width:min( calc(100vw - 28px), 340px)!important;
+ max-width:340px!important;max-height:34vh!important;overflow-y:auto!important;
+ padding:9px!important;border-radius:14px!important;
+}
+#liveGuestSeatPanel .live-call-panel-head{gap:7px!important;padding-bottom:6px!important;font-size:13px!important}
+#liveGuestSeatPanel .live-call-panel-head button{width:27px!important;min-width:27px!important;height:27px!important}
+#liveGuestSeatPanel .live-call-panel-list{gap:5px!important;padding-top:6px!important}
+#liveGuestSeatPanel .live-call-request-row{gap:5px!important;padding:6px!important;border-radius:9px!important}
+#liveGuestSeatPanel .live-call-request-name{font-size:12px!important}
+#liveGuestSeatPanel .live-call-request-info small{font-size:10px!important}
+#liveGuestSeatPanel .live-call-request-row button{min-height:30px!important;padding:5px 8px!important;font-size:11px!important}
+#liveGuestSeatPanel .live-call-request-row .live-call-decline{min-width:28px!important}
+@media(max-width:390px){
+ #liveGuestSeatPanel{width:calc(100vw - 24px)!important;max-height:32vh!important;padding:8px!important}
+ #liveGuestSeatPanel .live-call-request-row{padding:5px!important}
+}
+/* Keep lower identity details readable, without affecting the full-screen host video. */
+#liveRoomStage #liveRoomParticipants .live-participant-identity{max-width:100%!important;min-width:0!important}
+#liveRoomStage #liveRoomParticipants .live-participant-meta{min-width:0!important}
+#liveRoomStage #liveRoomParticipants .live-participant-meta b,
+#liveRoomStage #liveRoomParticipants .live-participant-meta small{overflow-wrap:anywhere!important}
 </style>
 
 </body>
