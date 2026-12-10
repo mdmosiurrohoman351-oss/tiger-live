@@ -2362,7 +2362,7 @@ function updateTigerAudioSeats(){
  const participants=$("liveRoomParticipants");if(participants)participants.style.setProperty("display","none","important");
  const grid=$("tigerAudioSeatGrid");if(!grid)return;
  grid.style.setProperty("display","grid","important");grid.style.setProperty("grid-template-columns","repeat(3,minmax(0,1fr))","important");grid.style.setProperty("width","100%","important");
- const people=liveKitRoom?Array.from(liveKitRoom.remoteParticipants.values()):[];
+ const people=liveKitRoom?Array.from(liveKitRoom.remoteParticipants.values()).filter(person=>liveGuestSpeakers.has(person.identity)):[];
  const meta=currentUser?.user_metadata||{},profile=liveRoomHostProfile||{};
  const hostName=String(profile.host_name||profile.display_name||$("liveHostName")?.textContent?.trim()||meta.full_name||meta.name||"TIGER LIVE User");
  const hostAvatarUrl=String(profile.host_avatar_url||profile.avatar_url||liveHostAvatarUrl||meta.avatar_url||meta.picture||meta.photo_url||"");
@@ -2824,11 +2824,37 @@ async function requestLiveGuestSeat(){
 }
 async function decideLiveGuestRequest(id,action){if(!liveRoomIsHost||!id)return;try{const {error}=await supabaseClient.rpc("tiger_live_room_call_decide",{p_request_id:id,p_action:action});if(error)throw error;await refreshLiveGuestQueue()}catch(e){showLiveRoomToast(e.message,true)}}
 async function approveLiveGuestSeat(requestId){
- if(!liveRoomIsHost||!requestId)return;try{const {error}=await supabaseClient.rpc("tiger_live_room_call_decide",{p_request_id:requestId,p_action:"accept"});if(error)throw error;const v=[...liveGuestRequests.values()].find(x=>x.requestId===requestId);if(!v)throw Error("কলার পাওয়া যায়নি");
- const {data:p,error:pe}=await supabaseClient.functions.invoke("livekit-token",{body:{action:"speaker-permission",roomId:liveKitRoom.name,targetUserId:v.id,enabled:true}});
- if(pe||!p?.success){await supabaseClient.rpc("tiger_live_room_call_decide",{p_request_id:requestId,p_action:"remove"});throw pe||Error(p?.error||"LiveKit permission failed")}
- liveGuestSpeakers.add(v.id);participantCard(v.id,v.name,false)?.classList.add("live-room-speaker");await refreshLiveGuestQueue();showLiveRoomToast("কলার লাইভে যুক্ত হয়েছেন।")
- }catch(e){showLiveRoomToast("কলার গ্রহণ করা যায়নি: "+e.message,true);await refreshLiveGuestQueue()}
+ if(!liveRoomIsHost||!requestId||!liveKitRoom)return;
+ let v=[...liveGuestRequests.values()].find(x=>x.requestId===requestId);
+ if(!v){await refreshLiveGuestQueue();v=[...liveGuestRequests.values()].find(x=>x.requestId===requestId)}
+ if(!v){showLiveRoomToast("কলার তালিকায় পাওয়া যায়নি। আবার Refresh করুন।",true);return}
+ try{
+  const {error}=await supabaseClient.rpc("tiger_live_room_call_decide",{p_request_id:requestId,p_action:"accept"});
+  if(error)throw error;
+  showLiveRoomToast("কলারকে যুক্ত করা হচ্ছে…");
+  // A participant permission update fails if the caller has not finished joining LiveKit yet.
+  const deadline=Date.now()+15000;
+  while(Date.now()<deadline&&!liveKitRoom.remoteParticipants.has(v.id))await new Promise(resolve=>setTimeout(resolve,300));
+  if(!liveKitRoom.remoteParticipants.has(v.id))throw new Error("কলার এখনো লাইভ রুমে সংযুক্ত হননি। তাঁকে রুমে থাকতে বলে আবার গ্রহণ করুন।");
+  let result=null,lastError=null;
+  for(let attempt=0;attempt<4;attempt++){
+   const response=await supabaseClient.functions.invoke("livekit-token",{body:{action:"speaker-permission",roomId:liveKitRoom.name,targetUserId:v.id,enabled:true}});
+   result=response.data;lastError=response.error;
+   if(!lastError&&result?.success)break;
+   await new Promise(resolve=>setTimeout(resolve,500*(attempt+1)));
+  }
+  if(lastError||!result?.success)throw lastError||new Error(result?.detail||result?.error||"LiveKit permission update failed");
+  liveGuestSpeakers.add(v.id);
+  const participant=liveKitRoom.remoteParticipants.get(v.id);
+  if(participant)participantCard(v.id,participant.name||v.name,false)?.classList.add("live-room-speaker");
+  await refreshLiveGuestQueue();
+  updateTigerAudioSeats();
+  showLiveRoomToast("কলার লাইভ সিটে যুক্ত হয়েছেন।");
+ }catch(e){
+  console.error("Accept live caller failed",e);
+  showLiveRoomToast("কলারকে সিটে তোলা যায়নি: "+(e.message||e),true);
+  await refreshLiveGuestQueue();
+ }
 }
 async function leaveLiveGuestSeat(){
  if(!liveGuestRequestId||!liveKitRoom)return;
@@ -5491,6 +5517,19 @@ async function ensureTigerLiveGiftFeed(){
  #liveRoomStage #liveHostProfileCard{left:8px!important;right:92px!important}
  #liveRoomStage #liveRightControlRail{right:7px!important}
 }
+</style>
+
+
+<style id="tiger-live-caller-transparent-ui-v1">
+/* Caller seats show only accepted speakers; keep identity labels legible and transparent. */
+#liveRoomStage #tigerAudioSeatGrid .tiger-audio-seat.occupied{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+#liveRoomStage #tigerAudioSeatGrid .tiger-audio-seat .tiger-audio-seat-avatar{background:transparent!important;box-shadow:none!important}
+#liveRoomStage #tigerAudioSeatGrid .tiger-audio-seat.occupied small{display:block!important;max-width:100%;padding:2px 3px;background:transparent!important;color:#fff!important;text-shadow:0 1px 4px #000,0 1px 8px #000!important;font-size:12px!important;font-weight:800!important;white-space:normal!important;overflow-wrap:anywhere!important;text-align:center!important}
+#liveRoomStage #liveRoomParticipants .live-room-participant{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+#liveRoomStage #liveRoomParticipants .live-participant-identity{background:transparent!important;border:0!important;box-shadow:none!important}
+#liveRoomStage #liveRoomChatSheet .live-room-chat-compose{display:flex!important;align-items:center!important;gap:5px!important}
+#liveRoomStage #liveRoomChatSheet .live-room-chat-compose input{min-width:0!important;flex:1!important;height:36px!important;min-height:36px!important;padding:6px 9px!important;margin:0!important;font-size:14px!important}
+#liveRoomStage #liveRoomChatSheet .live-room-chat-compose button{flex:0 0 auto!important;min-width:54px!important;height:36px!important;padding:6px 10px!important;margin:0!important}
 </style>
 
 </body>
