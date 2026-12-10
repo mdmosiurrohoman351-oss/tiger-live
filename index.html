@@ -1599,6 +1599,28 @@ body:has(#homePage.active){background:#f3f4f7!important;color:#252532!important}
 #liveRoomStage #liveCameraOffPosterImage{display:block!important;object-fit:cover!important;object-position:center!important}
 #liveRoomStage #liveCameraOffPosterFallback{background:radial-gradient(circle,#54236f,#171020 70%)!important}
 </style>
+
+<style id="tiger-live-video-host-avatar-photo-mask-v1">
+/* Keep the VIP badge and decorative frame outside the clipping boundary,
+   while clipping the actual host photo to the circular avatar opening. */
+#liveRoomStage .live-host-avatar > img:not(.tiger-live-applied-vip-frame),
+#liveRoomStage #liveHostAvatar > img:not(.tiger-live-applied-vip-frame) {
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  flex:0 0 100%!important;
+  border-radius:50%!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  clip-path:circle(50% at 50% 50%)!important;
+  -webkit-clip-path:circle(50% at 50% 50%)!important;
+}
+</style>
+
 </head>
 <body><div class="container">
 
