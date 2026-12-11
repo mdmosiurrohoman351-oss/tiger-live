@@ -6681,7 +6681,9 @@ body.tiger-live-room-open:not(.tiger-live-host-room) #liveRoomStage #liveStopBro
   syncCleanProfiles();
   const stage=byId("liveRoomStage");if(!stage)return;
   const observer=new MutationObserver(syncCleanProfiles);
-  observer.observe(stage,{subtree:true,childList:true,attributes:true,attributeFilter:["class"]});
+  /* Watch only fullscreen class changes on the stage. Watching every child mutation
+     caused syncCleanProfiles() to trigger itself continuously and freeze live entry. */
+  observer.observe(stage,{attributes:true,attributeFilter:["class"]});
   ["liveHostAvatar","liveHostName"].forEach(id=>{
    const el=byId(id);if(el)new MutationObserver(syncCleanProfiles).observe(el,{subtree:true,childList:true,characterData:true,attributes:true});
   });
