@@ -5744,6 +5744,115 @@ body.tiger-live-room-open:not(.tiger-live-host-room) #liveRoomStage #liveStopBro
  }
 }
 </style>
+
+<style id="tiger-live-teal-gold-room-adaptation-v1">
+/* Visual adaptation of the supplied teal/gold room concept.
+   Keep existing LiveKit, Supabase, seat, gift, chat and call DOM/actions intact. */
+#liveRoomStage{
+ color:#fff!important;
+ background:radial-gradient(circle at 50% 0%,#0e3a3f 0%,#07191c 72%)!important;
+}
+#liveRoomStage #liveHostProfileCard{
+ position:absolute!important;
+ top:calc(env(safe-area-inset-top) + 54px)!important;
+ left:10px!important;right:10px!important;
+ width:auto!important;max-width:none!important;
+ min-height:58px!important;
+ padding:8px 12px!important;margin:0!important;
+ border:1px solid rgba(245,183,39,.48)!important;
+ border-radius:18px!important;
+ background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.055))!important;
+ box-shadow:0 10px 28px rgba(0,0,0,.28)!important;
+ backdrop-filter:blur(12px)!important;
+}
+#liveRoomStage .live-host-avatar{
+ border:2px solid #f5b727!important;
+ box-shadow:0 0 0 3px rgba(245,183,39,.16)!important;
+}
+#liveRoomStage .live-host-diamond{
+ border:1px solid rgba(125,211,252,.35)!important;
+ border-radius:999px!important;
+ background:rgba(14,165,233,.18)!important;
+ color:#e0f2fe!important;
+}
+#liveRoomStage #liveRoomTopActions{
+ position:fixed!important;
+ top:calc(env(safe-area-inset-top) + 8px)!important;
+ left:10px!important;right:auto!important;
+ z-index:100130!important;
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;
+ gap:8px!important;margin:0!important;padding:0!important;
+ width:auto!important;pointer-events:auto!important;
+}
+#liveRoomStage #liveStopBroadcastButton,
+#liveRoomStage #liveViewerNextButton{
+ min-width:88px!important;max-width:142px!important;min-height:36px!important;
+ padding:8px 13px!important;border-radius:999px!important;
+ font-size:11px!important;font-weight:800!important;line-height:1.15!important;
+ box-shadow:0 6px 18px rgba(0,0,0,.3)!important;
+}
+#liveRoomStage #liveStopBroadcastButton{
+ background:linear-gradient(135deg,#f43f5e,#be123c)!important;
+ border:1px solid rgba(255,255,255,.24)!important;color:#fff!important;
+}
+#liveRoomStage #liveViewerNextButton{
+ background:linear-gradient(135deg,#fbbf24,#d97706)!important;
+ border:1px solid rgba(255,255,255,.24)!important;color:#111827!important;
+}
+#liveRoomStage #liveStopBroadcastButton.hidden,
+#liveRoomStage #liveViewerNextButton.hidden{display:none!important}
+body.tiger-live-host-room #liveRoomStage #liveViewerNextButton{display:none!important;visibility:hidden!important;pointer-events:none!important}
+body.tiger-live-host-room #liveRoomStage #liveStopBroadcastButton{display:inline-flex!important;visibility:visible!important}
+body.tiger-live-room-open:not(.tiger-live-host-room) #liveRoomStage #liveStopBroadcastButton{display:none!important;visibility:hidden!important;pointer-events:none!important}
+#liveRoomStage #liveLeaveButton{
+ top:calc(env(safe-area-inset-top) + 8px)!important;right:10px!important;left:auto!important;
+ bottom:auto!important;transform:none!important;
+ border-radius:999px!important;background:rgba(225,29,72,.22)!important;
+ border:1px solid rgba(255,255,255,.2)!important;
+}
+#liveRoomStage #liveRightControlRail{
+ background:rgba(10,25,30,.72)!important;
+ border:1px solid rgba(255,255,255,.16)!important;
+ border-radius:999px!important;backdrop-filter:blur(12px)!important;
+}
+#liveRoomStage #liveRightControlRail button{
+ border-radius:50%!important;background:rgba(255,255,255,.12)!important;
+}
+#liveRoomStage #liveRoomActionBar{
+ background:rgba(12,24,34,.88)!important;
+ border:1px solid rgba(255,255,255,.16)!important;
+ border-radius:22px 22px 0 0!important;
+ backdrop-filter:blur(14px)!important;
+ box-shadow:0 -10px 28px rgba(0,0,0,.35)!important;
+}
+#liveRoomStage #liveRoomActionBar button{
+ background:linear-gradient(145deg,#7b4ce2,#5832b8)!important;
+ border:1px solid rgba(255,255,255,.18)!important;border-radius:15px!important;
+}
+#liveRoomStage #tigerAudioSeatLayout{
+ background:linear-gradient(180deg,rgba(14,58,63,.16),rgba(7,25,28,.28))!important;
+ border-radius:22px!important;
+}
+#liveRoomStage .tiger-audio-seat-avatar{
+ background:radial-gradient(circle at 30% 30%,#f5b727,#d97706)!important;
+ border:2px solid rgba(255,255,255,.28)!important;
+ color:#111827!important;
+}
+#liveRoomStage .tiger-audio-seat.occupied .tiger-audio-seat-avatar{
+ border-color:#f5b727!important;
+}
+#liveRoomStage.live-video-fullscreen #liveRoomParticipants video,
+#liveRoomStage.live-video-fullscreen .live-room-participant video{
+ object-fit:cover!important;
+}
+@media(max-width:390px){
+ #liveRoomStage #liveRoomTopActions{left:7px!important;top:calc(env(safe-area-inset-top) + 7px)!important}
+ #liveRoomStage #liveLeaveButton{right:7px!important;top:calc(env(safe-area-inset-top) + 7px)!important}
+ #liveRoomStage #liveHostProfileCard{top:calc(env(safe-area-inset-top) + 51px)!important;left:7px!important;right:7px!important}
+ #liveRoomStage #liveStopBroadcastButton,#liveRoomStage #liveViewerNextButton{min-width:78px!important;max-width:116px!important;min-height:34px!important;padding:7px 10px!important;font-size:10px!important}
+}
+</style>
+
 </body>
 </html>
 
