@@ -2759,7 +2759,7 @@ async function sendLiveRoomChat(){
  }catch(e){showLiveRoomToast("Message পাঠানো যায়নি: "+e.message,true)}
 }
 function setLiveCameraOffPoster(show){
- if(show&&liveRoomIsHost&&currentUser?.id){const hostAvatar=document.querySelector("#liveRoomParticipants .live-room-main-host .live-participant-avatar img");if(hostAvatar&&hostAvatar.src)liveHostAvatarUrl=hostAvatar.src;}
+ if(show&&liveRoomIsHost&&currentUser?.id){const sources=["#liveRoomParticipants .live-room-main-host .live-participant-avatar img","#liveHostProfileCard .live-host-avatar img","#liveHostProfileCard .live-host-avatar-stack img"];for(const selector of sources){const hostAvatar=document.querySelector(selector);if(hostAvatar?.src){liveHostAvatarUrl=hostAvatar.src;break}}if(!liveHostAvatarUrl){const meta=currentUser.user_metadata||{};liveHostAvatarUrl=meta.avatar_url||meta.picture||meta.photo_url||liveRoomHostProfile?.avatar_url||liveRoomHostProfile?.host_avatar_url||""}}
  const poster=$("liveCameraOffPoster"),image=$("liveCameraOffPosterImage"),fallback=$("liveCameraOffPosterFallback");
  if(!poster)return;
  const visible=!!show&&liveRoomType==="video";
@@ -2794,8 +2794,11 @@ function ensureVideoHostOverlayVisible(){
  profile.style.setProperty("opacity","1","important");
  profile.style.setProperty("position","fixed","important");
  profile.style.setProperty("z-index","100100","important");
- profile.style.setProperty("top","calc(env(safe-area-inset-top) + 58px)","important");
+ profile.style.setProperty("top","auto","important");
+ profile.style.setProperty("bottom","calc(env(safe-area-inset-bottom) + 112px)","important");
  profile.style.setProperty("left","10px","important");
+ profile.style.setProperty("transform","scale(.88)","important");
+ profile.style.setProperty("transform-origin","bottom left","important");
  profile.style.setProperty("right","112px","important");
  profile.style.setProperty("width","auto","important");
  profile.style.setProperty("max-width","none","important");
@@ -6080,5 +6083,15 @@ body.tiger-live-room-open:not(.tiger-live-host-room) #liveRoomStage #liveStopBro
 }
 #liveRoomStage.live-video-fullscreen #liveRoomParticipants:has(.live-room-speaker:not(.live-room-main-host)) .live-room-main-host{
  grid-column:auto!important;grid-row:auto!important;order:0!important;
+}
+</style>
+
+<style id="tiger-live-profile-bottom-and-camera-poster-v1">
+#liveRoomStage.live-video-fullscreen #liveHostProfileCard{
+ top:auto!important;bottom:calc(env(safe-area-inset-bottom) + 112px)!important;
+ transform:scale(.88)!important;transform-origin:bottom left!important;
+}
+#liveRoomStage.live-video-fullscreen #liveCameraOffPoster img{
+ display:block!important;visibility:visible!important;opacity:1!important;
 }
 </style>
