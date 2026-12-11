@@ -6297,7 +6297,7 @@ body.tiger-live-room-open:not(.tiger-live-host-room) #liveRoomStage #liveStopBro
 
 <style id="tiger-live-profile-layout-unified-v6">
 /* Single authoritative video-live profile layout; legacy card is hidden data source only. */
-#liveRoomStage #tigerLiveTopStatsCard,#liveRoomStage #tigerLiveBottomNameCard{display:none!important}
+#liveRoomStage #tigerLiveTopStatsCard{display:none!important}#liveRoomStage #tigerLiveBottomNameCard{display:none!important;visibility:hidden!important;opacity:0!important}
 #liveRoomStage.live-video-fullscreen #liveHostProfileCard{display:none!important;visibility:hidden!important;opacity:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
 #liveRoomStage.live-video-fullscreen #tigerLiveTopStatsCard{position:fixed!important;top:calc(env(safe-area-inset-top) + 12px)!important;left:10px!important;right:62px!important;z-index:100220!important;display:flex!important;flex-direction:row!important;align-items:flex-start!important;gap:10px!important;width:max-content!important;max-width:calc(100% - 82px)!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#fff!important;pointer-events:none!important}
 #liveRoomStage.live-video-fullscreen #tigerLiveTopStatsCard .tiger-live-top-avatar-wrap{order:1!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:5px!important;flex:0 0 52px!important}
@@ -6328,12 +6328,11 @@ body.tiger-live-room-open:not(.tiger-live-host-room) #liveRoomStage #liveStopBro
   if(legacy){["display","visibility","opacity"].forEach(p=>legacy.style.setProperty(p,p==="display"?"none":"hidden","important"));legacy.style.setProperty("background","transparent","important");legacy.style.setProperty("border","0","important");legacy.style.setProperty("box-shadow","none","important")}
   stage.querySelectorAll(".live-host-visitor-top-card").forEach(n=>n.remove());
   const top=ensureCard("tigerLiveTopStatsCard",'<div class="tiger-live-top-avatar-wrap"><div class="tiger-live-top-avatar"></div><b class="tiger-live-top-diamond">💎 <span class="tiger-live-top-balance">0</span></b></div><div class="tiger-live-top-info"><b class="tiger-live-top-name"></b><span class="tiger-live-top-id"></span><span class="tiger-live-top-time"></span></div>');
-  const bottom=ensureCard("tigerLiveBottomNameCard",'<div class="tiger-bottom-avatar"></div><b class="tiger-bottom-name"></b>');
-  copyAvatar(source,top.querySelector(".tiger-live-top-avatar"));copyAvatar(source,bottom.querySelector(".tiger-bottom-avatar"));
+  const bottom=byId("tigerLiveBottomNameCard");if(bottom)bottom.remove();
+  copyAvatar(source,top.querySelector(".tiger-live-top-avatar"));
   top.querySelector(".tiger-live-top-name").textContent=name.textContent.trim();
   top.querySelector(".tiger-live-top-id").textContent=byId("liveHostTigerId")?.textContent?.trim()||"";
   top.querySelector(".tiger-live-top-balance").textContent=byId("liveHostDiamondBalance")?.textContent?.trim()||"0";
-  bottom.querySelector(".tiger-bottom-name").textContent=name.textContent.trim();
   const timer=byId("tigerLiveElapsedValue")||byId("liveHostMiniTimer");
   top.querySelector(".tiger-live-top-time").textContent="LIVE TIME  "+(timer?.textContent?.trim()||"00:00");
   const beauty=byId("liveBeautyButton");if(beauty){beauty.classList.remove("hidden");beauty.style.setProperty("display","flex","important")}
