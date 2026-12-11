@@ -3606,7 +3606,38 @@ async function tigerLiveOwnerDeleteVipFrame(id,path){
  await tigerLiveLoadVipFrames();
 }
 
-async function initializeTigerLive(){buildAppPages();createRoomCards();const {data,error}=await tigerLiveWithTimeout(supabaseClient.auth.getSession(),15000,"লগইন সেশন যাচাই");if(error){msg("authMessage",error.message,true);return}if(data.session?.user)await openDashboard(data.session.user);supabaseClient.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_IN"&&session?.user&&!currentUser)setTimeout(()=>openDashboard(session.user),0);if(event==="SIGNED_OUT"){if(locationRefreshTimer)clearInterval(locationRefreshTimer);locationRefreshTimer=null;if(locationWatchId!==null&&navigator.geolocation)navigator.geolocation.clearWatch(locationWatchId);locationWatchId=null;if(callState)finishCallLocal("Signed out");if(callInboxWatch)supabaseClient.removeChannel(callInboxWatch);callInboxWatch=null;currentUser=null;isOwner=false;if($("ownerPanel"))$("ownerPanel").classList.add("hidden");if($("tigerVipOwnerTools"))$("tigerVipOwnerTools").classList.add("hidden");if($("adminNav"))$("adminNav").classList.add("hidden");if($("ownerShortcut"))$("ownerShortcut").classList.add("hidden");$("dashboard").classList.add("hidden");$("authPanel").classList.remove("hidden")}})}
+async function initializeTigerLive(){
+ buildAppPages();createRoomCards();
+ // Do not touch the Supabase client until its CDN library has loaded.
+ // Keep the phone login panel visible if the network/backend is unavailable.
+ const authPanel=$("authPanel");
+ if(authPanel){authPanel.classList.remove("hidden");authPanel.style.display="block";}
+ try{
+  await ensureTigerSupabaseLoaded();
+  const {data,error}=await tigerLiveWithTimeout(supabaseClient.auth.getSession(),15000,"লগইন সেশন যাচাই");
+  if(error){msg("authMessage","সার্ভার সংযোগ যাচাই করা যায়নি: "+error.message,true);return}
+  if(data.session?.user)await openDashboard(data.session.user);
+  supabaseClient.auth.onAuthStateChange((event,session)=>{
+   if(event==="SIGNED_IN"&&session?.user&&!currentUser)setTimeout(()=>openDashboard(session.user),0);
+   if(event==="SIGNED_OUT"){
+    if(locationRefreshTimer)clearInterval(locationRefreshTimer);locationRefreshTimer=null;
+    if(locationWatchId!==null&&navigator.geolocation)navigator.geolocation.clearWatch(locationWatchId);locationWatchId=null;
+    if(callState)finishCallLocal("Signed out");
+    if(callInboxWatch)supabaseClient.removeChannel(callInboxWatch);callInboxWatch=null;
+    currentUser=null;isOwner=false;
+    if($("ownerPanel"))$("ownerPanel").classList.add("hidden");
+    if($("tigerVipOwnerTools"))$("tigerVipOwnerTools").classList.add("hidden");
+    if($("adminNav"))$("adminNav").classList.add("hidden");
+    if($("ownerShortcut"))$("ownerShortcut").classList.add("hidden");
+    $("dashboard").classList.add("hidden");$("authPanel").classList.remove("hidden");
+   }
+  });
+ }catch(error){
+  console.error("TIGER LIVE startup/auth service error:",error);
+  if(authPanel){authPanel.classList.remove("hidden");authPanel.style.display="block";}
+  msg("authMessage","লগইন সার্ভিসে সংযোগ হচ্ছে না। ইন্টারনেট/CDN বা সার্ভার সংযোগ পরীক্ষা করুন। "+(error?.message||""),true);
+ }
+}
 window.submitAuth=submitAuth;
 document.addEventListener("DOMContentLoaded",()=>{
  const avatarPicker=document.getElementById("firstProfileAvatarFile");
