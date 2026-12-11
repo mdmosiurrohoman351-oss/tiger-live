@@ -6041,7 +6041,15 @@ body.tiger-live-auth-gate #authPanel button{pointer-events:auto!important}
  window.addEventListener("pageshow",enableNativeLoginFocus);
 })();
 </script>
-</body>
+<style id="tiger-live-auth-scroll-keyboard-v2">
+html:has(body.tiger-live-auth-gate),body.tiger-live-auth-gate{height:auto!important;min-height:100%!important;max-height:none!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:auto!important;touch-action:pan-y!important;position:static!important;inset:auto!important}
+body.tiger-live-auth-gate{display:block!important;width:auto!important;-webkit-overflow-scrolling:touch!important}
+body.tiger-live-auth-gate .container{height:auto!important;min-height:0!important;overflow:visible!important}
+body.tiger-live-auth-gate #authPanel{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:2147483646!important;height:auto!important;max-height:none!important;overflow:visible!important;pointer-events:auto!important;touch-action:pan-y!important}
+body.tiger-live-auth-gate #authPanel input#phone,body.tiger-live-auth-gate #authPanel input#password{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:2147483647!important;width:100%!important;height:50px!important;min-height:50px!important;margin:9px 0!important;padding:12px!important;font-size:16px!important;line-height:normal!important;pointer-events:auto!important;touch-action:manipulation!important;user-select:text!important;-webkit-user-select:text!important;-webkit-appearance:none!important;appearance:none!important}
+body.tiger-live-auth-gate #authPanel *{pointer-events:auto}
+</style>
+<script id="tiger-live-auth-scroll-keyboard-v2-script">(function(){function fix(){const d=document.getElementById("dashboard"),a=document.getElementById("authPanel");if(!a||(d&&!d.classList.contains("hidden")))return;document.body.classList.add("tiger-live-auth-gate");document.body.classList.remove("tiger-live-room-open");document.documentElement.classList.remove("tiger-live-video-open");for(const [el,prop,val] of [[document.body,"position","static"],[document.body,"height","auto"],[document.body,"overflow-y","auto"],[document.body,"touch-action","pan-y"],[document.documentElement,"height","auto"],[document.documentElement,"overflow-y","auto"],[document.documentElement,"touch-action","pan-y"]])el.style.setProperty(prop,val,"important");a.classList.remove("hidden");a.style.setProperty("display","block","important");["phone","password"].forEach(id=>{const f=document.getElementById(id);if(f){f.disabled=false;f.readOnly=false;f.removeAttribute("disabled");f.removeAttribute("readonly");f.style.setProperty("pointer-events","auto","important");f.style.setProperty("z-index","2147483647","important")}})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fix,{once:true});else fix();window.addEventListener("pageshow",fix)})();</script></body>
 </html>
 
 <style id="tiger-live-video-caller-picture-in-picture-v1">
