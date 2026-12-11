@@ -5695,35 +5695,45 @@ async function ensureTigerLiveGiftFeed(){
 @media(max-width:390px){#liveRoomStage #liveStopBroadcastButton,#liveRoomStage #liveViewerNextButton{min-width:88px!important;min-height:36px!important;font-size:10px!important}}
 </style>
 
-<script id="tiger-live-next-singleton-guard-v2">
+<script id="tiger-live-next-singleton-guard-v3">
 (function(){
- let observer=null;
- function enforce(host){
+ let observer=null, scheduled=false;
+ const canonicalId="liveViewerNextButton";
+ function isNextControl(el){
+  if(!el || el.id===canonicalId) return false;
+  const tag=el.tagName;
+  if(tag!=="BUTTON" && el.getAttribute("role")!=="button") return false;
+  const label=[el.textContent||"",el.getAttribute("aria-label")||"",el.id||""].join(" ").replace(/\s+/g," ").trim();
+  return /\bnext\b/i.test(label);
+ }
+ function enforce(){
   const stage=document.getElementById("liveRoomStage");
   if(!stage)return;
-  const canonical=document.getElementById("liveViewerNextButton");
-  const clean=()=>{
-   const matches=[...stage.querySelectorAll("button")].filter(b=>b!==canonical&&(/next/i.test((b.textContent||"").trim())||/next/i.test(b.id||"")));
-   if(host){
-    matches.forEach(b=>{b.style.setProperty("display","none","important");b.style.setProperty("visibility","hidden","important");b.style.setProperty("pointer-events","none","important")});
-    if(canonical){canonical.classList.add("hidden");canonical.style.setProperty("display","none","important");canonical.style.setProperty("visibility","hidden","important");canonical.style.setProperty("pointer-events","none","important")}
-   }else{
-    matches.forEach(b=>b.remove());
-    if(canonical){canonical.classList.remove("hidden");canonical.style.removeProperty("display");canonical.style.removeProperty("visibility");canonical.style.removeProperty("pointer-events")}
-   }
-  };
-  clean();
-  if(observer)observer.disconnect();
-  observer=new MutationObserver(clean);
-  observer.observe(stage,{childList:true,subtree:true});
+  const host=document.body.classList.contains("tiger-live-host-room");
+  const canonical=document.getElementById(canonicalId);
+  document.querySelectorAll("button,[role='button']").forEach(el=>{
+   if(isNextControl(el)) el.remove();
+  });
+  if(!canonical)return;
+  if(host || !document.body.classList.contains("tiger-live-room-open")){
+   canonical.classList.add("hidden");
+   canonical.style.setProperty("display","none","important");
+   canonical.style.setProperty("visibility","hidden","important");
+   canonical.style.setProperty("pointer-events","none","important");
+  }else{
+   canonical.classList.remove("hidden");
+   canonical.style.removeProperty("display");
+   canonical.style.removeProperty("visibility");
+   canonical.style.removeProperty("pointer-events");
+  }
  }
+ function schedule(){if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;enforce()})}
  const originalJoin=window.joinLiveRoom;
  if(typeof originalJoin==="function"){
   window.joinLiveRoom=async function(...args){
-   const host=!!args[3];
-   document.body.classList.toggle("tiger-live-host-room",host);
+   document.body.classList.toggle("tiger-live-host-room",!!args[3]);
    const result=await originalJoin.apply(this,args);
-   enforce(host);
+   enforce();
    return result;
   };
  }
@@ -5731,9 +5741,19 @@ async function ensureTigerLiveGiftFeed(){
  if(typeof originalLeave==="function"){
   window.leaveLiveRoom=async function(...args){
    if(observer){observer.disconnect();observer=null}
-   return await originalLeave.apply(this,args);
+   const result=await originalLeave.apply(this,args);
+   document.body.classList.remove("tiger-live-host-room");
+   enforce();
+   return result;
   };
  }
+ observer=new MutationObserver(schedule);
+ observer.observe(document.body,{childList:true,subtree:true,characterData:true});
+ document.addEventListener("click",event=>{
+  if(event.target.closest("#liveViewerNextButton")) return;
+  schedule();
+ },true);
+ enforce();
 })();
 </script>
 
