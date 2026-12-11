@@ -5993,6 +5993,54 @@ body.tiger-live-room-open:not(.tiger-live-host-room) #liveRoomStage #liveStopBro
  setTimeout(clean,250);setTimeout(clean,1000);setTimeout(clean,2500);
 })();
 </script>
+
+<style id="tiger-live-mobile-login-keyboard-fix-v1">
+/* Restore native Android/Chrome touch focus and virtual keyboard on login fields. */
+body.tiger-live-auth-gate #authPanel{
+ position:relative!important;z-index:2147483000!important;
+ isolation:isolate!important;pointer-events:auto!important;
+}
+body.tiger-live-auth-gate #authPanel input#phone,
+body.tiger-live-auth-gate #authPanel input#password{
+ display:block!important;position:relative!important;z-index:2147483001!important;
+ visibility:visible!important;opacity:1!important;pointer-events:auto!important;
+ touch-action:manipulation!important;user-select:text!important;
+ -webkit-user-select:text!important;-webkit-appearance:none!important;
+ min-height:48px!important;font-size:16px!important;
+}
+body.tiger-live-auth-gate #authPanel label,
+body.tiger-live-auth-gate #authPanel select,
+body.tiger-live-auth-gate #authPanel button{pointer-events:auto!important}
+</style>
+<script id="tiger-live-mobile-login-keyboard-fix-script-v1">
+(function(){
+ function enableNativeLoginFocus(){
+  const auth=document.getElementById("authPanel");
+  const fields=[document.getElementById("phone"),document.getElementById("password")];
+  if(!auth)return;
+  auth.style.pointerEvents="auto";
+  fields.forEach(function(field){
+   if(!field)return;
+   field.readOnly=false;
+   field.disabled=false;
+   field.removeAttribute("readonly");
+   field.removeAttribute("disabled");
+   field.setAttribute("autocomplete",field.id==="password"?"current-password":"tel");
+   field.setAttribute("enterkeyhint",field.id==="password"?"go":"next");
+   if(!field.dataset.tigerKeyboardBound){
+    field.dataset.tigerKeyboardBound="1";
+    field.addEventListener("pointerdown",function(){
+     field.readOnly=false;
+     field.focus({preventScroll:true});
+    },{passive:true});
+   }
+  });
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",enableNativeLoginFocus,{once:true});
+ else enableNativeLoginFocus();
+ window.addEventListener("pageshow",enableNativeLoginFocus);
+})();
+</script>
 </body>
 </html>
 
