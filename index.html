@@ -6511,3 +6511,17 @@ body>.container{
   #authPanel{margin-top:0!important}
 }
 </style>
+
+<!-- TIGER LIVE emergency login visibility recovery v1 -->
+<style id="tiger-live-emergency-login-visibility-v1">
+/* Fail-safe: when no authenticated dashboard exists, never leave a blank login page. */
+html,body{min-height:100%!important}
+body:has(#dashboard.hidden){background:radial-gradient(ellipse at 50% 18%,#253b67 0%,#101a31 42%,#09080a 100%)!important;color:#fff!important;min-height:100svh!important;overflow-y:auto!important;}
+body:has(#dashboard.hidden)>.container{display:flex!important;visibility:visible!important;opacity:1!important;position:relative!important;min-height:100svh!important;height:auto!important;max-height:none!important;overflow:visible!important;justify-content:flex-start!important;align-items:center!important;padding:24px 18px calc(28px + env(safe-area-inset-bottom))!important;}
+body:has(#dashboard.hidden) #authPanel{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:2147483000!important;pointer-events:auto!important;transform:none!important;width:min(100%,440px)!important;max-height:none!important;overflow:visible!important;margin:16px auto!important;background:#151218!important;color:#fff!important;}
+body:has(#dashboard.hidden) #authPanel input,body:has(#dashboard.hidden) #authPanel select{display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;position:relative!important;z-index:2147483001!important;min-height:50px!important;font-size:16px!important;color:#fff!important;background:#09080a!important;}
+body:has(#dashboard.hidden) #tigerLoginMethodChooser{display:none!important}
+</style>
+<script id="tiger-live-emergency-login-visibility-v1">
+(function(){function restore(){var d=document.getElementById('dashboard'),a=document.getElementById('authPanel');if(!d||!a)return;var loggedIn=!d.classList.contains('hidden');document.body.classList.toggle('tiger-live-auth-gate',!loggedIn);if(!loggedIn){a.classList.remove('hidden');a.style.setProperty('display','block','important');a.style.setProperty('visibility','visible','important');} }if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',restore,{once:true});else restore();window.addEventListener('pageshow',restore);var d=document.getElementById('dashboard');if(d&&window.MutationObserver)new MutationObserver(restore).observe(d,{attributes:true,attributeFilter:['class']});})();
+</script>
