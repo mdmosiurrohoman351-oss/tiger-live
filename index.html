@@ -6317,16 +6317,24 @@ body.tiger-live-room-open:not(.tiger-live-host-room) #liveRoomStage #liveStopBro
 (function(){
  "use strict";
  const byId=id=>document.getElementById(id);
- let stage=null, timerId=null, dataObserver=null, stageObserver=null;
+ let stage=null, timerId=null, dataObserver=null, stageObserver=null, legacyObserver=null;
  const sourceIds=["liveHostAvatar","liveHostName","liveHostTigerId","liveHostDiamondBalance","liveHostMiniTimer","tigerLiveElapsedValue","liveHostMiniStats"];
+ function lockLegacyProfile(){
+  if(!stage)return;
+  const legacy=byId("liveHostProfileCard");
+  if(legacy){
+   const rules=[["display","none"],["visibility","hidden"],["opacity","0"],["pointer-events","none"],["background","transparent"],["border","0"],["box-shadow","none"]];
+   rules.forEach(([p,v])=>{if(legacy.style.getPropertyValue(p)!==v||legacy.style.getPropertyPriority(p)!=="important")legacy.style.setProperty(p,v,"important")});
+  }
+  stage.querySelectorAll(".live-host-visitor-top-card").forEach(n=>n.remove());
+ }
  function ensureCard(id,html){let el=byId(id);if(!el){el=document.createElement("div");el.id=id;el.innerHTML=html;stage.appendChild(el)}else if(el.parentElement!==stage)stage.appendChild(el);return el}
  function copyAvatar(source,target){if(!source||!target)return;target.replaceChildren(...Array.from(source.childNodes).map(n=>n.cloneNode(true)));target.querySelectorAll("[id]").forEach(n=>n.removeAttribute("id"))}
  function sync(){
-  if(!stage||!stage.classList.contains("live-video-fullscreen"))return;
+  if(!stage)return;
+  lockLegacyProfile();
+  if(!stage.classList.contains("live-video-fullscreen"))return;
   const source=byId("liveHostAvatar"),name=byId("liveHostName");if(!source||!name)return;
-  const legacy=byId("liveHostProfileCard");
-  if(legacy){["display","visibility","opacity"].forEach(p=>legacy.style.setProperty(p,p==="display"?"none":"hidden","important"));legacy.style.setProperty("background","transparent","important");legacy.style.setProperty("border","0","important");legacy.style.setProperty("box-shadow","none","important")}
-  stage.querySelectorAll(".live-host-visitor-top-card").forEach(n=>n.remove());
   const top=ensureCard("tigerLiveTopStatsCard",'<div class="tiger-live-top-avatar-wrap"><div class="tiger-live-top-avatar"></div><b class="tiger-live-top-diamond">💎 <span class="tiger-live-top-balance">0</span></b></div><div class="tiger-live-top-info"><b class="tiger-live-top-name"></b><span class="tiger-live-top-id"></span><span class="tiger-live-top-time"></span></div>');
   const bottom=ensureCard("tigerLiveBottomNameCard",'<div class="tiger-bottom-avatar"></div><b class="tiger-bottom-name"></b>');
   copyAvatar(source,top.querySelector(".tiger-live-top-avatar"));
@@ -6341,11 +6349,14 @@ body.tiger-live-room-open:not(.tiger-live-host-room) #liveRoomStage #liveStopBro
  }
  function start(){
   stage=byId("liveRoomStage");if(!stage)return false;sync();
-  stageObserver=new MutationObserver(rs=>{if(rs.some(x=>x.type==="attributes"&&x.attributeName==="class"))sync()});
-  stageObserver.observe(stage,{attributes:true,attributeFilter:["class"]});
+  stageObserver=new MutationObserver(()=>sync());
+  stageObserver.observe(stage,{attributes:true,attributeFilter:["class"],childList:true,subtree:true});
+  legacyObserver=new MutationObserver(()=>lockLegacyProfile());
+  const legacy=byId("liveHostProfileCard");
+  if(legacy)legacyObserver.observe(legacy,{attributes:true,attributeFilter:["style","class"]});
   dataObserver=new MutationObserver(()=>sync());
   sourceIds.forEach(id=>{const el=byId(id);if(el)dataObserver.observe(el,{subtree:true,childList:true,characterData:true,attributes:true})});
-  timerId=setInterval(()=>{if(!stage||!stage.isConnected){dataObserver?.disconnect();stageObserver?.disconnect();clearInterval(timerId);timerId=null;return}if(stage.classList.contains("live-video-fullscreen")){const timer=byId("tigerLiveElapsedValue")||byId("liveHostMiniTimer"),out=byId("tigerLiveTopStatsCard")?.querySelector(".tiger-live-top-time");if(out)out.textContent="LIVE TIME  "+(timer?.textContent?.trim()||"00:00")}},1000);
+  timerId=setInterval(()=>{if(!stage||!stage.isConnected){dataObserver?.disconnect();stageObserver?.disconnect();legacyObserver?.disconnect();clearInterval(timerId);timerId=null;return}if(stage.classList.contains("live-video-fullscreen")){const timer=byId("tigerLiveElapsedValue")||byId("liveHostMiniTimer"),out=byId("tigerLiveTopStatsCard")?.querySelector(".tiger-live-top-time");if(out)out.textContent="LIVE TIME  "+(timer?.textContent?.trim()||"00:00")}},1000);
   return true
  }
  function boot(){if(start())return;const retry=setInterval(()=>{if(start())clearInterval(retry)},300);setTimeout(()=>clearInterval(retry),15000)}
