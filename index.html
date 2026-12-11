@@ -6350,7 +6350,7 @@ body.tiger-live-room-open:not(.tiger-live-host-room) #liveRoomStage #liveStopBro
  function start(){
   stage=byId("liveRoomStage");if(!stage)return false;sync();
   stageObserver=new MutationObserver(()=>sync());
-  stageObserver.observe(stage,{attributes:true,attributeFilter:["class"],childList:true,subtree:true});
+  stageObserver.observe(stage,{attributes:true,attributeFilter:["class"]});
   legacyObserver=new MutationObserver(()=>lockLegacyProfile());
   const legacy=byId("liveHostProfileCard");
   if(legacy)legacyObserver.observe(legacy,{attributes:true,attributeFilter:["style","class"]});
