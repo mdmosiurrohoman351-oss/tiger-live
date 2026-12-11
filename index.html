@@ -6388,3 +6388,39 @@ body.tiger-live-room-open:not(.tiger-live-host-room) #liveRoomStage #liveStopBro
 
 
 
+
+
+<style id="tiger-live-login-keyboard-mobile-fix-v1">
+/* Android Chrome: keep auth fields in the real touch layer and avoid transformed,
+   vertically-centered ancestors that can interfere with the soft keyboard viewport. */
+html,body{min-height:100%!important}
+body>.container{
+  min-height:100svh!important;height:auto!important;
+  justify-content:flex-start!important;align-items:stretch!important;
+  padding: max(24px,env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom))!important;
+  overflow:visible!important;
+}
+#authPanel{
+  position:relative!important;z-index:100000!important;
+  transform:none!important;pointer-events:auto!important;
+  touch-action:pan-y!important;overflow:visible!important;
+}
+#authPanel label,#authPanel input,#authPanel select,#authPanel button{
+  position:relative!important;z-index:100001!important;
+  pointer-events:auto!important;touch-action:manipulation!important;
+}
+#authPanel input{
+  display:block!important;width:100%!important;min-height:48px!important;
+  font-size:16px!important;line-height:1.35!important;
+  -webkit-appearance:none!important;appearance:none!important;
+  -webkit-user-select:text!important;user-select:text!important;
+  opacity:1!important;visibility:visible!important;
+}
+#authPanel input:focus{
+  outline:2px solid #48aaff!important;outline-offset:1px!important;
+}
+@media(max-height:560px){
+  body>.container{padding-top:12px!important}
+  #authPanel{margin-top:0!important}
+}
+</style>
