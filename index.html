@@ -6431,3 +6431,95 @@ body.tiger-live-room-open:not(.tiger-live-host-room) #liveRoomStage #liveStopBro
   display:block!important;
 }
 </style>
+
+
+<style id="tiger-live-profile-swap-and-controls-fix-v2">
+/* Top = live stats/profile; bottom = scrolling host name/profile. */
+#liveRoomStage.live-video-fullscreen #tigerLiveTopStatsCard{
+ position:fixed!important;top:calc(env(safe-area-inset-top) + 10px)!important;
+ left:10px!important;right:112px!important;z-index:100220!important;
+ display:flex!important;align-items:center!important;gap:8px!important;
+ padding:0!important;margin:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;color:#fff!important;
+ pointer-events:auto!important;
+}
+#liveRoomStage.live-video-fullscreen #tigerLiveTopStatsCard .tiger-live-top-avatar{
+ width:42px!important;height:42px!important;min-width:42px!important;
+ border-radius:50%!important;overflow:visible!important;position:relative!important;
+}
+#liveRoomStage.live-video-fullscreen #tigerLiveTopStatsCard .tiger-live-top-avatar img{
+ width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important;
+}
+#liveRoomStage.live-video-fullscreen #tigerLiveTopStatsCard .tiger-live-top-info{
+ display:flex!important;flex-direction:column!important;gap:3px!important;min-width:0!important;
+ font-size:10px!important;line-height:1.2!important;color:#fff!important;text-shadow:0 1px 3px #000!important;
+}
+#liveRoomStage.live-video-fullscreen #tigerLiveTopStatsCard .tiger-live-top-line{
+ display:flex!important;align-items:center!important;gap:8px!important;flex-wrap:wrap!important;
+}
+#liveRoomStage.live-video-fullscreen #tigerLiveTopStatsCard .tiger-live-top-id{font-size:9px!important}
+#liveRoomStage.live-video-fullscreen #tigerLiveTopStatsCard .tiger-live-top-diamond{font-weight:900!important;color:#ffe08a!important}
+#liveRoomStage.live-video-fullscreen #liveHostProfileCard{
+ top:auto!important;bottom:calc(62px + env(safe-area-inset-bottom))!important;
+ left:10px!important;right:62px!important;z-index:100210!important;
+ min-height:0!important;height:auto!important;padding:0!important;margin:0!important;
+ background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+#liveRoomStage.live-video-fullscreen #liveHostProfileCard #liveHostViewerCount,
+#liveRoomStage.live-video-fullscreen #liveHostProfileCard #liveHostMiniStats{display:none!important}
+#liveRoomStage.live-video-fullscreen #liveHostProfileCard .live-host-profile-info{background:transparent!important}
+#liveRoomStage.live-video-fullscreen #liveRightControlRail #liveBeautyButton{
+ display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;
+}
+#liveRoomStage.live-video-fullscreen #liveRoomActionBar #liveShareButton{
+ display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;
+}
+#liveRoomStage.live-video-fullscreen #liveRoomActionBar button small{display:block!important}
+</style>
+<script id="tiger-live-profile-swap-controls-script-v2">
+(function(){
+ const byId=id=>document.getElementById(id);
+ function syncTopStats(){
+  const stage=byId("liveRoomStage"),source=byId("liveHostAvatar"),name=byId("liveHostName"),
+   serial=byId("liveHostTigerId"),viewers=byId("liveHostViewerCount"),
+   timer=byId("tigerLiveElapsedValue")||byId("liveHostMiniTimer"),
+   diamonds=byId("liveHostDiamondBalance");
+  if(!stage||!source||!byId("liveHostProfileCard"))return;
+  let card=byId("tigerLiveTopStatsCard");
+  if(!card){
+   card=document.createElement("div");card.id="tigerLiveTopStatsCard";
+   card.innerHTML='<div class="tiger-live-top-avatar"></div><div class="tiger-live-top-info"><div class="tiger-live-top-line"><b class="tiger-live-top-viewers"></b><span class="tiger-live-top-time"></span></div><div class="tiger-live-top-line"><span class="tiger-live-top-id"></span><span class="tiger-live-top-diamond">💎 <b class="tiger-live-top-balance">0</b></span></div></div>';
+   stage.appendChild(card);
+  }
+  const avatar=card.querySelector(".tiger-live-top-avatar");
+  avatar.replaceChildren(...Array.from(source.childNodes).map(node=>node.cloneNode(true)));
+  avatar.querySelectorAll("[id]").forEach(el=>el.removeAttribute("id"));
+  card.querySelector(".tiger-live-top-viewers").textContent="👁 "+(viewers?.textContent||"1");
+  card.querySelector(".tiger-live-top-time").textContent="LIVE TIME "+(timer?.textContent||"00:00");
+  card.querySelector(".tiger-live-top-id").textContent=serial?.textContent||"";
+  card.querySelector(".tiger-live-top-balance").textContent=diamonds?.textContent||"0";
+ }
+ const oldEnsure=window.ensureVideoHostOverlayVisible;
+ if(typeof oldEnsure==="function"){
+  window.ensureVideoHostOverlayVisible=function(){
+   oldEnsure.apply(this,arguments);
+   if(byId("liveRoomStage")?.classList.contains("live-video-fullscreen")){
+    syncTopStats();
+    const beauty=byId("liveBeautyButton");
+    if(beauty){beauty.classList.remove("hidden");beauty.style.setProperty("display","flex","important")}
+   }
+  };
+ }
+ document.addEventListener("DOMContentLoaded",()=>{
+  const stage=byId("liveRoomStage");
+  if(!stage)return;
+  const observer=new MutationObserver(()=>{if(stage.classList.contains("live-video-fullscreen"))syncTopStats()});
+  ["liveHostAvatar","liveHostName","liveHostTigerId","liveHostViewerCount","liveHostDiamondBalance","liveHostMiniTimer"].forEach(id=>{
+   const el=byId(id);if(el)observer.observe(el,{subtree:true,childList:true,characterData:true,attributes:true});
+  });
+  const timerRoot=byId("liveHostMiniStats");if(timerRoot)observer.observe(timerRoot,{subtree:true,childList:true,characterData:true});
+ });
+ const interval=setInterval(()=>{const stage=byId("liveRoomStage");if(stage?.classList.contains("live-video-fullscreen"))syncTopStats()},1000);
+ setTimeout(()=>clearInterval(interval),24*60*60*1000);
+})();
+</script>
