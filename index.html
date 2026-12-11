@@ -2365,7 +2365,7 @@ async function loadLiveAudioSeatProfile(identity,seat){
   if(!p)return;
   const profile={display_name:p.display_name||"TIGER LIVE User",avatar_url:p.avatar_url||"",tiger_serial_id:p.tiger_serial_id||"—",diamond_balance:p.diamond_balance??0};
   liveAudioSeatProfileCache.set(identity,profile);
-  if(!seat?.isConnected)return;
+  if(!seat?.isConnected||seat.dataset.userId!==identity)return;
   const avatar=seat.querySelector(".tiger-audio-seat-avatar"),label=seat.querySelector("small");
   if(avatar){avatar.replaceChildren();if(profile.avatar_url){const img=document.createElement("img");img.src=profile.avatar_url;img.alt=profile.display_name;img.onerror=()=>{avatar.textContent="🐯"};avatar.append(img)}else avatar.textContent="🐯"}
   if(label)label.textContent=profile.display_name+" · 💎 "+Number(profile.diamond_balance||0).toLocaleString();
@@ -2395,7 +2395,7 @@ function updateTigerAudioSeats(){
   else hostAvatar.textContent=String(profile.avatar_emoji||meta.avatar_emoji||"🐯");
  }
  Array.from(grid.children).forEach((seat,index)=>{
-  const person=people[index];seat.classList.toggle("occupied",!!person);seat.classList.toggle("empty",!person);
+  const person=people[index];seat.dataset.userId=person?.identity||"";seat.classList.toggle("occupied",!!person);seat.classList.toggle("empty",!person);
   const avatar=seat.querySelector(".tiger-audio-seat-avatar"),label=seat.querySelector("small");
   if(!avatar||!label)return;
   if(person){
@@ -2840,7 +2840,7 @@ async function refreshLiveGuestQueue(){
   if(liveRoomIsHost){
    const {data,error}=await supabaseClient.rpc("tiger_live_room_call_queue",{p_room_id:liveKitRoom.name});if(error)throw error;
    liveGuestRequests.clear();liveGuestSpeakers.clear();
-   (Array.isArray(data)?data:[]).forEach(x=>{const id=x.caller_user_id;const v={id,name:x.caller_name||"লাইভ দর্শক",requestId:x.request_id,status:x.status,mediaType:x.media_type};liveGuestRequests.set(id,v);if(x.status==="accepted")liveGuestSpeakers.add(id)});
+   (Array.isArray(data)?data:[]).forEach(x=>{const id=x.caller_user_id;const v={id,name:x.caller_name||"লাইভ দর্শক",requestId:x.request_id,status:x.status,mediaType:x.media_type};liveGuestRequests.set(id,v);if(x.status==="accepted"){liveGuestSpeakers.add(id);const participant=liveKitRoom.remoteParticipants.get(id);if(participant)participantCard(id,participant.name||v.name,false)?.classList.add("live-room-speaker")}});
    renderLiveGuestSeatPanel();
   }else if(liveGuestRequestId){
    const {data,error}=await supabaseClient.from("tiger_live_room_call_requests").select("id,status,media_type").eq("id",liveGuestRequestId).maybeSingle();if(error)throw error;
@@ -5700,9 +5700,9 @@ async function ensureTigerLiveGiftFeed(){
 <style id="tiger-live-video-caller-picture-in-picture-v1">
 /* Keep the host full-screen and show accepted video callers as visible picture-in-picture tiles. */
 #liveRoomStage.live-video-fullscreen .live-room-participant.live-room-main-host{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:2!important}
-#liveRoomStage.live-video-fullscreen .live-room-participant:not(.live-room-main-host){position:absolute!important;inset:auto 12px calc(92px + env(safe-area-inset-bottom)) auto!important;width:min(32vw,148px)!important;height:min(25vh,190px)!important;min-width:104px!important;max-width:148px!important;max-height:190px!important;z-index:100026!important;border:2px solid #ffd66b!important;border-radius:14px!important;background:#10091b!important;overflow:hidden!important;box-shadow:0 5px 20px #000b!important}
-#liveRoomStage.live-video-fullscreen .live-room-participant:not(.live-room-main-host) video{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;object-fit:cover!important;border-radius:12px!important}
-#liveRoomStage.live-video-fullscreen .live-room-participant:not(.live-room-main-host) .live-participant-identity{position:absolute!important;z-index:4!important;left:4px!important;right:4px!important;bottom:4px!important;display:flex!important;visibility:visible!important;opacity:1!important;max-width:calc(100% - 8px)!important;padding:4px!important;border-radius:8px!important;background:#130b1dcc!important;color:#fff!important}
-#liveRoomStage.live-video-fullscreen .live-room-participant:not(.live-room-main-host) .live-participant-meta small{font-size:8px!important}
-@media(max-width:390px){#liveRoomStage.live-video-fullscreen .live-room-participant:not(.live-room-main-host){right:8px!important;bottom:calc(82px + env(safe-area-inset-bottom))!important;width:34vw!important;height:21vh!important;min-width:96px!important}}
+#liveRoomStage.live-video-fullscreen .live-room-participant.live-room-speaker:not(.live-room-main-host){position:absolute!important;inset:auto 12px calc(92px + env(safe-area-inset-bottom)) auto!important;width:min(32vw,148px)!important;height:min(25vh,190px)!important;min-width:104px!important;max-width:148px!important;max-height:190px!important;z-index:100026!important;border:2px solid #ffd66b!important;border-radius:14px!important;background:#10091b!important;overflow:hidden!important;box-shadow:0 5px 20px #000b!important}
+#liveRoomStage.live-video-fullscreen .live-room-participant.live-room-speaker:not(.live-room-main-host) video{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;object-fit:cover!important;border-radius:12px!important}
+#liveRoomStage.live-video-fullscreen .live-room-participant.live-room-speaker:not(.live-room-main-host) .live-participant-identity{position:absolute!important;z-index:4!important;left:4px!important;right:4px!important;bottom:4px!important;display:flex!important;visibility:visible!important;opacity:1!important;max-width:calc(100% - 8px)!important;padding:4px!important;border-radius:8px!important;background:#130b1dcc!important;color:#fff!important}
+#liveRoomStage.live-video-fullscreen .live-room-participant.live-room-speaker:not(.live-room-main-host) .live-participant-meta small{font-size:8px!important}
+@media(max-width:390px){#liveRoomStage.live-video-fullscreen .live-room-participant.live-room-speaker:not(.live-room-main-host){right:8px!important;bottom:calc(82px + env(safe-area-inset-bottom))!important;width:34vw!important;height:21vh!important;min-width:96px!important}}
 </style>
