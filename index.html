@@ -5894,6 +5894,49 @@ body.tiger-live-host-room #liveRoomStage #liveStopBroadcastButton{display:inline
 })();
 </script>
 
+
+
+<!-- TIGER LIVE: final live-room controls correction -->
+<style id="tiger-live-final-on-off-controls-v2">
+/* Like stays available in audio and video rooms. */
+#liveRoomStage #liveLikeButton{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+/* Remove NEXT completely; viewer uses OFF to leave directly to home. */
+#liveRoomStage #liveViewerNextButton{font-size:0!important;min-width:88px!important}
+#liveRoomStage #liveViewerNextButton::after{content:"⏻ OFF · বের হন";font-size:11px!important;font-weight:900!important}
+#liveRoomStage #liveLeaveButton{display:none!important}
+#liveRoomStage #liveRoomActionBar button,
+#liveRoomStage #liveHostProfileCard button{ }
+body.tiger-live-host-room #liveRoomStage #liveViewerNextButton{display:none!important}
+body.tiger-live-host-room #liveRoomStage #liveStopBroadcastButton{display:inline-flex!important;visibility:visible!important}
+body.tiger-live-room-open:not(.tiger-live-host-room) #liveRoomStage #liveStopBroadcastButton{display:none!important}
+</style>
+<script id="tiger-live-final-on-off-controls-v2">
+(function(){
+ function applyTigerLiveRoomControls(){
+  const stage=document.getElementById("liveRoomStage");
+  if(!stage)return;
+  const viewerOff=document.getElementById("liveViewerNextButton");
+  if(viewerOff){
+   viewerOff.textContent="⏻ OFF · বের হন";
+   viewerOff.setAttribute("aria-label","লাইভ থেকে বের হয়ে হোম পেজে যান");
+   viewerOff.setAttribute("title","OFF · হোম পেজে ফিরুন");
+   viewerOff.onclick=function(){ if(typeof leaveLiveRoom==="function") leaveLiveRoom(); };
+  }
+  stage.querySelectorAll("button").forEach(function(btn){
+   if(btn!==viewerOff && /\bNEXT\b|⏭/i.test((btn.innerText||btn.textContent||"").trim())) btn.remove();
+  });
+ }
+ applyTigerLiveRoomControls();
+ const stage=document.getElementById("liveRoomStage");
+ if(stage){
+  const observer=new MutationObserver(applyTigerLiveRoomControls);
+  observer.observe(stage,{childList:true,subtree:true,characterData:true});
+  setTimeout(function(){observer.disconnect()},30000);
+ }
+ document.addEventListener("click",function(){setTimeout(applyTigerLiveRoomControls,0)},true);
+})();
+</script>
+
 </body>
 </html>
 
