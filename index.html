@@ -5912,36 +5912,12 @@ body.tiger-live-room-open:not(.tiger-live-host-room) #liveRoomStage #liveStopBro
  #liveRoomStage.live-audio-mode #tigerLiveElapsedTimer{top:calc(env(safe-area-inset-top) + 62px)!important;right:7px!important}
 }
 </style>
-<script id="tiger-live-audio-top-rebuild-v1">
-(function(){
- function refreshAudioTop(){
-  const stage=document.getElementById("liveRoomStage");
-  if(!stage||!stage.classList.contains("live-audio-mode"))return;
-  const host=document.body.classList.contains("tiger-live-host-room");
-  const stop=document.getElementById("liveStopBroadcastButton");
-  const off=document.getElementById("liveViewerOffButton");
-  if(stop){stop.textContent="⏻ OFF · লাইভ বন্ধ";stop.setAttribute("aria-label","নিজের লাইভ বন্ধ করে হোম পেজে ফিরুন")}
-  if(off){off.textContent="⏻ OFF · বের হন";off.setAttribute("aria-label","লাইভ থেকে বের হয়ে হোম পেজে ফিরুন");off.onclick=function(){if(typeof leaveLiveRoom==="function")leaveLiveRoom()}}
-  if(host){off?.classList.add("hidden");stop?.classList.remove("hidden")}
-  else{stop?.classList.add("hidden");off?.classList.remove("hidden")}
-  // Purge any legacy NEXT-labeled controls from the audio room only.
-  stage.querySelectorAll("button").forEach(function(btn){
-   if(btn!==off && btn!==stop && /\bNEXT\b|⏭/i.test((btn.innerText||btn.textContent||"").trim()))btn.remove();
-  });
- }
- const watch=new MutationObserver(refreshAudioTop);
- watch.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["class"]});
- document.addEventListener("DOMContentLoaded",refreshAudioTop);
- document.addEventListener("click",function(){setTimeout(refreshAudioTop,0)},true);
- refreshAudioTop();
-})();
-</script>
+
 
 
 <style id="tiger-live-no-next-control-v2">
 #liveRoomStage #liveViewerOffButton{font-size:11px!important;white-space:nowrap!important}
 #liveRoomStage #liveViewerOffButton.hidden{display:none!important}
-#liveRoomStage #liveViewerNextButton{display:none!important}
 </style>
 <script id="tiger-live-no-next-control-v2">
 (function(){
@@ -5951,12 +5927,12 @@ body.tiger-live-room-open:not(.tiger-live-host-room) #liveRoomStage #liveStopBro
   const host=document.body.classList.contains("tiger-live-host-room");
   const stop=document.getElementById("liveStopBroadcastButton");
   if(viewer){
-   viewer.textContent="⏻ OFF · বের হন";
+   if(viewer.textContent!=="⏻ OFF · বের হন")viewer.textContent="⏻ OFF · বের হন";
    viewer.setAttribute("aria-label","লাইভ থেকে বের হয়ে হোম পেজে ফিরুন");
    viewer.onclick=function(){if(typeof leaveLiveRoom==="function")leaveLiveRoom()};
    viewer.classList.toggle("hidden",host);
   }
-  if(stop){stop.textContent="⏻ OFF · লাইভ বন্ধ";stop.classList.toggle("hidden",!host)}
+  if(stop){if(stop.textContent!=="⏻ OFF · লাইভ বন্ধ")stop.textContent="⏻ OFF · লাইভ বন্ধ";stop.classList.toggle("hidden",!host)}
   stage.querySelectorAll("button").forEach(function(b){
    if(/\bNEXT\b|⏭/i.test((b.innerText||b.textContent||"").trim()))b.remove();
   });
