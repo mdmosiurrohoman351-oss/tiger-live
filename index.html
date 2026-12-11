@@ -5694,6 +5694,49 @@ async function ensureTigerLiveGiftFeed(){
 #liveRoomStage #liveRoomChatInput{flex:1 1 auto!important;width:1px!important;min-width:0!important;height:40px!important;min-height:40px!important;font-size:16px!important;padding:7px 12px!important;border-radius:22px!important}
 @media(max-width:390px){#liveRoomStage #liveStopBroadcastButton,#liveRoomStage #liveViewerNextButton{min-width:88px!important;min-height:36px!important;font-size:10px!important}}
 </style>
+
+<script id="tiger-live-next-singleton-guard-v2">
+(function(){
+ let observer=null;
+ function enforce(host){
+  const stage=document.getElementById("liveRoomStage");
+  if(!stage)return;
+  const canonical=document.getElementById("liveViewerNextButton");
+  const clean=()=>{
+   const matches=[...stage.querySelectorAll("button")].filter(b=>b!==canonical&&(/next/i.test((b.textContent||"").trim())||/next/i.test(b.id||"")));
+   if(host){
+    matches.forEach(b=>{b.style.setProperty("display","none","important");b.style.setProperty("visibility","hidden","important");b.style.setProperty("pointer-events","none","important")});
+    if(canonical){canonical.classList.add("hidden");canonical.style.setProperty("display","none","important");canonical.style.setProperty("visibility","hidden","important");canonical.style.setProperty("pointer-events","none","important")}
+   }else{
+    matches.forEach(b=>b.remove());
+    if(canonical){canonical.classList.remove("hidden");canonical.style.removeProperty("display");canonical.style.removeProperty("visibility");canonical.style.removeProperty("pointer-events")}
+   }
+  };
+  clean();
+  if(observer)observer.disconnect();
+  observer=new MutationObserver(clean);
+  observer.observe(stage,{childList:true,subtree:true});
+ }
+ const originalJoin=window.joinLiveRoom;
+ if(typeof originalJoin==="function"){
+  window.joinLiveRoom=async function(...args){
+   const host=!!args[3];
+   document.body.classList.toggle("tiger-live-host-room",host);
+   const result=await originalJoin.apply(this,args);
+   enforce(host);
+   return result;
+  };
+ }
+ const originalLeave=window.leaveLiveRoom;
+ if(typeof originalLeave==="function"){
+  window.leaveLiveRoom=async function(...args){
+   if(observer){observer.disconnect();observer=null}
+   return await originalLeave.apply(this,args);
+  };
+ }
+})();
+</script>
+
 </body>
 </html>
 
