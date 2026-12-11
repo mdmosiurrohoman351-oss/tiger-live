@@ -2843,6 +2843,7 @@ async function refreshLiveGuestQueue(){
    const {data,error}=await supabaseClient.rpc("tiger_live_room_call_queue",{p_room_id:liveKitRoom.name});if(error)throw error;
    liveGuestRequests.clear();liveGuestSpeakers.clear();
    (Array.isArray(data)?data:[]).forEach(x=>{const id=x.caller_user_id;const v={id,name:x.caller_name||"লাইভ দর্শক",requestId:x.request_id,status:x.status,mediaType:x.media_type,createdAt:x.created_at};liveGuestRequests.set(id,v);if(x.status==="accepted"){liveGuestSpeakers.add(id);const participant=liveKitRoom.remoteParticipants.get(id);if(participant)participantCard(id,participant.name||v.name,false)?.classList.add("live-room-speaker")}});
+   const stage=$("liveRoomParticipants");if(stage){const hostCard=stage.querySelector(".live-room-main-host");if(hostCard)stage.append(hostCard);[...liveGuestRequests.values()].filter(v=>v.status==="accepted").sort((a,b)=>String(a.createdAt||"").localeCompare(String(b.createdAt||""))).forEach(v=>{const card=stage.querySelector("#liveParticipant_"+String(v.id).replace(/[^a-zA-Z0-9_-]/g,"_"));if(card)stage.append(card)})}
    renderLiveGuestSeatPanel();
   }else if(liveGuestRequestId){
    const {data,error}=await supabaseClient.from("tiger_live_room_call_requests").select("id,status,media_type").eq("id",liveGuestRequestId).maybeSingle();if(error)throw error;
