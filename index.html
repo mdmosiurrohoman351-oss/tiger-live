@@ -6413,3 +6413,21 @@ body.tiger-live-room-open:not(.tiger-live-host-room) #liveRoomStage #liveStopBro
 #liveRoomStage.live-video-fullscreen #liveRoomChatSheet,#liveRoomStage.live-video-fullscreen #liveRoomGiftSheet{background:#fff!important;color:#111!important;border:1px solid #ddd!important;box-shadow:none!important}
 #liveRoomStage.live-video-fullscreen #liveRoomChatSheet h3,#liveRoomStage.live-video-fullscreen #liveRoomGiftSheet h3{color:#111!important}
 </style>
+
+
+<style id="tiger-live-share-button-restore-v1">
+/* Restore the Share action in the video live room. */
+#liveRoomStage.live-video-fullscreen #liveRoomActionBar{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+}
+#liveRoomStage.live-video-fullscreen #liveRoomActionBar #liveShareButton{
+  display:flex!important;
+  visibility:visible!important;
+  opacity:1!important;
+  pointer-events:auto!important;
+}
+#liveRoomStage.live-video-fullscreen #liveRoomActionBar #liveShareButton small{
+  display:block!important;
+}
+</style>
