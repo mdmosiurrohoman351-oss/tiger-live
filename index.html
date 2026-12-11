@@ -5853,6 +5853,47 @@ body.tiger-live-room-open:not(.tiger-live-host-room) #liveRoomStage #liveStopBro
 }
 </style>
 
+
+<style id="tiger-live-audio-like-next-singleton-v1">
+/* Audio room: hide Like only in audio mode. Video-room Like remains unchanged. */
+#liveRoomStage.live-audio-mode #liveLikeButton,
+#liveRoomStage.live-audio-mode #liveRightControlRail #liveLikeButton{display:none!important;visibility:hidden!important;pointer-events:none!important}
+/* Keep the single viewer NEXT in the top control row, away from the host profile card. */
+#liveRoomStage #liveRoomTopActions{position:fixed!important;top:calc(env(safe-area-inset-top) + 8px)!important;left:9px!important;right:auto!important;z-index:2147483000!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important;width:auto!important;margin:0!important;padding:0!important}
+#liveRoomStage #liveHostProfileCard #liveViewerNextButton,
+#liveRoomStage #liveHostProfileCard .live-viewer-next-duplicate,
+#liveRoomStage #liveRoomActionBar #liveViewerNextButton{display:none!important;visibility:hidden!important;pointer-events:none!important}
+#liveRoomStage #liveViewerNextButton{min-height:34px!important;min-width:82px!important;padding:7px 11px!important;border-radius:999px!important}
+body.tiger-live-host-room #liveRoomStage #liveViewerNextButton{display:none!important;visibility:hidden!important;pointer-events:none!important}
+body.tiger-live-host-room #liveRoomStage #liveStopBroadcastButton{display:inline-flex!important;visibility:visible!important}
+@media(max-width:390px){#liveRoomStage #liveRoomTopActions{left:7px!important;top:calc(env(safe-area-inset-top) + 7px)!important}#liveRoomStage #liveViewerNextButton{min-height:32px!important;min-width:76px!important;padding:6px 9px!important}}
+</style>
+<script id="tiger-live-audio-like-next-singleton-guard-v1">
+(function(){
+ function cleanTigerLiveNext(){
+  const stage=document.getElementById("liveRoomStage");
+  const top=document.getElementById("liveRoomTopActions");
+  if(!stage||!top)return;
+  const canonical=document.getElementById("liveViewerNextButton");
+  if(canonical && canonical.parentElement!==top) top.appendChild(canonical);
+  const all=Array.from(stage.querySelectorAll('[id="liveViewerNextButton"]'));
+  all.slice(1).forEach(el=>el.remove());
+  const profile=document.getElementById("liveHostProfileCard");
+  if(profile) profile.querySelectorAll("button").forEach(btn=>{
+   if(btn!==canonical && /NEXT|⏭/i.test((btn.innerText||btn.textContent||"").trim())) btn.remove();
+  });
+  const bar=document.getElementById("liveRoomActionBar");
+  if(bar) bar.querySelectorAll("button").forEach(btn=>{
+   if(btn!==canonical && /NEXT|⏭/i.test((btn.innerText||btn.textContent||"").trim())) btn.remove();
+  });
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",cleanTigerLiveNext,{once:true});else cleanTigerLiveNext();
+ const mo=new MutationObserver(cleanTigerLiveNext);
+ mo.observe(document.documentElement,{childList:true,subtree:true});
+ setTimeout(()=>mo.disconnect(),15000);
+})();
+</script>
+
 </body>
 </html>
 
