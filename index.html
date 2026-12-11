@@ -2793,7 +2793,7 @@ function ensureVideoHostOverlayVisible(){
  profile.style.setProperty("opacity","1","important");
  profile.style.setProperty("position","fixed","important");
  profile.style.setProperty("z-index","100100","important");
- profile.style.setProperty("top","calc(env(safe-area-inset-top) + 10px)","important");
+ profile.style.setProperty("top","calc(env(safe-area-inset-top) + 58px)","important");
  profile.style.setProperty("left","10px","important");
  profile.style.setProperty("right","112px","important");
  profile.style.setProperty("width","auto","important");
@@ -2806,8 +2806,9 @@ function ensureVideoHostOverlayVisible(){
  actions.style.setProperty("opacity","1","important");
  actions.style.setProperty("position","fixed","important");
  actions.style.setProperty("z-index","100110","important");
- actions.style.setProperty("top","calc(env(safe-area-inset-top) + 10px)","important");
- actions.style.setProperty("right","8px","important");
+ actions.style.setProperty("top","calc(env(safe-area-inset-top) + 8px)","important");
+ actions.style.setProperty("left","8px","important");
+ actions.style.setProperty("right","auto","important");
  actions.style.setProperty("pointer-events","auto","important");
  stop.classList.toggle("hidden",!liveRoomIsHost);
  if(liveRoomIsHost){
@@ -5767,6 +5768,39 @@ async function ensureTigerLiveGiftFeed(){
 body.tiger-live-host-room #liveRoomStage #liveViewerNextButton{display:none!important;visibility:hidden!important;pointer-events:none!important}
 @media(max-width:390px){#liveRoomStage #liveRoomTopActions{left:7px!important;top:calc(env(safe-area-inset-top) + 7px)!important}#liveRoomStage #liveStopBroadcastButton,#liveRoomStage #liveViewerNextButton{min-width:82px!important;max-width:104px!important;min-height:34px!important;padding:6px 8px!important;font-size:9px!important}}
 </style>
+
+<style id="tiger-live-next-live-control-final-position-v2">
+/* Correct the real source of the misplaced controls: top actions are visible and anchored upper-left. */
+#liveRoomStage #liveRoomTopActions{
+ display:flex!important;visibility:visible!important;opacity:1!important;
+ position:fixed!important;top:calc(env(safe-area-inset-top) + 8px)!important;
+ left:8px!important;right:auto!important;z-index:2147483000!important;
+ align-items:center!important;justify-content:flex-start!important;gap:7px!important;
+ margin:0!important;pointer-events:auto!important;
+}
+#liveRoomStage #liveStopBroadcastButton,
+#liveRoomStage #liveViewerNextButton{
+ position:relative!important;inset:auto!important;display:inline-flex;
+ min-height:36px!important;max-width:120px!important;padding:7px 10px!important;
+ border-radius:18px!important;pointer-events:auto!important;touch-action:manipulation!important;
+}
+#liveRoomStage #liveStopBroadcastButton.hidden,
+#liveRoomStage #liveViewerNextButton.hidden{display:none!important}
+#liveRoomStage #liveHostProfileCard{
+ top:calc(env(safe-area-inset-top) + 54px)!important;
+}
+#liveRoomStage.live-video-fullscreen #liveHostProfileCard{
+ top:calc(env(safe-area-inset-top) + 54px)!important;
+}
+#liveRoomStage.live-audio-mode #liveRoomTopActions,
+#liveRoomStage.live-video-fullscreen #liveRoomTopActions{
+ top:calc(env(safe-area-inset-top) + 8px)!important;left:8px!important;right:auto!important;
+}
+body.tiger-live-host-room #liveRoomStage #liveViewerNextButton{
+ display:none!important;visibility:hidden!important;pointer-events:none!important;
+}
+</style>
+
 </body>
 </html>
 
