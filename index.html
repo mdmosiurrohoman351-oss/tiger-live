@@ -5917,7 +5917,7 @@ body.tiger-live-room-open:not(.tiger-live-host-room) #liveRoomStage #liveStopBro
   if(!stage)return;
   const viewerOff=document.getElementById("liveViewerNextButton");
   if(viewerOff){
-   viewerOff.textContent="⏻ OFF · বের হন";
+   if(viewerOff.textContent!=="⏻ OFF · বের হন") viewerOff.textContent="⏻ OFF · বের হন";
    viewerOff.setAttribute("aria-label","লাইভ থেকে বের হয়ে হোম পেজে যান");
    viewerOff.setAttribute("title","OFF · হোম পেজে ফিরুন");
    viewerOff.onclick=function(){ if(typeof leaveLiveRoom==="function") leaveLiveRoom(); };
