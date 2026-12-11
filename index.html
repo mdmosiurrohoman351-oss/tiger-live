@@ -2105,13 +2105,26 @@ function toggleAuthMode(){registerMode=!registerMode;$("authTitle").textContent=
 async function submitAuth(){const phone=getFullPhone(),password=$("password").value;if(phone.length<8)return msg("authMessage","সঠিক ফোন নম্বর লিখুন।",true);if(password.length<6)return msg("authMessage","পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।",true);busy("authSubmit",true,"অপেক্ষা করুন…");try{await ensureTigerSupabaseLoaded();if(registerMode){const {data,error}=await supabaseClient.auth.signUp({email:phoneToInternalEmail(phone),password,options:{data:{phone_number:"+"+phone,login_method:"phone_password"}}});if(error)throw error;if(data.session)await openDashboard(data.session.user);else msg("authMessage","অ্যাকাউন্ট তৈরি হয়েছে। ইমেইল কনফার্মেশন চালু থাকলে অ্যাকাউন্ট নিশ্চিত করতে হবে।")}else{const digits=String(phone).replace(/\D/g,"");const countryDigits=String($("countryCode")?.value||"").replace(/\D/g,"");const localDigits=digits.startsWith(countryDigits)?digits.slice(countryDigits.length):digits;const localNoZero=localDigits.replace(/^0+/,"");const aliases=[phoneToInternalEmail(phone),"p"+localDigits+"@login.tigerlive.com","p"+localNoZero+"@login.tigerlive.com","u"+digits+"@login.tigerlive.com","u"+localDigits+"@login.tigerlive.com","Mosiuru"+digits+"@login.tigerlive.com"];let signedIn=null,lastError=null;for(const alias of [...new Set(aliases)]){const result=await supabaseClient.auth.signInWithPassword({email:alias,password});if(!result.error){signedIn=result.data;break}lastError=result.error}if(!signedIn)throw lastError||new Error("ফোন নম্বর বা পাসওয়ার্ড সঠিক নয়।");await openDashboard(signedIn.user)}}catch(e){msg("authMessage",e.message||"লগইন করা যায়নি।",true)}finally{busy("authSubmit",false,registerMode?"Register":"Login")}}
 window.submitAuth=submitAuth;
 async function googleLogin(){msg("authMessage","Google Login খুলছে…");const {error}=await supabaseClient.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});if(error)msg("authMessage",error.message,true)}async function logout(){await leaveLiveRoom();await stopLocationSharing(true);if(callState)await endCall();const {error}=await supabaseClient.auth.signOut();if(error)return alert(error.message);currentUser=null;isOwner=false;$("dashboard").classList.add("hidden");$("authPanel").classList.remove("hidden")}
+function tigerLiveWithTimeout(promise,ms,label){
+ let timer;
+ return Promise.race([
+  promise,
+  new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(label+" — সার্ভার সাড়া দিচ্ছে না। ইন্টারনেট পরীক্ষা করে আবার চেষ্টা করুন।")),ms)})
+ ]).finally(()=>clearTimeout(timer));
+}
 async function openDashboard(user){
- if(dashboardLoading||!user)return;
+ if(!user)return;
+ if(dashboardLoading){
+  for(let i=0;i<120&&dashboardLoading;i++)await new Promise(resolve=>setTimeout(resolve,250));
+  if(currentUser?.id===user.id)return;
+  if(dashboardLoading)throw new Error("লগইন যাচাই এখনো চলছে। ৩০ সেকেন্ড পর আবার চেষ্টা করুন।");
+ }
+ if(currentUser?.id===user.id&&!$("dashboard").classList.contains("hidden"))return;
  dashboardLoading=true;
  $("dashboard").classList.add("hidden");
  $("authPanel").classList.remove("hidden");
  try{
-  const {data:blocked,error}=await supabaseClient.rpc("tiger_live_is_user_blocked");
+  const {data:blocked,error}=await tigerLiveWithTimeout(supabaseClient.rpc("tiger_live_is_user_blocked"),15000,"অ্যাকাউন্ট নিরাপত্তা যাচাই");
   if(error)throw new Error("Account security check failed: "+error.message);
   if(blocked===true){
    await supabaseClient.auth.signOut();
@@ -2125,7 +2138,7 @@ async function openDashboard(user){
   tigerLiveCurrentPageId="homePage";
   try{history.replaceState({tigerLivePage:"homePage",tigerLiveApp:true},"",location.href)}catch(e){console.warn("Initial page history setup failed",e)}
   activatePage("homePage");
-  const {data:profileRow,error:profileError}=await supabaseClient.from("profiles").select("display_name,full_name,avatar_url,tiger_serial_id").eq("id",user.id).maybeSingle();
+  const {data:profileRow,error:profileError}=await tigerLiveWithTimeout(supabaseClient.from("profiles").select("display_name,full_name,avatar_url,tiger_serial_id").eq("id",user.id).maybeSingle(),15000,"প্রোফাইল লোড");
   if(profileError)throw new Error("Profile load failed: "+profileError.message);
   $("authPanel").classList.add("hidden");
   $("dashboard").classList.remove("hidden");
@@ -3593,7 +3606,7 @@ async function tigerLiveOwnerDeleteVipFrame(id,path){
  await tigerLiveLoadVipFrames();
 }
 
-async function initializeTigerLive(){buildAppPages();createRoomCards();const {data,error}=await supabaseClient.auth.getSession();if(error){msg("authMessage",error.message,true);return}if(data.session?.user)await openDashboard(data.session.user);supabaseClient.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_IN"&&session?.user&&!currentUser)setTimeout(()=>openDashboard(session.user),0);if(event==="SIGNED_OUT"){if(locationRefreshTimer)clearInterval(locationRefreshTimer);locationRefreshTimer=null;if(locationWatchId!==null&&navigator.geolocation)navigator.geolocation.clearWatch(locationWatchId);locationWatchId=null;if(callState)finishCallLocal("Signed out");if(callInboxWatch)supabaseClient.removeChannel(callInboxWatch);callInboxWatch=null;currentUser=null;isOwner=false;if($("ownerPanel"))$("ownerPanel").classList.add("hidden");if($("tigerVipOwnerTools"))$("tigerVipOwnerTools").classList.add("hidden");if($("adminNav"))$("adminNav").classList.add("hidden");if($("ownerShortcut"))$("ownerShortcut").classList.add("hidden");$("dashboard").classList.add("hidden");$("authPanel").classList.remove("hidden")}})}
+async function initializeTigerLive(){buildAppPages();createRoomCards();const {data,error}=await tigerLiveWithTimeout(supabaseClient.auth.getSession(),15000,"লগইন সেশন যাচাই");if(error){msg("authMessage",error.message,true);return}if(data.session?.user)await openDashboard(data.session.user);supabaseClient.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_IN"&&session?.user&&!currentUser)setTimeout(()=>openDashboard(session.user),0);if(event==="SIGNED_OUT"){if(locationRefreshTimer)clearInterval(locationRefreshTimer);locationRefreshTimer=null;if(locationWatchId!==null&&navigator.geolocation)navigator.geolocation.clearWatch(locationWatchId);locationWatchId=null;if(callState)finishCallLocal("Signed out");if(callInboxWatch)supabaseClient.removeChannel(callInboxWatch);callInboxWatch=null;currentUser=null;isOwner=false;if($("ownerPanel"))$("ownerPanel").classList.add("hidden");if($("tigerVipOwnerTools"))$("tigerVipOwnerTools").classList.add("hidden");if($("adminNav"))$("adminNav").classList.add("hidden");if($("ownerShortcut"))$("ownerShortcut").classList.add("hidden");$("dashboard").classList.add("hidden");$("authPanel").classList.remove("hidden")}})}
 window.submitAuth=submitAuth;
 document.addEventListener("DOMContentLoaded",()=>{
  const avatarPicker=document.getElementById("firstProfileAvatarFile");
