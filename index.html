@@ -5937,6 +5937,85 @@ body.tiger-live-room-open:not(.tiger-live-host-room) #liveRoomStage #liveStopBro
 })();
 </script>
 
+
+<style id="tiger-live-audio-top-rebuild-v1">
+/* Audio live: clean top strip, no technical heading/status panel. */
+#liveRoomStage.live-audio-mode #liveRoomTitle,
+#liveRoomStage.live-audio-mode #liveRoomStatus,
+#liveRoomStage.live-audio-mode #liveLeaveButton,
+#liveRoomStage.live-audio-mode #liveRoomParticipants{display:none!important}
+#liveRoomStage.live-audio-mode #liveHostProfileCard{
+ position:absolute!important;top:calc(env(safe-area-inset-top) + 10px)!important;left:10px!important;right:auto!important;
+ z-index:100030!important;display:flex!important;align-items:center!important;gap:9px!important;
+ width:auto!important;max-width:calc(100% - 150px)!important;min-height:54px!important;
+ margin:0!important;padding:6px 10px 6px 6px!important;border:1px solid rgba(255,220,145,.65)!important;
+ border-radius:17px!important;background:linear-gradient(120deg,rgba(20,14,35,.94),rgba(55,25,65,.88))!important;
+ box-shadow:0 5px 18px #0008!important;backdrop-filter:blur(8px)!important
+}
+#liveRoomStage.live-audio-mode #liveHostProfileCard .live-host-profile-info{display:flex!important;flex-direction:column!important;gap:2px!important;min-width:0!important}
+#liveRoomStage.live-audio-mode #liveHostName{font-size:13px!important;font-weight:900!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#liveRoomStage.live-audio-mode #liveHostViewerCount,
+#liveRoomStage.live-audio-mode #liveHostTigerId{font-size:10px!important;white-space:nowrap!important}
+#liveRoomStage.live-audio-mode #liveRoomTopActions{
+ position:absolute!important;top:calc(env(safe-area-inset-top) + 10px)!important;right:10px!important;left:auto!important;
+ z-index:100040!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;
+ width:auto!important;margin:0!important;padding:0!important
+}
+#liveRoomStage.live-audio-mode #liveStopBroadcastButton,
+#liveRoomStage.live-audio-mode #liveViewerNextButton{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-width:92px!important;min-height:42px!important;padding:8px 12px!important;border-radius:22px!important;
+ background:linear-gradient(135deg,#e64b54,#941f3c)!important;border:1px solid #ffb5b5!important;
+ color:#fff!important;font-size:11px!important;font-weight:900!important;white-space:nowrap!important;
+ box-shadow:0 4px 16px #0008!important
+}
+#liveRoomStage.live-audio-mode #liveStopBroadcastButton.hidden,
+#liveRoomStage.live-audio-mode #liveViewerNextButton.hidden{display:none!important}
+#liveRoomStage.live-audio-mode #liveViewerNextButton{font-size:0!important}
+#liveRoomStage.live-audio-mode #liveViewerNextButton::after{content:"⏻ OFF · বের হন";font-size:11px!important}
+#liveRoomStage.live-audio-mode #liveStopBroadcastButton{font-size:0!important}
+#liveRoomStage.live-audio-mode #liveStopBroadcastButton::after{content:"⏻ OFF · লাইভ বন্ধ";font-size:11px!important}
+#liveRoomStage.live-audio-mode #tigerLiveElapsedTimer{
+ position:absolute!important;top:calc(env(safe-area-inset-top) + 72px)!important;right:12px!important;left:auto!important;
+ z-index:100025!important;margin:0!important;padding:6px 10px!important;min-height:30px!important
+}
+#liveRoomStage.live-audio-mode #liveLikeButton{
+ display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important
+}
+#liveRoomStage.live-audio-mode #liveRightControlRail{z-index:100035!important}
+@media(max-width:390px){
+ #liveRoomStage.live-audio-mode #liveHostProfileCard{left:6px!important;top:calc(env(safe-area-inset-top) + 7px)!important;max-width:calc(100% - 124px)!important;min-height:48px!important}
+ #liveRoomStage.live-audio-mode #liveRoomTopActions{right:6px!important;top:calc(env(safe-area-inset-top) + 7px)!important}
+ #liveRoomStage.live-audio-mode #liveStopBroadcastButton,
+ #liveRoomStage.live-audio-mode #liveViewerNextButton{min-width:78px!important;min-height:38px!important;padding:6px 8px!important}
+ #liveRoomStage.live-audio-mode #tigerLiveElapsedTimer{top:calc(env(safe-area-inset-top) + 62px)!important;right:7px!important}
+}
+</style>
+<script id="tiger-live-audio-top-rebuild-v1">
+(function(){
+ function refreshAudioTop(){
+  const stage=document.getElementById("liveRoomStage");
+  if(!stage||!stage.classList.contains("live-audio-mode"))return;
+  const host=document.body.classList.contains("tiger-live-host-room");
+  const stop=document.getElementById("liveStopBroadcastButton");
+  const off=document.getElementById("liveViewerNextButton");
+  if(stop){stop.textContent="⏻ OFF · লাইভ বন্ধ";stop.setAttribute("aria-label","নিজের লাইভ বন্ধ করে হোম পেজে ফিরুন")}
+  if(off){off.textContent="⏻ OFF · বের হন";off.setAttribute("aria-label","লাইভ থেকে বের হয়ে হোম পেজে ফিরুন");off.onclick=function(){if(typeof leaveLiveRoom==="function")leaveLiveRoom()}}
+  if(host){off?.classList.add("hidden");stop?.classList.remove("hidden")}
+  else{stop?.classList.add("hidden");off?.classList.remove("hidden")}
+  // Purge any legacy NEXT-labeled controls from the audio room only.
+  stage.querySelectorAll("button").forEach(function(btn){
+   if(btn!==off && btn!==stop && /\bNEXT\b|⏭/i.test((btn.innerText||btn.textContent||"").trim()))btn.remove();
+  });
+ }
+ const watch=new MutationObserver(refreshAudioTop);
+ watch.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["class"]});
+ document.addEventListener("DOMContentLoaded",refreshAudioTop);
+ document.addEventListener("click",function(){setTimeout(refreshAudioTop,0)},true);
+ refreshAudioTop();
+})();
+</script>
+
 </body>
 </html>
 
