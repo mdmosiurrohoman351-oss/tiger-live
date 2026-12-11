@@ -6259,3 +6259,118 @@ body.tiger-live-room-open:not(.tiger-live-host-room) #liveRoomStage #liveStopBro
   #liveRoomStage.live-video-fullscreen #tigerLiveElapsedTimer{top:calc(env(safe-area-inset-top) + 58px)!important}
 }
 </style>
+
+
+<style id="tiger-live-final-room-layout-v4">
+/* One final authority for video-room placement; neutralizes conflicting legacy layouts. */
+#liveRoomStage.live-video-fullscreen{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;min-height:100dvh!important;margin:0!important;padding:0!important;overflow:hidden!important;border:0!important;border-radius:0!important;z-index:100000!important}
+#liveRoomStage.live-video-fullscreen #liveRoomTitle{
+ display:block!important;position:absolute!important;top:calc(env(safe-area-inset-top) + 68px)!important;
+ left:10px!important;right:10px!important;width:auto!important;max-width:none!important;
+ margin:0!important;padding:8px 12px!important;z-index:100080!important;
+ border:1px solid #f4c76d!important;border-radius:12px!important;
+ background:rgba(17,8,27,.84)!important;color:#ffe5a5!important;
+ font-size:15px!important;line-height:1.25!important;overflow-wrap:anywhere!important
+}
+#liveRoomStage.live-video-fullscreen #liveRoomStatus{
+ display:block!important;position:absolute!important;top:calc(env(safe-area-inset-top) + 112px)!important;
+ left:12px!important;right:12px!important;width:auto!important;margin:0!important;
+ z-index:100081!important;color:#fff!important;font-size:11px!important
+}
+#liveRoomStage.live-video-fullscreen #liveHostProfileCard{
+ position:absolute!important;top:auto!important;bottom:calc(env(safe-area-inset-bottom) + 112px)!important;
+ left:10px!important;right:10px!important;width:auto!important;max-width:none!important;
+ min-height:58px!important;margin:0!important;padding:7px 10px!important;
+ display:flex!important;align-items:center!important;gap:9px!important;
+ z-index:100090!important;transform:none!important;transform-origin:bottom left!important;
+ border:1px solid #f4c76d!important;border-radius:14px!important;
+ background:rgba(17,8,27,.88)!important;backdrop-filter:blur(8px)!important
+}
+#liveRoomStage.live-video-fullscreen #liveHostProfileCard .live-host-avatar{
+ width:42px!important;height:42px!important;min-width:42px!important
+}
+#liveRoomStage.live-video-fullscreen #liveHostProfileCard .live-host-profile-info{
+ display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
+ min-width:0!important;gap:2px!important
+}
+#liveRoomStage.live-video-fullscreen #liveHostName,
+#liveRoomStage.live-video-fullscreen #liveHostViewerCount,
+#liveRoomStage.live-video-fullscreen #liveHostTigerId{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ max-width:100%!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important
+}
+#liveRoomStage.live-video-fullscreen #liveHostName{font-size:13px!important;line-height:1.2!important}
+#liveRoomStage.live-video-fullscreen #liveHostViewerCount,
+#liveRoomStage.live-video-fullscreen #liveHostTigerId{font-size:10px!important;line-height:1.2!important}
+#liveRoomStage.live-video-fullscreen #liveHostProfileCard .live-host-avatar-stack{flex:0 0 auto!important}
+#liveRoomStage.live-video-fullscreen #liveHostProfileCard .live-host-diamond{
+ position:fixed!important;top:calc(env(safe-area-inset-top) + 8px)!important;
+ right:10px!important;left:auto!important;z-index:100095!important;
+ display:flex!important;visibility:visible!important;opacity:1!important;
+ padding:7px 11px!important;border:1px solid #f4c76d!important;
+ border-radius:20px!important;background:rgba(17,8,27,.9)!important;
+ color:#ffe5a5!important;font-size:13px!important;box-shadow:0 3px 12px #0008!important
+}
+#liveRoomStage.live-video-fullscreen #liveHostProfileCard .live-host-diamond strong{font-size:13px!important}
+#liveRoomStage.live-video-fullscreen #liveHostProfileCard .live-host-live-badge{display:none!important}
+#liveRoomStage.live-video-fullscreen #liveRoomTopActions{
+ position:absolute!important;top:calc(env(safe-area-inset-top) + 8px)!important;
+ left:10px!important;right:150px!important;z-index:100096!important
+}
+#liveRoomStage.live-video-fullscreen #tigerLiveElapsedTimer{
+ position:absolute!important;top:calc(env(safe-area-inset-top) + 42px)!important;
+ left:10px!important;right:auto!important;margin:0!important;z-index:100097!important
+}
+#liveRoomStage.live-video-fullscreen #liveRoomParticipants{
+ position:absolute!important;inset:0!important;display:block!important;
+ overflow:hidden!important;padding:0!important;margin:0!important;z-index:2!important
+}
+#liveRoomStage.live-video-fullscreen #liveRoomParticipants .live-room-main-host{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ min-height:0!important;margin:0!important;padding:0!important;border:0!important;
+ background:transparent!important;z-index:1!important
+}
+#liveRoomStage.live-video-fullscreen #liveRoomParticipants .live-room-main-host video{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ min-height:100%!important;max-height:none!important;object-fit:cover!important
+}
+#liveRoomStage.live-video-fullscreen #liveRoomParticipants .live-room-main-host>.live-participant-identity{display:none!important}
+#liveRoomStage.live-video-fullscreen #liveRoomParticipants .live-room-participant:not(.live-room-main-host){
+ position:absolute!important;top:auto!important;left:auto!important;right:10px!important;
+ bottom:calc(env(safe-area-inset-bottom) + 190px)!important;
+ display:block!important;width:88px!important;min-width:88px!important;height:116px!important;
+ min-height:116px!important;max-height:116px!important;margin:0!important;padding:0!important;
+ overflow:hidden!important;border:2px solid #f4c76d!important;border-radius:12px!important;
+ background:#170d20!important;z-index:100085!important
+}
+#liveRoomStage.live-video-fullscreen #liveRoomParticipants .live-room-participant:not(.live-room-main-host) video{
+ display:block!important;position:absolute!important;inset:0!important;width:100%!important;
+ height:100%!important;min-height:100%!important;max-height:none!important;object-fit:cover!important
+}
+#liveRoomStage.live-video-fullscreen #liveRoomParticipants .live-room-participant:not(.live-room-main-host)>.live-participant-identity{
+ position:absolute!important;left:0!important;right:0!important;bottom:0!important;
+ display:flex!important;width:100%!important;min-height:28px!important;margin:0!important;
+ padding:4px!important;border:0!important;border-radius:0!important;
+ background:linear-gradient(transparent,#000d)!important;z-index:3!important
+}
+#liveRoomStage.live-video-fullscreen #liveRoomParticipants .tl-live-participant-name-track{
+ display:block!important;animation:none!important;transform:none!important;white-space:nowrap!important
+}
+#liveRoomStage.live-video-fullscreen #tigerLiveOverlayComments{
+ position:absolute!important;left:10px!important;right:108px!important;
+ bottom:calc(env(safe-area-inset-bottom) + 184px)!important;width:auto!important;
+ max-height:24vh!important;z-index:100088!important;overflow:hidden!important
+}
+#liveRoomStage.live-video-fullscreen #liveRoomActionBar{
+ position:fixed!important;left:0!important;right:0!important;bottom:0!important;
+ z-index:100100!important
+}
+#liveRoomStage.live-video-fullscreen #liveLeaveButton{position:absolute!important;top:calc(env(safe-area-inset-top) + 8px)!important;right:10px!important;z-index:100110!important}
+@media(max-width:390px){
+ #liveRoomStage.live-video-fullscreen #liveHostProfileCard{left:7px!important;right:7px!important;bottom:calc(env(safe-area-inset-bottom) + 104px)!important}
+ #liveRoomStage.live-video-fullscreen #liveRoomTitle{top:calc(env(safe-area-inset-top) + 66px)!important;font-size:13px!important}
+ #liveRoomStage.live-video-fullscreen #liveRoomStatus{top:calc(env(safe-area-inset-top) + 105px)!important}
+ #liveRoomStage.live-video-fullscreen #liveRoomParticipants .live-room-participant:not(.live-room-main-host){right:7px!important;width:78px!important;min-width:78px!important;height:104px!important;min-height:104px!important;max-height:104px!important;bottom:calc(env(safe-area-inset-bottom) + 180px)!important}
+ #liveRoomStage.live-video-fullscreen #tigerLiveOverlayComments{right:94px!important;bottom:calc(env(safe-area-inset-bottom) + 174px)!important}
+}
+</style>
