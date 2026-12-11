@@ -6558,3 +6558,50 @@ body.tiger-live-room-open:not(.tiger-live-host-room) #liveRoomStage #liveStopBro
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
 })();
 </script>
+
+<style id="tiger-live-profile-layout-correction-v4">
+/* Keep exactly one top profile: avatar on the left, details on the right. */
+#liveRoomStage.live-video-fullscreen .live-host-visitor-top-card{display:none!important;visibility:hidden!important}
+#liveRoomStage.live-video-fullscreen #tigerLiveTopStatsCard{
+ position:fixed!important;top:calc(env(safe-area-inset-top) + 12px)!important;
+ bottom:auto!important;left:10px!important;right:62px!important;
+ display:flex!important;flex-direction:row!important;align-items:flex-start!important;
+ justify-content:flex-start!important;gap:10px!important;
+}
+#liveRoomStage.live-video-fullscreen #tigerLiveTopStatsCard .tiger-live-top-avatar-wrap{order:1!important}
+#liveRoomStage.live-video-fullscreen #tigerLiveTopStatsCard .tiger-live-top-info{order:2!important}
+#liveRoomStage.live-video-fullscreen #liveHostProfileCard{
+ position:fixed!important;top:auto!important;bottom:calc(62px + env(safe-area-inset-bottom))!important;
+ left:10px!important;right:62px!important;z-index:100210!important;
+}
+</style>
+<script id="tiger-live-profile-layout-correction-script-v4">
+(function(){
+ const byId=id=>document.getElementById(id);
+ function cleanAndSync(){
+  const stage=byId("liveRoomStage");
+  if(!stage||!stage.classList.contains("live-video-fullscreen"))return;
+  /* Remove the older participant/visitor banner that was creating a second top profile. */
+  stage.querySelectorAll(".live-host-visitor-top-card").forEach(node=>node.remove());
+  const card=byId("tigerLiveTopStatsCard");
+  if(card&&card.parentElement!==stage)stage.appendChild(card);
+  const bottom=byId("liveHostProfileCard");
+  if(bottom&&bottom.parentElement!==stage)stage.appendChild(bottom);
+  if(bottom){
+   bottom.style.setProperty("position","fixed","important");
+   bottom.style.setProperty("top","auto","important");
+   bottom.style.setProperty("bottom","calc(62px + env(safe-area-inset-bottom))","important");
+   bottom.style.setProperty("left","10px","important");
+   bottom.style.setProperty("right","62px","important");
+  }
+ }
+ function start(){
+  cleanAndSync();
+  const stage=byId("liveRoomStage");if(!stage)return;
+  const observer=new MutationObserver(cleanAndSync);
+  observer.observe(stage,{subtree:true,childList:true,attributes:true,attributeFilter:["class"]});
+  setInterval(cleanAndSync,700);
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
+})();
+</script>
