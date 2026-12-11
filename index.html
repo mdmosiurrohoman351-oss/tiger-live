@@ -2340,7 +2340,7 @@ function ensureTigerAudioSeatLayout(){
  const grid=panel.querySelector("#tigerAudioSeatGrid");
  if(grid){
   const existing=new Map(Array.from(grid.children).map(seat=>[Number(seat.dataset.seat),seat]));
-  for(let i=2;i<=24;i++){
+  for(let i=2;i<=18;i++){
    let seat=existing.get(i);
    if(!seat){
     seat=document.createElement("div");seat.className="tiger-audio-seat empty";seat.dataset.seat=String(i);
@@ -2349,10 +2349,29 @@ function ensureTigerAudioSeatLayout(){
    seat.dataset.seat=String(i);
    grid.append(seat);
   }
-  Array.from(grid.children).forEach(seat=>{if(!Number.isInteger(Number(seat.dataset.seat))||Number(seat.dataset.seat)<2||Number(seat.dataset.seat)>24)seat.remove()});
+  Array.from(grid.children).forEach(seat=>{if(!Number.isInteger(Number(seat.dataset.seat))||Number(seat.dataset.seat)<2||Number(seat.dataset.seat)>18)seat.remove()});
  }
  if(panel.parentElement!==stage)stage.append(panel);
  return panel;
+}
+let liveAudioSeatProfileCache=new Map(),liveAudioSeatProfilePending=new Set();
+async function loadLiveAudioSeatProfile(identity,seat){
+ if(!identity||liveAudioSeatProfileCache.has(identity)||liveAudioSeatProfilePending.has(identity))return;
+ liveAudioSeatProfilePending.add(identity);
+ try{
+  const {data,error}=await supabaseClient.rpc("tiger_live_get_public_profile_with_role",{p_user_id:identity});
+  if(error)throw error;
+  const p=Array.isArray(data)?data[0]:data;
+  if(!p)return;
+  const profile={display_name:p.display_name||"TIGER LIVE User",avatar_url:p.avatar_url||"",tiger_serial_id:p.tiger_serial_id||"—",diamond_balance:p.diamond_balance??0};
+  liveAudioSeatProfileCache.set(identity,profile);
+  if(!seat?.isConnected)return;
+  const avatar=seat.querySelector(".tiger-audio-seat-avatar"),label=seat.querySelector("small");
+  if(avatar){avatar.replaceChildren();if(profile.avatar_url){const img=document.createElement("img");img.src=profile.avatar_url;img.alt=profile.display_name;img.onerror=()=>{avatar.textContent="🐯"};avatar.append(img)}else avatar.textContent="🐯"}
+  if(label)label.textContent=profile.display_name+" · 💎 "+Number(profile.diamond_balance||0).toLocaleString();
+  seat.title=profile.display_name+" · TIGER ID: "+profile.tiger_serial_id;
+ }catch(e){console.warn("Audio seat profile lookup failed",e)}
+ finally{liveAudioSeatProfilePending.delete(identity)}
 }
 function updateTigerAudioSeats(){
  if(liveRoomType!=="audio"&&!$("liveRoomStage")?.classList.contains("live-audio-mode"))return;
@@ -2381,12 +2400,14 @@ function updateTigerAudioSeats(){
   if(!avatar||!label)return;
   if(person){
    const personMeta=person.metadata?(()=>{try{return JSON.parse(person.metadata)}catch(_){return {}}})():{};
-   const name=person.name||personMeta.full_name||personMeta.name||"Guest";
-   const avatarUrl=personMeta.avatar_url||personMeta.picture||personMeta.photo_url||"";
+   const cached=liveAudioSeatProfileCache.get(person.identity)||{};
+   const name=cached.display_name||person.name||personMeta.full_name||personMeta.name||"Guest";
+   const avatarUrl=cached.avatar_url||personMeta.avatar_url||personMeta.picture||personMeta.photo_url||"";
    avatar.replaceChildren();
-   if(avatarUrl){const img=document.createElement("img");img.src=avatarUrl;img.alt=name;avatar.append(img)}else avatar.textContent="🐯";
-   label.textContent=name+" · 💎 "+Number(personMeta.diamonds??personMeta.diamond_balance??0).toLocaleString();
+   if(avatarUrl){const img=document.createElement("img");img.src=avatarUrl;img.alt=name;img.onerror=()=>{avatar.textContent="🐯"};avatar.append(img)}else avatar.textContent="🐯";
+   label.textContent=name+" · 💎 "+Number(cached.diamond_balance??personMeta.diamonds??personMeta.diamond_balance??0).toLocaleString();
    seat.title=name;
+   loadLiveAudioSeatProfile(person.identity,seat);
   }else{avatar.textContent="🪑";label.textContent="Seat "+(index+2);seat.title="খালি বসার সিট";avatar.setAttribute("aria-label","খালি বসার সিট")}
  });
 }
@@ -5675,3 +5696,13 @@ async function ensureTigerLiveGiftFeed(){
 </style>
 </body>
 </html>
+
+<style id="tiger-live-video-caller-picture-in-picture-v1">
+/* Keep the host full-screen and show accepted video callers as visible picture-in-picture tiles. */
+#liveRoomStage.live-video-fullscreen .live-room-participant.live-room-main-host{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:2!important}
+#liveRoomStage.live-video-fullscreen .live-room-participant:not(.live-room-main-host){position:absolute!important;inset:auto 12px calc(92px + env(safe-area-inset-bottom)) auto!important;width:min(32vw,148px)!important;height:min(25vh,190px)!important;min-width:104px!important;max-width:148px!important;max-height:190px!important;z-index:100026!important;border:2px solid #ffd66b!important;border-radius:14px!important;background:#10091b!important;overflow:hidden!important;box-shadow:0 5px 20px #000b!important}
+#liveRoomStage.live-video-fullscreen .live-room-participant:not(.live-room-main-host) video{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;object-fit:cover!important;border-radius:12px!important}
+#liveRoomStage.live-video-fullscreen .live-room-participant:not(.live-room-main-host) .live-participant-identity{position:absolute!important;z-index:4!important;left:4px!important;right:4px!important;bottom:4px!important;display:flex!important;visibility:visible!important;opacity:1!important;max-width:calc(100% - 8px)!important;padding:4px!important;border-radius:8px!important;background:#130b1dcc!important;color:#fff!important}
+#liveRoomStage.live-video-fullscreen .live-room-participant:not(.live-room-main-host) .live-participant-meta small{font-size:8px!important}
+@media(max-width:390px){#liveRoomStage.live-video-fullscreen .live-room-participant:not(.live-room-main-host){right:8px!important;bottom:calc(82px + env(safe-area-inset-bottom))!important;width:34vw!important;height:21vh!important;min-width:96px!important}}
+</style>
