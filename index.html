@@ -3895,46 +3895,7 @@ body.tiger-live-room-open #liveHostMusicButton{display:flex!important}
 #liveRoomStage.live-audio-mode .live-host-profile-info small{
   color:#5b4564!important;
 }
-/* Long host names scroll automatically in both Audio and Video Live. */
-#liveHostProfileCard .live-host-profile-info{overflow:hidden!important;min-width:0!important}
-#liveHostProfileCard #liveHostName{
-  display:block!important;position:relative!important;width:max-content!important;max-width:none!important;
-  white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;
-}
-#liveHostProfileCard #liveHostName.tiger-name-scroll{
-  animation:tigerHostNameMarquee var(--tiger-name-duration,8s) ease-in-out infinite alternate!important;
-  will-change:transform;
-}
-@keyframes tigerHostNameMarquee{
-  from{transform:translateX(0)}
-  to{transform:translateX(calc(-1 * var(--tiger-name-overflow,0px)))}
-}
-@media(prefers-reduced-motion:reduce){
- #liveHostProfileCard #liveHostName.tiger-name-scroll{animation:none!important;transform:none!important}
-}
 </style>
-<script id="tiger-live-host-name-auto-scroll-v1">/* superseded by unified marquee controller */</script>
-
-
-<style id="tiger-live-host-name-full-loop-v2">
-/* Host name travels completely out of view, then restarts from the beginning. */
-#liveHostProfileCard .live-host-profile-info{overflow:hidden!important;min-width:0!important}
-#liveHostProfileCard #liveHostName.tiger-name-scroll{
-  animation:tigerHostNameFullLoop var(--tiger-name-duration,9s) linear infinite!important;
-  animation-direction:normal!important;
-  animation-timing-function:linear!important;
-}
-@keyframes tigerHostNameFullLoop{
-  0%{transform:translateX(0)}
-  100%{transform:translateX(calc(-1 * (100% + var(--tiger-name-overflow,0px))))}
-}
-@media(prefers-reduced-motion:reduce){
- #liveHostProfileCard #liveHostName.tiger-name-scroll{animation:none!important;transform:none!important}
-}
-</style>
-<script id="tiger-live-host-name-full-loop-script-v2">/* superseded by unified marquee controller */</script>
-
-
 <style id="tiger-live-host-name-waapi-marquee-v3">
 /* Disable older alternate-direction name animations; JS drives a full-width continuous marquee. */
 #liveHostProfileCard .live-host-profile-info{overflow:hidden!important;min-width:0!important}
@@ -3946,9 +3907,6 @@ body.tiger-live-room-open #liveHostMusicButton{display:flex!important}
 }
 #liveHostProfileCard #liveHostName.tiger-name-scroll{animation:none!important}
 </style>
-<script id="tiger-live-host-name-waapi-marquee-script-v3">/* superseded by unified marquee controller */</script>
-
-
 <style id="tiger-live-host-name-medium-speed-clean-v4">
 /* Medium-speed full marquee; remove the stray underline/white strip around the moving name. */
 #liveHostProfileCard #liveHostName,
@@ -4521,9 +4479,6 @@ body{background-color:var(--tl-bg)!important;color:var(--tl-text)}
  #liveRoomStage #liveHostName,#tigerAudioHostName{transform:none!important}
 }
 </style>
-<script id="tiger-live-profile-face-marquee-script-v5">/* superseded by unified marquee controller */</script>
-
-
 <style id="tiger-live-login-method-chooser-v1">
 #tigerLoginMethodChooser{min-height:68vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px 18px;text-align:center;border:1px solid #267de9;border-radius:26px;background:radial-gradient(circle at 50% 0%,#173b70 0%,#0b1730 48%,#080d1b 100%);box-shadow:0 18px 55px #001b45a8}
 #tigerLoginMethodChooser .tl-login-mark{font-size:52px;filter:drop-shadow(0 0 14px #38a9ff)}
