@@ -6605,3 +6605,88 @@ body.tiger-live-room-open:not(.tiger-live-host-room) #liveRoomStage #liveStopBro
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
 })();
 </script>
+
+<style id="tiger-live-remove-legacy-profile-v5">
+/* Completely remove the old profile card and its colored background.
+   The visible lower strip is a fresh, minimal avatar + name element. */
+#liveRoomStage.live-video-fullscreen #liveHostProfileCard{
+ display:none!important;visibility:hidden!important;opacity:0!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;
+}
+#liveRoomStage.live-video-fullscreen #tigerLiveBottomNameCard{
+ position:fixed!important;left:10px!important;right:62px!important;
+ bottom:calc(62px + env(safe-area-inset-bottom))!important;
+ z-index:100215!important;display:flex!important;align-items:center!important;
+ gap:9px!important;width:auto!important;max-width:calc(100% - 72px)!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;color:#fff!important;
+ pointer-events:none!important;
+}
+#liveRoomStage.live-video-fullscreen #tigerLiveBottomNameCard .tiger-bottom-avatar{
+ width:42px!important;height:42px!important;min-width:42px!important;
+ border-radius:50%!important;overflow:visible!important;border:1px solid #fff!important;
+}
+#liveRoomStage.live-video-fullscreen #tigerLiveBottomNameCard .tiger-bottom-avatar img{
+ width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important;
+}
+#liveRoomStage.live-video-fullscreen #tigerLiveBottomNameCard .tiger-bottom-name{
+ display:block!important;max-width:190px!important;overflow:hidden!important;
+ white-space:nowrap!important;text-overflow:ellipsis!important;
+ font-size:14px!important;line-height:18px!important;font-weight:900!important;
+ color:#fff!important;text-shadow:0 1px 4px #000!important;
+}
+</style>
+<script id="tiger-live-remove-legacy-profile-script-v5">
+(function(){
+ const byId=id=>document.getElementById(id);
+ function syncCleanProfiles(){
+  const stage=byId("liveRoomStage");
+  const source=byId("liveHostAvatar");
+  const name=byId("liveHostName");
+  if(!stage||!source||!name)return;
+  if(!stage.classList.contains("live-video-fullscreen"))return;
+  /* Old full profile is only a hidden data source now; never render it. */
+  const legacy=byId("liveHostProfileCard");
+  if(legacy){
+   legacy.style.setProperty("display","none","important");
+   legacy.style.setProperty("visibility","hidden","important");
+   legacy.style.setProperty("opacity","0","important");
+   legacy.style.setProperty("background","transparent","important");
+   legacy.style.setProperty("border","0","important");
+   legacy.style.setProperty("box-shadow","none","important");
+  }
+  stage.querySelectorAll(".live-host-visitor-top-card").forEach(el=>el.remove());
+  let bottom=byId("tigerLiveBottomNameCard");
+  if(!bottom){
+   bottom=document.createElement("div");bottom.id="tigerLiveBottomNameCard";
+   bottom.innerHTML='<div class="tiger-bottom-avatar"></div><b class="tiger-bottom-name"></b>';
+   stage.appendChild(bottom);
+  }
+  const bottomAvatar=bottom.querySelector(".tiger-bottom-avatar");
+  bottomAvatar.replaceChildren(...Array.from(source.childNodes).map(node=>node.cloneNode(true)));
+  bottomAvatar.querySelectorAll("[id]").forEach(el=>el.removeAttribute("id"));
+  bottom.querySelector(".tiger-bottom-name").textContent=name.textContent.trim();
+  /* Top card is the only upper profile. Avatar left, details right. */
+  const top=byId("tigerLiveTopStatsCard");
+  if(top){
+   if(top.parentElement!==stage)stage.appendChild(top);
+   top.style.setProperty("left","10px","important");
+   top.style.setProperty("right","62px","important");
+   top.style.setProperty("flex-direction","row","important");
+   top.querySelector(".tiger-live-top-avatar-wrap")?.style.setProperty("order","1","important");
+   top.querySelector(".tiger-live-top-info")?.style.setProperty("order","2","important");
+  }
+ }
+ function start(){
+  syncCleanProfiles();
+  const stage=byId("liveRoomStage");if(!stage)return;
+  const observer=new MutationObserver(syncCleanProfiles);
+  observer.observe(stage,{subtree:true,childList:true,attributes:true,attributeFilter:["class"]});
+  ["liveHostAvatar","liveHostName"].forEach(id=>{
+   const el=byId(id);if(el)new MutationObserver(syncCleanProfiles).observe(el,{subtree:true,childList:true,characterData:true,attributes:true});
+  });
+  setInterval(syncCleanProfiles,600);
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
+})();
+</script>
