@@ -2842,7 +2842,7 @@ async function refreshLiveGuestQueue(){
   if(liveRoomIsHost){
    const {data,error}=await supabaseClient.rpc("tiger_live_room_call_queue",{p_room_id:liveKitRoom.name});if(error)throw error;
    liveGuestRequests.clear();liveGuestSpeakers.clear();
-   (Array.isArray(data)?data:[]).forEach(x=>{const id=x.caller_user_id;const v={id,name:x.caller_name||"লাইভ দর্শক",requestId:x.request_id,status:x.status,mediaType:x.media_type};liveGuestRequests.set(id,v);if(x.status==="accepted"){liveGuestSpeakers.add(id);const participant=liveKitRoom.remoteParticipants.get(id);if(participant)participantCard(id,participant.name||v.name,false)?.classList.add("live-room-speaker")}});
+   (Array.isArray(data)?data:[]).forEach(x=>{const id=x.caller_user_id;const v={id,name:x.caller_name||"লাইভ দর্শক",requestId:x.request_id,status:x.status,mediaType:x.media_type,createdAt:x.created_at};liveGuestRequests.set(id,v);if(x.status==="accepted"){liveGuestSpeakers.add(id);const participant=liveKitRoom.remoteParticipants.get(id);if(participant)participantCard(id,participant.name||v.name,false)?.classList.add("live-room-speaker")}});
    renderLiveGuestSeatPanel();
   }else if(liveGuestRequestId){
    const {data,error}=await supabaseClient.from("tiger_live_room_call_requests").select("id,status,media_type").eq("id",liveGuestRequestId).maybeSingle();if(error)throw error;
@@ -2859,7 +2859,7 @@ async function refreshLiveGuestQueue(){
 function renderLiveGuestSeatPanel(){
  const box=$("liveGuestSeatPanel"),button=$("liveGuestCallButton");if(!box||!button)return;
  if(!liveRoomIsHost){box.classList.add("hidden");return}
- const active=[...liveGuestRequests.values()].filter(v=>v.status==="accepted");
+ const active=[...liveGuestRequests.values()].filter(v=>v.status==="accepted").sort((a,b)=>String(a.createdAt||"").localeCompare(String(b.createdAt||"")));
  const pending=[...liveGuestRequests.values()].filter(v=>v.status==="pending");
  button.innerHTML='📞<small>কল</small><span class="live-call-alert-badge" aria-label="'+pending.length+'টি নতুন কল">'+(pending.length?'<b>⬆ '+pending.length+'</b>':'')+'</span>';
  box.replaceChildren();box.classList.toggle("hidden",!liveGuestPanelOpen);
@@ -6044,5 +6044,18 @@ body.tiger-live-room-open:not(.tiger-live-host-room) #liveRoomStage #liveStopBro
 #liveRoomStage.live-video-fullscreen #liveRoomParticipants:has(.live-room-speaker:not(.live-room-main-host)) .live-participant-meta small{font-size:9px!important}
 @media(max-width:390px){
  #liveRoomStage.live-video-fullscreen #liveRoomParticipants:has(.live-room-speaker:not(.live-room-main-host)){grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-rows:minmax(100px,16vh)!important;gap:5px!important;padding-left:5px!important;padding-right:5px!important}
+}
+</style>
+
+<style id="tiger-live-video-18-serial-grid-v2">
+#liveRoomStage.live-video-fullscreen #liveRoomParticipants:has(.live-room-speaker:not(.live-room-main-host)) .live-room-main-host{
+ grid-column:auto!important;grid-row:auto!important;order:0!important;
+ width:100%!important;height:100%!important;min-height:108px!important;
+}
+#liveRoomStage.live-video-fullscreen #liveRoomParticipants:has(.live-room-speaker:not(.live-room-main-host)) .live-room-participant.live-room-speaker:not(.live-room-main-host){
+ grid-column:auto!important;grid-row:auto!important;order:initial!important;
+}
+#liveRoomStage.live-video-fullscreen #liveRoomParticipants:has(.live-room-speaker:not(.live-room-main-host)) .live-room-participant video{
+ min-height:0!important;max-height:none!important;
 }
 </style>
