@@ -256,7 +256,7 @@ body{
 #mh4PublicProfile h3{margin:5px 0;color:#ffe3a0;font-size:22px}
 #mh4PublicProfile .public-profile-id{margin:9px 0;padding:10px;border-radius:12px;background:#100d1d;border:1px solid #806746;color:#f7d58d;font-weight:800}
 #mh4PublicProfile .public-profile-joined{font-size:12px;color:#b9b1c8}
-#mh4PublicProfile .public-profile-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0}
+#mh4PublicProfile .public-profile-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
 #mh4PublicProfile .public-profile-stat{padding:12px 5px;border:1px solid #58476e;border-radius:13px;background:#211a32}
 #mh4PublicProfile .public-profile-stat b{display:block;color:#f4d28a;font-size:18px;overflow-wrap:anywhere}
 #mh4PublicProfile .public-profile-stat small{display:block;color:#d2c6df;font-size:11px;margin-top:3px}
@@ -458,7 +458,7 @@ async function loadRoomsAll(){
 function ensurePublicProfileModal(){
  let modal=$("mh4PublicProfile");if(modal)return modal;
  modal=document.createElement("div");modal.id="mh4PublicProfile";
- modal.innerHTML='<section class="public-profile-card" role="dialog" aria-modal="true" aria-label="Member profile"><div class="public-profile-avatar" id="publicProfileAvatar">◉</div><h3 id="publicProfileName">Member</h3><div class="public-profile-id" id="publicProfileId">ID: —</div><div class="public-profile-joined" id="publicProfileJoined"></div><div id="publicProfileVip"></div><div class="public-profile-stats"><div class="public-profile-stat"><b id="publicProfileDiamonds">—</b><small>💎 Diamonds</small></div><div class="public-profile-stat"><b id="publicProfileFollowers">—</b><small>Followers</small></div><div class="public-profile-stat"><b id="publicProfileFollowing">—</b><small>Following</small></div><div class="public-profile-stat"><b id="publicProfileRole">Member</b><small>Account</small></div></div><div class="public-profile-actions"><button type="button" class="btn" id="publicProfileFollow">＋ Follow</button><button type="button" class="btn public-profile-close" id="publicProfileClose">Close</button></div></section>';
+ modal.innerHTML='<section class="public-profile-card" role="dialog" aria-modal="true" aria-label="Member profile"><div class="public-profile-avatar" id="publicProfileAvatar">◉</div><h3 id="publicProfileName">Member</h3><div class="public-profile-id" id="publicProfileId">ID: —</div><div class="public-profile-joined" id="publicProfileJoined"></div><div id="publicProfileVip"></div><div class="public-profile-stats"><div class="public-profile-stat"><b id="publicProfileDiamonds">—</b><small>💎 Diamonds</small></div><div class="public-profile-stat"><b id="publicProfileFollowers">—</b><small>Followers</small></div><div class="public-profile-stat"><b id="publicProfileFollowing">—</b><small>Following</small></div></div><div class="public-profile-actions"><button type="button" class="btn" id="publicProfileFollow">＋ Follow</button><button type="button" class="btn public-profile-close" id="publicProfileClose">Close</button></div></section>';
  modal.addEventListener("click",e=>{if(e.target===modal)closePublicProfile()});
  document.body.append(modal);$("publicProfileClose").addEventListener("click",closePublicProfile);$("publicProfileFollow").addEventListener("click",togglePublicProfileFollow);return modal;
 }
@@ -469,7 +469,7 @@ async function openPublicProfile(userId,fallbackName="Member",fallbackAvatar="")
  ensurePublicProfileModal();viewedPublicProfileId=userId;viewedPublicProfileFollowing=false;
  const modal=$("mh4PublicProfile"),avatar=$("publicProfileAvatar"),follow=$("publicProfileFollow");
  $("publicProfileName").textContent=fallbackName||"Member";$("publicProfileId").textContent="ID: তথ্য লোড হচ্ছে…";$("publicProfileJoined").textContent="";
- $("publicProfileDiamonds").textContent="…";$("publicProfileFollowers").textContent="…";$("publicProfileFollowing").textContent="…";$("publicProfileRole").textContent="Member";$("publicProfileVip").textContent="";
+ $("publicProfileDiamonds").textContent="…";$("publicProfileFollowers").textContent="…";$("publicProfileFollowing").textContent="…";$("publicProfileVip").textContent="";
  avatar.replaceChildren();if(fallbackAvatar&&/^https?:\/\//i.test(fallbackAvatar)){const img=document.createElement("img");img.src=fallbackAvatar;img.alt=fallbackName||"Member";avatar.append(img)}else avatar.textContent="◉";
  follow.style.display=userId===user.id?"none":"block";follow.disabled=true;follow.textContent="লোড হচ্ছে…";modal.classList.add("active");
  try{
@@ -484,7 +484,7 @@ async function openPublicProfile(userId,fallbackName="Member",fallbackAvatar="")
   $("publicProfileDiamonds").textContent=fmt(st.diamond_balance||0);$("publicProfileFollowers").textContent=fmt(st.follower_count||0);$("publicProfileFollowing").textContent=fmt(st.following_count||0);
   const level=Number(vip.data)||0;$("publicProfileVip").innerHTML=level>0?'<span class="public-profile-vip">✦ VIP '+level+'</span>':"";
   viewedPublicProfileFollowing=!!st.is_following;follow.textContent=viewedPublicProfileFollowing?"✓ Following":"＋ Follow";follow.disabled=false;
- }catch(e){$("publicProfileId").textContent="প্রোফাইল লোড করা যায়নি";$("publicProfileRole").textContent="তথ্য নেই";follow.style.display="none";console.warn("Public profile load failed",e)}
+ }catch(e){$("publicProfileId").textContent="প্রোফাইল লোড করা যায়নি";follow.style.display="none";console.warn("Public profile load failed",e)}
 }
 async function togglePublicProfileFollow(){
  const id=viewedPublicProfileId,button=$("publicProfileFollow");if(!id||!user||id===user.id||!button)return;
