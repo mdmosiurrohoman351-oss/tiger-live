@@ -288,7 +288,40 @@ button{background:linear-gradient(135deg,#ffe38b,#f4a6ed);color:#321044;border-r
 .tiger-vip-avatar-frame.frame-tiger{--frame-a:#ffb34d;--frame-b:#9d2d12;background:repeating-conic-gradient(#ffca65 0deg 12deg,#6e2515 12deg 22deg,#f07824 22deg 34deg);box-shadow:0 0 0 3px #130c1d,0 0 18px #ff762c88}
 .tiger-vip-avatar-frame.frame-diamond{--frame-a:#baf4ff;--frame-b:#5485d7;background:conic-gradient(from 20deg,#fff,#70dfff,#668be9,#e7ffff,#75caff,#fff);box-shadow:0 0 0 3px #130c1d,0 0 18px #7bdfff99}
 @media(max-width:380px){.tiger-vip-frame-card{padding:12px 5px}.tiger-vip-avatar-frame{width:82px;height:82px}}
-/* Consistent vector tiger branding on Android and web */\n.tiger-hero:after{content:"";width:130px;height:130px;right:-6px;bottom:-16px;background:url("assets/tiger-logo.svg") center/contain no-repeat;opacity:.26;filter:drop-shadow(0 0 18px #35c9ff)}\n</style>
+/* Consistent vector tiger branding on Android and web */\n.tiger-hero:after{content:"";width:130px;height:130px;right:-6px;bottom:-16px;background:url("assets/tiger-logo.svg") center/contain no-repeat;opacity:.26;filter:drop-shadow(0 0 18px #35c9ff)}\n
+<style id="ms-for-life-spinning-emblem">
+/* MS FOR LIFE: fixed 3D center lettering with a slowly rotating outer ring */
+html body #authPanel.panel:before{
+ content:"MS FOR\\A LIFE"!important;white-space:pre!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:158px!important;height:158px!important;margin:0 auto 22px!important;
+ border-radius:50%!important;border:3px solid #f0d28a!important;
+ background:radial-gradient(circle at 30% 22%,#617db4 0%,#263765 42%,#0b1024 82%)!important;
+ color:#fff1c4!important;-webkit-text-fill-color:#fff1c4!important;
+ font-family:system-ui,sans-serif!important;font-size:27px!important;line-height:1.2!important;
+ font-weight:1000!important;letter-spacing:1.4px!important;text-align:center!important;
+ text-shadow:0 2px 0 #72521d,0 5px 16px #000,0 0 18px #71d7ff!important;
+ box-shadow:0 0 0 7px #67cfff18,0 0 0 12px #e7c87924,0 14px 28px #0009,inset 0 2px 12px #ffffff22!important;
+ filter:none!important;position:relative!important;z-index:1!important;
+}
+html body #authPanel.panel:after{
+ content:""!important;display:block!important;position:absolute!important;
+ top:19px!important;left:50%!important;transform:translateX(-50%)!important;
+ width:178px!important;height:178px!important;border-radius:50%!important;
+ border:3px solid transparent!important;border-top-color:#8be4ff!important;
+ border-right-color:#f3d38b!important;border-bottom-color:#a77bda!important;
+ border-left-color:#6bb5ef!important;box-shadow:0 0 18px #65cfff77,inset 0 0 15px #65cfff22!important;
+ pointer-events:none!important;animation:msForLifeSpin 9s linear infinite!important;
+}
+@keyframes msForLifeSpin{to{transform:translateX(-50%) rotate(360deg)}}
+@media(max-width:480px){
+ html body #authPanel.panel:before{width:148px!important;height:148px!important;font-size:24px!important}
+ html body #authPanel.panel:after{top:19px!important;width:168px!important;height:168px!important}
+}
+@media(prefers-reduced-motion:reduce){html body #authPanel.panel:after{animation:none!important}}
+</style>
+
+</style>
 <style id="tiger-live-home-redesign-v2">
 #homePage>.page-banner{display:none!important}
 #homePage #bigoHomeHub{display:flex;flex-direction:column;gap:16px;padding:4px 0 22px}
