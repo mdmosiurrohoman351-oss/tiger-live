@@ -498,7 +498,7 @@ $("password").addEventListener("keydown",e=>{if(e.key==="Enter")submitAuth()});
 init();
 </script>
 <script>
-let currentProfile=null, ownerUsersCache=[], ownerAgencyCache=[];
+let currentProfile=null, ownerUsersCache=[], ownerAgencyCache=[], homeLiveFilter="all";
 const MH4_GIFTS=[["🌹 Rose",500],["❤️ Heart",1000],["☕ Coffee",1500],["⭐ Star",2000],["🧸 Teddy",3000],["🌸 Flower",5000],["👑 Crown",8000],["💍 Ring",10000],["🎆 Fireworks",12000],["🏎️ Sports Car",15000],["🛥️ Yacht",20000],["🏰 Castle",25000],["🦁 Royal Beast",30000],["🦅 Eagle",40000],["🔥 Phoenix",50000],["💺 Royal Throne",60000],["🐉 Golden Dragon",70000],["🚘 Super Car",80000],["🚀 Space Ship",90000],["🐉 Ultimate Beast",100000]];
 
 function esc(v){return String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
@@ -517,7 +517,7 @@ function bindAppControls(){
  $("startAudioLive").addEventListener("click",()=>message("liveStartMessage","Audio Live চালুর জন্য রুম তৈরি ও অডিও স্ট্রিমিং সার্ভার সংযোগ এখনো সম্পূর্ণ করতে হবে।",true));
  document.querySelectorAll(".owner-module").forEach(b=>b.addEventListener("click",()=>ownerSection(b.dataset.ownerSection)));
  $("refreshHomeRooms").addEventListener("click",loadHomeLiveFeed);$("refreshLiveRooms").addEventListener("click",loadRoomsAll);
- $("homeLiveCategories").addEventListener("click",e=>{const b=e.target.closest("[data-live-filter]");if(!b)return;document.querySelectorAll(".live-category").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll("[data-home-room-type]").forEach(x=>{const f=b.dataset.liveFilter;x.classList.toggle("hidden",f!=="all"&&f!=="following"&&x.dataset.homeRoomType!==f)})});
+ $("homeLiveCategories").addEventListener("click",e=>{const b=e.target.closest("[data-live-filter]");if(!b)return;homeLiveFilter=b.dataset.liveFilter;document.querySelectorAll(".live-category").forEach(x=>x.classList.toggle("active",x===b));loadHomeLiveFeed()});
  $("readAllNotifications").addEventListener("click",async()=>{try{await client.rpc("tiger_live_mark_all_notifications_read");await loadNotifications()}catch(e){message("homeMessage",e.message,true)}});
  $("requestAgencyBtn").addEventListener("click",requestAgency);$("applyAgencyBtn").addEventListener("click",applyAgencyRequest);$("publishAnnouncementBtn").addEventListener("click",publishAnnouncement);$("rechargeRequestBtn").addEventListener("click",requestRecharge);
  $("updateProfileBtn").addEventListener("click",updateMemberProfile);$("vipRequestBtn").addEventListener("click",requestVip);
