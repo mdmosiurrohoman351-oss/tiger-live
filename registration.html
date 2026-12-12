@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100c20"><meta name="description" content="MH(4)LIFE — Create your account">
+<title>নতুন অ্যাকাউন্ট • MH(4)LIFE</title>
+<style>
+:root{color-scheme:dark;--gold:#f4ce83;--muted:#c2b7d0}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:18px 14px 34px;background:radial-gradient(ellipse at 50% -8%,#68417b 0,rgba(65,39,86,.52) 24%,transparent 57%),radial-gradient(circle at 8% 55%,#2b1d48 0,transparent 35%),#080711;color:#fff;font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+main{width:min(100%,470px);margin:auto}.brand{text-align:center;padding:25px 10px 24px}.mark{width:84px;height:84px;margin:0 auto 12px;border-radius:26px;display:grid;place-items:center;background:linear-gradient(145deg,#fff0bd,#e6b85f 28%,#9b5a37 62%,#392044);border:1px solid #ffe8a6;box-shadow:0 0 0 6px #f2c96b12,0 18px 42px #0009,inset 0 2px 3px #fff9;font-size:34px;font-weight:950;color:#28172b}.brand h1{font-size:clamp(30px,8vw,38px);font-weight:900;letter-spacing:2px;margin:0;background:linear-gradient(90deg,#fff1c7,#f4c76a,#f3a9d4);color:transparent;background-clip:text}.brand p{color:var(--muted);margin:7px 0 0;font-size:13px}
+.card{position:relative;overflow:hidden;padding:26px 23px 22px;border-radius:27px;border:1px solid #9272aa77;background:linear-gradient(145deg,rgba(42,31,62,.97),rgba(16,13,29,.98) 58%,rgba(34,20,43,.98));box-shadow:0 24px 65px #0009,0 0 35px #c18bd51c,inset 0 1px #ffffff20}.card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,transparent,#f7d995,#d88bc4,#f7d995,transparent)}
+.eyebrow{color:var(--gold);font-size:11px;letter-spacing:2.4px;font-weight:800}.card h2{font-size:25px;margin:10px 0 7px}.sub{color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 22px}.field{margin:16px 0}.field label{display:block;font-size:12px;color:#e8d9f2;font-weight:650;margin:0 0 7px}.field input,.field select{width:100%;min-height:51px;border-radius:14px;border:1px solid #66517d;background:linear-gradient(180deg,#110d1d,#171126);box-shadow:inset 0 2px 7px #0006;color:#fff;padding:13px;font:inherit;outline:none}.field input:focus,.field select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #f2ce8220}.phone{display:grid;grid-template-columns:112px 1fr;gap:8px}.btn{width:100%;min-height:52px;border:0;border-radius:15px;margin-top:13px;padding:14px 16px;font:800 16px system-ui;background:linear-gradient(115deg,#fff0bd,#f0ca79 32%,#d99a57 72%,#f5d58d);box-shadow:0 9px 22px #dba85b38;color:#26172b;cursor:pointer}.btn:disabled{opacity:.55}.btn.alt{background:#29213b;color:#fff;border:1px solid #66517d;box-shadow:none}.msg{min-height:24px;margin-top:12px;font-size:13px;line-height:1.5;color:var(--gold)}.bad{color:#ff9caa}.foot{text-align:center;color:#837b91;font-size:12px;margin:22px 0 0}
+@media(max-width:390px){body{padding:12px 11px 26px}.brand{padding:19px 8px}.card{padding:23px 17px}.phone{grid-template-columns:104px 1fr}}
+</style>
+</head>
+<body><main>
+<header class="brand"><div class="mark">MH</div><h1>MH(4)LIFE</h1><p>বাংলা • English • Live Community</p></header>
+<section class="card">
+<div class="eyebrow">✦ JOIN THE COMMUNITY ✦</div><h2>নতুন অ্যাকাউন্ট তৈরি করুন</h2><p class="sub">আপনার ফোন নম্বর ও নিরাপদ পাসওয়ার্ড দিয়ে MH(4)LIFE-এ যোগ দিন।</p>
+<div class="field"><label for="country">Country code</label><div class="phone"><select id="country"><option value="880">🇧🇩 +880</option><option value="964">🇮🇶 +964</option><option value="91">🇮🇳 +91</option><option value="1">🇺🇸 +1</option><option value="971">🇦🇪 +971</option><option value="966">🇸🇦 +966</option><option value="44">🇬🇧 +44</option></select><input id="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="ফোন নম্বর"></div></div>
+<div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="new-password" minlength="6" placeholder="কমপক্ষে ৬ অক্ষর"></div>
+<div class="field"><label for="confirm">Confirm password</label><input id="confirm" type="password" autocomplete="new-password" minlength="6" placeholder="পাসওয়ার্ড আবার লিখুন"></div>
+<button id="create" class="btn" type="button">অ্যাকাউন্ট তৈরি করুন</button><button id="back" class="btn alt" type="button">← লগইন পেজে ফিরে যান</button><div id="msg" class="msg" role="status" aria-live="polite"></div>
+</section><p class="foot">MH(4)LIFE • Secure Community Platform</p></main>
+<script>
+window.mh4Ready=(async()=>{const load=src=>new Promise((resolve,reject)=>{const s=document.createElement("script");s.src=src;s.async=true;s.onload=resolve;s.onerror=()=>{s.remove();reject(new Error("SDK CDN unavailable"))};document.head.appendChild(s)});try{await load("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2")}catch(e){await load("https://unpkg.com/@supabase/supabase-js@2")}await load("./supabase.js")})();
+const $=id=>document.getElementById(id);let busy=false;
+function say(t,bad=false){$("msg").textContent=t;$("msg").classList.toggle("bad",bad)}
+function phone(){const c=$("country").value.replace(/\D/g,"");let n=$("phone").value.replace(/\D/g,"");if(n.startsWith(c))n=n.slice(c.length);return c+n.replace(/^0+/,"")}
+async function create(){if(busy)return;const n=phone(),p=$("password").value,c=$("confirm").value;if(n.length<8)return say("সঠিক ফোন নম্বর লিখুন।",true);if(p.length<6)return say("পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।",true);if(p!==c)return say("দুটি পাসওয়ার্ড মিলছে না।",true);busy=true;$("create").disabled=true;$("create").textContent="অ্যাকাউন্ট তৈরি হচ্ছে…";try{await window.mh4Ready;if(!window.mh4Supabase)throw new Error("সার্ভিস প্রস্তুত নয়। পেজ Refresh করুন।");const {data,error}=await window.mh4Supabase.auth.signUp({email:"p"+n+"@login.tigerlive.com",password:p,options:{data:{phone_number:"+"+n,login_method:"phone_password",app_name:"MH(4)LIFE"}}});if(error)throw error;if(!data.session){say("অ্যাকাউন্ট তৈরি হয়েছে। ইমেইল কনফার্মেশন চালু থাকলে নিশ্চিত করে তারপর লগইন করুন।");return}say("অ্যাকাউন্ট তৈরি হয়েছে। প্রোফাইল সেটআপে নেওয়া হচ্ছে…");location.href="./index.html"}catch(e){say(e.message||"অ্যাকাউন্ট তৈরি করা যায়নি।",true)}finally{busy=false;$("create").disabled=false;$("create").textContent="অ্যাকাউন্ট তৈরি করুন"}}
+$("create").addEventListener("click",create);$("back").addEventListener("click",()=>location.href="./index.html");$("confirm").addEventListener("keydown",e=>{if(e.key==="Enter")create()});
+</script></body></html>
