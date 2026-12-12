@@ -39,8 +39,9 @@ main{width:min(100%,480px);margin:0 auto}.brand{text-align:center;padding:24px 1
 </section>
 <p class="foot">MH(4)LIFE • Secure Community Platform</p>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./supabase.js"></script>
+<script>
+window.mh4Ready=(async()=>{const load=src=>new Promise((resolve,reject)=>{const s=document.createElement("script");s.src=src;s.async=true;s.onload=resolve;s.onerror=()=>{s.remove();reject(new Error("SDK CDN unavailable"))};document.head.appendChild(s)});try{await load("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2")}catch(e){await load("https://unpkg.com/@supabase/supabase-js@2")}await load("./supabase.js")})();
+</script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -81,7 +82,7 @@ async function loadOwner(){const {data,error}=await client.rpc("is_tiger_live_ow
 async function loadRooms(){const {data,error}=await client.rpc("tiger_live_list_active_rooms");const box=$("liveRooms");box.replaceChildren();if(error){box.textContent="লাইভ রুম এখন লোড করা যায়নি।";return}if(!data?.length){box.textContent="এখন কোনো সক্রিয় লাইভ রুম নেই।";return}data.slice(0,20).forEach(room=>{const row=document.createElement("div");row.className="row";const name=document.createElement("span");name.textContent=room.room_title||room.host_display_name||"Live Room";const type=document.createElement("span");type.textContent=(room.room_type||"live")+" • LIVE";row.append(name,type);box.append(row)})}
 async function logout(){if(client)await client.auth.signOut();user=null;owner=false;show("authCard");$("password").value="";message("authMessage","আপনি লগআউট করেছেন।")}
 async function init(){
- try{if(!window.supabase?.createClient||!window.mh4Supabase)throw new Error("Supabase সংযোগ প্রস্তুত নয়। ইন্টারনেট পরীক্ষা করে Refresh করুন।");client=window.mh4Supabase;const {data,error}=await timeout(client.auth.getSession(),15000,"সেশন যাচাই");if(error)throw error;if(data.session?.user)await openHome(data.session.user)}
+ try{await timeout(window.mh4Ready,20000,"লগইন সার্ভিস লোড");if(!window.supabase?.createClient||!window.mh4Supabase)throw new Error("Supabase সংযোগ প্রস্তুত নয়। ইন্টারনেট পরীক্ষা করে Refresh করুন।");client=window.mh4Supabase;const {data,error}=await timeout(client.auth.getSession(),15000,"সেশন যাচাই");if(error)throw error;if(data.session?.user)await openHome(data.session.user)}
  catch(e){show("authCard");message("authMessage",e.message||"সার্ভার সংযোগ হয়নি।",true)}
 }
 $("authSubmit").addEventListener("click",submitAuth);$("modeToggle").addEventListener("click",()=>setAuthMode(!isRegister));$("saveProfile").addEventListener("click",saveProfile);$("logout").addEventListener("click",logout);
