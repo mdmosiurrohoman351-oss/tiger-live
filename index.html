@@ -637,21 +637,25 @@ async function applyAgencyRequest(){const name=$("agencyApplyName").value.trim()
 async function loadHomeLiveFeed(){
  const agencyBox=$("homeAgencyTicker"),roomBox=$("homeLiveRooms");
  try{
-  const [agencyResult,roomResult]=await Promise.all([
+  const [agencyResult,roomResult,followingResult]=await Promise.all([
    client.rpc("tiger_live_public_agency_leaderboard_v2"),
-   client.from("tiger_live_live_rooms").select("id,host_user_id,room_type,room_title,host_display_name,host_avatar,updated_at").eq("is_live",true).gt("updated_at",new Date(Date.now()-10*60*1000).toISOString()).order("created_at",{ascending:false}).limit(40)
+   client.from("tiger_live_live_rooms").select("id,host_user_id,room_type,room_title,host_display_name,host_avatar,updated_at").eq("is_live",true).gt("updated_at",new Date(Date.now()-10*60*1000).toISOString()).order("created_at",{ascending:false}).limit(40),
+   homeLiveFilter==="following"?client.rpc("tiger_live_list_public_members",{p_mode:"following",p_limit:100,p_offset:0}):Promise.resolve({data:[],error:null})
   ]);
   if(agencyResult.error)throw agencyResult.error;
   const agencies=agencyResult.data||[];
   $("homeAgencyCount").textContent=fmt(agencies.length)+" Agencies";
   if(agencies.length){
    const items=agencies.map((a,i)=>'<div class="agency-ticker-item"><b>#'+esc(a.rank_no||i+1)+'</b>'+esc(a.agency_name||"Agency")+'<small>'+fmt(a.member_count||0)+' Hosts</small></div>').join("");
-   agencyBox.innerHTML=items+items;
-   agencyBox.style.animationDuration=Math.max(10,agencies.length*3)+"s";
+   agencyBox.innerHTML=items+items;agencyBox.style.animationDuration=Math.max(10,agencies.length*3)+"s";
   }else{agencyBox.innerHTML='<span class="agency-ticker-item">এখনো কোনো Agency যুক্ত হয়নি।</span>';agencyBox.style.animation="none"}
   if(roomResult.error)throw roomResult.error;
-  const rooms=roomResult.data||[];
-  if(!rooms.length){roomBox.innerHTML='<div class="home-live-empty">🔴 এখন কোনো Live চলছে না।<br>নতুন Live শুরু হলে এখানে দেখা যাবে।</div>';return}
+  let rooms=roomResult.data||[];
+  if(homeLiveFilter==="following"){
+   if(followingResult.error)throw followingResult.error;
+   const followed=new Set((followingResult.data||[]).map(x=>x.user_id));rooms=rooms.filter(x=>followed.has(x.host_user_id));
+  }else if(homeLiveFilter==="video"||homeLiveFilter==="audio"){rooms=rooms.filter(x=>x.room_type===homeLiveFilter)}
+  if(!rooms.length){roomBox.innerHTML='<div class="home-live-empty">🔴 এই ক্যাটাগরিতে এখন কোনো Live নেই।</div>';return}
   roomBox.innerHTML=rooms.map(r=>'<article class="home-live-card" data-home-room-type="'+(r.room_type==="audio"?"audio":"video")+'"><div class="home-live-preview">'+(r.host_avatar?'<img src="'+esc(r.host_avatar)+'" alt="">':'◉')+'<span class="home-live-badge">● LIVE</span></div><div class="home-live-info"><strong>'+esc(r.host_display_name||"Live Host")+'</strong><small>'+esc(r.room_title||"Live Room")+' • '+(r.room_type==="audio"?"AUDIO":"VIDEO")+'</small></div></article>').join("");
  }catch(e){agencyBox.innerHTML='<span class="agency-ticker-item">Agency তথ্য লোড করা যায়নি।</span>';roomBox.innerHTML='<div class="home-live-empty">Live তথ্য লোড করা যায়নি। '+esc(e.message||"")+'</div>'}
 }
