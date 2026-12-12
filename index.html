@@ -1840,7 +1840,7 @@ body{background:radial-gradient(ellipse at 50% -12%,#7842a8 0%,transparent 48%),
 </head>
 <body><div class="container">
 
-<section id="authPanel" class="panel"><h2 id="authTitle">MH-4 LIVE Login</h2><label class="muted" for="countryCode">Country / দেশ</label><select id="countryCode"><option value="880">Bangladesh (+880)</option><option value="964">Iraq (+964)</option><option value="44">United Kingdom (+44)</option></select><input id="phone" name="username" type="tel" inputmode="tel" autocomplete="username" placeholder="Phone Number"><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Password"><button id="authSubmit" type="button" class="full" onclick="window.submitAuth && window.submitAuth()">Login</button><button id="modeButton" class="full secondary" onclick="toggleAuthMode()">Create New Account / Register</button><p style="text-align:center;color:#aaa">OR</p><button class="full secondary" onclick="googleLogin()">Continue with Google</button><p id="authMessage" class="muted" role="status"></p><p class="muted">ফোন নম্বরের জন্য internal Email Alias ব্যবহৃত হয়। এটি ফোন নম্বর যাচাই করে না; SMS OTP/Twilio চালু নেই।</p></section>
+<section id="authPanel" class="panel"><h2 id="authTitle">MH-4 LIVE Login</h2><label class="muted" for="countryCode">Country / দেশ</label><select id="countryCode"><option value="880">Bangladesh (+880)</option><option value="964">Iraq (+964)</option><option value="44">United Kingdom (+44)</option></select><input id="phone" name="username" type="tel" inputmode="numeric" autocomplete="tel" enterkeyhint="next" autocapitalize="off" spellcheck="false" placeholder="Phone Number"><input id="password" name="password" type="password" inputmode="text" autocomplete="current-password" enterkeyhint="go" autocapitalize="off" spellcheck="false" placeholder="Password"><button id="authSubmit" type="button" class="full" onclick="window.submitAuth && window.submitAuth()">Login</button><button id="modeButton" class="full secondary" onclick="toggleAuthMode()">Create New Account / Register</button><p style="text-align:center;color:#aaa">OR</p><button class="full secondary" onclick="googleLogin()">Continue with Google</button><p id="authMessage" class="muted" role="status"></p><p class="muted">ফোন নম্বরের জন্য internal Email Alias ব্যবহৃত হয়। এটি ফোন নম্বর যাচাই করে না; SMS OTP/Twilio চালু নেই।</p></section>
 <section id="firstProfileSetup" aria-modal="true" role="dialog" aria-labelledby="firstProfileSetupTitle">
  <div class="setup-card">
   <div class="setup-title" id="firstProfileSetupTitle">🐯 আপনার MH-4 LIVE প্রোফাইল তৈরি করুন</div>
@@ -2287,7 +2287,7 @@ if(!window.__tigerLiveBackHandlerV2){
 }
 function busy(id,on,label){const b=$(id);if(b){b.disabled=on;if(label)b.textContent=label}}function phoneToInternalEmail(phone){return "p"+String(phone).replace(/\D/g,"")+"@login.tigerlive.com"}function getFullPhone(){const country=$("countryCode"),field=$("phone");if(!country||!field)throw new Error("ফোন নম্বরের ঘর পাওয়া যায়নি। পেজ Refresh করুন।");const c=String(country.value||"").replace(/\D/g,"");let d=String(field.value||"").replace(/\D/g,"");if(d.startsWith(c)&&c)d=d.slice(c.length);d=d.replace(/^0+/,"");return c+d}function requestKey(){return crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2)}
 function toggleAuthMode(){registerMode=!registerMode;$("authTitle").textContent=registerMode?"Create MH-4 LIVE Account":"MH-4 LIVE Login";$("authSubmit").textContent=registerMode?"Register":"Login";$("modeButton").textContent=registerMode?"Already have an account? Login":"Create New Account / Register";msg("authMessage","")}
-async function submitAuth(){const phone=getFullPhone(),password=$("password").value;if(phone.length<8)return msg("authMessage","সঠিক ফোন নম্বর লিখুন।",true);if(password.length<6)return msg("authMessage","পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।",true);busy("authSubmit",true,"অপেক্ষা করুন…");try{await ensureTigerSupabaseLoaded();if(registerMode){const {data,error}=await supabaseClient.auth.signUp({email:phoneToInternalEmail(phone),password,options:{data:{phone_number:"+"+phone,login_method:"phone_password"}}});if(error)throw error;if(data.session)await openDashboard(data.session.user);else msg("authMessage","অ্যাকাউন্ট তৈরি হয়েছে। ইমেইল কনফার্মেশন চালু থাকলে অ্যাকাউন্ট নিশ্চিত করতে হবে।")}else{const digits=String(phone).replace(/\D/g,"");const countryDigits=String($("countryCode")?.value||"").replace(/\D/g,"");const localDigits=digits.startsWith(countryDigits)?digits.slice(countryDigits.length):digits;const localNoZero=localDigits.replace(/^0+/,"");const aliases=[phoneToInternalEmail(phone),"p"+localDigits+"@login.tigerlive.com","p"+localNoZero+"@login.tigerlive.com","u"+digits+"@login.tigerlive.com","u"+localDigits+"@login.tigerlive.com","Mosiuru"+digits+"@login.tigerlive.com"];let signedIn=null,lastError=null;for(const alias of [...new Set(aliases)]){const result=await supabaseClient.auth.signInWithPassword({email:alias,password});if(!result.error){signedIn=result.data;break}lastError=result.error}if(!signedIn)throw lastError||new Error("ফোন নম্বর বা পাসওয়ার্ড সঠিক নয়।");await openDashboard(signedIn.user)}}catch(e){msg("authMessage",e.message||"লগইন করা যায়নি।",true)}finally{busy("authSubmit",false,registerMode?"Register":"Login")}}
+async function submitAuth(){const phone=getFullPhone(),password=$("password").value;if(phone.length<8)return msg("authMessage","সঠিক ফোন নম্বর লিখুন।",true);if(password.length<6)return msg("authMessage","পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।",true);busy("authSubmit",true,"অপেক্ষা করুন…");try{await tigerLiveWithTimeout(ensureTigerSupabaseLoaded(),12000,"লগইন সার্ভিস লোড");if(registerMode){const {data,error}=await supabaseClient.auth.signUp({email:phoneToInternalEmail(phone),password,options:{data:{phone_number:"+"+phone,login_method:"phone_password"}}});if(error)throw error;if(data.session)await openDashboard(data.session.user);else msg("authMessage","অ্যাকাউন্ট তৈরি হয়েছে। ইমেইল কনফার্মেশন চালু থাকলে অ্যাকাউন্ট নিশ্চিত করতে হবে।")}else{const digits=String(phone).replace(/\D/g,"");const countryDigits=String($("countryCode")?.value||"").replace(/\D/g,"");const localDigits=digits.startsWith(countryDigits)?digits.slice(countryDigits.length):digits;const localNoZero=localDigits.replace(/^0+/,"");const aliases=[phoneToInternalEmail(phone),"p"+localDigits+"@login.tigerlive.com","p"+localNoZero+"@login.tigerlive.com","u"+digits+"@login.tigerlive.com","u"+localDigits+"@login.tigerlive.com","Mosiuru"+digits+"@login.tigerlive.com"];let signedIn=null,lastError=null;for(const alias of [...new Set(aliases)]){const result=await tigerLiveWithTimeout(supabaseClient.auth.signInWithPassword({email:alias,password}),12000,"লগইন যাচাই");if(!result.error){signedIn=result.data;break}lastError=result.error}if(!signedIn)throw lastError||new Error("ফোন নম্বর বা পাসওয়ার্ড সঠিক নয়।");await openDashboard(signedIn.user)}}catch(e){msg("authMessage",e.message||"লগইন করা যায়নি।",true)}finally{busy("authSubmit",false,registerMode?"Register":"Login")}}
 window.submitAuth=submitAuth;
 async function googleLogin(){msg("authMessage","Google Login খুলছে…");const {error}=await supabaseClient.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});if(error)msg("authMessage",error.message,true)}async function logout(){await leaveLiveRoom();await stopLocationSharing(true);if(callState)await endCall();const {error}=await supabaseClient.auth.signOut();if(error)return alert(error.message);currentUser=null;isOwner=false;$("dashboard").classList.add("hidden");$("authPanel").classList.remove("hidden")}
 function tigerLiveWithTimeout(promise,ms,label){
@@ -6214,10 +6214,7 @@ body.tiger-live-auth-gate #authPanel button{pointer-events:auto!important}
    field.setAttribute("enterkeyhint",field.id==="password"?"go":"next");
    if(!field.dataset.tigerKeyboardBound){
     field.dataset.tigerKeyboardBound="1";
-    field.addEventListener("pointerdown",function(){
-     field.readOnly=false;
-     field.focus({preventScroll:true});
-    },{passive:true});
+    /* Let the trusted native tap focus the input so Android opens its keyboard. */
    }
   });
  }
@@ -7014,6 +7011,71 @@ html body #authPanel.panel .muted{color:#cdbbdf!important}
 @media(max-width:480px){#authPanel{padding:25px 17px 20px!important}#authPanel:before{width:148px!important;height:148px!important;font-size:21px!important}#authPanel:after{width:164px!important;height:164px!important}}
 
 </style>
+
+
+<style id="mh4-live-login-touch-reliability-v1">
+/* Keep the login fields genuinely touchable and let Android show its native keyboard. */
+html body.tiger-live-auth-gate #authPanel,
+html body.tiger-live-auth-gate #authPanel *{pointer-events:auto!important}
+html body.tiger-live-auth-gate #authPanel:before,
+html body.tiger-live-auth-gate #authPanel:after{pointer-events:none!important}
+html body.tiger-live-auth-gate #authPanel input#phone,
+html body.tiger-live-auth-gate #authPanel input#password{
+ display:block!important;position:relative!important;z-index:2147483647!important;
+ width:100%!important;min-height:54px!important;height:54px!important;
+ box-sizing:border-box!important;font-size:16px!important;line-height:normal!important;
+ opacity:1!important;visibility:visible!important;pointer-events:auto!important;
+ touch-action:auto!important;user-select:text!important;-webkit-user-select:text!important;
+ -webkit-appearance:none!important;appearance:none!important;
+}
+html body.tiger-live-auth-gate #authPanel input#phone:focus,
+html body.tiger-live-auth-gate #authPanel input#password:focus{
+ outline:2px solid #f5d27d!important;outline-offset:2px!important;
+}
+html body.tiger-live-auth-gate #authPanel button#authSubmit{
+ position:relative!important;z-index:2147483647!important;
+ pointer-events:auto!important;touch-action:manipulation!important;
+}
+</style>
+<script id="mh4-live-login-touch-reliability-script-v1">
+(function(){
+ function wire(){
+  const auth=document.getElementById("authPanel");
+  const phone=document.getElementById("phone");
+  const password=document.getElementById("password");
+  const submit=document.getElementById("authSubmit");
+  if(!auth||!phone||!password||!submit)return;
+  [phone,password].forEach(function(field){
+   field.disabled=false;field.readOnly=false;
+   field.removeAttribute("disabled");field.removeAttribute("readonly");
+   field.tabIndex=0;
+  });
+  if(!password.dataset.mh4EnterBound){
+   password.dataset.mh4EnterBound="1";
+   password.addEventListener("keydown",function(event){
+    if(event.key==="Enter"){
+     event.preventDefault();
+     if(typeof window.submitAuth==="function")window.submitAuth();
+    }
+   });
+  }
+  if(!submit.dataset.mh4ClickBound){
+   submit.dataset.mh4ClickBound="1";
+   submit.addEventListener("click",function(event){
+    event.preventDefault();
+    if(typeof window.submitAuth==="function")window.submitAuth();
+    else{
+     const message=document.getElementById("authMessage");
+     if(message)message.textContent="লগইন স্ক্রিপ্ট লোড হয়নি। পেজ Refresh করে আবার চেষ্টা করুন।";
+    }
+   });
+  }
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",wire,{once:true});
+ else wire();
+ window.addEventListener("pageshow",wire);
+})();
+</script>
 
 </body>
 </html>
