@@ -6546,5 +6546,197 @@ body:has(#dashboard.hidden) #tigerLoginMethodChooser{display:none!important}
 <script id="tiger-live-emergency-login-visibility-v1">
 (function(){function restore(){var d=document.getElementById('dashboard'),a=document.getElementById('authPanel');if(!d||!a)return;var loggedIn=!d.classList.contains('hidden');document.body.classList.toggle('tiger-live-auth-gate',!loggedIn);if(!loggedIn){a.classList.remove('hidden');a.style.setProperty('display','block','important');a.style.setProperty('visibility','visible','important');} }if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',restore,{once:true});else restore();window.addEventListener('pageshow',restore);var d=document.getElementById('dashboard');if(d&&window.MutationObserver)new MutationObserver(restore).observe(d,{attributes:true,attributeFilter:['class']});})();
 </script>
+
+<style id="mh4-live-premium-polish-v2">
+/* Visual-only MH-4 LIVE redesign. Authentication, Supabase calls, live logic and data remain untouched. */
+:root{
+ --mh4-ink:#0b0717;--mh4-panel:#1b1230;--mh4-panel2:#25163d;
+ --mh4-gold:#f7d88b;--mh4-lilac:#d9a7ff;--mh4-blue:#83cfff;
+ --mh4-line:rgba(218,173,255,.32);
+}
+html{background:var(--mh4-ink)!important}
+body{
+ color:#fff!important;
+ background:
+ radial-gradient(ellipse at 50% -8%,rgba(131,71,184,.42),transparent 44%),
+ radial-gradient(ellipse at 100% 36%,rgba(40,100,175,.18),transparent 36%),
+ linear-gradient(155deg,#0b0717 0%,#160d29 54%,#080d1d 100%)!important;
+}
+body>.container{max-width:900px!important}
+#authPanel{
+ width:min(100%,460px)!important;
+ margin:clamp(22px,7vh,64px) auto 34px!important;
+ padding:28px 23px 25px!important;
+ position:relative!important;isolation:isolate!important;
+ border:1px solid rgba(228,190,255,.7)!important;
+ border-radius:30px!important;
+ background:
+ radial-gradient(ellipse at 50% 0%,rgba(164,95,218,.28),transparent 52%),
+ linear-gradient(150deg,rgba(45,25,69,.98),rgba(15,12,31,.99) 72%)!important;
+ box-shadow:0 25px 70px rgba(0,0,0,.58),0 0 35px rgba(177,104,236,.18),inset 0 1px rgba(255,255,255,.13)!important;
+}
+#authPanel:before{
+ content:"MH-4";
+ display:block;text-align:center;
+ margin:2px 0 0;
+ font-size:clamp(58px,14vw,76px);line-height:1;
+ font-weight:1000;letter-spacing:7px;
+ color:#fff0bd;
+ -webkit-text-stroke:1px rgba(255,225,158,.55);
+ text-shadow:0 2px 0 #9c692f,0 5px 0 #68401e,0 9px 18px #000b,0 0 28px rgba(217,167,255,.7);
+}
+#authPanel:after{
+ content:"LIVE  •  CONNECT  •  SHINE";
+ display:block;text-align:center;margin:7px 0 23px;
+ font-size:10px;font-weight:900;letter-spacing:4px;color:#dcbcff;
+}
+#authPanel h2{
+ margin:0 0 19px!important;text-align:center!important;
+ color:var(--mh4-gold)!important;font-size:21px!important;letter-spacing:1px;
+ text-shadow:0 0 16px rgba(247,216,139,.22);
+}
+#authPanel label{display:block;margin:11px 2px 4px!important;color:#e9d9ff!important;font-weight:700}
+#authPanel input,#authPanel select{
+ min-height:54px!important;padding:13px 15px!important;
+ border:1px solid rgba(197,145,238,.62)!important;border-radius:15px!important;
+ background:rgba(9,7,22,.88)!important;color:#fff!important;
+ box-shadow:inset 0 2px 9px rgba(0,0,0,.35)!important;
+}
+#authPanel input::placeholder{color:#aa9abf!important}
+#authPanel input:focus,#authPanel select:focus{
+ border-color:var(--mh4-gold)!important;outline:0!important;
+ box-shadow:0 0 0 3px rgba(247,216,139,.16),0 0 18px rgba(217,167,255,.16)!important;
+}
+#authPanel #authSubmit{
+ min-height:54px!important;margin-top:17px!important;border:0!important;border-radius:15px!important;
+ background:linear-gradient(105deg,#f8df9d 0%,#e6b5fa 53%,#91d7ff 100%)!important;
+ color:#20112f!important;font-size:16px!important;font-weight:900!important;letter-spacing:1px;
+ box-shadow:0 9px 25px rgba(0,0,0,.35),0 0 22px rgba(218,167,255,.2)!important;
+}
+#authPanel .secondary{
+ min-height:49px!important;border:1px solid rgba(201,155,238,.55)!important;
+ border-radius:14px!important;background:linear-gradient(110deg,#38234f,#202b4b)!important;color:#f7edff!important;
+}
+#authPanel #authMessage{padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04)}
+#authPanel .muted{color:#cbbbdc!important;line-height:1.55}
+#dashboardHome{
+ position:relative;overflow:hidden!important;
+ padding:22px!important;border:1px solid rgba(224,177,255,.55)!important;border-radius:22px!important;
+ background:
+ radial-gradient(circle at 92% 0%,rgba(181,103,224,.35),transparent 42%),
+ radial-gradient(circle at 0% 100%,rgba(74,140,211,.17),transparent 40%),
+ linear-gradient(135deg,#392052,#1b1230 68%,#10172c)!important;
+ box-shadow:0 15px 38px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.1)!important;
+}
+#dashboardHome:before{
+ content:"MH-4 LIVE";display:block;margin:0 0 10px;
+ font-size:clamp(30px,8vw,42px);font-weight:1000;letter-spacing:3px;
+ color:#fff0bd;text-shadow:0 3px 0 #825426,0 8px 20px #0009,0 0 22px rgba(217,167,255,.48);
+}
+#dashboardHome h2{margin:0 0 12px!important;color:#e8ccff!important;font-size:16px!important}
+#dashboard .app-page#homePage{padding-top:0!important}
+#bigoHomeHub{max-width:100%;margin:0 auto}
+#tigerLiveDiscovery{padding:0 0 18px!important}
+.tiger-flow-fixed-head{
+ position:relative!important;top:0!important;z-index:20;
+ padding:12px 12px 10px!important;margin:0 -2px 12px!important;
+ border:1px solid rgba(215,171,255,.27)!important;border-radius:0 0 23px 23px!important;
+ background:linear-gradient(145deg,rgba(42,25,64,.97),rgba(15,13,34,.97))!important;
+ box-shadow:0 12px 30px rgba(0,0,0,.28)!important;
+}
+.tiger-flow-topbar{min-height:54px!important}
+.tiger-flow-logo{
+ border:1px solid rgba(247,216,139,.72)!important;
+ background:linear-gradient(145deg,#55316d,#17172e)!important;
+ box-shadow:0 0 18px rgba(216,167,255,.25)!important;
+}
+.tiger-flow-brand b{color:#fff0bd!important;font-size:20px!important;letter-spacing:1.6px!important;text-shadow:0 0 14px rgba(216,167,255,.38)}
+.tiger-flow-brand small{color:#d9c4ef!important;letter-spacing:1px}
+.tiger-flow-actions button{
+ border:1px solid rgba(213,168,255,.4)!important;border-radius:13px!important;
+ background:linear-gradient(145deg,#3a2651,#1a1a36)!important;color:#fff!important;
+ box-shadow:0 5px 14px #0005!important;
+}
+.tiger-flow-notice{
+ border:1px solid rgba(247,216,139,.25)!important;border-radius:12px!important;
+ background:linear-gradient(90deg,rgba(120,77,35,.24),rgba(70,46,104,.38))!important;
+ color:#f7e9c7!important;
+}
+.tiger-home-carousel{
+ min-height:142px!important;border:1px solid rgba(221,177,255,.48)!important;border-radius:20px!important;
+ background:
+ radial-gradient(circle at 80% 15%,rgba(135,91,195,.42),transparent 40%),
+ linear-gradient(120deg,#392052,#17142e 60%,#132341)!important;
+ box-shadow:0 12px 26px #0005,inset 0 1px #ffffff18!important;
+}
+.tiger-home-carousel .banner-fallback{
+ color:#fff0bd!important;font-size:clamp(28px,8vw,38px)!important;font-weight:1000!important;letter-spacing:3px!important;
+ text-shadow:0 4px 15px #0009,0 0 22px #d9a7ff88!important;
+}
+.tiger-home-carousel .banner-fallback small{color:#e0c9f5!important;letter-spacing:2px}
+.flow-home-tabs{gap:8px!important;padding:12px 0 2px!important}
+.flow-home-tabs button{
+ border:1px solid rgba(205,164,241,.3)!important;border-radius:13px!important;
+ background:rgba(255,255,255,.045)!important;color:#d9cce9!important;
+}
+.flow-home-tabs button.active{
+ border-color:rgba(247,216,139,.75)!important;
+ background:linear-gradient(110deg,rgba(129,80,159,.55),rgba(42,67,111,.55))!important;
+ color:#fff0bd!important;box-shadow:0 0 15px rgba(210,160,255,.14)!important;
+}
+.flow-agency-ticker{
+ border:1px solid rgba(247,216,139,.34)!important;border-radius:16px!important;
+ background:linear-gradient(110deg,rgba(79,51,102,.75),rgba(25,37,68,.8))!important;
+ box-shadow:0 8px 20px #0004!important;
+}
+.flow-agency-ticker-label{color:#ffe6a4!important;font-weight:900!important;letter-spacing:1px}
+.home-section-head{margin:20px 2px 10px!important}
+.home-section-head h3{color:#fff0bd!important;letter-spacing:1px!important}
+.section-kicker{color:#cba5ee!important;letter-spacing:2px!important}
+.feed-refresh{
+ border:1px solid rgba(206,164,241,.4)!important;border-radius:12px!important;
+ background:linear-gradient(110deg,#42285b,#243657)!important;color:#f6eaff!important;
+}
+.live-search-wrap{
+ border:1px solid rgba(208,163,244,.35)!important;border-radius:14px!important;
+ background:rgba(19,13,34,.9)!important;
+}
+.live-search-wrap input{background:transparent!important;border:0!important;color:#fff!important}
+.discovery-grid{gap:12px!important}
+.discovery-grid>*{
+ border:1px solid rgba(211,168,245,.3)!important;border-radius:17px!important;
+ box-shadow:0 10px 24px rgba(0,0,0,.3)!important;
+}
+#dashboard .panel,#dashboard .future-section{
+ border-color:rgba(190,145,225,.23)!important;
+ background:linear-gradient(145deg,rgba(35,23,51,.96),rgba(17,16,34,.96))!important;
+ box-shadow:0 8px 24px rgba(0,0,0,.18)!important;
+}
+#dashboard h2,#dashboard h3{color:#f7dda0}
+.bottom-nav{
+ background:rgba(17,12,31,.97)!important;
+ border-top:1px solid rgba(218,174,255,.42)!important;
+ box-shadow:0 -8px 28px rgba(0,0,0,.48)!important;
+ backdrop-filter:blur(16px);
+}
+.bottom-nav button.active{color:#ffe5a2!important;background:rgba(151,103,188,.18)!important}
+.bottom-nav button.live-main{
+ border:2px solid #f6d88f!important;
+ background:linear-gradient(145deg,#ffe7a4,#d7a2f2 58%,#84cfff)!important;
+ color:#251334!important;box-shadow:0 0 22px rgba(216,167,255,.42)!important;
+}
+@media(max-width:520px){
+ body{padding-left:10px!important;padding-right:10px!important}
+ #authPanel{padding:25px 17px 21px!important;margin:20px auto 26px!important}
+ .tiger-flow-fixed-head{padding:10px 9px!important}
+ .tiger-flow-brand b{font-size:18px!important}
+ .tiger-home-carousel{min-height:126px!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ #authPanel{animation:mh4CardIn .55s ease-out both}
+ @keyframes mh4CardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+}
+</style>
+
 </body>
 </html>
