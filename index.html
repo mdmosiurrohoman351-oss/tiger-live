@@ -3769,12 +3769,13 @@ async function tigerLiveOwnerDeleteVipFrame(id,path){
 async function initializeTigerLive(){
  if(window.__mh4StartupRunning)return;
  window.__mh4StartupRunning=true;
- buildAppPages();createRoomCards();
- // Paint and preserve the login form before attempting any remote service.
+ window.__mh4StartupReady=false;
+ // Reveal the login screen before running any app code or contacting a service.
  const authPanel=$("authPanel");
- if(authPanel){authPanel.classList.remove("hidden");authPanel.style.display="block";}
+ if(authPanel){authPanel.classList.remove("hidden");authPanel.style.display="block";authPanel.style.visibility="visible";authPanel.style.opacity="1";}
  document.body.classList.add("tiger-live-auth-gate");
  try{
+  buildAppPages();createRoomCards();
   await tigerLiveWithTimeout(ensureTigerSupabaseLoaded(),22000,"লগইন সার্ভিস লোড");
   const {data,error}=await tigerLiveWithTimeout(supabaseClient.auth.getSession(),15000,"লগইন সেশন যাচাই");
   if(error){msg("authMessage","সার্ভার সংযোগ যাচাই করা যায়নি: "+error.message,true);return}
@@ -3819,7 +3820,27 @@ document.addEventListener("DOMContentLoaded",()=>{
    Promise.resolve(window.submitAuth()).catch(error=>msg("authMessage",error?.message||"লগইন করা যায়নি।",true)).finally(()=>{loginButton.dataset.submitting="0"});
   };
  }
- initializeTigerLive().catch(error=>msg("authMessage","অ্যাপ চালু করতে সমস্যা হয়েছে: "+(error?.message||error),true));
+ initializeTigerLive().catch(error=>{
+  console.error("MH-4 LIVE startup failed before auth initialization:",error);
+  const panel=$("authPanel");
+  if(panel){panel.classList.remove("hidden");panel.style.display="block";panel.style.visibility="visible";panel.style.opacity="1";}
+  document.body.classList.add("tiger-live-auth-gate");
+  msg("authMessage","লগইন পেজ চালু করতে সমস্যা হয়েছে। আবার চেষ্টা করুন। "+(error?.message||error),true);
+ });
+});
+window.addEventListener("error",event=>{
+ if(window.__mh4StartupReady||currentUser)return;
+ const panel=$("authPanel");
+ if(panel){panel.classList.remove("hidden");panel.style.display="block";panel.style.visibility="visible";panel.style.opacity="1";}
+ document.body.classList.add("tiger-live-auth-gate");
+ msg("authMessage","লগইন পেজ চালু করতে সমস্যা হয়েছে। পেজটি আবার খুলুন। "+(event.message||""),true);
+});
+window.addEventListener("unhandledrejection",event=>{
+ if(window.__mh4StartupReady||currentUser)return;
+ const panel=$("authPanel");
+ if(panel){panel.classList.remove("hidden");panel.style.display="block";panel.style.visibility="visible";panel.style.opacity="1";}
+ document.body.classList.add("tiger-live-auth-gate");
+ msg("authMessage","লগইন সার্ভিস চালু করতে সমস্যা হয়েছে। "+(event.reason?.message||""),true);
 });
 window.addEventListener("pageshow",event=>{
  if(!event.persisted)return;
