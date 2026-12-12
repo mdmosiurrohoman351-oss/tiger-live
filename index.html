@@ -221,6 +221,7 @@ body{
 }
 
 /* Social live-community home composition */
+.topline-actions{display:flex;align-items:center;gap:10px}.topline-actions .link{font-size:11px}
 .home-tile-button{display:block;width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer}
 .home-tile-button span{display:block;color:#c7b9d8;font-size:10px;margin-top:5px}
 .home-action-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0 17px}
@@ -255,7 +256,7 @@ body{
 <button id="saveProfile" class="btn" type="button">প্রোফাইল সংরক্ষণ করুন</button><div id="profileMessage" class="msg" role="status"></div>
 </section>
 <section id="homeCard" class="card hidden">
-<div class="topline"><span class="pill">MH(4)LIFE MEMBER</span><button id="logout" class="link" type="button">Logout</button></div>
+<div class="topline"><span class="pill">MH(4)LIFE MEMBER</span><div class="topline-actions"><button id="ownerNav" class="link hidden" data-tab="owner" type="button">⚙ Owner</button><button id="logout" class="link" type="button">Logout</button></div></div>
 <nav id="mainNav" class="bottom-nav" aria-label="Main navigation">
 <button class="nav-btn active" data-tab="home"><span>⌂</span>Home</button>
 <button class="nav-btn" data-tab="messages"><span>✉</span>Message</button>
@@ -401,8 +402,11 @@ function showTab(name){document.querySelectorAll(".tab-page").forEach(x=>x.class
 function ownerSection(name){document.querySelectorAll(".owner-section").forEach(x=>x.classList.toggle("hidden",x.id!=="owner-"+name));document.querySelectorAll(".owner-module").forEach(x=>x.classList.toggle("active",x.dataset.ownerSection===name));if(name==="users")loadOwnerUsers();if(name==="diamonds")loadOwnerDiamondHistory();if(name==="agencies")loadOwnerAgencies();if(name==="vip")loadOwnerVipRequests();if(name==="admins")loadOwnerAdmins();if(name==="content")loadOwnerAnnouncements()}
 function bindAppControls(){
  document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+ $("ownerNav").addEventListener("click",()=>{if(owner)showTab("owner")});
  document.querySelectorAll("[data-open-tab]").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.openTab)));
  $("readAllInbox").addEventListener("click",async()=>{try{const {error}=await client.rpc("tiger_live_mark_all_notifications_read");if(error)throw error;await loadInbox();await loadNotifications()}catch(e){$("inboxMessages").textContent=e.message||"বার্তা আপডেট করা যায়নি।"}});
+ $("startVideoLive").addEventListener("click",()=>message("liveStartMessage","Video Live চালুর জন্য ক্যামেরা, রুম তৈরি ও স্ট্রিমিং সার্ভার সংযোগ এখনো সম্পূর্ণ করতে হবে।",true));
+ $("startAudioLive").addEventListener("click",()=>message("liveStartMessage","Audio Live চালুর জন্য রুম তৈরি ও অডিও স্ট্রিমিং সার্ভার সংযোগ এখনো সম্পূর্ণ করতে হবে।",true));
  document.querySelectorAll(".owner-module").forEach(b=>b.addEventListener("click",()=>ownerSection(b.dataset.ownerSection)));
  $("refreshHomeRooms").addEventListener("click",loadRooms);$("refreshLiveRooms").addEventListener("click",loadRoomsAll);
  $("readAllNotifications").addEventListener("click",async()=>{try{await client.rpc("tiger_live_mark_all_notifications_read");await loadNotifications()}catch(e){message("homeMessage",e.message,true)}});
