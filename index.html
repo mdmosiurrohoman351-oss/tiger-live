@@ -123,7 +123,7 @@ async function init(){
  try{await timeout(window.mh4Ready,20000,"লগইন সার্ভিস লোড");if(!window.supabase?.createClient||!window.mh4Supabase)throw new Error("Supabase সংযোগ প্রস্তুত নয়। ইন্টারনেট পরীক্ষা করে Refresh করুন।");client=window.mh4Supabase;const {data,error}=await timeout(client.auth.getSession(),15000,"সেশন যাচাই");if(error)throw error;if(data.session?.user)await openHome(data.session.user)}
  catch(e){show("authCard");message("authMessage",e.message||"সার্ভার সংযোগ হয়নি।",true)}
 }
-$("authSubmit").addEventListener("click",submitAuth);$("modeToggle").addEventListener("click",()=>setAuthMode(!isRegister));$("saveProfile").addEventListener("click",saveProfile);$("logout").addEventListener("click",logout);
+$("authSubmit").addEventListener("click",submitAuth);$("modeToggle").addEventListener("click",()=>{location.href="./registration.html"});$("saveProfile").addEventListener("click",saveProfile);$("logout").addEventListener("click",logout);
 $("avatarFile").addEventListener("change",()=>{const f=$("avatarFile").files?.[0];if(f){const url=URL.createObjectURL(f);$("avatarPreview").src=url}});
 $("password").addEventListener("keydown",e=>{if(e.key==="Enter")submitAuth()});
 init();
