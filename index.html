@@ -41,11 +41,57 @@ main{width:min(100%,470px)}
 .foot{letter-spacing:.4px}
 @media(max-width:390px){body{padding:12px 11px 26px}.brand{padding:19px 8px}.mark{width:78px;height:78px;border-radius:24px}.card{padding:19px 17px}#authCard{padding:23px 17px}.brand h1{font-size:30px}}
 
+
+/* Aurora flight identity + welcoming community visuals */
+body{overflow-x:hidden;position:relative}
+body:before,body:after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(2px)}
+body:before{width:250px;height:250px;left:-125px;top:30%;background:radial-gradient(circle,#8c59c455,transparent 68%);animation:auroraDrift 13s ease-in-out infinite alternate}
+body:after{width:290px;height:290px;right:-150px;top:58%;background:radial-gradient(circle,#d88bb444,transparent 68%);animation:auroraDrift 16s ease-in-out infinite alternate-reverse}
+@keyframes auroraDrift{to{transform:translate(35px,-28px) scale(1.16)}}
+.brand{padding-top:22px;padding-bottom:15px}
+.mark{width:100px;height:100px;border-radius:32px;background:linear-gradient(145deg,#fff1c9 0%,#f0c36d 30%,#a96a55 66%,#382348 100%);box-shadow:0 0 0 7px #f5d68c12,0 18px 48px #000b,inset 0 2px 4px #fff9,inset 0 -9px 18px #32152d;display:grid;place-items:center}
+.mark:before{inset:7px;border-radius:25px}
+.mark svg{width:74px;height:58px;overflow:visible;filter:drop-shadow(0 5px 4px #4c294b66);animation:birdFloat 3.8s ease-in-out infinite}
+.mark svg .wing{transform-box:fill-box;transform-origin:50% 85%;animation:wingBeat 1.15s ease-in-out infinite alternate}
+@keyframes birdFloat{0%,100%{transform:translate(0,2px) rotate(-3deg)}50%{transform:translate(4px,-5px) rotate(3deg)}}
+@keyframes wingBeat{from{transform:rotate(-13deg)}to{transform:rotate(15deg)}}
+.brand h1{letter-spacing:2.8px;text-shadow:0 5px 28px #d99bd477}
+.brand p{margin-top:8px}
+.community-visual{position:relative;overflow:hidden;margin:0 0 17px;padding:17px 18px 16px;border:1px solid #b18ac34a;border-radius:22px;background:linear-gradient(115deg,#241a36ed,#171326ed 58%,#30203bed);box-shadow:0 16px 40px #0005,inset 0 1px #fff2}
+.community-visual:before{content:"";position:absolute;width:180px;height:180px;right:-70px;top:-112px;border-radius:50%;border:1px solid #f5d68c42;box-shadow:0 0 0 13px #f5d68c0d,0 0 0 27px #f5d68c08}
+.visual-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.visual-kicker{font-size:10px;letter-spacing:2px;color:#e9c985;font-weight:800}
+.live-indicator{display:inline-flex;align-items:center;gap:6px;color:#f4d7a0;font-size:10px;letter-spacing:1px}
+.live-indicator i{width:7px;height:7px;border-radius:50%;background:#f08a9d;box-shadow:0 0 0 4px #f08a9d22;animation:livePulse 1.6s infinite}
+@keyframes livePulse{50%{box-shadow:0 0 0 8px #f08a9d08;opacity:.7}}
+.visual-title{font-size:18px;font-weight:850;margin:9px 0 4px;letter-spacing:.15px}
+.visual-copy{font-size:12px;line-height:1.55;color:#c9bdd6;margin:0;max-width:285px}
+.visual-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:13px}
+.visual-tags{display:flex;gap:7px;flex-wrap:wrap}
+.visual-tag{border:1px solid #ffffff20;background:#ffffff09;border-radius:999px;padding:6px 9px;color:#eadcf4;font-size:10px}
+.sky-art{position:absolute;right:14px;bottom:13px;width:106px;height:76px;opacity:.95;pointer-events:none}
+.sky-art .cloud{fill:#d8c5e8;opacity:.12}
+.sky-art .bird{fill:none;stroke:#f6d995;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;animation:skyFly 4.5s ease-in-out infinite}
+@keyframes skyFly{0%,100%{transform:translate(0,5px)}50%{transform:translate(9px,-5px)}}
+#authCard{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#authCard h2{letter-spacing:.1px}
+#authSubmit{position:relative;overflow:hidden}
+#authSubmit:after{content:"";position:absolute;top:-80%;left:-35%;width:24%;height:260%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,#fff9,transparent);animation:buttonShine 5s ease-in-out infinite}
+@keyframes buttonShine{0%,65%{left:-35%}90%,100%{left:130%}}
+@media(max-width:390px){.mark{width:88px;height:88px}.mark svg{width:66px}.community-visual{padding:15px}.sky-art{right:8px;width:88px;opacity:.7}.visual-copy{max-width:245px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+
 </style>
 </head>
 <body>
 <main>
-<header class="brand"><div class="mark" aria-label="MH(4)LIFE emblem">MH</div><h1>MH(4)LIFE</h1><p>বাংলা • English • Live Community</p></header>
+<header class="brand"><div class="mark" aria-label="MH(4)LIFE flying bird emblem"><svg viewBox="0 0 120 90" role="img" aria-label="A golden bird in flight"><defs><linearGradient id="birdGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff9d9"/><stop offset=".48" stop-color="#fff0b1"/><stop offset="1" stop-color="#8e4d3e"/></linearGradient></defs><path d="M15 55 Q34 35 54 47 Q66 20 94 12 Q80 35 75 49 Q94 40 111 43 Q88 63 67 63 Q47 75 25 65Z" fill="url(#birdGold)"/><path class="wing" d="M52 48 Q44 20 22 8 Q31 37 50 56 Q62 32 86 23 Q70 48 64 58Z" fill="#fff4c7" stroke="#a66b4d" stroke-width="1.4"/><path d="M16 55 L4 51 L15 62" fill="#f9dda0"/><circle cx="88" cy="45" r="2" fill="#392044"/></svg></div><h1>MH(4)LIFE</h1><p>বাংলা • English • Live Community</p></header>
+<section class="community-visual" aria-label="MH(4)LIFE community welcome">
+<div class="visual-top"><span class="visual-kicker">A WORLD TOGETHER</span><span class="live-indicator"><i></i> LIVE COMMUNITY</span></div>
+<div class="visual-title">Connect. Share. Shine.</div><p class="visual-copy">বন্ধুত্ব, গল্প আর লাইভ মুহূর্ত—সবকিছু এক জায়গায়। আপনার কমিউনিটি, আপনার পৃথিবী।</p>
+<div class="visual-bottom"><div class="visual-tags"><span class="visual-tag">✦ Audio</span><span class="visual-tag">▶ Video</span><span class="visual-tag">♡ Friends</span></div></div>
+<svg class="sky-art" viewBox="0 0 120 85" aria-hidden="true"><path class="cloud" d="M7 67 Q19 53 34 62 Q45 43 62 57 Q75 44 91 57 Q108 55 115 68Z"/><path class="bird" d="M9 42 Q25 21 43 39 Q56 13 82 18 Q67 33 60 43 Q80 31 104 38 Q83 56 62 52 Q39 62 20 49 M43 39 Q33 21 22 17"/></svg>
+</section>
 <section id="authCard" class="card">
 <div class="eyebrow">✦ YOUR WORLD • YOUR COMMUNITY ✦</div><h2 id="authHeading">স্বাগতম ফিরে আসায়</h2><p class="sub" id="authSub">আপনার MH(4)LIFE অ্যাকাউন্টে নিরাপদে প্রবেশ করুন।</p>
 <div class="field"><label for="country">Country code</label><div class="phone"><select id="country"><option value="880">🇧🇩 +880</option><option value="964">🇮🇶 +964</option><option value="91">🇮🇳 +91</option><option value="1">🇺🇸 +1</option><option value="971">🇦🇪 +971</option><option value="966">🇸🇦 +966</option><option value="44">🇬🇧 +44</option></select><input id="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="ফোন নম্বর"></div></div>
