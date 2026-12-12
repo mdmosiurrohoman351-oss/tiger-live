@@ -319,6 +319,63 @@ html body #authPanel.panel:after{
  html body #authPanel.panel:after{top:19px!important;width:168px!important;height:168px!important}
 }
 @media(prefers-reduced-motion:reduce){html body #authPanel.panel:after{animation:none!important}}
+
+/* MS FOR LIFE emblem alignment + thicker glowing gold ring */
+html body #authPanel.panel{
+  box-sizing:border-box!important;
+  padding-top:204px!important;
+  overflow:hidden!important;
+}
+html body #authPanel.panel:before{
+  content:"MS FOR\\A LIFE"!important;
+  white-space:pre!important;
+  position:absolute!important;
+  top:24px!important;
+  left:50%!important;
+  transform:translateX(-50%)!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  box-sizing:border-box!important;
+  width:154px!important;height:154px!important;
+  margin:0!important;padding:0!important;
+  border:0!important;border-radius:50%!important;
+  background:radial-gradient(circle at 32% 24%,#536da5 0%,#20284f 44%,#080f24 82%)!important;
+  color:#fff0bd!important;
+  font-size:23px!important;line-height:1.18!important;
+  font-weight:1000!important;letter-spacing:1px!important;
+  text-align:center!important;
+  text-shadow:0 2px 1px #79551d,0 0 10px #ffe7a1,0 0 20px #e6ad45!important;
+  box-shadow:inset 0 0 0 2px #f8dc9a66,inset 0 0 22px #ffe6a155,0 0 20px #e7b84b55!important;
+  z-index:2!important;
+}
+html body #authPanel.panel:after{
+  content:""!important;
+  position:absolute!important;
+  top:12px!important;left:50%!important;
+  transform:translateX(-50%)!important;
+  display:block!important;
+  box-sizing:border-box!important;
+  width:178px!important;height:178px!important;
+  margin:0!important;padding:0!important;
+  border:6px solid transparent!important;
+  border-radius:50%!important;
+  background:linear-gradient(#11172d,#11172d) padding-box,conic-gradient(from 0deg,#fff4c4,#c88722,#fff0a6,#9a5e13,#ffe9a0,#fff4c4) border-box!important;
+  box-shadow:0 0 8px #ffdb78,0 0 20px #f2bd4caa,0 0 36px #e3a52b66,inset 0 0 12px #ffdc7777!important;
+  pointer-events:none!important;
+  z-index:3!important;
+  animation:msForLifeGoldSpin 8s linear infinite!important;
+}
+@keyframes msForLifeGoldSpin{to{transform:translateX(-50%) rotate(360deg)}}
+@media(max-width:520px){
+  html body #authPanel.panel{padding-top:198px!important}
+  html body #authPanel.panel:before{top:23px!important;width:148px!important;height:148px!important;font-size:22px!important}
+  html body #authPanel.panel:after{top:11px!important;width:172px!important;height:172px!important;border-width:6px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html body #authPanel.panel:after{animation:none!important}
+}
+
 </style>
 
 </style>
