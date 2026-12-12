@@ -10,13 +10,44 @@
 :root{color-scheme:dark;--bg:#0b0913;--panel:#171326;--line:#35294d;--gold:#f4c76a;--pink:#df83bb;--muted:#b9b1c8;--text:#fff}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#39234d 0,transparent 55%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding:20px 14px 36px}
 main{width:min(100%,480px);margin:0 auto}.brand{text-align:center;padding:24px 12px 20px}.mark{width:76px;height:76px;margin:0 auto 12px;border-radius:24px;display:grid;place-items:center;background:linear-gradient(145deg,#f9d98b,#b77a36 55%,#5e315e);box-shadow:0 12px 36px #0008,inset 0 1px 2px #fff9;font-size:34px}.brand h1{font-size:32px;letter-spacing:1.5px;margin:0;background:linear-gradient(90deg,#fff1c7,var(--gold),#f3a9d4);color:transparent;background-clip:text}.brand p{color:var(--muted);margin:7px 0 0}.card{background:linear-gradient(155deg,#1d1830,#12101d);border:1px solid var(--line);border-radius:22px;padding:22px;margin:12px 0;box-shadow:0 18px 55px #0005}.eyebrow{color:var(--gold);font-size:12px;letter-spacing:2px;font-weight:800}.card h2{font-size:23px;margin:7px 0 5px}.sub{color:var(--muted);line-height:1.5;margin:0 0 18px}.field{margin:13px 0}.field label{display:block;color:#ded6e9;font-size:13px;margin:0 0 7px}.field input,.field select{width:100%;border:1px solid #45365f;background:#0d0a17;color:#fff;border-radius:12px;padding:14px;font:inherit;outline:none}.field input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #f4c76a22}.phone{display:grid;grid-template-columns:105px 1fr;gap:8px}.btn{width:100%;border:0;border-radius:12px;padding:14px 16px;font:700 15px inherit;background:linear-gradient(100deg,#f4d28a,#d89d55);color:#21162a;cursor:pointer;margin-top:8px}.btn:disabled{opacity:.55;cursor:wait}.btn.alt{background:#29213b;color:#fff;border:1px solid #514267}.link{background:none;border:0;color:#f0c77a;padding:12px 4px;cursor:pointer;font:inherit}.msg{min-height:22px;color:#f3c977;font-size:13px;line-height:1.5;margin-top:10px}.msg.bad{color:#ff9caa}.hidden{display:none!important}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px}.pill{border:1px solid #57446b;border-radius:999px;padding:7px 11px;color:var(--gold);font-size:12px}.welcome{font-size:24px;margin:8px 0 3px}.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.tile{background:#211a32;border:1px solid #403352;border-radius:15px;padding:16px}.tile small{display:block;color:var(--muted)}.tile strong{display:block;font-size:22px;color:var(--gold);margin-top:6px}.section-title{font-size:16px;margin:20px 0 10px}.row{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid #ffffff12;color:#eee}.foot{text-align:center;color:#837b91;font-size:12px;margin:22px 0 0}.profile-preview{width:76px;height:76px;border-radius:50%;object-fit:cover;background:#332545;border:2px solid var(--gold);display:block;margin:10px auto}.owner{border-color:#9a70bd}.notice{background:#211a30;border:1px solid #4d3b62;padding:12px;border-radius:12px;color:#d9cde8;font-size:13px;line-height:1.5}
+
+/* MH(4)LIFE premium 3D login refresh */
+body{padding:18px 14px 34px;background:radial-gradient(ellipse at 50% -8%,#68417b 0,rgba(65,39,86,.52) 24%,transparent 57%),radial-gradient(circle at 8% 55%,#2b1d48 0,transparent 35%),radial-gradient(circle at 95% 75%,#40203e 0,transparent 34%),#080711}
+main{width:min(100%,470px)}
+.brand{padding:25px 10px 24px;position:relative}
+.mark{width:88px;height:88px;border-radius:27px;position:relative;overflow:hidden;background:linear-gradient(145deg,#fff0bd 0%,#e6b85f 28%,#9b5a37 62%,#392044 100%);border:1px solid #ffe8a6;box-shadow:0 0 0 6px #f2c96b12,0 18px 42px #0009,inset 0 2px 3px #fff9,inset 0 -8px 15px #34172c;font-size:34px;font-weight:950;letter-spacing:-2px;color:#28172b;text-shadow:0 1px #fff8}
+.mark:before{content:"";position:absolute;inset:6px;border:1px solid #fff8;border-radius:21px;pointer-events:none}
+.mark:after{content:"";position:absolute;left:-35%;top:-45%;width:70%;height:190%;transform:rotate(35deg);background:linear-gradient(90deg,transparent,#fff8,transparent);animation:logoShine 5s ease-in-out infinite}
+@keyframes logoShine{0%,55%{left:-70%}85%,100%{left:130%}}
+.brand h1{font-size:clamp(30px,8vw,38px);font-weight:900;letter-spacing:2px;text-shadow:0 4px 22px #d99bd455}
+.brand p{font-size:13px;letter-spacing:.5px}
+#authCard{position:relative;overflow:hidden;padding:26px 23px 22px;border-radius:27px;border:1px solid #9272aa77;background:linear-gradient(145deg,rgba(42,31,62,.97),rgba(16,13,29,.98) 58%,rgba(34,20,43,.98));box-shadow:0 24px 65px #0009,0 0 35px #c18bd51c,inset 0 1px #ffffff20}
+#authCard:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,transparent,#f7d995,#d88bc4,#f7d995,transparent)}
+#authCard:after{content:"";position:absolute;width:190px;height:190px;right:-100px;top:-105px;border-radius:50%;border:1px solid #f2cb7b26;box-shadow:0 0 0 15px #f2cb7b09,0 0 0 32px #f2cb7b06;pointer-events:none}
+.eyebrow{font-size:11px;letter-spacing:2.4px;color:#f5d58f}
+#authCard h2{font-size:25px;line-height:1.35;margin:10px 0 7px;position:relative}
+#authCard .sub{font-size:13px;margin-bottom:22px}
+.field{margin:16px 0;position:relative}
+.field label{font-size:12px;color:#e8d9f2;font-weight:650;letter-spacing:.2px}
+.field input,.field select{min-height:51px;border-radius:14px;border:1px solid #66517d;background:linear-gradient(180deg,#110d1d,#171126);box-shadow:inset 0 2px 7px #0006;color:#fff}
+.field input::placeholder{color:#9388a5}
+.field input:focus,.field select:focus{border-color:#f2ce82;box-shadow:0 0 0 3px #f2ce8220, inset 0 2px 7px #0006}
+.phone{grid-template-columns:112px 1fr}
+.btn{min-height:52px;border-radius:15px;margin-top:13px;font-size:16px;font-weight:850;letter-spacing:.25px;background:linear-gradient(115deg,#fff0bd 0%,#f0ca79 32%,#d99a57 72%,#f5d58d 100%);box-shadow:0 9px 22px #dba85b38,inset 0 1px 1px #fff;color:#26172b;transition:transform .18s,filter .18s}
+.btn:active{transform:translateY(1px) scale(.99);filter:brightness(1.08)}
+.link{font-size:13px;font-weight:650}
+#modeToggle{display:block;margin:12px auto 0;color:#f4d38e}
+.msg{font-size:13px}
+.foot{letter-spacing:.4px}
+@media(max-width:390px){body{padding:12px 11px 26px}.brand{padding:19px 8px}.mark{width:78px;height:78px;border-radius:24px}.card{padding:19px 17px}#authCard{padding:23px 17px}.brand h1{font-size:30px}}
+
 </style>
 </head>
 <body>
 <main>
-<header class="brand"><div class="mark">MH</div><h1>MH(4)LIFE</h1><p>বাংলা • English • Live Community</p></header>
+<header class="brand"><div class="mark" aria-label="MH(4)LIFE emblem">MH</div><h1>MH(4)LIFE</h1><p>বাংলা • English • Live Community</p></header>
 <section id="authCard" class="card">
-<div class="eyebrow">WELCOME TO YOUR COMMUNITY</div><h2 id="authHeading">আপনার অ্যাকাউন্টে প্রবেশ করুন</h2><p class="sub" id="authSub">ফোন নম্বর ও পাসওয়ার্ড দিয়ে নিরাপদে লগইন করুন।</p>
+<div class="eyebrow">✦ YOUR WORLD • YOUR COMMUNITY ✦</div><h2 id="authHeading">স্বাগতম ফিরে আসায়</h2><p class="sub" id="authSub">আপনার MH(4)LIFE অ্যাকাউন্টে নিরাপদে প্রবেশ করুন।</p>
 <div class="field"><label for="country">Country code</label><div class="phone"><select id="country"><option value="880">🇧🇩 +880</option><option value="964">🇮🇶 +964</option><option value="91">🇮🇳 +91</option><option value="1">🇺🇸 +1</option><option value="971">🇦🇪 +971</option><option value="966">🇸🇦 +966</option><option value="44">🇬🇧 +44</option></select><input id="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="ফোন নম্বর"></div></div>
 <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" minlength="6" placeholder="কমপক্ষে ৬ অক্ষর"></div>
 <button id="authSubmit" class="btn" type="button">লগইন</button><button id="modeToggle" class="link" type="button">নতুন অ্যাকাউন্ট তৈরি করুন</button><div id="authMessage" class="msg" role="status" aria-live="polite"></div>
