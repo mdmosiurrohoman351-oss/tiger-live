@@ -58,7 +58,7 @@ async function handleAndroidBack() {
       return;
     }
 
-    if (window.confirm('TIGER LIVE অ্যাপ থেকে বের হতে চান?')) {
+    if (window.confirm('MH(4)live অ্যাপ থেকে বের হতে চান?')) {
       await App.exitApp();
     }
   } finally {
