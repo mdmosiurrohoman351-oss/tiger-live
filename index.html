@@ -219,6 +219,23 @@ body{
 @media(prefers-reduced-motion:reduce){
   .bottom-nav,.home-profile-head,.profile-hero{scroll-behavior:auto;transition:none!important}
 }
+
+/* Social live-community home composition */
+.home-tile-button{display:block;width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.home-tile-button span{display:block;color:#c7b9d8;font-size:10px;margin-top:5px}
+.home-action-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0 17px}
+.home-action{min-width:0;border:1px solid #66517d;border-radius:16px;padding:13px 8px;background:linear-gradient(145deg,#29203c,#171323);color:#fff;display:flex;flex-direction:column;align-items:center;gap:5px;box-shadow:0 8px 22px #0003}
+.home-action>span{font-size:23px;color:#f4d28a}.home-action b{font-size:12px}.home-action small{font-size:9px;color:#b9b1c8}
+.home-action-live{background:linear-gradient(145deg,#513b64,#282039);border-color:#b995d2}
+.inbox-toolbar{display:flex;align-items:center;justify-content:space-between;margin:12px 0}
+.inbox-toolbar span{font-weight:800;color:#f4d28a}
+.live-start-panel{padding:15px;border:1px solid #71568b;border-radius:18px;background:linear-gradient(145deg,#30213e,#171323);margin:12px 0 18px}
+.live-start-panel h3{font-size:18px;margin:6px 0}.live-start-panel p{font-size:12px;color:#c7b9d8;margin:0 0 12px}
+.live-start-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.live-start-actions .btn{margin:0;padding:12px 6px;font-size:12px}
+.profile-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+.profile-shortcut{border:1px solid #604a78;border-radius:13px;padding:13px 9px;background:#211a32;color:#f4d28a;font-weight:800}
+@media(max-width:600px){.home-action-grid{gap:7px}.home-action{padding:12px 5px}.home-action b{font-size:11px}.live-start-actions{gap:7px}}
+
 </style>
 </head>
 <body>
@@ -241,21 +258,34 @@ body{
 <div class="topline"><span class="pill">MH(4)LIFE MEMBER</span><button id="logout" class="link" type="button">Logout</button></div>
 <nav id="mainNav" class="bottom-nav" aria-label="Main navigation">
 <button class="nav-btn active" data-tab="home"><span>⌂</span>Home</button>
+<button class="nav-btn" data-tab="messages"><span>✉</span>Message</button>
 <button class="nav-btn" data-tab="live"><span>◉</span>Live</button>
-<button class="nav-btn" data-tab="agency"><span>♛</span>Agency</button>
-<button class="nav-btn" data-tab="wallet"><span>💎</span>Wallet</button>
 <button class="nav-btn" data-tab="profile"><span>◉</span>Profile</button>
-<button class="nav-btn hidden" id="ownerNav" data-tab="owner"><span>⚙</span>Owner</button>
 </nav>
 <div id="tab-home" class="tab-page">
 <div class="home-profile-head"><img id="homeAvatar" class="home-avatar" alt="আপনার প্রোফাইল ছবি"><div class="home-greeting"><span class="eyebrow">WELCOME BACK</span><h2 class="welcome">স্বাগতম, <span id="memberName">Member</span></h2><p class="sub">আপনার কমিউনিটি স্পেসে ফিরে আসায় স্বাগতম।</p><span class="home-id">ID: <b id="homeMemberId">—</b></span></div><button class="home-edit" data-tab="profile" aria-label="প্রোফাইল খুলুন">✎</button></div>
-<div class="tiles"><div class="tile"><small>আপনার Diamond</small><strong id="diamondBalance">— 💎</strong></div><div class="tile"><small>আপনার ID</small><strong id="memberId">—</strong></div></div>
+<div class="tiles">
+<button class="tile balance-tile home-tile-button" type="button" data-open-tab="wallet"><small>💎 আপনার Diamond</small><strong id="diamondBalance">— 💎</strong><span>Wallet ও Recharge খুলুন ›</span></button>
+<button class="tile id-tile home-tile-button" type="button" data-open-tab="profile"><small>আপনার ID</small><strong id="memberId">—</strong><span>নিজের Profile দেখুন ›</span></button>
+</div>
+<div class="home-action-grid">
+<button type="button" class="home-action" data-open-tab="messages"><span>✉</span><b>Message</b><small>ইনবক্স দেখুন</small></button>
+<button type="button" class="home-action home-action-live" data-open-tab="live"><span>＋</span><b>Start Live</b><small>লাইভ সেকশনে যান</small></button>
+<button type="button" class="home-action" data-open-tab="agency"><span>♛</span><b>Agency</b><small>Agency List</small></button>
+</div>
 <div class="home-banner"><div><span class="eyebrow">✦ MH(4)LIFE ✦</span><h3>একসাথে থাকুন, মুহূর্ত ভাগ করুন</h3><p>বন্ধুদের সঙ্গে যুক্ত হোন, Live দেখুন এবং কমিউনিটির অংশ হোন।</p></div><span class="banner-mark">MS⁴</span></div>
 <h3 class="section-title">Live Community <button class="mini-action" id="refreshHomeRooms">Refresh</button></h3><div id="liveRooms"><div class="row">লাইভ রুম লোড হচ্ছে…</div></div>
 <h3 class="section-title">Announcements</h3><div id="homeAnnouncements" class="list-panel">ঘোষণা লোড হচ্ছে…</div><h3 class="section-title">Notifications <button class="mini-action" id="readAllNotifications">সব পড়া হয়েছে</button></h3><div id="homeNotifications" class="list-panel">নোটিফিকেশন লোড হচ্ছে…</div>
 </div>
+<div id="tab-messages" class="tab-page hidden">
+<div class="page-heading"><span class="eyebrow">YOUR INBOX</span><h2>Messages & Notifications</h2><p>আপনার অ্যাকাউন্টের বার্তা ও নোটিফিকেশন এখানে দেখুন।</p></div>
+<div class="inbox-toolbar"><span>Inbox</span><button class="mini-action" id="readAllInbox">সব পড়া হয়েছে</button></div>
+<div id="inboxMessages" class="list-panel">বার্তা লোড হচ্ছে…</div>
+<div class="notice" style="margin-top:12px">এখানে বর্তমানে অ্যাকাউন্ট নোটিফিকেশন দেখানো হবে। সদস্যদের মধ্যে সরাসরি ব্যক্তিগত চ্যাট চালুর জন্য আলাদা Messaging সার্ভার সংযোগ প্রয়োজন।</div>
+</div>
 <div id="tab-live" class="tab-page hidden">
-<div class="page-heading"><span class="eyebrow">LIVE COMMUNITY</span><h2>Live Rooms</h2><p>সক্রিয় লাইভ রুম দেখুন।</p></div>
+<div class="page-heading"><span class="eyebrow">LIVE COMMUNITY</span><h2>Live Rooms</h2><p>লাইভ হোস্ট দেখুন, তাদের প্রোফাইল খুলুন এবং সম্প্রচারের জন্য প্রস্তুত হোন।</p></div>
+<div class="live-start-panel"><div><span class="eyebrow">GO LIVE</span><h3>আপনার Live শুরু করুন</h3><p>Audio বা Video Live শুরু করার জন্য নিচের অপশন বেছে নিন।</p></div><div class="live-start-actions"><button type="button" class="btn" id="startVideoLive">📹 Video Live</button><button type="button" class="btn alt" id="startAudioLive">🎙 Audio Live</button></div><div id="liveStartMessage" class="msg">লাইভ চালুর সার্ভার/রুম-ক্রিয়েশন সংযোগ এখনো সম্পূর্ণ নয়।</div></div>
 <div class="action-row"><button class="btn" id="refreshLiveRooms">লাইভ রুম Refresh</button></div><div id="liveRoomsAll" class="list-panel">লাইভ রুম লোড হচ্ছে…</div>
 <div class="notice" style="margin-top:14px">লাইভ সম্প্রচার চালুর আগে ক্যামেরা/মাইক্রোফোন ও হোস্ট অনুমতি যাচাই করা হবে। বর্তমানে বিদ্যমান সার্ভার হোস্ট-নিয়ম অনুযায়ী Agency Host অনুমোদন প্রয়োজন হতে পারে।</div>
 </div>
@@ -278,6 +308,11 @@ body{
 <div class="field"><label for="profileAvatarInput">Profile Photo</label><input id="profileAvatarInput" type="file" accept="image/jpeg,image/png,image/webp"></div>
 <button class="btn" id="updateProfileBtn">প্রোফাইল আপডেট করুন</button><div id="profileUpdateMessage" class="msg"></div>
 <div class="profile-stats" id="profileStats"><div>Followers <b>—</b></div><div>Following <b>—</b></div></div>
+<div class="profile-shortcuts">
+<button type="button" class="profile-shortcut" data-open-tab="wallet">💎 Diamond Wallet</button>
+<button type="button" class="profile-shortcut" data-open-tab="agency">♛ Agency List</button>
+</div>
+
 <h3 class="section-title">My VIP</h3><div id="myVipList" class="list-panel">VIP তথ্য লোড হচ্ছে…</div>
 <div class="field"><label for="vipLevelRequest">VIP Level Request (1–15)</label><select id="vipLevelRequest"><option value="1">VIP 1</option><option value="2">VIP 2</option><option value="3">VIP 3</option><option value="4">VIP 4</option><option value="5">VIP 5</option><option value="6">VIP 6</option><option value="7">VIP 7</option><option value="8">VIP 8</option><option value="9">VIP 9</option><option value="10">VIP 10</option><option value="11">VIP 11</option><option value="12">VIP 12</option><option value="13">VIP 13</option><option value="14">VIP 14</option><option value="15">VIP 15</option></select></div>
 <div class="field"><label for="vipRequestNote">Message (optional)</label><input id="vipRequestNote" maxlength="240" placeholder="আপনার আবেদন সম্পর্কে লিখুন"></div><button class="btn" id="vipRequestBtn">VIP আবেদন করুন</button><div id="vipMessage" class="msg"></div>
@@ -362,10 +397,12 @@ const MH4_GIFTS=[["🌹 Rose",500],["❤️ Heart",1000],["☕ Coffee",1500],["�
 
 function esc(v){return String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
 function fmt(v){return Number(v||0).toLocaleString()}
-function showTab(name){document.querySelectorAll(".tab-page").forEach(x=>x.classList.toggle("hidden",x.id!=="tab-"+name));document.querySelectorAll(".nav-btn").forEach(x=>x.classList.toggle("active",x.dataset.tab===name));if(name==="live")loadRoomsAll();if(name==="agency")loadAgencyTab();if(name==="wallet")loadWalletTab();if(name==="profile")loadProfileTab();if(name==="owner"&&owner)loadOwnerCenter()}
+function showTab(name){document.querySelectorAll(".tab-page").forEach(x=>x.classList.toggle("hidden",x.id!=="tab-"+name));document.querySelectorAll(".nav-btn").forEach(x=>x.classList.toggle("active",x.dataset.tab===name));if(name==="live")loadRoomsAll();if(name==="messages")loadInbox();if(name==="agency")loadAgencyTab();if(name==="wallet")loadWalletTab();if(name==="profile")loadProfileTab();if(name==="owner"&&owner)loadOwnerCenter()}
 function ownerSection(name){document.querySelectorAll(".owner-section").forEach(x=>x.classList.toggle("hidden",x.id!=="owner-"+name));document.querySelectorAll(".owner-module").forEach(x=>x.classList.toggle("active",x.dataset.ownerSection===name));if(name==="users")loadOwnerUsers();if(name==="diamonds")loadOwnerDiamondHistory();if(name==="agencies")loadOwnerAgencies();if(name==="vip")loadOwnerVipRequests();if(name==="admins")loadOwnerAdmins();if(name==="content")loadOwnerAnnouncements()}
 function bindAppControls(){
  document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+ document.querySelectorAll("[data-open-tab]").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.openTab)));
+ $("readAllInbox").addEventListener("click",async()=>{try{const {error}=await client.rpc("tiger_live_mark_all_notifications_read");if(error)throw error;await loadInbox();await loadNotifications()}catch(e){$("inboxMessages").textContent=e.message||"বার্তা আপডেট করা যায়নি।"}});
  document.querySelectorAll(".owner-module").forEach(b=>b.addEventListener("click",()=>ownerSection(b.dataset.ownerSection)));
  $("refreshHomeRooms").addEventListener("click",loadRooms);$("refreshLiveRooms").addEventListener("click",loadRoomsAll);
  $("readAllNotifications").addEventListener("click",async()=>{try{await client.rpc("tiger_live_mark_all_notifications_read");await loadNotifications()}catch(e){message("homeMessage",e.message,true)}});
@@ -414,6 +451,7 @@ async function updateMemberProfile(){
  }catch(e){message("profileUpdateMessage",e.message,true)}
 }
 async function requestVip(){const level=Number($("vipLevelRequest").value),note=$("vipRequestNote").value.trim();try{const {error}=await client.from("tiger_live_vip_requests").insert({user_id:user.id,requested_level:level,message:note||null});if(error)throw error;message("vipMessage","VIP "+level+" আবেদন জমা হয়েছে। Master Owner review করবেন।");$("vipRequestNote").value=""}catch(e){message("vipMessage",e.message,true)}}
+async function loadInbox(){const box=$("inboxMessages");if(!box)return;box.textContent="বার্তা লোড হচ্ছে…";try{const {data,error}=await client.rpc("tiger_live_list_notifications",{p_limit:50});if(error)throw error;box.innerHTML=(data||[]).map(n=>'<div class="list-item"><div><strong>'+esc(n.title||n.notification_type||"Notification")+'</strong><small>'+esc(n.body||"")+' • '+new Date(n.created_at).toLocaleString()+'</small></div><span class="pill">'+(n.is_read?"READ":"NEW")+'</span></div>').join("")||'<div class="empty-state">নতুন বার্তা নেই।</div>'}catch(e){box.textContent=e.message||"ইনবক্স লোড করা যায়নি।"}}
 async function loadNotifications(){const box=$("homeNotifications");try{const {data,error}=await client.rpc("tiger_live_list_notifications",{p_limit:10});if(error)throw error;box.innerHTML=(data||[]).map(n=>'<div class="list-item"><div><strong>'+esc(n.title||n.notification_type)+'</strong><small>'+esc(n.body||"")+' • '+new Date(n.created_at).toLocaleString()+'</small></div><span class="pill">'+(n.is_read?"READ":"NEW")+'</span></div>').join("")||'<div class="empty-state">নতুন নোটিফিকেশন নেই।</div>'}catch(e){box.textContent=e.message}}
 async function loadOwnerCenter(){if(!owner)return;await Promise.allSettled([loadOwnerBalance(),loadOwnerUsers(),loadOwnerAgencies(),loadOwnerAdmins(),loadOwnerVipRequests()])}
 async function loadOwnerBalance(){const {data,error}=await client.rpc("tiger_live_get_my_wallet");if(error)throw error;$("ownerDiamondBalance").textContent=fmt(data?.[0]?.diamond_balance)+" 💎";$("diamondBalance").textContent=fmt(data?.[0]?.diamond_balance)+" 💎"}
