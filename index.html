@@ -303,6 +303,24 @@ body{
 .member-list-row .member-follow-btn{width:auto;min-width:84px}
 @media(max-width:360px){.member-discovery{padding:11px}.member-feed{gap:7px}.member-card{padding:10px 7px}}
 
+
+/* MH(4)LIFE Live-first home screen */
+#homeCard{padding:16px 13px 88px}
+.live-home-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 2px 15px}
+.live-home-kicker{font-size:9px;letter-spacing:2.2px;color:#e9c985;font-weight:850}
+.live-home-header h1{font-size:29px;line-height:1.1;margin:3px 0;background:linear-gradient(90deg,#fff0bd,#f2c875,#e6a7d1);color:transparent;background-clip:text;letter-spacing:1.4px}
+.live-home-header p{font-size:11px;color:#b9b1c8;margin:5px 0 0}
+.live-home-icons{display:flex;gap:8px}.live-home-icons button{width:38px;height:38px;border-radius:13px;border:1px solid #68527e;background:#241b35;color:#f5d58f;font-size:19px}
+.live-category-tabs{display:flex;gap:8px;overflow:auto;padding:2px 0 13px;scrollbar-width:none}.live-category{flex:0 0 auto;border:1px solid #58466d;background:#1a1528;color:#d2c6df;border-radius:999px;padding:9px 17px;font:750 12px system-ui}.live-category.active{background:linear-gradient(110deg,#f5d58f,#d99c5c);border-color:#f5d58f;color:#26172b}
+.home-ad-slot,.home-agency-panel{border:1px solid #59456f;border-radius:17px;background:linear-gradient(145deg,#211a32,#14101f);padding:13px;margin:8px 0 14px;box-shadow:0 12px 26px #0004}
+.home-ad-top{display:flex;justify-content:space-between;align-items:center;color:#bca9cf;font-size:9px;font-weight:850;letter-spacing:1.7px}.ad-dot{border:1px solid #8c759e;border-radius:5px;padding:2px 5px;font-size:8px}
+.home-ad-placeholder{min-height:88px;margin-top:9px;border:1px dashed #725c87;border-radius:12px;background:linear-gradient(100deg,#30213f,#1c1930,#30213f);display:flex;align-items:center;justify-content:center;gap:12px;color:#e7d7f1}.ad-icon{font-size:28px;color:#f2d18a}.home-ad-placeholder strong{display:block;font-size:13px}.home-ad-placeholder small{display:block;color:#a99eb8;font-size:10px;margin-top:4px}
+.home-section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.home-section-head h2{font-size:16px;margin:4px 0 0}.agency-total{font-size:11px;color:#f4d28a;border:1px solid #8b704e;border-radius:999px;padding:6px 9px;white-space:nowrap}
+.agency-marquee-window{height:46px;overflow:hidden;border-radius:11px;background:#100d1d;border:1px solid #ffffff12}.agency-marquee{display:flex;flex-direction:column;animation:agencyScroll 16s linear infinite}.agency-marquee:hover{animation-play-state:paused}.agency-ticker-item{height:45px;flex:0 0 45px;display:flex;align-items:center;padding:0 12px;color:#f2e8fb;font-size:12px;border-bottom:1px solid #ffffff10}.agency-ticker-item b{color:#f3d28b;margin-right:8px}.agency-ticker-item small{margin-left:auto;color:#b9a9c9}
+@keyframes agencyScroll{0%{transform:translateY(0)}100%{transform:translateY(-50%)}}
+.home-live-section{margin-top:19px}.home-live-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.home-live-card{min-width:0;overflow:hidden;border:1px solid #59456f;border-radius:15px;background:linear-gradient(150deg,#251c37,#14101f);box-shadow:0 10px 22px #0004}.home-live-preview{height:112px;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#634575,#21172f 70%);position:relative;color:#f3d28a;font-size:32px}.home-live-preview img{width:100%;height:100%;object-fit:cover}.home-live-badge{position:absolute;left:7px;top:7px;border-radius:6px;background:#d94e6b;color:white;font-size:9px;font-weight:900;padding:4px 6px}.home-live-info{padding:9px}.home-live-info strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}.home-live-info small{display:block;color:#b7a9c6;font-size:10px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.home-live-empty{grid-column:1/-1;border:1px solid #47375d;border-radius:13px;padding:20px 10px;text-align:center;color:#b9b1c8;font-size:12px}
+.home-bottom-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}.home-bottom-actions .home-action{min-width:0;padding:12px 6px}
+@media(max-width:380px){.home-live-grid{gap:7px}.home-live-preview{height:96px}.live-home-header h1{font-size:26px}.live-category{padding:8px 13px}}
 </style>
 </head>
 <body>
@@ -330,34 +348,33 @@ body{
 <button class="nav-btn" data-tab="profile"><span>◉</span>Profile</button>
 </nav>
 <div id="tab-home" class="tab-page">
-<div class="home-profile-head"><img id="homeAvatar" class="home-avatar" alt="আপনার প্রোফাইল ছবি"><div class="home-greeting"><span class="eyebrow">WELCOME BACK</span><h2 class="welcome">স্বাগতম, <span id="memberName">Member</span></h2><p class="sub">আপনার কমিউনিটি স্পেসে ফিরে আসায় স্বাগতম।</p><span class="home-id">ID: <b id="homeMemberId">—</b></span></div><button class="home-edit" data-tab="profile" aria-label="প্রোফাইল খুলুন">✎</button></div>
-
-<div class="member-discovery">
-  <div class="member-discovery-head"><div><span class="eyebrow">MH(4)LIFE COMMUNITY</span><h3>সদস্য খুঁজুন</h3><p>নতুন বন্ধু খুঁজুন, প্রোফাইল দেখুন এবং Follow করুন।</p></div><button type="button" class="mini-action" id="refreshMembers">Refresh</button></div>
-  <input id="memberSearch" class="member-search" type="search" placeholder="নাম বা User ID দিয়ে খুঁজুন…" autocomplete="off">
-  <div class="member-filter" id="memberFilters">
-    <button type="button" class="member-filter-btn active" data-member-mode="discover">All</button>
-    <button type="button" class="member-filter-btn" data-member-mode="following">Following</button>
-    <button type="button" class="member-filter-btn" data-member-mode="friends">Friends</button>
-    <button type="button" class="member-filter-btn" data-member-mode="followers">Followers</button>
-    <button type="button" class="member-filter-btn" data-member-mode="ranking">Ranking</button>
-  </div>
-  <div id="memberFeed" class="member-feed"><div class="empty-state">সদস্য তালিকা লোড হচ্ছে…</div></div>
-  <button type="button" class="btn alt member-load-more hidden" id="loadMoreMembers">আরও সদস্য দেখুন</button>
-  <div id="memberFeedMessage" class="msg" role="status"></div>
+<header class="live-home-header">
+ <div><span class="live-home-kicker">WELCOME TO</span><h1>MH(4)LIFE</h1><p>Bangla • English • Live Community</p></div>
+ <div class="live-home-icons"><button type="button" aria-label="Notifications" data-tab="messages">♢</button><button type="button" aria-label="Profile" data-tab="profile">♙</button></div>
+</header>
+<div class="live-category-tabs" id="homeLiveCategories">
+ <button type="button" class="live-category active" data-live-filter="all">All</button>
+ <button type="button" class="live-category" data-live-filter="following">Following</button>
+ <button type="button" class="live-category" data-live-filter="video">Video</button>
+ <button type="button" class="live-category" data-live-filter="audio">Audio</button>
 </div>
-<div class="tiles">
-<button class="tile balance-tile home-tile-button" type="button" data-open-tab="wallet"><small>💎 আপনার Diamond</small><strong id="diamondBalance">— 💎</strong><span>Wallet ও Recharge খুলুন ›</span></button>
-<button class="tile id-tile home-tile-button" type="button" data-open-tab="profile"><small>আপনার ID</small><strong id="memberId">—</strong><span>নিজের Profile দেখুন ›</span></button>
+<section class="home-ad-slot" aria-label="Advertisement">
+ <div class="home-ad-top"><span>ADVERTISEMENT</span><span class="ad-dot">AD</span></div>
+ <div class="home-ad-placeholder"><span class="ad-icon">▧</span><div><strong>Advertisement Space</strong><small>বিজ্ঞাপন এখানে প্রদর্শিত হবে</small></div></div>
+</section>
+<section class="home-agency-panel">
+ <div class="home-section-head"><div><span class="eyebrow">DISCOVER NETWORK</span><h2>♛ Popular Agency List</h2></div><span class="agency-total" id="homeAgencyCount">— Agencies</span></div>
+ <div class="agency-marquee-window"><div class="agency-marquee" id="homeAgencyTicker"><span class="agency-ticker-item">Agency তালিকা লোড হচ্ছে…</span></div></div>
+</section>
+<section class="home-live-section">
+ <div class="home-section-head"><div><span class="eyebrow">LIVE NOW</span><h2>Live Rooms</h2></div><button type="button" class="mini-action" id="refreshHomeRooms">Refresh</button></div>
+ <div id="homeLiveRooms" class="home-live-grid"><div class="empty-state">লাইভ রুম লোড হচ্ছে…</div></div>
+</section>
+<div class="home-bottom-actions">
+ <button type="button" class="home-action home-action-live" data-open-tab="live"><span>＋</span><b>Start Live</b><small>Audio / Video</small></button>
+ <button type="button" class="home-action" data-open-tab="agency"><span>♛</span><b>Agency List</b><small>সব Agency দেখুন</small></button>
+ <button type="button" class="home-action" data-open-tab="wallet"><span>💎</span><b>Wallet</b><small>Diamond balance</small></button>
 </div>
-<div class="home-action-grid">
-<button type="button" class="home-action" data-open-tab="messages"><span>✉</span><b>Message</b><small>ইনবক্স দেখুন</small></button>
-<button type="button" class="home-action home-action-live" data-open-tab="live"><span>＋</span><b>Start Live</b><small>লাইভ সেকশনে যান</small></button>
-<button type="button" class="home-action" data-open-tab="live"><span>◎</span><b>Host Profiles</b><small>লাইভ হোস্ট দেখুন</small></button>
-</div>
-<div class="home-banner"><div><span class="eyebrow">✦ MH(4)LIFE ✦</span><h3>একসাথে থাকুন, মুহূর্ত ভাগ করুন</h3><p>বন্ধুদের সঙ্গে যুক্ত হোন, Live দেখুন এবং কমিউনিটির অংশ হোন।</p></div><span class="banner-mark">MS⁴</span></div>
-<h3 class="section-title">Live Community <button class="mini-action" id="refreshHomeRooms">Refresh</button></h3><div id="liveRooms"><div class="row">লাইভ রুম লোড হচ্ছে…</div></div>
-<h3 class="section-title">Announcements</h3><div id="homeAnnouncements" class="list-panel">ঘোষণা লোড হচ্ছে…</div><h3 class="section-title">Notifications <button class="mini-action" id="readAllNotifications">সব পড়া হয়েছে</button></h3><div id="homeNotifications" class="list-panel">নোটিফিকেশন লোড হচ্ছে…</div>
 </div>
 <div id="tab-messages" class="tab-page hidden">
 <div class="page-heading"><span class="eyebrow">YOUR INBOX</span><h2>Messages & Notifications</h2><p>আপনার অ্যাকাউন্টের বার্তা ও নোটিফিকেশন এখানে দেখুন।</p></div>
@@ -486,22 +503,20 @@ const MH4_GIFTS=[["🌹 Rose",500],["❤️ Heart",1000],["☕ Coffee",1500],["�
 
 function esc(v){return String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
 function fmt(v){return Number(v||0).toLocaleString()}
-function showTab(name){document.querySelectorAll(".tab-page").forEach(x=>x.classList.toggle("hidden",x.id!=="tab-"+name));document.querySelectorAll(".nav-btn").forEach(x=>x.classList.toggle("active",x.dataset.tab===name));if(name==="home")loadMembers(true);if(name==="live")loadRoomsAll();if(name==="messages")loadInbox();if(name==="agency")loadAgencyTab();if(name==="wallet")loadWalletTab();if(name==="profile")loadProfileTab();if(name==="owner"&&owner)loadOwnerCenter()}
+function showTab(name){document.querySelectorAll(".tab-page").forEach(x=>x.classList.toggle("hidden",x.id!=="tab-"+name));document.querySelectorAll(".nav-btn").forEach(x=>x.classList.toggle("active",x.dataset.tab===name));if(name==="home")loadHomeLiveFeed();if(name==="live")loadRoomsAll();if(name==="messages")loadInbox();if(name==="agency")loadAgencyTab();if(name==="wallet")loadWalletTab();if(name==="profile")loadProfileTab();if(name==="owner"&&owner)loadOwnerCenter()}
 function ownerSection(name){document.querySelectorAll(".owner-section").forEach(x=>x.classList.toggle("hidden",x.id!=="owner-"+name));document.querySelectorAll(".owner-module").forEach(x=>x.classList.toggle("active",x.dataset.ownerSection===name));if(name==="users")loadOwnerUsers();if(name==="diamonds")loadOwnerDiamondHistory();if(name==="agencies")loadOwnerAgencies();if(name==="vip")loadOwnerVipRequests();if(name==="admins")loadOwnerAdmins();if(name==="content")loadOwnerAnnouncements()}
 function bindAppControls(){
  document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
  $("ownerNav").addEventListener("click",()=>{if(owner)showTab("owner")});
  document.querySelectorAll("[data-open-tab]").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.openTab)));
  document.querySelectorAll("[data-member-mode]").forEach(b=>b.addEventListener("click",()=>setMemberMode(b.dataset.memberMode)));
- $("memberSearch").addEventListener("input",renderMemberFeed);$("refreshMembers").addEventListener("click",()=>loadMembers(true));$("loadMoreMembers").addEventListener("click",()=>loadMembers(false));
- $("memberFeed").addEventListener("click",async e=>{const open=e.target.closest("[data-open-member]");if(open){await openPublicProfile(open.dataset.openMember,open.dataset.name,open.dataset.avatar);return}const follow=e.target.closest("[data-member-follow]");if(follow)await toggleMemberFollow(follow.dataset.memberFollow,follow)});
  $("profileStats").addEventListener("click",e=>{const b=e.target.closest("[data-open-member-list]");if(b)openConnectionList(b.dataset.openMemberList,b.dataset.openMemberList==="followers"?"Followers":"Following")});
  $("viewMyPublicProfile").addEventListener("click",()=>openPublicProfile(user.id,currentProfile?.display_name||"Member",currentProfile?.avatar_url||""));
  $("readAllInbox").addEventListener("click",async()=>{try{const {error}=await client.rpc("tiger_live_mark_all_notifications_read");if(error)throw error;await loadInbox();await loadNotifications()}catch(e){$("inboxMessages").textContent=e.message||"বার্তা আপডেট করা যায়নি।"}});
  $("startVideoLive").addEventListener("click",()=>message("liveStartMessage","Video Live চালুর জন্য ক্যামেরা, রুম তৈরি ও স্ট্রিমিং সার্ভার সংযোগ এখনো সম্পূর্ণ করতে হবে।",true));
  $("startAudioLive").addEventListener("click",()=>message("liveStartMessage","Audio Live চালুর জন্য রুম তৈরি ও অডিও স্ট্রিমিং সার্ভার সংযোগ এখনো সম্পূর্ণ করতে হবে।",true));
  document.querySelectorAll(".owner-module").forEach(b=>b.addEventListener("click",()=>ownerSection(b.dataset.ownerSection)));
- $("refreshHomeRooms").addEventListener("click",loadRooms);$("refreshLiveRooms").addEventListener("click",loadRoomsAll);
+ $("refreshHomeRooms").addEventListener("click",loadHomeLiveFeed);$("refreshLiveRooms").addEventListener("click",loadRoomsAll);\n $("homeLiveCategories").addEventListener("click",e=>{const b=e.target.closest("[data-live-filter]");if(!b)return;document.querySelectorAll(".live-category").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll("[data-home-room-type]").forEach(x=>{const f=b.dataset.liveFilter;x.classList.toggle("hidden",f!=="all"&&f!=="following"&&x.dataset.homeRoomType!==f)})});
  $("readAllNotifications").addEventListener("click",async()=>{try{await client.rpc("tiger_live_mark_all_notifications_read");await loadNotifications()}catch(e){message("homeMessage",e.message,true)}});
  $("requestAgencyBtn").addEventListener("click",requestAgency);$("applyAgencyBtn").addEventListener("click",applyAgencyRequest);$("publishAnnouncementBtn").addEventListener("click",publishAnnouncement);$("rechargeRequestBtn").addEventListener("click",requestRecharge);
  $("updateProfileBtn").addEventListener("click",updateMemberProfile);$("vipRequestBtn").addEventListener("click",requestVip);
@@ -617,7 +632,29 @@ async function loadAgencyTab(){
  }catch(e){box.textContent=e.message||"Agency তথ্য লোড হয়নি।"}
 }
 async function applyAgencyRequest(){const name=$("agencyApplyName").value.trim();if(name.length<2)return message("agencyMessage","Agency Name কমপক্ষে ২ অক্ষরের হতে হবে।",true);try{const {error}=await client.rpc("tiger_live_apply_for_agency",{p_agency_name:name});if(error)throw error;message("agencyMessage","Agency create application পাঠানো হয়েছে। Owner review করবেন।");$("agencyApplyName").value=""}catch(e){message("agencyMessage",e.message,true)}}
-async function loadHomeAnnouncements(){const box=$("homeAnnouncements");try{const {data,error}=await client.from("tiger_live_announcements").select("id,message,sort_order,created_at").eq("is_active",true).order("sort_order",{ascending:true}).order("created_at",{ascending:false}).limit(8);if(error)throw error;box.innerHTML=(data||[]).map(a=>'<div class="list-item"><div><strong>'+esc(a.message)+'</strong><small>'+new Date(a.created_at).toLocaleString()+'</small></div></div>').join("")||'<div class="empty-state">এখন কোনো ঘোষণা নেই।</div>'}catch(e){box.textContent=e.message}}
+
+async function loadHomeLiveFeed(){
+ const agencyBox=$("homeAgencyTicker"),roomBox=$("homeLiveRooms");
+ try{
+  const [agencyResult,roomResult]=await Promise.all([
+   client.rpc("tiger_live_public_agency_leaderboard_v2"),
+   client.from("tiger_live_live_rooms").select("id,host_user_id,room_type,room_title,host_display_name,host_avatar,updated_at").eq("is_live",true).gt("updated_at",new Date(Date.now()-10*60*1000).toISOString()).order("created_at",{ascending:false}).limit(40)
+  ]);
+  if(agencyResult.error)throw agencyResult.error;
+  const agencies=agencyResult.data||[];
+  $("homeAgencyCount").textContent=fmt(agencies.length)+" Agencies";
+  if(agencies.length){
+   const items=agencies.map((a,i)=>'<div class="agency-ticker-item"><b>#'+esc(a.rank_no||i+1)+'</b>'+esc(a.agency_name||"Agency")+'<small>'+fmt(a.member_count||0)+' Hosts</small></div>').join("");
+   agencyBox.innerHTML=items+items;
+   agencyBox.style.animationDuration=Math.max(10,agencies.length*3)+"s";
+  }else{agencyBox.innerHTML='<span class="agency-ticker-item">এখনো কোনো Agency যুক্ত হয়নি।</span>';agencyBox.style.animation="none"}
+  if(roomResult.error)throw roomResult.error;
+  const rooms=roomResult.data||[];
+  if(!rooms.length){roomBox.innerHTML='<div class="home-live-empty">🔴 এখন কোনো Live চলছে না।<br>নতুন Live শুরু হলে এখানে দেখা যাবে।</div>';return}
+  roomBox.innerHTML=rooms.map(r=>'<article class="home-live-card" data-home-room-type="'+(r.room_type==="audio"?"audio":"video")+'"><div class="home-live-preview">'+(r.host_avatar?'<img src="'+esc(r.host_avatar)+'" alt="">':'◉')+'<span class="home-live-badge">● LIVE</span></div><div class="home-live-info"><strong>'+esc(r.host_display_name||"Live Host")+'</strong><small>'+esc(r.room_title||"Live Room")+' • '+(r.room_type==="audio"?"AUDIO":"VIDEO")+'</small></div></article>').join("");
+ }catch(e){agencyBox.innerHTML='<span class="agency-ticker-item">Agency তথ্য লোড করা যায়নি।</span>';roomBox.innerHTML='<div class="home-live-empty">Live তথ্য লোড করা যায়নি। '+esc(e.message||"")+'</div>'}
+}
+\nasync function loadHomeAnnouncements(){const box=$("homeAnnouncements");try{const {data,error}=await client.from("tiger_live_announcements").select("id,message,sort_order,created_at").eq("is_active",true).order("sort_order",{ascending:true}).order("created_at",{ascending:false}).limit(8);if(error)throw error;box.innerHTML=(data||[]).map(a=>'<div class="list-item"><div><strong>'+esc(a.message)+'</strong><small>'+new Date(a.created_at).toLocaleString()+'</small></div></div>').join("")||'<div class="empty-state">এখন কোনো ঘোষণা নেই।</div>'}catch(e){box.textContent=e.message}}
 async function publishAnnouncement(){const messageText=$("ownerAnnouncementText").value.trim(),order=Number($("ownerAnnouncementOrder").value||0);if(!messageText)return message("ownerContentMessage","ঘোষণা লিখুন।",true);try{const {error}=await client.from("tiger_live_announcements").insert({message:messageText,sort_order:Number.isFinite(order)?order:0,is_active:true,created_by:user.id});if(error)throw error;message("ownerContentMessage","ঘোষণা প্রকাশ হয়েছে।");$("ownerAnnouncementText").value="";await Promise.all([loadOwnerAnnouncements(),loadHomeAnnouncements()])}catch(e){message("ownerContentMessage",e.message,true)}}
 async function loadOwnerAnnouncements(){const box=$("ownerAnnouncementsList");try{const {data,error}=await client.from("tiger_live_announcements").select("id,message,sort_order,is_active,created_at").order("created_at",{ascending:false}).limit(30);if(error)throw error;box.innerHTML=(data||[]).map(a=>'<div class="list-item"><div><strong>'+esc(a.message)+'</strong><small>'+(a.is_active?"ACTIVE":"HIDDEN")+' • '+new Date(a.created_at).toLocaleString()+'</small></div><button class="small-btn danger" data-delete-announcement="'+esc(a.id)+'">Delete</button></div>').join("")||'<div class="empty-state">ঘোষণা নেই।</div>'}catch(e){box.textContent=e.message}}
 async function deleteOwnerAnnouncement(e){const b=e.target.closest("[data-delete-announcement]");if(!b)return;if(!confirm("এই ঘোষণা মুছে ফেলবেন?"))return;try{const {error}=await client.from("tiger_live_announcements").delete().eq("id",b.dataset.deleteAnnouncement);if(error)throw error;await Promise.all([loadOwnerAnnouncements(),loadHomeAnnouncements()])}catch(x){message("ownerContentMessage",x.message,true)}}
