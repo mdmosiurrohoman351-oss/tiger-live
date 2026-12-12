@@ -101,7 +101,7 @@ Deno.serve(async (req: Request) => {
       return json({ error: "This account is restricted from joining rooms" }, 403, origin);
     }
 
-    const displayName = String(profile?.display_name || profile?.full_name || user.user_metadata?.full_name || "TIGER LIVE User").slice(0, 80);
+    const displayName = String(profile?.display_name || profile?.full_name || user.user_metadata?.full_name || "MH(4)live User").slice(0, 80);
     const at = new AccessToken(LIVEKIT_API_KEY, LIVEKIT_API_SECRET, {
       identity: user.id,
       name: displayName,
