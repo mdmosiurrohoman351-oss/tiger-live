@@ -1752,17 +1752,7 @@ body.tiger-live-auth-gate #authPanel #authMessage{min-height:18px;margin:12px 0 
 }
 </style>
 
-<style id="mh4live-final-mobile-input-fix">
-html,body{min-height:100%!important;height:auto!important;overflow-x:hidden!important}
-body.tiger-live-auth-gate{position:relative!important;inset:auto!important;height:auto!important;min-height:100dvh!important;max-height:none!important;overflow-x:hidden!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior-y:contain!important;touch-action:pan-y!important}
-body.tiger-live-auth-gate>.container{position:relative!important;height:auto!important;max-height:none!important;min-height:100dvh!important;overflow:visible!important;transform:none!important}
-body.tiger-live-auth-gate #authPanel{position:relative!important;z-index:2147483000!important;pointer-events:auto!important;transform:none!important}
-body.tiger-live-auth-gate #authPanel form,body.tiger-live-auth-gate #authPanel label,body.tiger-live-auth-gate #authPanel input,body.tiger-live-auth-gate #authPanel select,body.tiger-live-auth-gate #authPanel button{pointer-events:auto!important}
-body.tiger-live-auth-gate #authPanel input,body.tiger-live-auth-gate #authPanel select{font-size:16px!important;touch-action:auto!important;-webkit-user-select:text!important;user-select:text!important;-webkit-tap-highlight-color:rgba(130,180,255,.2)!important}
-body.tiger-live-auth-gate #authPanel input:focus,body.tiger-live-auth-gate #authPanel select:focus{scroll-margin:24px!important;outline:2px solid rgba(140,190,255,.45)!important;outline-offset:1px!important}
-body.tiger-live-auth-gate #firstProfileSetup:not(.active),body.tiger-live-auth-gate #tigerLiveModeOverlay,body.tiger-live-auth-gate #tigerLivePublicProfile{display:none!important;pointer-events:none!important}
-@media(max-width:600px){body.tiger-live-auth-gate>.container{padding-bottom:calc(36px + env(safe-area-inset-bottom))!important}}
-</style>
+<!-- removed duplicate login patch: mh4live-final-mobile-input-fix -->
 </head>
 <body class="tiger-live-auth-gate"><div class="container">
 
@@ -2275,7 +2265,7 @@ function busy(id,on,label){const b=$(id);if(b){b.disabled=on;if(label)b.textCont
 function toggleAuthMode(){registerMode=!registerMode;$("authTitle").textContent=registerMode?"Create MH(4)live Account":"MH(4)live Login";$("authSubmit").textContent=registerMode?"Register":"Login";$("modeButton").textContent=registerMode?"Already have an account? Login":"Create New Account / Register";msg("authMessage","")}
 async function submitAuth(){const phone=getFullPhone(),password=$("password").value;if(phone.length<8)return msg("authMessage","সঠিক ফোন নম্বর লিখুন।",true);if(password.length<6)return msg("authMessage","পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।",true);busy("authSubmit",true,"অপেক্ষা করুন…");try{await tigerLiveWithTimeout(ensureTigerSupabaseLoaded(),12000,"লগইন সার্ভিস লোড");if(registerMode){const {data,error}=await supabaseClient.auth.signUp({email:phoneToInternalEmail(phone),password,options:{data:{phone_number:"+"+phone,login_method:"phone_password"}}});if(error)throw error;if(data.session)await openDashboard(data.session.user);else msg("authMessage","অ্যাকাউন্ট তৈরি হয়েছে। ইমেইল কনফার্মেশন চালু থাকলে অ্যাকাউন্ট নিশ্চিত করতে হবে।")}else{const digits=String(phone).replace(/\D/g,"");const countryDigits=String($("countryCode")?.value||"").replace(/\D/g,"");const localDigits=digits.startsWith(countryDigits)?digits.slice(countryDigits.length):digits;const localNoZero=localDigits.replace(/^0+/,"");const aliases=[phoneToInternalEmail(phone),"p"+localDigits+"@login.tigerlive.com","p"+localNoZero+"@login.tigerlive.com","u"+digits+"@login.tigerlive.com","u"+localDigits+"@login.tigerlive.com","Mosiuru"+digits+"@login.tigerlive.com"];let signedIn=null,lastError=null;for(const alias of [...new Set(aliases)]){const result=await tigerLiveWithTimeout(supabaseClient.auth.signInWithPassword({email:alias,password}),12000,"লগইন যাচাই");if(!result.error){signedIn=result.data;break}lastError=result.error}if(!signedIn)throw lastError||new Error("ফোন নম্বর বা পাসওয়ার্ড সঠিক নয়।");await openDashboard(signedIn.user)}}catch(e){msg("authMessage",e.message||"লগইন করা যায়নি।",true)}finally{busy("authSubmit",false,registerMode?"Register":"Login")}}
 window.submitAuth=submitAuth;
-async function googleLogin(){msg("authMessage","Google Login খুলছে…");const {error}=await supabaseClient.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});if(error)msg("authMessage",error.message,true)}async function logout(){await leaveLiveRoom();await stopLocationSharing(true);if(callState)await endCall();const {error}=await supabaseClient.auth.signOut();if(error)return alert(error.message);currentUser=null;isOwner=false;$("dashboard").classList.add("hidden");$("authPanel").classList.remove("hidden")}
+async function googleLogin(){msg("authMessage","Google Login খুলছে…");const {error}=await supabaseClient.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});if(error)msg("authMessage",error.message,true)}async function logout(){await leaveLiveRoom();await stopLocationSharing(true);if(callState)await endCall();const {error}=await supabaseClient.auth.signOut();if(error)return alert(error.message);currentUser=null;isOwner=false;$("dashboard").classList.add("hidden");$("authPanel").classList.remove("hidden");document.body.classList.add("tiger-live-auth-gate")}
 function tigerLiveWithTimeout(promise,ms,label){
  let timer;
  return Promise.race([
@@ -2313,6 +2303,7 @@ async function openDashboard(user){
   if(profileError)throw new Error("Profile load failed: "+profileError.message);
   $("authPanel").classList.add("hidden");
   $("dashboard").classList.remove("hidden");
+  document.body.classList.remove("tiger-live-auth-gate");
   if(!profileRow?.display_name||!profileRow?.avatar_url){
    activatePage("profilePage");
    $("firstProfileName").value=profileRow?.display_name||user.user_metadata?.full_name||"";
@@ -3801,6 +3792,7 @@ async function initializeTigerLive(){
     if(callState)finishCallLocal("Signed out");
     if(callInboxWatch)supabaseClient.removeChannel(callInboxWatch);callInboxWatch=null;
     currentUser=null;isOwner=false;
+    document.body.classList.add("tiger-live-auth-gate");
     if($("ownerPanel"))$("ownerPanel").classList.add("hidden");
     if($("tigerVipOwnerTools"))$("tigerVipOwnerTools").classList.add("hidden");
     if($("adminNav"))$("adminNav").classList.add("hidden");
@@ -3860,7 +3852,12 @@ window.addEventListener("pageshow",event=>{
  if(dashboard?.classList.contains("hidden")){
   document.body.classList.add("tiger-live-auth-gate");
   if(auth){auth.classList.remove("hidden");auth.style.display="block";}
-  if(!window.__mh4StartupReady&&!window.__mh4StartupRunning){
+  if(!window.__mh4StartupRunning){
+   window.__mh4StartupReady=false;
+   window.__mh4StartupRunning=false;
+   document.body.classList.add("tiger-live-auth-gate");
+   $("authPanel")?.classList.remove("hidden");
+   $("dashboard")?.classList.add("hidden");
    setTimeout(()=>initializeTigerLive().catch(error=>msg("authMessage","পেজ পুনরায় চালু করা যায়নি: "+(error?.message||error),true)),0);
   }
  }
@@ -4652,72 +4649,15 @@ body{background-color:var(--tl-bg)!important;color:var(--tl-text)}
  #liveRoomStage #liveHostName,#tigerAudioHostName{transform:none!important}
 }
 </style>
-<style id="tiger-live-login-method-chooser-v1">
-#tigerLoginMethodChooser{min-height:68vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px 18px;text-align:center;border:1px solid #267de9;border-radius:26px;background:radial-gradient(circle at 50% 0%,#173b70 0%,#0b1730 48%,#080d1b 100%);box-shadow:0 18px 55px #001b45a8}
-#tigerLoginMethodChooser .tl-login-mark{font-size:52px;filter:drop-shadow(0 0 14px #38a9ff)}
-#tigerLoginMethodChooser h2{margin:0;color:#fff;font-size:26px;font-weight:950;letter-spacing:.5px}
-#tigerLoginMethodChooser p{margin:0 0 8px;color:#b9d9ff;font-size:14px}
-#tigerLoginMethodChooser .tl-login-choice{width:min(100%,360px);min-height:58px;border:1px solid #4ba7ff;border-radius:16px;background:linear-gradient(110deg,#1266c5,#183e83 60%,#5726a4);color:#fff;font-size:17px;font-weight:900;box-shadow:0 8px 25px #0878ff42}
-#tigerLoginMethodChooser .tl-login-choice.google{background:linear-gradient(110deg,#fff,#e9f2ff);color:#172b49;border-color:#b8d7ff}
-#tigerLoginBack{width:100%;margin:4px 0 12px!important;border:1px solid #4ba7ff!important;background:#12294b!important;color:#d8ebff!important}
-@media(max-width:420px){#tigerLoginMethodChooser{min-height:62vh;padding:24px 14px}#tigerLoginMethodChooser h2{font-size:23px}}
-</style>
-<script id="tiger-live-login-method-chooser-script-v1">
-/* Login method chooser removed: restore the original single phone + Google login panel. */
-(function(){
- function restoreLogin(){
-  const chooser=document.getElementById("tigerLoginMethodChooser");
-  if(chooser)chooser.remove();
-  const auth=document.getElementById("authPanel");
-  if(auth){
-   auth.classList.remove("tl-auth-phone-mode","tl-auth-google-mode","hidden");
-   auth.style.display="";
-   const back=document.getElementById("tigerLoginBack");
-   if(back)back.remove();
-   const title=document.getElementById("authTitle");
-   if(title)title.textContent="MH(4)live Login";
-  }
- }
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",restoreLogin,{once:true});else restoreLogin();
-})();
-</script>
+<!-- removed duplicate login patch: tiger-live-login-method-chooser-v1 -->
+<!-- removed duplicate login patch: tiger-live-login-method-chooser-script-v1 -->
 
 
 
 
 <!-- MH(4)live: keep every authenticated app screen hidden until a session is verified -->
-<style id="tiger-live-auth-visibility-guard-v2">
-
-body.tiger-live-auth-gate #dashboard,
-body.tiger-live-auth-gate #firstProfileSetup,
-body.tiger-live-auth-gate .bottom-nav,
-body.tiger-live-auth-gate #tigerLiveBottomNav,
-body.tiger-live-auth-gate .tiger-live-bottom-nav{display:none!important}
-body.tiger-live-auth-gate #tigerLoginMethodChooser:not(.tl-login-chooser-hidden){display:flex!important;position:relative;z-index:10}
-#tigerLoginMethodChooser.tl-login-chooser-hidden{display:none!important}
-</style>
-<script id="tiger-live-auth-visibility-guard-script-v2">
-(function(){
- const body=document.body, dashboard=document.getElementById('dashboard');
- if(!body||!dashboard)return;
- function sync(){
-  const authenticated=!dashboard.classList.contains('hidden');
-  body.classList.toggle('tiger-live-auth-gate',!authenticated);
-  const chooser=document.getElementById('tigerLoginMethodChooser');
-  if(chooser)chooser.style.display=authenticated?'none':'flex';
- }
- sync();
- new MutationObserver(sync).observe(dashboard,{attributes:true,attributeFilter:['class','style']});
- const auth=document.getElementById('authPanel');
- if(auth)new MutationObserver(function(){
-  if(auth.classList.contains('hidden')===false && dashboard.classList.contains('hidden'))sync();
- }).observe(auth,{attributes:true,attributeFilter:['class','style']});
- document.addEventListener('click',function(e){
-  if(e.target.closest('#tigerLoginBack'))sync();
- });
- window.addEventListener('pageshow',sync);
-})();
-</script>
+<!-- removed duplicate login patch: tiger-live-auth-visibility-guard-v2 -->
+<!-- removed duplicate login patch: tiger-live-auth-visibility-guard-script-v2 -->
 
 
 <style id="tiger-live-marquee-final-v6">
@@ -6663,124 +6603,46 @@ body>.container{max-width:900px!important}
 
 <!-- MH(4)live: single, native mobile login interaction layer -->
 
-<script id="mh4-live-login-clean-v2-script">
+<!-- removed duplicate login patch: mh4-live-login-clean-v2-script -->
+<!-- removed duplicate login patch: mh4-login-mobile-input-scroll-hardening-v2 -->
+
+<!-- removed duplicate login patch: mh4live-native-login-focus-fix -->
+
+<!-- MH(4)live mobile Chrome: keep native keyboard focus and document scrolling available. -->
+<!-- removed duplicate login patch: mh4live-auth-native-interaction-v3 -->
+<!-- removed duplicate login patch: mh4live-auth-native-keyboard-v3 -->
+<script id="mh4-live-auth-lifecycle-v1">
+/* One small lifecycle controller. Never synthesize focus: let Chrome open its native keyboard. */
 (function(){
  "use strict";
- function repairLogin(){
+ function syncAuthView(){
   var dashboard=document.getElementById("dashboard");
   var auth=document.getElementById("authPanel");
   if(!dashboard||!auth)return;
-  var loggedIn=!dashboard.classList.contains("hidden");
-  document.body.classList.toggle("tiger-live-auth-gate",!loggedIn);
-  if(loggedIn)return;
-  auth.classList.remove("hidden");
-  ["phone","password"].forEach(function(id){
-   var field=document.getElementById(id);
-   if(field){
-    field.disabled=false;field.readOnly=false;
-    field.removeAttribute("disabled");field.removeAttribute("readonly");
-    field.setAttribute("tabindex","0");
+  var signedIn=!dashboard.classList.contains("hidden");
+  document.body.classList.toggle("tiger-live-auth-gate",!signedIn);
+  if(signedIn){auth.classList.add("hidden");}
+  else{auth.classList.remove("hidden");}
+ }
+ document.addEventListener("DOMContentLoaded",syncAuthView,{once:true});
+ window.addEventListener("pageshow",function(event){
+  syncAuthView();
+  if(event.persisted){
+   window.__mh4StartupReady=false;
+   if(!window.__mh4StartupRunning){
+    var dashboard=document.getElementById("dashboard");
+    if(dashboard&&dashboard.classList.contains("hidden")){
+     window.setTimeout(function(){
+      if(typeof window.initializeTigerLive==="function")window.initializeTigerLive().catch(function(error){
+       var message=document.getElementById("authMessage");
+       if(message)message.textContent="সেশন পুনরায় যাচাই করা যায়নি। আবার লগইন করুন।";
+       console.warn("MH(4)live BFCache session restore failed",error);
+      });
+     },0);
+    }
    }
-  });
- }
- function start(){
-  repairLogin();
-  var dashboard=document.getElementById("dashboard");
-  if(dashboard&&window.MutationObserver){
-   new MutationObserver(repairLogin).observe(dashboard,{attributes:true,attributeFilter:["class"]});
   }
-  window.addEventListener("pageshow",repairLogin);
- }
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});
- else start();
-})();
-</script>
-<style id="mh4-login-mobile-input-scroll-hardening-v2">
-/* Login must remain independently tappable and scrollable while services initialize. */
-html,body{min-height:100%!important}
-body.tiger-live-auth-gate{
- position:relative!important;inset:auto!important;height:auto!important;max-height:none!important;
- overflow-x:hidden!important;overflow-y:auto!important;touch-action:pan-y!important;
- -webkit-overflow-scrolling:touch!important;
-}
-body.tiger-live-auth-gate>.container{
- position:relative!important;z-index:1!important;height:auto!important;max-height:none!important;
- min-height:100svh!important;overflow:visible!important;touch-action:pan-y!important;
-}
-body.tiger-live-auth-gate #authPanel{
- position:relative!important;z-index:2147483000!important;pointer-events:auto!important;
-}
-body.tiger-live-auth-gate #authPanel input,
-body.tiger-live-auth-gate #authPanel select,
-body.tiger-live-auth-gate #authPanel button{
- pointer-events:auto!important;touch-action:manipulation!important;
-}
-body.tiger-live-auth-gate #authPanel input{
- cursor:text!important;-webkit-user-select:text!important;user-select:text!important;
-}
-body.tiger-live-auth-gate #firstProfileSetup,
-body.tiger-live-auth-gate #tigerLiveModeOverlay,
-body.tiger-live-auth-gate #tigerLivePublicProfile{display:none!important;pointer-events:none!important}
-</style>
-
-<script id="mh4live-native-login-focus-fix">
-(function(){
- "use strict";
- function prepare(){
-  var panel=document.getElementById("authPanel"),dashboard=document.getElementById("dashboard");
-  if(!panel||!dashboard||!dashboard.classList.contains("hidden"))return;
-  document.body.classList.add("tiger-live-auth-gate");panel.classList.remove("hidden");
-  ["phone","password"].forEach(function(id){var el=document.getElementById(id);if(!el)return;el.disabled=false;el.readOnly=false;el.removeAttribute("disabled");el.removeAttribute("readonly");el.setAttribute("tabindex","0");});
- }
- document.addEventListener("DOMContentLoaded",prepare,{once:true});
- window.addEventListener("pageshow",prepare);
- document.addEventListener("focusin",function(event){if(event.target&&/^(INPUT|SELECT|TEXTAREA)$/.test(event.target.tagName)&&document.body.classList.contains("tiger-live-auth-gate"))event.target.style.pointerEvents="auto";},true);
-})();
-</script>
-
-<!-- MH(4)live mobile Chrome: keep native keyboard focus and document scrolling available. -->
-<style id="mh4live-auth-native-interaction-v3">
-@media (max-width: 900px) {
-  html:has(body.tiger-live-auth-gate) {height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:auto!important}
-  body.tiger-live-auth-gate {display:block!important;position:static!important;inset:auto!important;width:100%!important;height:auto!important;min-height:100dvh!important;max-height:none!important;overflow:visible!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch!important;transform:none!important;filter:none!important;contain:none!important}
-  body.tiger-live-auth-gate>.container {display:block!important;position:relative!important;z-index:auto!important;width:100%!important;height:auto!important;min-height:100dvh!important;max-height:none!important;overflow:visible!important;transform:none!important;filter:none!important;contain:none!important;touch-action:pan-y!important}
-  body.tiger-live-auth-gate>.container>#authPanel {position:relative!important;z-index:2147483646!important;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;transform:none!important;filter:none!important}
-  body.tiger-live-auth-gate>.container>:not(#authPanel) {pointer-events:none!important}
-  body.tiger-live-auth-gate #authPanel,body.tiger-live-auth-gate #authPanel * {pointer-events:auto!important}
-  body.tiger-live-auth-gate #authPanel input,body.tiger-live-auth-gate #authPanel select {position:relative!important;z-index:2147483647!important;display:block!important;min-height:54px!important;font-size:16px!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;touch-action:pan-x pan-y!important;-webkit-user-select:text!important;user-select:text!important;-webkit-appearance:none!important}
-}
-</style>
-<script id="mh4live-auth-native-keyboard-v3">
-(function(){
- "use strict";
- function loginVisible(){var panel=document.getElementById("authPanel"),dash=document.getElementById("dashboard");return !!(panel&&dash&&dash.classList.contains("hidden"))}
- function repair(){
-  if(!loginVisible())return;
-  document.body.classList.add("tiger-live-auth-gate");
-  var panel=document.getElementById("authPanel");panel.classList.remove("hidden");
-  ["countryCode","phone","password"].forEach(function(id){
-   var field=document.getElementById(id);if(!field)return;
-   field.disabled=false;field.readOnly=false;field.removeAttribute("disabled");field.removeAttribute("readonly");field.setAttribute("tabindex","0");
-   if(id==="phone"){field.type="tel";field.setAttribute("inputmode","tel")}
-   if(id==="password"){field.type="password";field.setAttribute("inputmode","text")}
-  });
- }
- function focusNativeField(event){
-  if(!loginVisible())return;
-  var target=event.target;if(!target||!target.closest)return;
-  var field=target.closest("#authPanel input,#authPanel select,#authPanel textarea");
-  if(!field||field.disabled||field.readOnly)return;
-  repair();
-  try{field.focus({preventScroll:true})}catch(_){try{field.focus()}catch(__){}}
- }
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",repair,{once:true});else repair();
- window.addEventListener("pageshow",repair);
- document.addEventListener("pointerdown",focusNativeField,true);
- document.addEventListener("touchstart",focusNativeField,{capture:true,passive:true});
- document.addEventListener("focusin",function(event){if(loginVisible()&&event.target&&event.target.closest&&event.target.closest("#authPanel"))document.body.classList.add("tiger-live-auth-gate")},true);
- var observer=new MutationObserver(repair);
- function watch(){var dash=document.getElementById("dashboard");if(dash)observer.observe(dash,{attributes:true,attributeFilter:["class"]})}
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",watch,{once:true});else watch();
+ });
 })();
 </script>
 </body>
