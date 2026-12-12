@@ -109,7 +109,7 @@ body:after{width:290px;height:290px;right:-150px;top:58%;background:radial-gradi
 
 /* App navigation and functional member/owner workspaces */
 #homeCard{padding:18px 16px 90px;margin-bottom:90px}
-.bottom-nav{position:sticky;top:8px;z-index:5;display:flex;gap:4px;justify-content:space-between;overflow-x:auto;margin:0 -2px 18px;padding:7px;border:1px solid #66517d88;border-radius:17px;background:#100d1deF;backdrop-filter:blur(14px)}
+.bottom-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));top:auto;z-index:20;width:min(calc(100% - 24px),440px);display:flex;gap:4px;justify-content:space-between;overflow-x:auto;margin:0;padding:7px;border:1px solid #66517d88;border-radius:17px;background:#100d1def;backdrop-filter:blur(14px);box-shadow:0 12px 34px #0009}
 .nav-btn{flex:1;min-width:49px;border:0;border-radius:12px;background:transparent;color:#bfb3d1;font:700 10px system-ui;padding:8px 3px;display:flex;flex-direction:column;align-items:center;gap:4px;white-space:nowrap}
 .nav-btn span{font-size:18px;line-height:20px}.nav-btn.active{background:linear-gradient(140deg,#f6d995,#dca15f);color:#27172e;box-shadow:0 5px 16px #e4b96933}
 .tab-page{min-height:280px}.page-heading{margin:12px 0 18px}.page-heading h2{font-size:25px;margin:7px 0}.page-heading p{color:var(--muted);font-size:13px;line-height:1.5;margin:0}
