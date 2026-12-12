@@ -266,6 +266,43 @@ body{
 #mh4PublicProfile .public-profile-vip{display:inline-flex;margin:6px auto 2px;padding:6px 12px;border-radius:999px;background:linear-gradient(110deg,#f5d58d,#c98b4d);color:#21162a;font-weight:900;font-size:11px}
 @media(max-width:380px){#mh4PublicProfile{padding:8px}#mh4PublicProfile .public-profile-card{padding:18px 13px}}
 
+
+/* MH(4)LIFE member discovery and profile connections */
+.member-discovery{margin:20px 0 22px;padding:14px;border:1px solid #6e568766;border-radius:19px;background:linear-gradient(150deg,#20182fdd,#110e1cdd);box-shadow:0 12px 30px #0004}
+.member-discovery-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.member-discovery-head h3{font-size:19px;margin:5px 0}.member-discovery-head p{font-size:11px;color:#b9b1c8;margin:0;line-height:1.45}
+.member-search{width:100%;margin:14px 0 10px;padding:12px 13px;border-radius:12px;border:1px solid #5e4a76;background:#100d1b;color:#fff;font:inherit;outline:none}
+.member-search:focus{border-color:#f4d28a;box-shadow:0 0 0 3px #f4d28a20}
+.member-filter{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:thin}
+.member-filter-btn{flex:0 0 auto;border:1px solid #5d496f;border-radius:999px;background:#211a32;color:#d8cce5;padding:7px 12px;font:700 11px system-ui}
+.member-filter-btn.active{background:linear-gradient(120deg,#f6d995,#dca15f);border-color:#f6d995;color:#27172e}
+.member-feed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.member-card{min-width:0;padding:12px 9px;border:1px solid #514064;border-radius:15px;background:linear-gradient(145deg,#29203c,#151120);text-align:center}
+.member-card-avatar{width:60px;height:60px;display:grid;place-items:center;margin:0 auto 8px;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,#b9f4d4,#8d70c9);border:2px solid #f2d38e;color:#24192e;font-size:23px}
+.member-card-avatar img{width:100%;height:100%;object-fit:cover}
+.member-card-name{display:block;width:100%;border:0;background:none;color:#fff;font:800 12px system-ui;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;padding:0;cursor:pointer}
+.member-card-id{display:block;color:#f2d38e;font-size:10px;margin:4px 0}
+.member-card-about{height:30px;overflow:hidden;color:#b9b1c8;font-size:10px;line-height:1.4;margin:5px 0}
+.member-card-meta{font-size:9px;color:#b9b1c8;margin:6px 0}
+.member-follow-btn{width:100%;border:1px solid #a98a61;border-radius:10px;padding:8px 5px;background:linear-gradient(120deg,#f6d995,#dca15f);color:#27172e;font:800 10px system-ui}
+.member-follow-btn.following{background:#29213b;border-color:#65517a;color:#e7d8f4}
+.member-load-more{margin-top:12px}.profile-stats-clickable button{padding:13px 6px;border:1px solid #604a78;border-radius:12px;background:linear-gradient(145deg,#2b223d,#1a1729);color:#d8cce5;text-align:center;font:12px system-ui}
+.profile-stats-clickable b{display:block;color:#f4d28a;font-size:19px;margin-top:4px}
+.profile-visitor-stat:disabled{opacity:1;cursor:default}
+.public-profile-about{margin:12px 0;padding:12px;border:1px solid #58476e;border-radius:12px;background:#171326;color:#e6dced;font-size:12px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.public-profile-visitor{margin:6px 0;color:#f2d38e;font-size:11px}
+#mh4MemberList{position:fixed;inset:0;z-index:100060;display:none;align-items:center;justify-content:center;padding:12px;background:#08030dcc;backdrop-filter:blur(9px)}
+#mh4MemberList.active{display:flex}
+#mh4MemberList .member-list-dialog{width:min(100%,420px);max-height:88dvh;overflow:auto;padding:18px;border:1px solid #a98a61;border-radius:21px;background:linear-gradient(150deg,#2b203b,#171326 58%,#25182e);box-shadow:0 22px 70px #000b}
+.member-list-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.member-list-heading h3{font-size:18px;margin:0;color:#ffe3a0}
+.member-list-close{border:1px solid #66517d;border-radius:9px;padding:7px 10px;background:#29213b;color:#fff}
+.member-list-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #ffffff16}
+.member-list-row .member-card-avatar{width:42px;height:42px;flex:0 0 42px;border-radius:14px;margin:0;font-size:16px}
+.member-list-row .member-card-name{text-align:left}
+.member-list-row .member-follow-btn{width:auto;min-width:84px}
+@media(max-width:360px){.member-discovery{padding:11px}.member-feed{gap:7px}.member-card{padding:10px 7px}}
+
 </style>
 </head>
 <body>
@@ -294,6 +331,21 @@ body{
 </nav>
 <div id="tab-home" class="tab-page">
 <div class="home-profile-head"><img id="homeAvatar" class="home-avatar" alt="আপনার প্রোফাইল ছবি"><div class="home-greeting"><span class="eyebrow">WELCOME BACK</span><h2 class="welcome">স্বাগতম, <span id="memberName">Member</span></h2><p class="sub">আপনার কমিউনিটি স্পেসে ফিরে আসায় স্বাগতম।</p><span class="home-id">ID: <b id="homeMemberId">—</b></span></div><button class="home-edit" data-tab="profile" aria-label="প্রোফাইল খুলুন">✎</button></div>
+
+<div class="member-discovery">
+  <div class="member-discovery-head"><div><span class="eyebrow">MH(4)LIFE COMMUNITY</span><h3>সদস্য খুঁজুন</h3><p>নতুন বন্ধু খুঁজুন, প্রোফাইল দেখুন এবং Follow করুন।</p></div><button type="button" class="mini-action" id="refreshMembers">Refresh</button></div>
+  <input id="memberSearch" class="member-search" type="search" placeholder="নাম বা User ID দিয়ে খুঁজুন…" autocomplete="off">
+  <div class="member-filter" id="memberFilters">
+    <button type="button" class="member-filter-btn active" data-member-mode="discover">All</button>
+    <button type="button" class="member-filter-btn" data-member-mode="following">Following</button>
+    <button type="button" class="member-filter-btn" data-member-mode="friends">Friends</button>
+    <button type="button" class="member-filter-btn" data-member-mode="followers">Followers</button>
+    <button type="button" class="member-filter-btn" data-member-mode="ranking">Ranking</button>
+  </div>
+  <div id="memberFeed" class="member-feed"><div class="empty-state">সদস্য তালিকা লোড হচ্ছে…</div></div>
+  <button type="button" class="btn alt member-load-more hidden" id="loadMoreMembers">আরও সদস্য দেখুন</button>
+  <div id="memberFeedMessage" class="msg" role="status"></div>
+</div>
 <div class="tiles">
 <button class="tile balance-tile home-tile-button" type="button" data-open-tab="wallet"><small>💎 আপনার Diamond</small><strong id="diamondBalance">— 💎</strong><span>Wallet ও Recharge খুলুন ›</span></button>
 <button class="tile id-tile home-tile-button" type="button" data-open-tab="profile"><small>আপনার ID</small><strong id="memberId">—</strong><span>নিজের Profile দেখুন ›</span></button>
@@ -338,7 +390,13 @@ body{
 <div class="field"><label for="profileNameInput">Display Name</label><input id="profileNameInput" maxlength="60" placeholder="আপনার নাম"></div>
 <div class="field"><label for="profileAvatarInput">Profile Photo</label><input id="profileAvatarInput" type="file" accept="image/jpeg,image/png,image/webp"></div>
 <button class="btn" id="updateProfileBtn">প্রোফাইল আপডেট করুন</button><div id="profileUpdateMessage" class="msg"></div>
-<div class="profile-stats" id="profileStats"><div>Followers <b>—</b></div><div>Following <b>—</b></div></div>
+<div class="profile-stats profile-stats-clickable" id="profileStats">
+<button type="button" data-open-member-list="followers">Followers<b id="myFollowerCount">—</b></button>
+<button type="button" data-open-member-list="following">Following<b id="myFollowingCount">—</b></button>
+<button type="button" class="profile-visitor-stat" disabled>Profile Visits<b id="myProfileVisitCount">—</b></button>
+</div>
+<div class="field"><label for="profileAboutInput">About Me (সর্বোচ্চ ১৬০ অক্ষর)</label><textarea id="profileAboutInput" maxlength="160" rows="3" placeholder="নিজের সম্পর্কে সংক্ষেপে লিখুন…"></textarea></div>
+<div class="profile-shortcuts"><button type="button" class="profile-shortcut" id="viewMyPublicProfile">👤 নিজের Public Profile দেখুন</button></div>
 <div class="profile-shortcuts">
 <button type="button" class="profile-shortcut" data-open-tab="wallet">💎 Diamond Wallet</button>
 <button type="button" class="profile-shortcut" data-open-tab="agency">♛ Agency List</button>
@@ -398,8 +456,8 @@ async function submitAuth(){
 async function openHome(authUser){
  user=authUser;if(!user)throw new Error("অ্যাকাউন্ট যাচাই করা যায়নি।");
  const {data:blocked,error:be}=await timeout(client.rpc("tiger_live_is_user_blocked"),15000,"অ্যাকাউন্ট নিরাপত্তা যাচাই");if(be)throw be;if(blocked===true){await client.auth.signOut();throw new Error("এই অ্যাকাউন্টটি বন্ধ করা হয়েছে।")}
- const {data:profile,error:pe}=await timeout(client.from("profiles").select("display_name,full_name,avatar_url,tiger_serial_id,tiger_id,username").eq("id",user.id).maybeSingle(),15000,"প্রোফাইল লোড");if(pe)throw pe;
- currentProfile=profile||{};if(!profile?.display_name||!profile?.avatar_url){$("displayName").value=profile?.display_name||profile?.full_name||user.user_metadata?.full_name||user.user_metadata?.name||"";show("profileCard");return}
+ const {data:profile,error:pe}=await timeout(client.from("profiles").select("display_name,full_name,avatar_url,tiger_serial_id,tiger_id,username,about_me").eq("id",user.id).maybeSingle(),15000,"প্রোফাইল লোড");if(pe)throw pe;
+ currentProfile=profile||{};currentProfile.about_me=currentProfile.about_me||"";if(!profile?.display_name||!profile?.avatar_url){$("displayName").value=profile?.display_name||profile?.full_name||user.user_metadata?.full_name||user.user_metadata?.name||"";show("profileCard");return}
  show("homeCard");$("memberName").textContent=profile.display_name;$("memberId").textContent=profile.tiger_serial_id||"Pending";$("homeMemberId").textContent=profile.tiger_serial_id||"Pending";$("homeAvatar").src=profile.avatar_url||"";
  await Promise.allSettled([loadWallet(),loadOwner(),loadRooms()]);if(typeof bindAppControls==="function"){bindAppControls();await Promise.allSettled([loadNotifications(),loadHomeAnnouncements()]);if(owner){$("ownerNav").classList.remove("hidden");$("ownerPanel").classList.remove("hidden");}else{$("ownerNav").classList.add("hidden");}showTab("home");}
 }
@@ -428,12 +486,17 @@ const MH4_GIFTS=[["🌹 Rose",500],["❤️ Heart",1000],["☕ Coffee",1500],["�
 
 function esc(v){return String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
 function fmt(v){return Number(v||0).toLocaleString()}
-function showTab(name){document.querySelectorAll(".tab-page").forEach(x=>x.classList.toggle("hidden",x.id!=="tab-"+name));document.querySelectorAll(".nav-btn").forEach(x=>x.classList.toggle("active",x.dataset.tab===name));if(name==="live")loadRoomsAll();if(name==="messages")loadInbox();if(name==="agency")loadAgencyTab();if(name==="wallet")loadWalletTab();if(name==="profile")loadProfileTab();if(name==="owner"&&owner)loadOwnerCenter()}
+function showTab(name){document.querySelectorAll(".tab-page").forEach(x=>x.classList.toggle("hidden",x.id!=="tab-"+name));document.querySelectorAll(".nav-btn").forEach(x=>x.classList.toggle("active",x.dataset.tab===name));if(name==="home")loadMembers(true);if(name==="live")loadRoomsAll();if(name==="messages")loadInbox();if(name==="agency")loadAgencyTab();if(name==="wallet")loadWalletTab();if(name==="profile")loadProfileTab();if(name==="owner"&&owner)loadOwnerCenter()}
 function ownerSection(name){document.querySelectorAll(".owner-section").forEach(x=>x.classList.toggle("hidden",x.id!=="owner-"+name));document.querySelectorAll(".owner-module").forEach(x=>x.classList.toggle("active",x.dataset.ownerSection===name));if(name==="users")loadOwnerUsers();if(name==="diamonds")loadOwnerDiamondHistory();if(name==="agencies")loadOwnerAgencies();if(name==="vip")loadOwnerVipRequests();if(name==="admins")loadOwnerAdmins();if(name==="content")loadOwnerAnnouncements()}
 function bindAppControls(){
  document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
  $("ownerNav").addEventListener("click",()=>{if(owner)showTab("owner")});
  document.querySelectorAll("[data-open-tab]").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.openTab)));
+ document.querySelectorAll("[data-member-mode]").forEach(b=>b.addEventListener("click",()=>setMemberMode(b.dataset.memberMode)));
+ $("memberSearch").addEventListener("input",renderMemberFeed);$("refreshMembers").addEventListener("click",()=>loadMembers(true));$("loadMoreMembers").addEventListener("click",()=>loadMembers(false));
+ $("memberFeed").addEventListener("click",async e=>{const open=e.target.closest("[data-open-member]");if(open){await openPublicProfile(open.dataset.openMember,open.dataset.name,open.dataset.avatar);return}const follow=e.target.closest("[data-member-follow]");if(follow)await toggleMemberFollow(follow.dataset.memberFollow,follow)});
+ $("profileStats").addEventListener("click",e=>{const b=e.target.closest("[data-open-member-list]");if(b)openConnectionList(b.dataset.openMemberList,b.dataset.openMemberList==="followers"?"Followers":"Following")});
+ $("viewMyPublicProfile").addEventListener("click",()=>openPublicProfile(user.id,currentProfile?.display_name||"Member",currentProfile?.avatar_url||""));
  $("readAllInbox").addEventListener("click",async()=>{try{const {error}=await client.rpc("tiger_live_mark_all_notifications_read");if(error)throw error;await loadInbox();await loadNotifications()}catch(e){$("inboxMessages").textContent=e.message||"বার্তা আপডেট করা যায়নি।"}});
  $("startVideoLive").addEventListener("click",()=>message("liveStartMessage","Video Live চালুর জন্য ক্যামেরা, রুম তৈরি ও স্ট্রিমিং সার্ভার সংযোগ এখনো সম্পূর্ণ করতে হবে।",true));
  $("startAudioLive").addEventListener("click",()=>message("liveStartMessage","Audio Live চালুর জন্য রুম তৈরি ও অডিও স্ট্রিমিং সার্ভার সংযোগ এখনো সম্পূর্ণ করতে হবে।",true));
@@ -458,7 +521,7 @@ async function loadRoomsAll(){
 function ensurePublicProfileModal(){
  let modal=$("mh4PublicProfile");if(modal)return modal;
  modal=document.createElement("div");modal.id="mh4PublicProfile";
- modal.innerHTML='<section class="public-profile-card" role="dialog" aria-modal="true" aria-label="Member profile"><div class="public-profile-avatar" id="publicProfileAvatar">◉</div><h3 id="publicProfileName">Member</h3><div class="public-profile-id" id="publicProfileId">ID: —</div><div class="public-profile-joined" id="publicProfileJoined"></div><div id="publicProfileVip"></div><div class="public-profile-stats"><div class="public-profile-stat"><b id="publicProfileDiamonds">—</b><small>💎 Diamonds</small></div><div class="public-profile-stat"><b id="publicProfileFollowers">—</b><small>Followers</small></div><div class="public-profile-stat"><b id="publicProfileFollowing">—</b><small>Following</small></div></div><div class="public-profile-actions"><button type="button" class="btn" id="publicProfileFollow">＋ Follow</button><button type="button" class="btn public-profile-close" id="publicProfileClose">Close</button></div></section>';
+ modal.innerHTML='<section class="public-profile-card" role="dialog" aria-modal="true" aria-label="Member profile"><div class="public-profile-avatar" id="publicProfileAvatar">◉</div><h3 id="publicProfileName">Member</h3><div class="public-profile-id" id="publicProfileId">ID: —</div><div class="public-profile-joined" id="publicProfileJoined"></div><div class="public-profile-about" id="publicProfileAbout">About Me</div><div class="public-profile-visitor" id="publicProfileVisitor"></div><div id="publicProfileVip"></div><div class="public-profile-stats"><div class="public-profile-stat"><b id="publicProfileDiamonds">—</b><small>💎 Diamonds</small></div><div class="public-profile-stat"><b id="publicProfileFollowers">—</b><small>Followers</small></div><div class="public-profile-stat"><b id="publicProfileFollowing">—</b><small>Following</small></div></div><div class="public-profile-actions"><button type="button" class="btn" id="publicProfileFollow">＋ Follow</button><button type="button" class="btn public-profile-close" id="publicProfileClose">Close</button></div></section>';
  modal.addEventListener("click",e=>{if(e.target===modal)closePublicProfile()});
  document.body.append(modal);$("publicProfileClose").addEventListener("click",closePublicProfile);$("publicProfileFollow").addEventListener("click",togglePublicProfileFollow);return modal;
 }
@@ -467,22 +530,27 @@ function closePublicProfile(){const modal=$("mh4PublicProfile");if(modal)modal.c
 async function openPublicProfile(userId,fallbackName="Member",fallbackAvatar=""){
  if(!userId||!user)return;
  ensurePublicProfileModal();viewedPublicProfileId=userId;viewedPublicProfileFollowing=false;
- const modal=$("mh4PublicProfile"),avatar=$("publicProfileAvatar"),follow=$("publicProfileFollow");
- $("publicProfileName").textContent=fallbackName||"Member";$("publicProfileId").textContent="ID: তথ্য লোড হচ্ছে…";$("publicProfileJoined").textContent="";
+ const modal=$("mh4PublicProfile"),avatar=$("publicProfileAvatar"),follow=$("publicProfileFollow"),isMe=userId===user.id;
+ $("publicProfileName").textContent=fallbackName||"Member";$("publicProfileId").textContent="ID: তথ্য লোড হচ্ছে…";$("publicProfileJoined").textContent="";$("publicProfileAbout").textContent="";$("publicProfileVisitor").textContent="";
  $("publicProfileDiamonds").textContent="…";$("publicProfileFollowers").textContent="…";$("publicProfileFollowing").textContent="…";$("publicProfileVip").textContent="";
  avatar.replaceChildren();if(fallbackAvatar&&/^https?:\/\//i.test(fallbackAvatar)){const img=document.createElement("img");img.src=fallbackAvatar;img.alt=fallbackName||"Member";avatar.append(img)}else avatar.textContent="◉";
- follow.style.display=userId===user.id?"none":"block";follow.disabled=true;follow.textContent="লোড হচ্ছে…";modal.classList.add("active");
+ follow.style.display=isMe?"none":"block";follow.disabled=true;follow.textContent="লোড হচ্ছে…";modal.classList.add("active");
  try{
-  const {data,error}=await client.rpc("tiger_live_get_public_profile",{p_user_id:userId});if(error)throw error;
-  const p=Array.isArray(data)?data[0]:data;if(!p)throw new Error("প্রোফাইল পাওয়া যায়নি");
-  const name=p.display_name||fallbackName||"Member";$("publicProfileName").textContent=name;
-  $("publicProfileId").textContent="ID: "+String(p.tiger_serial_id??"—");
-  if(p.joined_at){const d=new Date(p.joined_at);$("publicProfileJoined").textContent="Joined "+d.toLocaleDateString()}
+  const [profileResult,statsResult,vipResult,visitResult]=await Promise.all([
+   client.rpc("tiger_live_get_public_profile_details",{p_user_id:userId}),
+   client.rpc("tiger_live_get_public_profile_stats",{p_user_id:userId}),
+   client.rpc("tiger_live_get_public_vip_level",{p_user_id:userId}),
+   isMe?Promise.resolve({data:false,error:null}):client.rpc("tiger_live_record_profile_visit",{p_profile_user_id:userId})
+  ]);
+  if(profileResult.error)throw profileResult.error;if(statsResult.error)throw statsResult.error;
+  const p=Array.isArray(profileResult.data)?profileResult.data[0]:profileResult.data,st=Array.isArray(statsResult.data)?statsResult.data[0]:statsResult.data;
+  if(!p||!st)throw new Error("প্রোফাইল পাওয়া যায়নি");
+  const name=p.display_name||fallbackName||"Member";$("publicProfileName").textContent=name;$("publicProfileId").textContent="ID: "+String(p.tiger_serial_id??"—");$("publicProfileAbout").textContent=p.about_me||"এখনো About Me যোগ করা হয়নি।";
+  if(p.joined_at)$("publicProfileJoined").textContent="Joined "+new Date(p.joined_at).toLocaleDateString();
   if(p.avatar_url){const img=document.createElement("img");img.src=p.avatar_url;img.alt=name;avatar.replaceChildren(img)}
-  const [stats,vip]=await Promise.all([client.rpc("tiger_live_get_public_profile_stats",{p_user_id:userId}),client.rpc("tiger_live_get_public_vip_level",{p_user_id:userId})]);
-  if(stats.error)throw stats.error;const st=Array.isArray(stats.data)?stats.data[0]:stats.data;if(!st)throw new Error("Profile statistics unavailable");
   $("publicProfileDiamonds").textContent=fmt(st.diamond_balance||0);$("publicProfileFollowers").textContent=fmt(st.follower_count||0);$("publicProfileFollowing").textContent=fmt(st.following_count||0);
-  const level=Number(vip.data)||0;$("publicProfileVip").innerHTML=level>0?'<span class="public-profile-vip">✦ VIP '+level+'</span>':"";
+  const level=Number(vipResult.data)||0;$("publicProfileVip").innerHTML=level>0?'<span class="public-profile-vip">✦ VIP '+level+'</span>':"";
+  if(isMe){const {data:visits,error}=await client.rpc("tiger_live_get_profile_visitor_count",{p_profile_user_id:user.id});if(!error)$("publicProfileVisitor").textContent="Profile Visits: "+fmt(visits)}
   viewedPublicProfileFollowing=!!st.is_following;follow.textContent=viewedPublicProfileFollowing?"✓ Following":"＋ Follow";follow.disabled=false;
  }catch(e){$("publicProfileId").textContent="প্রোফাইল লোড করা যায়নি";follow.style.display="none";console.warn("Public profile load failed",e)}
 }
@@ -493,6 +561,54 @@ async function togglePublicProfileFollow(){
 }
 
 async function handleLiveAction(e){const hostButton=e.target.closest("[data-host-profile]");if(hostButton){await openPublicProfile(hostButton.dataset.hostProfile,hostButton.dataset.hostName,hostButton.dataset.hostAvatar);return}const follow=e.target.closest("[data-follow-host]");if(follow){try{const {error}=await client.rpc("tiger_live_follow_user",{p_target_user_id:follow.dataset.followHost});if(error)throw error;follow.textContent="✓ Following";follow.disabled=true}catch(x){alert(x.message)}return}const gift=e.target.closest("[data-send-gift]");if(!gift)return;const card=gift.closest(".live-room-card"),select=card?.querySelector("[data-gift-choice]"),item=MH4_GIFTS[Number(select?.value||0)];if(!item)return;const [name,amount]=item;if(!confirm(name+" পাঠাবেন? খরচ "+fmt(amount)+" Diamond"))return;gift.disabled=true;try{const {error}=await client.rpc("send_host_gift",{p_host_id:gift.dataset.sendGift,p_gift_name:name,p_amount:amount,p_idempotency_key:"mh4-gift-"+crypto.randomUUID()});if(error)throw error;alert(name+" পাঠানো হয়েছে!");await Promise.all([loadWallet(),loadWalletTab()])}catch(x){alert(x.message||"Gift পাঠানো যায়নি।")}finally{gift.disabled=false}}
+
+let memberFeedMode="discover",memberFeedOffset=0,memberFeedRows=[],memberFeedBusy=false;
+const memberModeTitles={discover:"All Members",following:"Following",friends:"Friends",followers:"Followers",ranking:"Top Members"};
+function memberAvatarHtml(url,name){return url&&/^https?:\/\//i.test(url)?'<img src="'+esc(url)+'" alt="'+esc(name)+'">':'◉'}
+function renderMemberFeed(){
+ const box=$("memberFeed");if(!box)return;
+ const term=($("memberSearch")?.value||"").trim().toLowerCase();
+ const rows=memberFeedRows.filter(m=>(String(m.display_name||"").toLowerCase().includes(term)||String(m.tiger_serial_id||"").toLowerCase().includes(term)));
+ box.innerHTML=rows.map(m=>'<article class="member-card"><div class="member-card-avatar">'+memberAvatarHtml(m.avatar_url,m.display_name)+'</div><button type="button" class="member-card-name" data-open-member="'+esc(m.user_id)+'" data-name="'+esc(m.display_name)+'" data-avatar="'+esc(m.avatar_url||"")+'">'+esc(m.display_name||"Member")+'</button><span class="member-card-id">ID: '+esc(m.tiger_serial_id||"—")+'</span><p class="member-card-about">'+esc(m.about_me||"MH(4)LIFE Member")+'</p><div class="member-card-meta">♥ '+fmt(m.follower_count)+' Followers</div><button type="button" class="member-follow-btn '+(m.is_following?"following":"")+'" data-member-follow="'+esc(m.user_id)+'" data-following="'+(m.is_following?"true":"false")+'">'+(m.is_following?"✓ Following":"＋ Follow")+'</button></article>').join("")||(memberFeedRows.length?'<div class="empty-state" style="grid-column:1/-1">কোনো সদস্য পাওয়া যায়নি।</div>':'<div class="empty-state" style="grid-column:1/-1">এই তালিকায় এখনো কেউ নেই।</div>');
+}
+async function loadMembers(reset=true){
+ if(!user||memberFeedBusy)return;memberFeedBusy=true;
+ const box=$("memberFeed"),more=$("loadMoreMembers");if(reset){memberFeedOffset=0;memberFeedRows=[];box.innerHTML='<div class="empty-state" style="grid-column:1/-1">সদস্য লোড হচ্ছে…</div>'}
+ try{
+  const {data,error}=await client.rpc("tiger_live_list_public_members",{p_mode:memberFeedMode,p_limit:24,p_offset:memberFeedOffset});if(error)throw error;
+  const batch=data||[];memberFeedRows=reset?batch:memberFeedRows.concat(batch);memberFeedOffset+=batch.length;renderMemberFeed();
+  more.classList.toggle("hidden",batch.length<24);
+  $("memberFeedMessage").textContent=memberFeedRows.length?memberModeTitles[memberFeedMode]+" • "+fmt(memberFeedRows.length)+" জন":"";
+ }catch(e){box.innerHTML='<div class="empty-state" style="grid-column:1/-1">'+esc(e.message||"সদস্য তালিকা লোড হয়নি।")+'</div>';more.classList.add("hidden")}
+ finally{memberFeedBusy=false}
+}
+async function setMemberMode(mode){
+ if(!Object.prototype.hasOwnProperty.call(memberModeTitles,mode))return;
+ memberFeedMode=mode;document.querySelectorAll(".member-filter-btn").forEach(b=>b.classList.toggle("active",b.dataset.memberMode===mode));await loadMembers(true);
+}
+async function toggleMemberFollow(id,button){
+ if(!id||!button||!user)return;const was=button.dataset.following==="true";button.disabled=true;
+ try{const {error}=await client.rpc(was?"tiger_live_unfollow_user":"tiger_live_follow_user",{p_target_user_id:id});if(error)throw error;
+  const row=memberFeedRows.find(m=>m.user_id===id);if(row){row.is_following=!was;row.follower_count=Math.max(0,Number(row.follower_count||0)+(was?-1:1))}
+  button.dataset.following=String(!was);button.textContent=was?"＋ Follow":"✓ Following";button.classList.toggle("following",!was);button.disabled=false;
+  if(memberFeedMode==="following"&&!was||memberFeedMode==="friends"||memberFeedMode==="followers"&&was)await loadMembers(true);
+ }catch(e){button.disabled=false;message("memberFeedMessage",e.message||"Follow আপডেট হয়নি।",true)}
+}
+function ensureMemberListModal(){
+ let modal=$("mh4MemberList");if(modal)return modal;
+ modal=document.createElement("div");modal.id="mh4MemberList";
+ modal.innerHTML='<section class="member-list-dialog" role="dialog" aria-modal="true"><div class="member-list-heading"><h3 id="memberListTitle">Connections</h3><button type="button" class="member-list-close" id="memberListClose">বন্ধ করুন</button></div><div id="memberListContent" class="list-panel">লোড হচ্ছে…</div></section>';
+ modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("active")});document.body.append(modal);$("memberListClose").addEventListener("click",()=>modal.classList.remove("active"));
+ $("memberListContent").addEventListener("click",async e=>{const open=e.target.closest("[data-open-member]");if(open){modal.classList.remove("active");await openPublicProfile(open.dataset.openMember,open.dataset.name,open.dataset.avatar);return}const follow=e.target.closest("[data-member-follow]");if(follow){await toggleMemberFollow(follow.dataset.memberFollow,follow);await openConnectionList(memberListMode,memberListTitle)}});
+ return modal;
+}
+let memberListMode="followers",memberListTitle="Followers";
+async function openConnectionList(mode,title){
+ memberListMode=mode;memberListTitle=title||memberModeTitles[mode]||"Connections";const modal=ensureMemberListModal();$("memberListTitle").textContent=memberListTitle;$("memberListContent").textContent="লোড হচ্ছে…";modal.classList.add("active");
+ try{const {data,error}=await client.rpc("tiger_live_list_public_members",{p_mode:mode,p_limit:50,p_offset:0});if(error)throw error;
+  $("memberListContent").innerHTML=(data||[]).map(m=>'<div class="member-list-row"><div class="member-card-avatar">'+memberAvatarHtml(m.avatar_url,m.display_name)+'</div><div style="flex:1;min-width:0"><button class="member-card-name" data-open-member="'+esc(m.user_id)+'" data-name="'+esc(m.display_name)+'" data-avatar="'+esc(m.avatar_url||"")+'">'+esc(m.display_name||"Member")+'</button><small>ID: '+esc(m.tiger_serial_id||"—")+' • ♥ '+fmt(m.follower_count)+'</small></div><button type="button" class="member-follow-btn '+(m.is_following?"following":"")+'" data-member-follow="'+esc(m.user_id)+'" data-following="'+(m.is_following?"true":"false")+'">'+(m.is_following?"Following":"＋ Follow")+'</button></div>').join("")||'<div class="empty-state">কোনো সদস্য পাওয়া যায়নি।</div>';
+ }catch(e){$("memberListContent").textContent=e.message||"তালিকা লোড হয়নি।"}
+}
 
 async function loadAgencyTab(){
  const box=$("agencyLeaderboard");box.textContent="Agency তালিকা লোড হচ্ছে…";
@@ -513,13 +629,18 @@ async function loadWalletTab(){
 }
 async function requestRecharge(){const amount=Number($("rechargeAmount").value);if(!Number.isSafeInteger(amount)||amount<1)return message("walletMessage","সঠিক Diamond পরিমাণ লিখুন।",true);try{const {error}=await client.rpc("tiger_live_request_recharge",{p_amount:amount});if(error)throw error;message("walletMessage","Recharge request পাঠানো হয়েছে। Owner review করবেন।");$("rechargeAmount").value=""}catch(e){message("walletMessage",e.message,true)}}
 async function loadProfileTab(){
- if(!currentProfile)return;const avatar=currentProfile.avatar_url||"";$("memberAvatar").src=avatar;$("profileNameInput").value=currentProfile.display_name||currentProfile.full_name||"";$("profileIdValue").textContent="ID: "+(currentProfile.tiger_serial_id||currentProfile.tiger_id||"Pending");$("profileDisplayName").textContent=currentProfile.display_name||currentProfile.full_name||"Member";
- try{const [stats,vips]=await Promise.all([client.rpc("tiger_live_get_public_profile_stats",{p_user_id:user.id}),client.rpc("tiger_live_get_my_vips")]);const s=stats.data?.[0]||{};$("profileStats").innerHTML='<div>💎 Diamonds<b>'+fmt(s.diamond_balance||0)+'</b></div><div>Followers<b>'+fmt(s.follower_count)+'</b></div><div>Following<b>'+fmt(s.following_count)+'</b></div>';$("myVipList").innerHTML=(vips.data||[]).map(v=>'<div class="list-item"><div><strong>'+esc(v.vip_type.toUpperCase())+' VIP '+esc(v.vip_level)+'</strong><small>'+(v.expires_at?"Expires "+new Date(v.expires_at).toLocaleDateString():"No expiry")+'</small></div><span class="pill">ACTIVE</span></div>').join("")||'<div class="empty-state">আপনার কোনো Active VIP নেই।</div>'}catch(e){$("myVipList").textContent=e.message}
+ if(!currentProfile)return;
+ const avatar=currentProfile.avatar_url||"";$("memberAvatar").src=avatar;$("profileNameInput").value=currentProfile.display_name||currentProfile.full_name||"";$("profileIdValue").textContent="ID: "+(currentProfile.tiger_serial_id||currentProfile.tiger_id||"Pending");$("profileDisplayName").textContent=currentProfile.display_name||currentProfile.full_name||"Member";$("profileAboutInput").value=currentProfile.about_me||"";
+ try{
+  const [stats,vips,visits]=await Promise.all([client.rpc("tiger_live_get_public_profile_stats",{p_user_id:user.id}),client.rpc("tiger_live_get_my_vips"),client.rpc("tiger_live_get_profile_visitor_count",{p_profile_user_id:user.id})]);
+  if(stats.error)throw stats.error;const st=stats.data?.[0]||{};$("myFollowerCount").textContent=fmt(st.follower_count);$("myFollowingCount").textContent=fmt(st.following_count);$("myProfileVisitCount").textContent=visits.error?"—":fmt(visits.data);
+  $("myVipList").innerHTML=(vips.data||[]).map(v=>'<div class="list-item"><div><strong>'+esc(v.vip_type.toUpperCase())+' VIP '+esc(v.vip_level)+'</strong><small>'+(v.expires_at?"Expires "+new Date(v.expires_at).toLocaleDateString():"No expiry")+'</small></div><span class="pill">ACTIVE</span></div>').join("")||'<div class="empty-state">আপনার কোনো Active VIP নেই।</div>';
+ }catch(e){$("myVipList").textContent=e.message||"প্রোফাইল তথ্য লোড হয়নি।"}
 }
 async function updateMemberProfile(){
- const name=$("profileNameInput").value.trim(),file=$("profileAvatarInput").files?.[0];if(!name)return message("profileUpdateMessage","Display Name লিখুন।",true);
+ const name=$("profileNameInput").value.trim(),about=$("profileAboutInput").value.trim(),file=$("profileAvatarInput").files?.[0];if(!name)return message("profileUpdateMessage","Display Name লিখুন।",true);if(about.length>160)return message("profileUpdateMessage","About Me ১৬০ অক্ষরের মধ্যে রাখুন।",true);
  try{let avatar=currentProfile.avatar_url||null;if(file){if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024)throw new Error("JPG/PNG/WEBP ছবি ৫ MB-এর কম হতে হবে।");const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg",path=user.id+"/"+crypto.randomUUID()+"."+ext;const {error}=await client.storage.from("tiger-live-avatars").upload(path,file,{contentType:file.type,upsert:true});if(error)throw error;avatar=client.storage.from("tiger-live-avatars").getPublicUrl(path).data.publicUrl}
- const {data,error}=await client.rpc("tiger_live_save_my_profile",{p_display_name:name,p_avatar_url:avatar});if(error)throw error;currentProfile.display_name=name;currentProfile.avatar_url=avatar;currentProfile.tiger_serial_id=data||currentProfile.tiger_serial_id;$("memberName").textContent=name;$("memberId").textContent=currentProfile.tiger_serial_id||"Pending";$("homeMemberId").textContent=currentProfile.tiger_serial_id||"Pending";$("homeAvatar").src=avatar||"";$("memberAvatar").src=avatar||"";$("profileDisplayName").textContent=name;message("profileUpdateMessage","প্রোফাইল আপডেট হয়েছে।");$("profileAvatarInput").value=""
+ const {data,error}=await client.rpc("tiger_live_save_my_profile",{p_display_name:name,p_avatar_url:avatar});if(error)throw error;const {error:aboutError}=await client.rpc("tiger_live_save_my_about_me",{p_about_me:about});if(aboutError)throw aboutError;currentProfile.about_me=about;currentProfile.display_name=name;currentProfile.avatar_url=avatar;currentProfile.tiger_serial_id=data||currentProfile.tiger_serial_id;$("memberName").textContent=name;$("memberId").textContent=currentProfile.tiger_serial_id||"Pending";$("homeMemberId").textContent=currentProfile.tiger_serial_id||"Pending";$("homeAvatar").src=avatar||"";$("memberAvatar").src=avatar||"";$("profileDisplayName").textContent=name;message("profileUpdateMessage","প্রোফাইল আপডেট হয়েছে।");await loadProfileTab();$("profileAvatarInput").value=""
  }catch(e){message("profileUpdateMessage",e.message,true)}
 }
 async function requestVip(){const level=Number($("vipLevelRequest").value),note=$("vipRequestNote").value.trim();try{const {error}=await client.from("tiger_live_vip_requests").insert({user_id:user.id,requested_level:level,message:note||null});if(error)throw error;message("vipMessage","VIP "+level+" আবেদন জমা হয়েছে। Master Owner review করবেন।");$("vipRequestNote").value=""}catch(e){message("vipMessage",e.message,true)}}
