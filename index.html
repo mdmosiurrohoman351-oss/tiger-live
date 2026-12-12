@@ -2322,6 +2322,7 @@ async function openDashboard(user){
   currentUser=null;
   $("dashboard").classList.add("hidden");
   $("authPanel").classList.remove("hidden");
+  document.body.classList.add("tiger-live-auth-gate");
   msg("authMessage","আপনার লগইন সেশন সংরক্ষিত আছে, কিন্তু প্রোফাইল/সার্ভার যাচাই সম্পন্ন হয়নি: "+e.message+"। ইন্টারনেট ঠিক হলে আবার চেষ্টা করুন।",true);
   return;
  }finally{
