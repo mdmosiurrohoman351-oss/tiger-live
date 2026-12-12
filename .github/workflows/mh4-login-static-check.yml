@@ -2,7 +2,7 @@ name: MH-4 LIVE login static checks
 
 on:
   push:
-    branches: [mh4-login-rebuild]
+    branches: [main, mh4-login-rebuild, mh4-login-stability-20261212]
   pull_request:
     branches: [main]
 
