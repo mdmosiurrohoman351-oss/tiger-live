@@ -2645,7 +2645,8 @@ async function openLiveCategory(type){
   if(!currentUser&&!dashboardLoading)await openDashboard(data.session.user);
   if(!currentUser){alert("লগইন যাচাই সম্পন্ন হয়নি। Refresh করে আবার চেষ্টা করুন।");return}
  }
- try{await ensureTigerLiveKitLoaded()}catch(error){alert("Video Live চালু করার LiveKit সংযোগ পাওয়া যায়নি। ইন্টারনেট পরীক্ষা করে আবার চেষ্টা করুন।");return}\n if(!window.LivekitClient?.Room||!window.LivekitClient?.RoomEvent){alert("LiveKit সংযোগ চালু হয়নি। আবার চেষ্টা করুন।");return}
+ try{await ensureTigerLiveKitLoaded()}catch(error){alert("Video Live চালু করার LiveKit সংযোগ পাওয়া যায়নি। ইন্টারনেট পরীক্ষা করে আবার চেষ্টা করুন।");return}
+ if(!window.LivekitClient?.Room||!window.LivekitClient?.RoomEvent){alert("LiveKit সংযোগ চালু হয়নি। আবার চেষ্টা করুন।");return}
  if(!navigator.mediaDevices?.getUserMedia){alert("এই ব্রাউজারে Microphone/Camera অনুমতি পাওয়া যাচ্ছে না। HTTPS-এ অ্যাপ খুলুন।");return}
  const meta=currentUser.user_metadata||{};
  const profileName=String(meta.full_name||meta.name||meta.username||"MH-4 LIVE User").trim();
