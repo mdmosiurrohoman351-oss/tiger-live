@@ -3840,38 +3840,6 @@ document.addEventListener("DOMContentLoaded",()=>{
  initializeTigerLive().catch(error=>msg("authMessage","অ্যাপ চালু করতে সমস্যা হয়েছে: "+(error?.message||error),true));
 });
 </script>
-<script id="tiger-live-login-button-reliability-fix-v1">
-/* Ensure phone/password login is reachable from the button and keyboard on every load. */
-(function(){
- function bindTigerLogin(){
-  const button=document.getElementById("authSubmit");
-  const phone=document.getElementById("phone");
-  const password=document.getElementById("password");
-  if(!button)return;
-  button.type="button";
-  button.disabled=false;
-  button.onclick=function(event){
-   event?.preventDefault?.();
-   if(button.dataset.submitting==="1")return;
-   if(typeof window.submitAuth!=="function"){
-    const status=document.getElementById("authMessage");
-    if(status)status.textContent="লগইন স্ক্রিপ্ট লোড হয়নি। পেজ Refresh করে আবার চেষ্টা করুন।";
-    return;
-   }
-   button.dataset.submitting="1";
-   Promise.resolve().then(()=>window.submitAuth()).catch(error=>{
-    const status=document.getElementById("authMessage");
-    if(status)status.textContent=error?.message||"লগইন করা যায়নি।";
-   }).finally(()=>{button.dataset.submitting="0";button.disabled=false});
-  };
-  [phone,password].forEach(field=>field?.addEventListener("keydown",event=>{
-   if(event.key==="Enter"){event.preventDefault();button.click()}
-  }));
- }
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bindTigerLogin,{once:true});else bindTigerLogin();
-})();
-</script>
-
 <style id="tiger-live-audio-video-transparent-bars-v1">
 /* Audio/Video live: remove only the surrounding bar/card surfaces; keep text, avatars and buttons visible. */
 body.tiger-live-room-open #liveHostProfileCard,
@@ -5214,43 +5182,6 @@ body:has(#tigerLoginMethodChooser){min-height:100vh!important;background:#fff!im
 }
 #authPanel.tl-auth-phone-mode #authSubmit{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:9999!important;pointer-events:auto!important}
 </style>
-<script id="tiger-live-phone-login-click-repair-v2">
-(function(){
- function repair(){
-  const button=document.getElementById('authSubmit');
-  const phone=document.getElementById('phone'),password=document.getElementById('password');
-  if(!button)return;
-  button.type='button';button.disabled=false;
-  button.onclick=function(ev){
-   if(ev){ev.preventDefault();ev.stopPropagation();}
-   const status=document.getElementById('authMessage');
-   if(typeof window.submitAuth!=='function'){
-    if(status){status.textContent='Phone login script is unavailable. Please refresh and try again.';status.style.display='block';}
-    return false;
-   }
-   if(button.dataset.phoneLoginBusy==='1')return false;
-   button.dataset.phoneLoginBusy='1';button.disabled=true;button.textContent='Please wait…';
-   Promise.resolve().then(()=>window.submitAuth()).catch(err=>{
-    if(status){status.textContent=err&&err.message?err.message:'Phone login failed. Please try again.';status.style.display='block';}
-   }).finally(()=>{
-    button.dataset.phoneLoginBusy='0';button.disabled=false;button.textContent='Login';
-   });
-   return false;
-  };
-  [phone,password].forEach(el=>{
-   if(el&&!el.dataset.phoneEnterBound){
-    el.dataset.phoneEnterBound='1';
-    el.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();button.click();}});
-   }
-  });
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',repair,{once:true});else repair();
- const observer=new MutationObserver(repair);
- observer.observe(document.body,{childList:true,subtree:true});
-})();
-</script>
-
-
 <style id="tiger-live-login-layout-fix-v4">
 html,body{min-height:100%!important;background:#09080a!important}
 body{min-height:100svh!important;margin:0!important;padding:0!important;background:radial-gradient(ellipse at 50% 18%,#253b67 0%,#101a31 42%,#09080a 100%)!important}
@@ -6947,65 +6878,100 @@ html body #authPanel.panel .muted{color:#cdbbdf!important}
 
 
 <!-- MH-4 LIVE: single, native mobile login interaction layer -->
-<style id="mh4-live-login-clean-v1">
+<style id="mh4-live-login-clean-v2">
+/* One authoritative mobile login layout; native browser input focus is preserved. */
 html,body{min-height:100%!important}
+html{height:auto!important;overflow-y:auto!important;overscroll-behavior-y:auto!important}
 body.tiger-live-auth-gate{
- position:relative!important;inset:auto!important;height:auto!important;
- min-height:100svh!important;max-height:none!important;overflow-x:hidden!important;
- overflow-y:auto!important;overscroll-behavior-y:auto!important;
- -webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;
+ position:relative!important;inset:auto!important;width:100%!important;
+ height:auto!important;min-height:100svh!important;max-height:none!important;
+ overflow-x:hidden!important;overflow-y:auto!important;
+ -webkit-overflow-scrolling:touch!important;overscroll-behavior-y:contain!important;
+ touch-action:pan-y!important;padding:0 0 calc(24px + env(safe-area-inset-bottom))!important;
 }
 body.tiger-live-auth-gate>.container{
  display:block!important;position:relative!important;width:100%!important;
  height:auto!important;min-height:100svh!important;max-height:none!important;
- overflow:visible!important;padding:20px 14px calc(28px + env(safe-area-inset-bottom))!important;
+ overflow:visible!important;padding:16px 12px calc(28px + env(safe-area-inset-bottom))!important;
+}
+body.tiger-live-auth-gate #authPanel{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ position:relative!important;z-index:1!important;isolation:isolate!important;
+ width:min(100%,460px)!important;max-width:460px!important;
+ height:auto!important;min-height:0!important;max-height:none!important;
+ overflow:visible!important;margin:12px auto 24px!important;
+ transform:none!important;pointer-events:auto!important;
 }
 body.tiger-live-auth-gate #authPanel:before,
 body.tiger-live-auth-gate #authPanel:after{pointer-events:none!important}
-body.tiger-live-auth-gate #authPanel{
- display:block!important;visibility:visible!important;opacity:1!important;
- position:relative!important;z-index:2!important;isolation:auto!important;
- width:min(100%,460px)!important;max-height:none!important;overflow:visible!important;
- margin:22px auto!important;transform:none!important;pointer-events:auto!important;
-}
+body.tiger-live-auth-gate #authPanel h2,
+body.tiger-live-auth-gate #authPanel label,
+body.tiger-live-auth-gate #authPanel select,
+body.tiger-live-auth-gate #authPanel input,
+body.tiger-live-auth-gate #authPanel button,
+body.tiger-live-auth-gate #authPanel p{position:relative!important;z-index:4!important}
 body.tiger-live-auth-gate #authPanel input#phone,
 body.tiger-live-auth-gate #authPanel input#password{
  display:block!important;visibility:visible!important;opacity:1!important;
- position:relative!important;z-index:3!important;width:100%!important;
- height:54px!important;min-height:54px!important;box-sizing:border-box!important;
- font-size:16px!important;line-height:normal!important;touch-action:auto!important;
- pointer-events:auto!important;user-select:text!important;-webkit-user-select:text!important;
+ width:100%!important;height:54px!important;min-height:54px!important;
+ box-sizing:border-box!important;font-size:16px!important;line-height:normal!important;
+ touch-action:manipulation!important;pointer-events:auto!important;
+ user-select:text!important;-webkit-user-select:text!important;
  -webkit-appearance:none!important;appearance:none!important;
 }
-body.tiger-live-auth-gate #authPanel input#phone:focus,
-body.tiger-live-auth-gate #authPanel input#password:focus{
+body.tiger-live-auth-gate #authPanel select,
+body.tiger-live-auth-gate #authPanel button{
+ width:100%!important;min-height:46px!important;pointer-events:auto!important;
+}
+body.tiger-live-auth-gate #authPanel input:focus{
  outline:2px solid #f5d27d!important;outline-offset:2px!important;
 }
-body.tiger-live-auth-gate #authPanel button,
-body.tiger-live-auth-gate #authPanel select{position:relative!important;z-index:3!important;pointer-events:auto!important}
+@media(max-width:520px){
+ body.tiger-live-auth-gate>.container{padding:10px 10px calc(24px + env(safe-area-inset-bottom))!important}
+ body.tiger-live-auth-gate #authPanel{width:100%!important;margin:8px auto 20px!important}
+}
 </style>
-<script id="mh4-live-login-clean-v1-script">
+<script id="mh4-live-login-clean-v2-script">
 (function(){
- function syncLoginGate(){
+ "use strict";
+ function repairLogin(){
   var dashboard=document.getElementById("dashboard");
   var auth=document.getElementById("authPanel");
   if(!dashboard||!auth)return;
   var loggedIn=!dashboard.classList.contains("hidden");
   document.body.classList.toggle("tiger-live-auth-gate",!loggedIn);
-  if(!loggedIn){
-   auth.classList.remove("hidden");
-   auth.style.removeProperty("transform");
-   ["phone","password"].forEach(function(id){
-    var field=document.getElementById(id);
-    if(field){field.disabled=false;field.readOnly=false;field.removeAttribute("disabled");field.removeAttribute("readonly");}
-   });
-  }
+  if(loggedIn)return;
+  auth.classList.remove("hidden");
+  ["phone","password"].forEach(function(id){
+   var field=document.getElementById(id);
+   if(field){
+    field.disabled=false;field.readOnly=false;
+    field.removeAttribute("disabled");field.removeAttribute("readonly");
+    field.setAttribute("tabindex","0");
+   }
+  });
  }
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",syncLoginGate,{once:true});
- else syncLoginGate();
- window.addEventListener("pageshow",syncLoginGate);
- var dashboard=document.getElementById("dashboard");
- if(dashboard&&window.MutationObserver)new MutationObserver(syncLoginGate).observe(dashboard,{attributes:true,attributeFilter:["class"]});
+ function bindNativeFocus(){
+  ["phone","password"].forEach(function(id){
+   var field=document.getElementById(id);
+   if(!field||field.dataset.mh4NativeFocus==="1")return;
+   field.dataset.mh4NativeFocus="1";
+   /* Focus synchronously inside the user's tap; do not prevent the native keyboard. */
+   field.addEventListener("pointerdown",function(){
+    if(!this.disabled&&!this.readOnly)this.focus({preventScroll:true});
+   },{passive:true});
+  });
+ }
+ function start(){
+  repairLogin();bindNativeFocus();
+  var dashboard=document.getElementById("dashboard");
+  if(dashboard&&window.MutationObserver){
+   new MutationObserver(repairLogin).observe(dashboard,{attributes:true,attributeFilter:["class"]});
+  }
+  window.addEventListener("pageshow",repairLogin);
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});
+ else start();
 })();
 </script>
 </body>
