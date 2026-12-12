@@ -1840,7 +1840,7 @@ body{background:radial-gradient(ellipse at 50% -12%,#7842a8 0%,transparent 48%),
 </head>
 <body><div class="container">
 
-<section id="authPanel" class="panel"><h2 id="authTitle">MH-4 LIVE Login</h2><label class="muted" for="countryCode">Country / দেশ</label><select id="countryCode"><option value="880">Bangladesh (+880)</option><option value="964">Iraq (+964)</option><option value="44">United Kingdom (+44)</option></select><input id="phone" name="username" type="tel" inputmode="numeric" autocomplete="tel" enterkeyhint="next" autocapitalize="off" spellcheck="false" placeholder="Phone Number"><input id="password" name="password" type="password" inputmode="text" autocomplete="current-password" enterkeyhint="go" autocapitalize="off" spellcheck="false" placeholder="Password"><button id="authSubmit" type="button" class="full" onclick="window.submitAuth && window.submitAuth()">Login</button><button id="modeButton" class="full secondary" onclick="toggleAuthMode()">Create New Account / Register</button><p style="text-align:center;color:#aaa">OR</p><button class="full secondary" onclick="googleLogin()">Continue with Google</button><p id="authMessage" class="muted" role="status"></p><p class="muted">ফোন নম্বরের জন্য internal Email Alias ব্যবহৃত হয়। এটি ফোন নম্বর যাচাই করে না; SMS OTP/Twilio চালু নেই।</p></section>
+<section id="authPanel" class="panel"><h2 id="authTitle">MH-4 LIVE Login</h2><label class="muted" for="countryCode">Country / দেশ</label><select id="countryCode"><option value="880">Bangladesh (+880)</option><option value="964">Iraq (+964)</option><option value="44">United Kingdom (+44)</option></select><input id="phone" name="username" type="tel" inputmode="numeric" autocomplete="tel" enterkeyhint="next" autocapitalize="off" spellcheck="false" placeholder="Phone Number"><input id="password" name="password" type="password" inputmode="text" autocomplete="current-password" enterkeyhint="go" autocapitalize="off" spellcheck="false" placeholder="Password"><button id="authSubmit" type="button" class="full" onclick="if(typeof window.submitAuth==='function'){window.submitAuth()}else{document.getElementById('authMessage').textContent='লগইন স্ক্রিপ্ট লোড হয়নি। পেজ Refresh করুন।'}">Login</button><button id="modeButton" class="full secondary" onclick="toggleAuthMode()">Create New Account / Register</button><p style="text-align:center;color:#aaa">OR</p><button class="full secondary" onclick="googleLogin()">Continue with Google</button><p id="authMessage" class="muted" role="status"></p><p class="muted">ফোন নম্বরের জন্য internal Email Alias ব্যবহৃত হয়। এটি ফোন নম্বর যাচাই করে না; SMS OTP/Twilio চালু নেই।</p></section>
 <section id="firstProfileSetup" aria-modal="true" role="dialog" aria-labelledby="firstProfileSetupTitle">
  <div class="setup-card">
   <div class="setup-title" id="firstProfileSetupTitle">🐯 আপনার MH-4 LIVE প্রোফাইল তৈরি করুন</div>
@@ -7056,17 +7056,6 @@ html body.tiger-live-auth-gate #authPanel button#authSubmit{
     if(event.key==="Enter"){
      event.preventDefault();
      if(typeof window.submitAuth==="function")window.submitAuth();
-    }
-   });
-  }
-  if(!submit.dataset.mh4ClickBound){
-   submit.dataset.mh4ClickBound="1";
-   submit.addEventListener("click",function(event){
-    event.preventDefault();
-    if(typeof window.submitAuth==="function")window.submitAuth();
-    else{
-     const message=document.getElementById("authMessage");
-     if(message)message.textContent="লগইন স্ক্রিপ্ট লোড হয়নি। পেজ Refresh করে আবার চেষ্টা করুন।";
     }
    });
   }
