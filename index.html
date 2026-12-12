@@ -221,6 +221,13 @@ body{
 }
 
 /* Social live-community home composition */
+.host-card-identity{display:flex;align-items:center;gap:10px;min-width:0}
+.host-mini-avatar{width:42px;height:42px;flex:0 0 42px;border-radius:50%;object-fit:cover;border:1px solid #f4d28a;background:#392b4a;display:grid;place-items:center}
+.host-avatar-empty{color:#f4d28a;font-size:20px}
+.host-profile-preview{margin:12px 0;padding:15px;border:1px solid #80649a;border-radius:17px;background:linear-gradient(145deg,#30213e,#171323)}
+.host-profile-top{display:flex;align-items:center;gap:12px}.host-profile-top img,.host-profile-placeholder{width:66px;height:66px;flex:0 0 66px;border-radius:50%;object-fit:cover;border:2px solid #f4d28a;background:#3b2a4e;display:grid;place-items:center}
+.host-profile-top>div{flex:1;min-width:0}.host-profile-top strong{display:block;font-size:17px}.host-profile-top small{display:block;color:#b9b1c8;font-size:11px;margin-top:4px}
+.host-profile-stats{display:flex;gap:10px;margin-top:14px}.host-profile-stats span{flex:1;padding:10px;border-radius:11px;background:#211a32;text-align:center;color:#c9bfd5;font-size:11px}.host-profile-stats b{display:block;color:#f4d28a;font-size:17px}
 .topline-actions{display:flex;align-items:center;gap:10px}.topline-actions .link{font-size:11px}
 .home-tile-button{display:block;width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer}
 .home-tile-button span{display:block;color:#c7b9d8;font-size:10px;margin-top:5px}
@@ -272,7 +279,7 @@ body{
 <div class="home-action-grid">
 <button type="button" class="home-action" data-open-tab="messages"><span>✉</span><b>Message</b><small>ইনবক্স দেখুন</small></button>
 <button type="button" class="home-action home-action-live" data-open-tab="live"><span>＋</span><b>Start Live</b><small>লাইভ সেকশনে যান</small></button>
-<button type="button" class="home-action" data-open-tab="agency"><span>♛</span><b>Agency</b><small>Agency List</small></button>
+<button type="button" class="home-action" data-open-tab="live"><span>◎</span><b>Host Profiles</b><small>লাইভ হোস্ট দেখুন</small></button>
 </div>
 <div class="home-banner"><div><span class="eyebrow">✦ MH(4)LIFE ✦</span><h3>একসাথে থাকুন, মুহূর্ত ভাগ করুন</h3><p>বন্ধুদের সঙ্গে যুক্ত হোন, Live দেখুন এবং কমিউনিটির অংশ হোন।</p></div><span class="banner-mark">MS⁴</span></div>
 <h3 class="section-title">Live Community <button class="mini-action" id="refreshHomeRooms">Refresh</button></h3><div id="liveRooms"><div class="row">লাইভ রুম লোড হচ্ছে…</div></div>
@@ -288,6 +295,7 @@ body{
 <div class="page-heading"><span class="eyebrow">LIVE COMMUNITY</span><h2>Live Rooms</h2><p>লাইভ হোস্ট দেখুন, তাদের প্রোফাইল খুলুন এবং সম্প্রচারের জন্য প্রস্তুত হোন।</p></div>
 <div class="live-start-panel"><div><span class="eyebrow">GO LIVE</span><h3>আপনার Live শুরু করুন</h3><p>Audio বা Video Live শুরু করার জন্য নিচের অপশন বেছে নিন।</p></div><div class="live-start-actions"><button type="button" class="btn" id="startVideoLive">📹 Video Live</button><button type="button" class="btn alt" id="startAudioLive">🎙 Audio Live</button></div><div id="liveStartMessage" class="msg">লাইভ চালুর সার্ভার/রুম-ক্রিয়েশন সংযোগ এখনো সম্পূর্ণ নয়।</div></div>
 <div class="action-row"><button class="btn" id="refreshLiveRooms">লাইভ রুম Refresh</button></div><div id="liveRoomsAll" class="list-panel">লাইভ রুম লোড হচ্ছে…</div>
+<div id="hostProfilePreview" class="host-profile-preview hidden"></div>
 <div class="notice" style="margin-top:14px">লাইভ সম্প্রচার চালুর আগে ক্যামেরা/মাইক্রোফোন ও হোস্ট অনুমতি যাচাই করা হবে। বর্তমানে বিদ্যমান সার্ভার হোস্ট-নিয়ম অনুযায়ী Agency Host অনুমোদন প্রয়োজন হতে পারে।</div>
 </div>
 <div id="tab-agency" class="tab-page hidden">
@@ -421,10 +429,18 @@ async function loadRoomsAll(){
  const box=$("liveRoomsAll");box.textContent="লাইভ রুম লোড হচ্ছে…";
  try{const cutoff=new Date(Date.now()-10*60*1000).toISOString();const {data,error}=await client.from("tiger_live_live_rooms").select("id,host_user_id,room_id,room_type,room_title,host_display_name,host_username,host_avatar,updated_at").eq("is_live",true).gt("updated_at",cutoff).order("created_at",{ascending:false}).limit(60);if(error)throw error;if(!data?.length){box.innerHTML='<div class="empty-state">এখন কোনো সক্রিয় লাইভ রুম নেই।</div>';return}
  const giftOptions=MH4_GIFTS.map((g,i)=>'<option value="'+i+'">'+g[0]+' • '+fmt(g[1])+' 💎</option>').join("");
- box.innerHTML=data.map(r=>'<div class="live-room-card"><div class="live-room-head"><div><strong>'+esc(r.host_display_name||"Live Host")+'</strong><small>'+esc(r.room_title||"Live Room")+' • '+esc(r.host_username||"member")+'</small></div><span class="pill">'+(r.room_type==="audio"?"AUDIO LIVE":"VIDEO LIVE")+'</span></div><div class="live-room-actions"><button class="small-btn" data-follow-host="'+esc(r.host_user_id)+'">＋ Follow</button><select data-gift-choice="'+esc(r.id)+'">'+giftOptions+'</select><button class="small-btn gift-send" data-send-gift="'+esc(r.host_user_id)+'" data-room="'+esc(r.id)+'">Send Gift</button></div></div>').join("");
+ box.innerHTML=data.map(r=>'<div class="live-room-card"><div class="live-room-head"><div class="host-card-identity">'+(r.host_avatar?'<img class="host-mini-avatar" src="'+esc(r.host_avatar)+'" alt="">':'<span class="host-mini-avatar host-avatar-empty">◉</span>')+'<div><strong>'+esc(r.host_display_name||"Live Host")+'</strong><small>'+esc(r.room_title||"Live Room")+' • '+esc(r.host_username||"member")+'</small></div></div><span class="pill">'+(r.room_type==="audio"?"AUDIO LIVE":"VIDEO LIVE")+'</span></div><div class="live-room-actions"><button class="small-btn" data-host-profile="'+esc(r.host_user_id)+'" data-host-name="'+esc(r.host_display_name||"Live Host")+'" data-host-avatar="'+esc(r.host_avatar||"")+'" data-host-username="'+esc(r.host_username||"member")+'" data-host-type="'+esc(r.room_type||"video")+'">View Host Profile</button><button class="small-btn" data-follow-host="'+esc(r.host_user_id)+'">＋ Follow</button><select data-gift-choice="'+esc(r.id)+'">'+giftOptions+'</select><button class="small-btn gift-send" data-send-gift="'+esc(r.host_user_id)+'" data-room="'+esc(r.id)+'">Send Gift</button></div></div>').join("");
  }catch(e){box.textContent=e.message||"লাইভ রুম লোড করা যায়নি।"}
 }
-async function handleLiveAction(e){const follow=e.target.closest("[data-follow-host]");if(follow){try{const {error}=await client.rpc("tiger_live_follow_user",{p_target_user_id:follow.dataset.followHost});if(error)throw error;follow.textContent="✓ Following";follow.disabled=true}catch(x){alert(x.message)}return}const gift=e.target.closest("[data-send-gift]");if(!gift)return;const card=gift.closest(".live-room-card"),select=card?.querySelector("[data-gift-choice]"),item=MH4_GIFTS[Number(select?.value||0)];if(!item)return;const [name,amount]=item;if(!confirm(name+" পাঠাবেন? খরচ "+fmt(amount)+" Diamond"))return;gift.disabled=true;try{const {error}=await client.rpc("send_host_gift",{p_host_id:gift.dataset.sendGift,p_gift_name:name,p_amount:amount,p_idempotency_key:"mh4-gift-"+crypto.randomUUID()});if(error)throw error;alert(name+" পাঠানো হয়েছে!");await Promise.all([loadWallet(),loadWalletTab()])}catch(x){alert(x.message||"Gift পাঠানো যায়নি।")}finally{gift.disabled=false}}
+async function openHostProfile(info){
+ const box=$("hostProfilePreview");if(!box)return;
+ const name=info.hostName||"Live Host",avatar=info.hostAvatar||"",username=info.hostUsername||"member",uid=info.hostProfile||"";
+ box.classList.remove("hidden");box.innerHTML='<div class="host-profile-top">'+(avatar?'<img src="'+esc(avatar)+'" alt="">':'<span class="host-profile-placeholder">◉</span>')+'<div><strong>'+esc(name)+'</strong><small>'+esc(username)+' • '+(info.hostType==="audio"?"Audio Live":"Video Live")+'</small></div><button type="button" class="small-btn" id="closeHostProfile">Close</button></div><div class="host-profile-stats" id="hostProfileStats">Profile information loading…</div>';
+ $("closeHostProfile").addEventListener("click",()=>box.classList.add("hidden"));
+ try{const {data,error}=await client.rpc("tiger_live_get_public_profile_stats",{p_user_id:uid});if(error)throw error;const st=data?.[0]||{};$("hostProfileStats").innerHTML='<span>Followers <b>'+fmt(st.follower_count)+'</b></span><span>Following <b>'+fmt(st.following_count)+'</b></span>'}catch(e){$("hostProfileStats").textContent="Host profile statistics are unavailable."}
+ box.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+async function handleLiveAction(e){const hostButton=e.target.closest("[data-host-profile]");if(hostButton){await openHostProfile(hostButton.dataset);return}const follow=e.target.closest("[data-follow-host]");if(follow){try{const {error}=await client.rpc("tiger_live_follow_user",{p_target_user_id:follow.dataset.followHost});if(error)throw error;follow.textContent="✓ Following";follow.disabled=true}catch(x){alert(x.message)}return}const gift=e.target.closest("[data-send-gift]");if(!gift)return;const card=gift.closest(".live-room-card"),select=card?.querySelector("[data-gift-choice]"),item=MH4_GIFTS[Number(select?.value||0)];if(!item)return;const [name,amount]=item;if(!confirm(name+" পাঠাবেন? খরচ "+fmt(amount)+" Diamond"))return;gift.disabled=true;try{const {error}=await client.rpc("send_host_gift",{p_host_id:gift.dataset.sendGift,p_gift_name:name,p_amount:amount,p_idempotency_key:"mh4-gift-"+crypto.randomUUID()});if(error)throw error;alert(name+" পাঠানো হয়েছে!");await Promise.all([loadWallet(),loadWalletTab()])}catch(x){alert(x.message||"Gift পাঠানো যায়নি।")}finally{gift.disabled=false}}
 
 async function loadAgencyTab(){
  const box=$("agencyLeaderboard");box.textContent="Agency তালিকা লোড হচ্ছে…";
