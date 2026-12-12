@@ -6736,5 +6736,51 @@ body.tiger-live-auth-gate #tigerLivePublicProfile{display:none!important;pointer
  document.addEventListener("focusin",function(event){if(event.target&&/^(INPUT|SELECT|TEXTAREA)$/.test(event.target.tagName)&&document.body.classList.contains("tiger-live-auth-gate"))event.target.style.pointerEvents="auto";},true);
 })();
 </script>
+
+<!-- MH(4)live mobile Chrome: keep native keyboard focus and document scrolling available. -->
+<style id="mh4live-auth-native-interaction-v3">
+@media (max-width: 900px) {
+  html:has(body.tiger-live-auth-gate) {height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:auto!important}
+  body.tiger-live-auth-gate {display:block!important;position:static!important;inset:auto!important;width:100%!important;height:auto!important;min-height:100dvh!important;max-height:none!important;overflow:visible!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch!important;transform:none!important;filter:none!important;contain:none!important}
+  body.tiger-live-auth-gate>.container {display:block!important;position:relative!important;z-index:auto!important;width:100%!important;height:auto!important;min-height:100dvh!important;max-height:none!important;overflow:visible!important;transform:none!important;filter:none!important;contain:none!important;touch-action:pan-y!important}
+  body.tiger-live-auth-gate>.container>#authPanel {position:relative!important;z-index:2147483646!important;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;transform:none!important;filter:none!important}
+  body.tiger-live-auth-gate>.container>:not(#authPanel) {pointer-events:none!important}
+  body.tiger-live-auth-gate #authPanel,body.tiger-live-auth-gate #authPanel * {pointer-events:auto!important}
+  body.tiger-live-auth-gate #authPanel input,body.tiger-live-auth-gate #authPanel select {position:relative!important;z-index:2147483647!important;display:block!important;min-height:54px!important;font-size:16px!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;touch-action:pan-x pan-y!important;-webkit-user-select:text!important;user-select:text!important;-webkit-appearance:none!important}
+}
+</style>
+<script id="mh4live-auth-native-keyboard-v3">
+(function(){
+ "use strict";
+ function loginVisible(){var panel=document.getElementById("authPanel"),dash=document.getElementById("dashboard");return !!(panel&&dash&&dash.classList.contains("hidden"))}
+ function repair(){
+  if(!loginVisible())return;
+  document.body.classList.add("tiger-live-auth-gate");
+  var panel=document.getElementById("authPanel");panel.classList.remove("hidden");
+  ["countryCode","phone","password"].forEach(function(id){
+   var field=document.getElementById(id);if(!field)return;
+   field.disabled=false;field.readOnly=false;field.removeAttribute("disabled");field.removeAttribute("readonly");field.setAttribute("tabindex","0");
+   if(id==="phone"){field.type="tel";field.setAttribute("inputmode","tel")}
+   if(id==="password"){field.type="password";field.setAttribute("inputmode","text")}
+  });
+ }
+ function focusNativeField(event){
+  if(!loginVisible())return;
+  var target=event.target;if(!target||!target.closest)return;
+  var field=target.closest("#authPanel input,#authPanel select,#authPanel textarea");
+  if(!field||field.disabled||field.readOnly)return;
+  repair();
+  try{field.focus({preventScroll:true})}catch(_){try{field.focus()}catch(__){}}
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",repair,{once:true});else repair();
+ window.addEventListener("pageshow",repair);
+ document.addEventListener("pointerdown",focusNativeField,true);
+ document.addEventListener("touchstart",focusNativeField,{capture:true,passive:true});
+ document.addEventListener("focusin",function(event){if(loginVisible()&&event.target&&event.target.closest&&event.target.closest("#authPanel"))document.body.classList.add("tiger-live-auth-gate")},true);
+ var observer=new MutationObserver(repair);
+ function watch(){var dash=document.getElementById("dashboard");if(dash)observer.observe(dash,{attributes:true,attributeFilter:["class"]})}
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",watch,{once:true});else watch();
+})();
+</script>
 </body>
 </html>
