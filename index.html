@@ -288,165 +288,19 @@ button{background:linear-gradient(135deg,#ffe38b,#f4a6ed);color:#321044;border-r
 .tiger-vip-avatar-frame.frame-tiger{--frame-a:#ffb34d;--frame-b:#9d2d12;background:repeating-conic-gradient(#ffca65 0deg 12deg,#6e2515 12deg 22deg,#f07824 22deg 34deg);box-shadow:0 0 0 3px #130c1d,0 0 18px #ff762c88}
 .tiger-vip-avatar-frame.frame-diamond{--frame-a:#baf4ff;--frame-b:#5485d7;background:conic-gradient(from 20deg,#fff,#70dfff,#668be9,#e7ffff,#75caff,#fff);box-shadow:0 0 0 3px #130c1d,0 0 18px #7bdfff99}
 @media(max-width:380px){.tiger-vip-frame-card{padding:12px 5px}.tiger-vip-avatar-frame{width:82px;height:82px}}
-/* Consistent vector tiger branding on Android and web */\n.tiger-hero:after{content:"";width:130px;height:130px;right:-6px;bottom:-16px;background:url("assets/tiger-logo.svg") center/contain no-repeat;opacity:.26;filter:drop-shadow(0 0 18px #35c9ff)}\n
-<style id="ms-for-life-spinning-emblem">
-/* MS FOR LIFE: fixed 3D center lettering with a slowly rotating outer ring */
-html body #authPanel.panel:before{
- content:"MS FOR\\A LIFE"!important;white-space:pre!important;
- display:flex!important;align-items:center!important;justify-content:center!important;
- width:158px!important;height:158px!important;margin:0 auto 22px!important;
- border-radius:50%!important;border:3px solid #f0d28a!important;
- background:radial-gradient(circle at 30% 22%,#617db4 0%,#263765 42%,#0b1024 82%)!important;
- color:#fff1c4!important;-webkit-text-fill-color:#fff1c4!important;
- font-family:system-ui,sans-serif!important;font-size:27px!important;line-height:1.2!important;
- font-weight:1000!important;letter-spacing:1.4px!important;text-align:center!important;
- text-shadow:0 2px 0 #72521d,0 5px 16px #000,0 0 18px #71d7ff!important;
- box-shadow:0 0 0 7px #67cfff18,0 0 0 12px #e7c87924,0 14px 28px #0009,inset 0 2px 12px #ffffff22!important;
- filter:none!important;position:relative!important;z-index:1!important;
-}
-html body #authPanel.panel:after{
- content:""!important;display:block!important;position:absolute!important;
- top:19px!important;left:50%!important;transform:translateX(-50%)!important;
- width:178px!important;height:178px!important;border-radius:50%!important;
- border:3px solid transparent!important;border-top-color:#8be4ff!important;
- border-right-color:#f3d38b!important;border-bottom-color:#a77bda!important;
- border-left-color:#6bb5ef!important;box-shadow:0 0 18px #65cfff77,inset 0 0 15px #65cfff22!important;
- pointer-events:none!important;animation:msForLifeSpin 9s linear infinite!important;
-}
+/* Consistent vector tiger branding on Android and web */\n.tiger-hero:after{content:"";width:130px;height:130px;right:-6px;bottom:-16px;background:url("assets/tiger-logo.svg") center/contain no-repeat;opacity:.26;filter:drop-shadow(0 0 18px #35c9ff)}
 @keyframes msForLifeSpin{to{transform:translateX(-50%) rotate(360deg)}}
 @media(max-width:480px){
- html body #authPanel.panel:before{width:148px!important;height:148px!important;font-size:24px!important}
- html body #authPanel.panel:after{top:19px!important;width:168px!important;height:168px!important}
 }
-@media(prefers-reduced-motion:reduce){html body #authPanel.panel:after{animation:none!important}}
-
-/* MS FOR LIFE emblem alignment + thicker glowing gold ring */
-html body #authPanel.panel{
-  box-sizing:border-box!important;
-  padding-top:204px!important;
-  overflow:hidden!important;
-}
-html body #authPanel.panel:before{
-  content:"MS FOR\\A LIFE"!important;
-  white-space:pre!important;
-  position:absolute!important;
-  top:24px!important;
-  left:50%!important;
-  transform:translateX(-50%)!important;
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  box-sizing:border-box!important;
-  width:154px!important;height:154px!important;
-  margin:0!important;padding:0!important;
-  border:0!important;border-radius:50%!important;
-  background:radial-gradient(circle at 32% 24%,#536da5 0%,#20284f 44%,#080f24 82%)!important;
-  color:#fff0bd!important;
-  font-size:23px!important;line-height:1.18!important;
-  font-weight:1000!important;letter-spacing:1px!important;
-  text-align:center!important;
-  text-shadow:0 2px 1px #79551d,0 0 10px #ffe7a1,0 0 20px #e6ad45!important;
-  box-shadow:inset 0 0 0 2px #f8dc9a66,inset 0 0 22px #ffe6a155,0 0 20px #e7b84b55!important;
-  z-index:2!important;
-}
-html body #authPanel.panel:after{
-  content:""!important;
-  position:absolute!important;
-  top:12px!important;left:50%!important;
-  transform:translateX(-50%)!important;
-  display:block!important;
-  box-sizing:border-box!important;
-  width:178px!important;height:178px!important;
-  margin:0!important;padding:0!important;
-  border:6px solid transparent!important;
-  border-radius:50%!important;
-  background:linear-gradient(#11172d,#11172d) padding-box,conic-gradient(from 0deg,#fff4c4,#c88722,#fff0a6,#9a5e13,#ffe9a0,#fff4c4) border-box!important;
-  box-shadow:0 0 8px #ffdb78,0 0 20px #f2bd4caa,0 0 36px #e3a52b66,inset 0 0 12px #ffdc7777!important;
-  pointer-events:none!important;
-  z-index:3!important;
-  animation:msForLifeGoldSpin 8s linear infinite!important;
-}
+@media(prefers-reduced-motion:reduce){}
 @keyframes msForLifeGoldSpin{to{transform:translateX(-50%) rotate(360deg)}}
 @media(max-width:520px){
-  html body #authPanel.panel{padding-top:198px!important}
-  html body #authPanel.panel:before{top:23px!important;width:148px!important;height:148px!important;font-size:22px!important}
-  html body #authPanel.panel:after{top:11px!important;width:172px!important;height:172px!important;border-width:6px!important}
 }
 @media(prefers-reduced-motion:reduce){
-  html body #authPanel.panel:after{animation:none!important}
-}
-
-
-/* Compact MS FOR LIFE emblem: keep both lines inside the smaller circle */
-html body #authPanel.panel{padding-top:174px!important}
-html body #authPanel.panel:before{
-  top:22px!important;left:50%!important;
-  width:130px!important;height:130px!important;
-  font-size:18px!important;line-height:1.16!important;
-  letter-spacing:.55px!important;
-  padding:0!important;margin:0!important;
-  text-align:center!important;
-}
-html body #authPanel.panel:after{
-  top:13px!important;left:50%!important;
-  width:148px!important;height:148px!important;
-  border-width:5px!important;
 }
 @media(max-width:520px){
-  html body #authPanel.panel{padding-top:168px!important}
-  html body #authPanel.panel:before{
-    top:20px!important;width:124px!important;height:124px!important;
-    font-size:17px!important;line-height:1.15!important;
-  }
-  html body #authPanel.panel:after{
-    top:12px!important;width:142px!important;height:142px!important;
-    border-width:5px!important;
-  }
-}
-
-
-/* Final mobile sizing and requested MH-4 LIVE emblem text */
-html body #authPanel.panel{
-  box-sizing:border-box!important;
-  width:min(100% - 20px,460px)!important;
-  max-width:460px!important;
-  margin:16px auto 20px!important;
-  padding:188px 20px 26px!important;
-}
-html body #authPanel.panel:before{
-  content:"MH-4\\A LIVE"!important;
-  top:22px!important;left:50%!important;
-  width:140px!important;height:140px!important;
-  font-size:21px!important;line-height:1.2!important;
-  letter-spacing:.8px!important;
-  text-align:center!important;
-}
-html body #authPanel.panel:after{
-  top:13px!important;left:50%!important;
-  width:158px!important;height:158px!important;
-  border-width:5px!important;
 }
 @media(max-width:520px){
-  html body #authPanel.panel{
-    width:calc(100vw - 20px)!important;
-    max-width:none!important;
-    margin:10px auto 16px!important;
-    padding:190px 18px 24px!important;
-    border-radius:24px!important;
-  }
-  html body #authPanel.panel:before{
-    top:22px!important;width:142px!important;height:142px!important;
-    font-size:21px!important;line-height:1.2!important;
-  }
-  html body #authPanel.panel:after{
-    top:13px!important;width:160px!important;height:160px!important;
-    border-width:5px!important;
-  }
-  html body #authPanel.panel input,
-  html body #authPanel.panel select,
-  html body #authPanel.panel button{
-    width:100%!important;box-sizing:border-box!important;
-  }
 }
 
 </style>
@@ -1819,28 +1673,112 @@ body.tiger-live-room-open #liveRoomStage.live-audio-mode #liveCameraOffPoster {
 /* MH-4 LIVE premium identity layer — visual-only; auth, live and database logic unchanged */
 :root{--bg:#10091b;--panel:#211331;--gold:#f6d47b;--line:#9b64c8;--muted:#e1d4ec}
 body{background:radial-gradient(ellipse at 50% -12%,#7842a8 0%,transparent 48%),radial-gradient(ellipse at 100% 30%,#263e83 0%,transparent 38%),linear-gradient(155deg,#10091b,#170d2a 58%,#090d20)!important}
-#authPanel{position:relative;isolation:isolate;overflow:hidden;width:min(100%,460px);margin:clamp(20px,7vh,70px) auto 24px!important;padding:30px 22px 24px!important;border:1px solid #d9a8ff!important;border-radius:27px!important;background:linear-gradient(155deg,rgba(55,24,82,.97),rgba(18,13,35,.98) 72%)!important;box-shadow:0 22px 65px #05000caa,0 0 34px #b35cff22,inset 0 1px #fff4!important}
-#authPanel:before{content:"MH-4\\A LIVE";display:block;text-align:center;font-size:clamp(46px,13vw,68px);line-height:1;font-weight:1000;letter-spacing:5px;color:#fff1bd;text-shadow:0 2px 0 #a66a22,0 5px 0 #704018,0 9px 18px #000b,0 0 28px #e3a5ff; margin:2px 0 4px}
-#authPanel:after{content:"LIVE  •  CONNECT  •  SHINE";display:block;text-align:center;letter-spacing:4px;font-size:10px;font-weight:900;color:#d9b6ff;margin:0 0 22px}
-#authPanel h2{margin:0 0 20px;text-align:center;font-size:20px;letter-spacing:1.3px;color:#ffe6a2;text-shadow:0 0 14px #e2a5ff66}
-#authPanel label{display:block;margin-top:8px;color:#e9d6ff}
-#authPanel input,#authPanel select{min-height:52px;border:1px solid #9e70c6!important;border-radius:14px!important;background:#100a20!important;box-shadow:inset 0 2px 8px #0006}
-#authPanel input:focus,#authPanel select:focus{border-color:#f4d27b!important;box-shadow:0 0 0 3px #f4d27b25!important;outline:0}
-#authPanel #authSubmit{min-height:52px;margin-top:16px;background:linear-gradient(100deg,#ffe9a2,#e8a7f7 55%,#9bd5ff)!important;color:#251033!important;font-size:16px;letter-spacing:1px;box-shadow:0 8px 22px #0005,0 0 18px #e6a5ff44}
-#authPanel .secondary{min-height:48px;background:linear-gradient(110deg,#392052,#202a51)!important;color:#f8eaff!important;border:1px solid #a77bd0!important}
-#authPanel .muted{color:#c9b7d9}
 #dashboardHome{position:relative;overflow:hidden;border:1px solid #e2b5ff!important;background:radial-gradient(circle at 90% 0%,#9b58cf66,transparent 42%),linear-gradient(135deg,#422064,#1a1230 72%)!important;box-shadow:0 12px 30px #06000d88!important}
 #dashboardHome:before{content:"MH-4 LIVE";display:block;font-size:clamp(27px,7vw,38px);font-weight:1000;letter-spacing:3px;color:#fff0b7;text-shadow:0 2px 0 #87551f,0 5px 15px #000a,0 0 22px #d88aff;margin:2px 0 12px}
 #dashboardHome h2{margin:0 0 12px;color:#f3d8ff;font-size:16px}
 .logo{color:#fff0b7!important;text-shadow:0 2px 0 #87551f,0 0 22px #d88aff!important}
 .page-banner,.tiger-hero{border-color:#d9a8ff!important;box-shadow:0 12px 30px #05000d88,0 0 22px #bc69ed22!important}
 .home-section-head h3{color:#ffe5a5!important}
-@media(max-width:480px){#authPanel{padding:25px 17px 20px!important;margin:22px auto!important}#authPanel:before{font-size:54px}}
+@media(max-width:480px){}
+</style>
+<style id="mh4-login-single-source-v1">
+/* Single authoritative MH-4 LIVE login design. Keep all authentication logic and app features unchanged. */
+html,body{min-height:100%!important}
+html{height:auto!important;overflow-x:hidden!important;overflow-y:auto!important}
+body.tiger-live-auth-gate{
+ position:relative!important;width:100%!important;height:auto!important;min-height:100svh!important;
+ max-height:none!important;overflow-x:hidden!important;overflow-y:auto!important;
+ -webkit-overflow-scrolling:touch!important;overscroll-behavior-y:auto!important;
+ touch-action:pan-y!important;padding:0 0 calc(24px + env(safe-area-inset-bottom))!important;
+ background:radial-gradient(ellipse at 50% 0%,#263d72 0%,transparent 42%),linear-gradient(155deg,#090d1c,#15102c 58%,#080d1b)!important;
+}
+body.tiger-live-auth-gate>.container{
+ display:block!important;position:relative!important;width:100%!important;height:auto!important;
+ min-height:100svh!important;max-height:none!important;overflow:visible!important;
+ padding:clamp(16px,5vh,48px) 14px calc(30px + env(safe-area-inset-bottom))!important;
+}
+body.tiger-live-auth-gate #authPanel{
+ display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;
+ isolation:isolate!important;overflow:visible!important;box-sizing:border-box!important;
+ width:min(100%,440px)!important;margin:0 auto!important;padding:25px 22px 22px!important;
+ border:1px solid rgba(148,190,255,.58)!important;border-radius:28px!important;
+ background:radial-gradient(ellipse at 50% 0%,rgba(74,125,210,.22),transparent 46%),linear-gradient(155deg,#1c2444,#121a32 58%,#0c1428)!important;
+ box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 34px rgba(72,160,255,.15),inset 0 1px rgba(255,255,255,.13)!important;
+}
+body.tiger-live-auth-gate #authPanel:before,
+body.tiger-live-auth-gate #authPanel:after{content:none!important;display:none!important;pointer-events:none!important}
+.mh4-login-brand{
+ width:146px;height:146px;margin:0 auto 18px;border-radius:50%;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;gap:0;border:3px solid #f0d58f;
+ background:radial-gradient(circle at 32% 24%,#496aa4,#202c56 48%,#0b1429 82%);
+ box-shadow:0 0 0 7px rgba(91,179,255,.10),0 0 0 12px rgba(240,213,143,.10),0 14px 30px #0009,inset 0 2px 14px #ffffff24;
+ user-select:none;pointer-events:none;
+}
+.mh4-login-brand-main{font-size:42px;line-height:1;font-weight:1000;letter-spacing:2px;color:#fff0bd;text-shadow:0 3px 0 #76542b,0 7px 15px #000b,0 0 18px #69cfff88}
+.mh4-login-brand-sub{margin-top:5px;font-size:18px;line-height:1;font-weight:900;letter-spacing:7px;padding-left:7px;color:#d8eaff;text-shadow:0 0 12px #69cfff}
+body.tiger-live-auth-gate #authPanel h2#authTitle{margin:0;text-align:center;color:#fff0bd;font-size:23px;font-weight:900;letter-spacing:.5px}
+.mh4-login-intro{text-align:center;color:#c6d7f2;font-size:13px;margin:7px 0 20px}
+body.tiger-live-auth-gate #authForm{display:block!important;margin:0!important;padding:0!important}
+body.tiger-live-auth-gate #authPanel label{display:block!important;margin:13px 2px 6px!important;color:#dce8ff!important;font-size:13px!important;font-weight:750!important}
+body.tiger-live-auth-gate #authPanel input,
+body.tiger-live-auth-gate #authPanel select{
+ display:block!important;position:relative!important;z-index:5!important;box-sizing:border-box!important;
+ width:100%!important;min-width:0!important;min-height:54px!important;margin:0 0 9px!important;
+ padding:13px 15px!important;border:1px solid #627eae!important;border-radius:14px!important;
+ background:#0a1328!important;color:#fff!important;font-size:16px!important;line-height:1.35!important;
+ opacity:1!important;visibility:visible!important;pointer-events:auto!important;
+ -webkit-appearance:none!important;appearance:none!important;-webkit-user-select:text!important;user-select:text!important;
+ touch-action:manipulation!important;
+}
+body.tiger-live-auth-gate #authPanel input::placeholder{color:#9eacc8!important;opacity:1!important}
+body.tiger-live-auth-gate #authPanel input:focus,
+body.tiger-live-auth-gate #authPanel select:focus{outline:2px solid #f0d58f!important;outline-offset:1px!important;border-color:#f0d58f!important;box-shadow:0 0 0 3px #f0d58f24!important}
+body.tiger-live-auth-gate #authPanel button{position:relative!important;z-index:6!important;display:block!important;width:100%!important;min-height:52px!important;margin:11px 0 0!important;border-radius:14px!important;font-weight:850!important;pointer-events:auto!important}
+body.tiger-live-auth-gate #authPanel #authSubmit{background:linear-gradient(105deg,#ffe6a0,#b9dfff)!important;color:#14213d!important;box-shadow:0 8px 22px #0007!important}
+body.tiger-live-auth-gate #authPanel .secondary{background:linear-gradient(110deg,#1b2c50,#29204a)!important;color:#f1eaff!important;border:1px solid #718bb8!important}
+.mh4-login-divider{display:flex;align-items:center;gap:12px;margin:17px 0 4px;color:#9caed0;font-size:11px;font-weight:800;letter-spacing:2px}
+.mh4-login-divider:before,.mh4-login-divider:after{content:"";height:1px;flex:1;background:#53688f}
+.mh4-login-disclaimer{margin:16px 2px 0;color:#aebbd2;font-size:11px;line-height:1.55;text-align:center}
+body.tiger-live-auth-gate #authPanel #authMessage{min-height:18px;margin:12px 0 0;padding:8px 10px;border-radius:10px;color:#ffd6df!important;background:#ffffff08}
+@media(max-width:520px){
+ body.tiger-live-auth-gate>.container{padding:16px 12px calc(26px + env(safe-area-inset-bottom))!important}
+ body.tiger-live-auth-gate #authPanel{padding:23px 17px 20px!important;border-radius:24px!important}
+ .mh4-login-brand{width:136px;height:136px}
+}
+@media(prefers-reduced-motion:no-preference){
+ body.tiger-live-auth-gate #authPanel{animation:mh4LoginEnter .42s ease-out both}
+ @keyframes mh4LoginEnter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+}
 </style>
 </head>
 <body><div class="container">
 
-<section id="authPanel" class="panel"><h2 id="authTitle">MH-4 LIVE Login</h2><label class="muted" for="countryCode">Country / দেশ</label><select id="countryCode"><option value="880">Bangladesh (+880)</option><option value="964">Iraq (+964)</option><option value="44">United Kingdom (+44)</option></select><input id="phone" name="username" type="tel" inputmode="numeric" autocomplete="tel" enterkeyhint="next" autocapitalize="off" spellcheck="false" placeholder="Phone Number"><input id="password" name="password" type="password" inputmode="text" autocomplete="current-password" enterkeyhint="go" autocapitalize="off" spellcheck="false" placeholder="Password"><button id="authSubmit" type="button" class="full" onclick="if(typeof window.submitAuth==='function'){window.submitAuth()}else{document.getElementById('authMessage').textContent='লগইন স্ক্রিপ্ট লোড হয়নি। পেজ Refresh করুন।'}">Login</button><button id="modeButton" class="full secondary" onclick="toggleAuthMode()">Create New Account / Register</button><p style="text-align:center;color:#aaa">OR</p><button class="full secondary" onclick="googleLogin()">Continue with Google</button><p id="authMessage" class="muted" role="status"></p><p class="muted">ফোন নম্বরের জন্য internal Email Alias ব্যবহৃত হয়। এটি ফোন নম্বর যাচাই করে না; SMS OTP/Twilio চালু নেই।</p></section>
+<section id="authPanel" class="panel" aria-labelledby="authTitle">
+  <div class="mh4-login-brand" aria-label="MH-4 LIVE">
+    <span class="mh4-login-brand-main">MH-4</span>
+    <span class="mh4-login-brand-sub">LIVE</span>
+  </div>
+  <h2 id="authTitle">Welcome Back</h2>
+  <p class="mh4-login-intro">Sign in to your live community</p>
+  <form id="authForm" autocomplete="on" onsubmit="event.preventDefault();if(typeof window.submitAuth==='function'){window.submitAuth()}">
+    <label for="countryCode">Country / দেশ</label>
+    <select id="countryCode" name="countryCode" autocomplete="country">
+      <option value="880">Bangladesh (+880)</option>
+      <option value="964">Iraq (+964)</option>
+      <option value="44">United Kingdom (+44)</option>
+    </select>
+    <label for="phone">Phone Number</label>
+    <input id="phone" name="username" type="tel" inputmode="tel" autocomplete="tel-national" enterkeyhint="next" autocapitalize="off" spellcheck="false" placeholder="Enter your phone number">
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" enterkeyhint="go" autocapitalize="off" spellcheck="false" placeholder="Enter your password">
+    <button id="authSubmit" type="submit" class="full">Login Securely</button>
+  </form>
+  <button id="modeButton" type="button" class="full secondary" onclick="toggleAuthMode()">Create New Account / Register</button>
+  <div class="mh4-login-divider"><span>OR</span></div>
+  <button type="button" class="full secondary mh4-google-login" onclick="googleLogin()">Continue with Google</button>
+  <p id="authMessage" class="muted" role="status" aria-live="polite"></p>
+  <p class="mh4-login-disclaimer">Phone login uses your existing secure account. Your phone number is not shown on your public profile.</p>
+</section>
 <section id="firstProfileSetup" aria-modal="true" role="dialog" aria-labelledby="firstProfileSetupTitle">
  <div class="setup-card">
   <div class="setup-title" id="firstProfileSetupTitle">🐯 আপনার MH-4 LIVE প্রোফাইল তৈরি করুন</div>
@@ -4633,9 +4571,6 @@ body{background-color:var(--tl-bg)!important;color:var(--tl-text)}
 #tigerLoginMethodChooser .tl-login-choice{width:min(100%,360px);min-height:58px;border:1px solid #4ba7ff;border-radius:16px;background:linear-gradient(110deg,#1266c5,#183e83 60%,#5726a4);color:#fff;font-size:17px;font-weight:900;box-shadow:0 8px 25px #0878ff42}
 #tigerLoginMethodChooser .tl-login-choice.google{background:linear-gradient(110deg,#fff,#e9f2ff);color:#172b49;border-color:#b8d7ff}
 #tigerLoginBack{width:100%;margin:4px 0 12px!important;border:1px solid #4ba7ff!important;background:#12294b!important;color:#d8ebff!important}
-#authPanel.tl-auth-phone-mode,#authPanel.tl-auth-google-mode{display:block!important}
-#authPanel.tl-auth-google-mode #countryCode,#authPanel.tl-auth-google-mode label[for="countryCode"],#authPanel.tl-auth-google-mode #phone,#authPanel.tl-auth-google-mode #password,#authPanel.tl-auth-google-mode #authSubmit,#authPanel.tl-auth-google-mode #modeButton,#authPanel.tl-auth-google-mode .tl-phone-disclaimer,#authPanel.tl-auth-google-mode .tl-auth-or{display:none!important}
-#authPanel.tl-auth-phone-mode .tl-google-login-button,#authPanel.tl-auth-phone-mode .tl-auth-or{display:none!important}
 @media(max-width:420px){#tigerLoginMethodChooser{min-height:62vh;padding:24px 14px}#tigerLoginMethodChooser h2{font-size:23px}}
 </style>
 <script id="tiger-live-login-method-chooser-script-v1">
@@ -4663,17 +4598,12 @@ body{background-color:var(--tl-bg)!important;color:var(--tl-text)}
 
 <!-- MH-4 LIVE: keep every authenticated app screen hidden until a session is verified -->
 <style id="tiger-live-auth-visibility-guard-v2">
-/* Hide login panel after a valid session opens the dashboard; show only one screen at a time. */
-body:not(.tiger-live-auth-gate) #authPanel,
-body:not(.tiger-live-auth-gate) #tigerLoginMethodChooser{display:none!important;visibility:hidden!important;pointer-events:none!important}
-body.tiger-live-auth-gate #authPanel{display:block!important;visibility:visible!important}
 
 body.tiger-live-auth-gate #dashboard,
 body.tiger-live-auth-gate #firstProfileSetup,
 body.tiger-live-auth-gate .bottom-nav,
 body.tiger-live-auth-gate #tigerLiveBottomNav,
 body.tiger-live-auth-gate .tiger-live-bottom-nav{display:none!important}
-body.tiger-live-auth-gate #authPanel{display:block!important;visibility:visible!important;position:relative!important;z-index:20!important}
 body.tiger-live-auth-gate #tigerLoginMethodChooser:not(.tl-login-chooser-hidden){display:flex!important;position:relative;z-index:10}
 #tigerLoginMethodChooser.tl-login-chooser-hidden{display:none!important}
 </style>
@@ -5156,41 +5086,8 @@ body.tiger-live-auth-gate #tigerLoginMethodChooser:not(.tl-login-chooser-hidden)
 </script>
 
 
-<style id="tiger-live-login-white-screen-v2">
-html,body:has(#tigerLoginMethodChooser){background:#fff!important}
-body:has(#tigerLoginMethodChooser){min-height:100vh!important;background:#fff!important}
-#tigerLoginMethodChooser{
- min-height:100svh!important;height:100svh!important;box-sizing:border-box!important;
- justify-content:flex-start!important;padding:clamp(150px,24vh,220px) 18px 36px!important;
- margin:0!important;border:0!important;border-radius:0!important;
- background:#fff!important;box-shadow:none!important;color:#172033!important;
-}
-#tigerLoginMethodChooser .tl-login-mark{color:#1677e8!important;filter:drop-shadow(0 2px 5px #9bcaff)!important}
-#tigerLoginMethodChooser h2{color:#142b49!important}
-#tigerLoginMethodChooser p{color:#53657b!important}
-#tigerLoginMethodChooser .tl-login-choice{box-shadow:0 5px 16px #164b8b18!important}
-#authPanel.tl-auth-phone-mode{
- background:#fff!important;color:#18283b!important;border:0!important;box-shadow:none!important;
- margin:0 auto!important;padding:24px 18px!important;
-}
-#authPanel.tl-auth-phone-mode h2,
-#authPanel.tl-auth-phone-mode label,
-#authPanel.tl-auth-phone-mode .muted{color:#26384d!important}
-#authPanel.tl-auth-phone-mode input,
-#authPanel.tl-auth-phone-mode select{
- background:#fff!important;color:#172033!important;border:1px solid #b9c6d5!important;
-}
-#authPanel.tl-auth-phone-mode #authSubmit{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:9999!important;pointer-events:auto!important}
-</style>
-<style id="tiger-live-login-layout-fix-v4">
-html,body{min-height:100%!important;background:#09080a!important}
-body{min-height:100svh!important;margin:0!important;padding:0!important;background:radial-gradient(ellipse at 50% 18%,#253b67 0%,#101a31 42%,#09080a 100%)!important}
-body>.container{min-height:100svh!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;padding:12vh 18px 8vh!important;background:transparent!important}
-#authPanel{display:block!important;visibility:visible!important;width:min(100%,440px)!important;margin:0 auto!important;background:rgba(21,18,24,.94)!important;box-shadow:0 18px 55px #0009!important;border:1px solid #40331b!important;border-radius:18px!important;padding:22px 18px!important;transform:translateY(2vh)!important}
-#authPanel #authTitle{text-align:center!important;margin:0 0 22px!important}
-#authPanel input,#authPanel select{background:#09080a!important;color:#fff!important}
-#authPanel button{margin-top:12px}
-</style>
+
+
 
 
 <style id="tiger-live-audio-chair-seats-v12">
@@ -6535,40 +6432,7 @@ body.tiger-live-room-open:not(.tiger-live-host-room) #liveRoomStage #liveStopBro
 
 
 
-<style id="tiger-live-login-keyboard-mobile-fix-v1">
-/* Android Chrome: keep auth fields in the real touch layer and avoid transformed,
-   vertically-centered ancestors that can interfere with the soft keyboard viewport. */
-html,body{min-height:100%!important}
-body>.container{
-  min-height:100svh!important;height:auto!important;
-  justify-content:flex-start!important;align-items:stretch!important;
-  padding: max(24px,env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom))!important;
-  overflow:visible!important;
-}
-#authPanel{
-  position:relative!important;z-index:100000!important;
-  transform:none!important;pointer-events:auto!important;
-  touch-action:pan-y!important;overflow:visible!important;
-}
-#authPanel label,#authPanel input,#authPanel select,#authPanel button{
-  position:relative!important;z-index:100001!important;
-  pointer-events:auto!important;touch-action:manipulation!important;
-}
-#authPanel input{
-  display:block!important;width:100%!important;min-height:48px!important;
-  font-size:16px!important;line-height:1.35!important;
-  -webkit-appearance:none!important;appearance:none!important;
-  -webkit-user-select:text!important;user-select:text!important;
-  opacity:1!important;visibility:visible!important;
-}
-#authPanel input:focus{
-  outline:2px solid #48aaff!important;outline-offset:1px!important;
-}
-@media(max-height:560px){
-  body>.container{padding-top:12px!important}
-  #authPanel{margin-top:0!important}
-}
-</style>
+
 
 <style id="mh4-live-premium-polish-v2">
 /* Visual-only MH-4 LIVE redesign. Authentication, Supabase calls, live logic and data remain untouched. */
@@ -6586,62 +6450,6 @@ body{
  linear-gradient(155deg,#0b0717 0%,#160d29 54%,#080d1d 100%)!important;
 }
 body>.container{max-width:900px!important}
-#authPanel{
- width:min(100%,460px)!important;
- margin:clamp(22px,7vh,64px) auto 34px!important;
- padding:28px 23px 25px!important;
- position:relative!important;isolation:isolate!important;
- border:1px solid rgba(228,190,255,.7)!important;
- border-radius:30px!important;
- background:
- radial-gradient(ellipse at 50% 0%,rgba(164,95,218,.28),transparent 52%),
- linear-gradient(150deg,rgba(45,25,69,.98),rgba(15,12,31,.99) 72%)!important;
- box-shadow:0 25px 70px rgba(0,0,0,.58),0 0 35px rgba(177,104,236,.18),inset 0 1px rgba(255,255,255,.13)!important;
-}
-#authPanel:before{
- content:"MH-4";
- display:block;text-align:center;
- margin:2px 0 0;
- font-size:clamp(58px,14vw,76px);line-height:1;
- font-weight:1000;letter-spacing:7px;
- color:#fff0bd;
- -webkit-text-stroke:1px rgba(255,225,158,.55);
- text-shadow:0 2px 0 #9c692f,0 5px 0 #68401e,0 9px 18px #000b,0 0 28px rgba(217,167,255,.7);
-}
-#authPanel:after{
- content:"LIVE  •  CONNECT  •  SHINE";
- display:block;text-align:center;margin:7px 0 23px;
- font-size:10px;font-weight:900;letter-spacing:4px;color:#dcbcff;
-}
-#authPanel h2{
- margin:0 0 19px!important;text-align:center!important;
- color:var(--mh4-gold)!important;font-size:21px!important;letter-spacing:1px;
- text-shadow:0 0 16px rgba(247,216,139,.22);
-}
-#authPanel label{display:block;margin:11px 2px 4px!important;color:#e9d9ff!important;font-weight:700}
-#authPanel input,#authPanel select{
- min-height:54px!important;padding:13px 15px!important;
- border:1px solid rgba(197,145,238,.62)!important;border-radius:15px!important;
- background:rgba(9,7,22,.88)!important;color:#fff!important;
- box-shadow:inset 0 2px 9px rgba(0,0,0,.35)!important;
-}
-#authPanel input::placeholder{color:#aa9abf!important}
-#authPanel input:focus,#authPanel select:focus{
- border-color:var(--mh4-gold)!important;outline:0!important;
- box-shadow:0 0 0 3px rgba(247,216,139,.16),0 0 18px rgba(217,167,255,.16)!important;
-}
-#authPanel #authSubmit{
- min-height:54px!important;margin-top:17px!important;border:0!important;border-radius:15px!important;
- background:linear-gradient(105deg,#f8df9d 0%,#e6b5fa 53%,#91d7ff 100%)!important;
- color:#20112f!important;font-size:16px!important;font-weight:900!important;letter-spacing:1px;
- box-shadow:0 9px 25px rgba(0,0,0,.35),0 0 22px rgba(218,167,255,.2)!important;
-}
-#authPanel .secondary{
- min-height:49px!important;border:1px solid rgba(201,155,238,.55)!important;
- border-radius:14px!important;background:linear-gradient(110deg,#38234f,#202b4b)!important;color:#f7edff!important;
-}
-#authPanel #authMessage{padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04)}
-#authPanel .muted{color:#cbbbdc!important;line-height:1.55}
 #dashboardHome{
  position:relative;overflow:hidden!important;
  padding:22px!important;border:1px solid rgba(224,177,255,.55)!important;border-radius:22px!important;
@@ -6750,187 +6558,22 @@ body>.container{max-width:900px!important}
 }
 @media(max-width:520px){
  body{padding-left:10px!important;padding-right:10px!important}
- #authPanel{padding:25px 17px 21px!important;margin:20px auto 26px!important}
  .tiger-flow-fixed-head{padding:10px 9px!important}
  .tiger-flow-brand b{font-size:18px!important}
  .tiger-home-carousel{min-height:126px!important}
 }
 @media(prefers-reduced-motion:no-preference){
- #authPanel{animation:mh4CardIn .55s ease-out both}
  @keyframes mh4CardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 }
 </style>
 
 
-<style id="mh4-login-3d-final-v3">
-/* Final high-specificity login visual layer only. No auth markup, JS, Supabase or data logic changes. */
-html body #authPanel.panel{
- display:block!important;position:relative!important;isolation:isolate!important;overflow:hidden!important;
- box-sizing:border-box!important;width:min(92vw,470px)!important;max-width:470px!important;
- margin:clamp(28px,8vh,76px) auto 32px!important;padding:34px 25px 28px!important;
- border:1px solid rgba(244,210,255,.76)!important;border-radius:30px!important;
- background:
- radial-gradient(ellipse at 50% 0%,rgba(222,166,255,.30),transparent 43%),
- radial-gradient(circle at 0% 100%,rgba(58,146,231,.17),transparent 40%),
- linear-gradient(148deg,#382052 0%,#211334 45%,#0c1025 100%)!important;
- box-shadow:0 28px 75px rgba(0,0,0,.62),0 0 0 5px rgba(186,119,230,.07),0 0 42px rgba(186,119,230,.28),inset 0 1px 0 rgba(255,255,255,.24),inset 0 -12px 28px rgba(0,0,0,.25)!important;
-}
-html body #authPanel.panel:before{
- content:"MH-4"!important;display:block!important;position:relative!important;
- margin:0 auto 2px!important;text-align:center!important;
- font-family:system-ui,sans-serif!important;font-size:clamp(68px,17vw,92px)!important;
- font-weight:1000!important;line-height:1.02!important;letter-spacing:5px!important;
- color:#fff0bb!important;-webkit-text-stroke:1.3px #fff2c8!important;
- background:linear-gradient(180deg,#fffce0 0%,#f9d98c 30%,#c98a43 53%,#fff0b8 67%,#9a5d2b 100%)!important;
- -webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;
- filter:drop-shadow(0 2px 0 #8a5428) drop-shadow(0 5px 0 #58331d) drop-shadow(0 9px 2px rgba(0,0,0,.65)) drop-shadow(0 0 18px rgba(222,166,255,.65))!important;
-}
-html body #authPanel.panel:after{
- content:"LIVE  •  CONNECT  •  SHINE"!important;display:block!important;
- text-align:center!important;margin:5px 0 25px!important;
- font-size:10px!important;font-weight:900!important;letter-spacing:4px!important;color:#e4c7ff!important;
- text-shadow:0 0 12px rgba(216,164,255,.7)!important;
-}
-html body #authPanel.panel h2#authTitle{
- display:block!important;margin:0 0 22px!important;padding:12px 10px!important;
- text-align:center!important;font-size:19px!important;font-weight:850!important;letter-spacing:1.2px!important;
- color:#fff0bd!important;border:1px solid rgba(242,205,255,.22)!important;border-radius:14px!important;
- background:linear-gradient(100deg,rgba(255,255,255,.04),rgba(215,166,255,.12),rgba(255,255,255,.04))!important;
- text-shadow:0 2px 12px rgba(244,206,255,.4)!important;
-}
-html body #authPanel.panel label{display:block!important;margin:13px 2px 6px!important;color:#f0e2ff!important;font-size:13px!important;font-weight:750!important}
-html body #authPanel.panel input,html body #authPanel.panel select{
- display:block!important;box-sizing:border-box!important;width:100%!important;min-height:55px!important;
- margin:9px 0!important;padding:14px 16px!important;border-radius:15px!important;
- border:1px solid rgba(210,164,247,.68)!important;background:linear-gradient(145deg,#100b20,#19112b)!important;
- color:#fff!important;font-size:16px!important;box-shadow:inset 0 3px 10px rgba(0,0,0,.48),0 1px 0 rgba(255,255,255,.06)!important;
-}
-html body #authPanel.panel input::placeholder{color:#bcaaca!important;opacity:1!important}
-html body #authPanel.panel input:focus,html body #authPanel.panel select:focus{
- outline:none!important;border-color:#ffe5a2!important;box-shadow:0 0 0 3px rgba(255,220,145,.17),0 0 22px rgba(208,156,255,.24),inset 0 2px 8px #0008!important;
-}
-html body #authPanel.panel button#authSubmit{
- display:block!important;width:100%!important;min-height:56px!important;margin:18px 0 11px!important;
- border:0!important;border-radius:16px!important;
- background:linear-gradient(105deg,#fff0b8 0%,#e7b5ff 52%,#8bd7ff 100%)!important;
- color:#241332!important;font-size:17px!important;font-weight:950!important;letter-spacing:1.2px!important;
- box-shadow:0 8px 0 #6b477d,0 12px 24px rgba(0,0,0,.42),0 0 25px rgba(225,174,255,.34)!important;
- text-shadow:0 1px rgba(255,255,255,.6)!important;
-}
-html body #authPanel.panel button#authSubmit:active{transform:translateY(3px)!important;box-shadow:0 4px 0 #6b477d,0 7px 14px #0006!important}
-html body #authPanel.panel button.secondary{
- display:block!important;width:100%!important;min-height:50px!important;margin:10px 0!important;
- border:1px solid rgba(213,171,245,.55)!important;border-radius:14px!important;
- background:linear-gradient(110deg,#42275b,#202b4c)!important;color:#fff2ff!important;font-weight:800!important;
- box-shadow:0 7px 17px rgba(0,0,0,.25)!important;
-}
-html body #authPanel.panel p{color:#d8c9e8!important;line-height:1.55!important}
-html body #authPanel.panel p#authMessage{padding:9px 11px!important;border-radius:11px!important;background:rgba(255,255,255,.06)!important}
-html body #authPanel.panel .muted{color:#cdbbdf!important}
-@media(max-width:520px){
- html body #authPanel.panel{width:calc(100vw - 28px)!important;margin:24px auto 28px!important;padding:29px 18px 23px!important;border-radius:25px!important}
- html body #authPanel.panel:before{font-size:74px!important}
-}
-@media(prefers-reduced-motion:no-preference){
- html body #authPanel.panel{animation:mh4LoginRise .65s cubic-bezier(.2,.75,.25,1) both!important}
- @keyframes mh4LoginRise{from{opacity:0;transform:translateY(17px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
-}
 
-/* MH-4 LIVE — clean circular brand and phone-first sign-in */
-#authPanel{
- position:relative!important;isolation:isolate!important;overflow:hidden!important;
- width:min(100%,460px)!important;margin:clamp(18px,5vh,52px) auto 24px!important;
- padding:28px 22px 24px!important;border:1px solid #e8c879!important;border-radius:28px!important;
- background:radial-gradient(circle at 50% 0%,#324d8a88,transparent 48%),linear-gradient(155deg,#211c43 0%,#11172d 62%,#0b1022 100%)!important;
- box-shadow:0 22px 60px #030714aa,0 0 30px #58caff24,inset 0 1px #ffffff22!important;
-}
-#authPanel:before{
- content:"MH-4\A LIVE"!important;white-space:pre!important;display:flex!important;
- align-items:center!important;justify-content:center!important;text-align:center!important;
- width:158px!important;height:158px!important;margin:0 auto 22px!important;border-radius:50%!important;
- border:3px solid #f0d28a!important;
- background:radial-gradient(circle at 32% 25%,#536da5 0%,#20284f 42%,#0b1024 78%)!important;
- color:#fff1c4!important;font-size:23px!important;line-height:1.25!important;font-weight:1000!important;
- letter-spacing:.5px!important;text-shadow:0 2px 0 #72521d,0 5px 16px #000,0 0 18px #71d7ff!important;
- box-shadow:0 0 0 7px #67cfff18,0 0 0 12px #e7c87924,0 14px 28px #0009,inset 0 2px 12px #ffffff22!important;
-}
-#authPanel:after{
- content:""!important;position:absolute!important;top:22px!important;left:50%!important;
- transform:translateX(-50%)!important;width:174px!important;height:174px!important;
- border-radius:50%!important;border:1px solid #77d9ff88!important;
- box-shadow:0 0 24px #59caff44,inset 0 0 18px #59caff18!important;
- pointer-events:none!important;display:block!important;
-}
-#authPanel h2{margin:0 0 18px!important;text-align:center!important;color:#ffe6a5!important;font-size:20px!important;letter-spacing:1px!important}
-#authPanel label{display:block!important;margin-top:8px!important;color:#dce9ff!important}
-#authPanel input,#authPanel select{min-height:52px!important;border:1px solid #6c8fbd!important;border-radius:14px!important;background:#0c1429!important;color:#fff!important}
-#authPanel input:focus,#authPanel select:focus{border-color:#f0d28a!important;box-shadow:0 0 0 3px #f0d28a24!important;outline:0!important}
-#authPanel #authSubmit{min-height:52px!important;margin-top:16px!important;background:linear-gradient(100deg,#ffe7a1,#b7e8ff)!important;color:#15203a!important;font-size:16px!important;letter-spacing:.7px!important;box-shadow:0 8px 22px #0006,0 0 18px #66cfff2c!important}
-#authPanel .secondary{min-height:48px!important;background:linear-gradient(110deg,#1b2c50,#202044)!important;color:#eff7ff!important;border:1px solid #698ab5!important}
-#authPanel .muted{color:#c3d0e8!important}
-#authPanel button[onclick="googleLogin()"],#authPanel p[style*="text-align:center"]{display:none!important}
-.logo{color:#ffe7a1!important;text-shadow:0 2px 0 #795b27,0 0 18px #62d6ff66!important}
-#dashboardHome:before{color:#fff0b7!important;text-shadow:0 2px 0 #87551f,0 5px 15px #000a,0 0 22px #68cfff!important}
-@media(max-width:480px){#authPanel{padding:25px 17px 20px!important}#authPanel:before{width:148px!important;height:148px!important;font-size:21px!important}#authPanel:after{width:164px!important;height:164px!important}}
-
-</style>
 
 
 
 <!-- MH-4 LIVE: single, native mobile login interaction layer -->
-<style id="mh4-live-login-clean-v2">
-/* One authoritative mobile login layout; native browser input focus is preserved. */
-html,body{min-height:100%!important}
-html{height:auto!important;overflow-y:auto!important;overscroll-behavior-y:auto!important}
-body.tiger-live-auth-gate{
- position:relative!important;inset:auto!important;width:100%!important;
- height:auto!important;min-height:100svh!important;max-height:none!important;
- overflow-x:hidden!important;overflow-y:auto!important;
- -webkit-overflow-scrolling:touch!important;overscroll-behavior-y:contain!important;
- touch-action:pan-y!important;padding:0 0 calc(24px + env(safe-area-inset-bottom))!important;
-}
-body.tiger-live-auth-gate>.container{
- display:block!important;position:relative!important;width:100%!important;
- height:auto!important;min-height:100svh!important;max-height:none!important;
- overflow:visible!important;padding:16px 12px calc(28px + env(safe-area-inset-bottom))!important;
-}
-body.tiger-live-auth-gate #authPanel{
- display:block!important;visibility:visible!important;opacity:1!important;
- position:relative!important;z-index:1!important;isolation:isolate!important;
- width:min(100%,460px)!important;max-width:460px!important;
- height:auto!important;min-height:0!important;max-height:none!important;
- overflow:visible!important;margin:12px auto 24px!important;
- transform:none!important;pointer-events:auto!important;
-}
-body.tiger-live-auth-gate #authPanel:before,
-body.tiger-live-auth-gate #authPanel:after{pointer-events:none!important}
-body.tiger-live-auth-gate #authPanel h2,
-body.tiger-live-auth-gate #authPanel label,
-body.tiger-live-auth-gate #authPanel select,
-body.tiger-live-auth-gate #authPanel input,
-body.tiger-live-auth-gate #authPanel button,
-body.tiger-live-auth-gate #authPanel p{position:relative!important;z-index:4!important}
-body.tiger-live-auth-gate #authPanel input#phone,
-body.tiger-live-auth-gate #authPanel input#password{
- display:block!important;visibility:visible!important;opacity:1!important;
- width:100%!important;height:54px!important;min-height:54px!important;
- box-sizing:border-box!important;font-size:16px!important;line-height:normal!important;
- touch-action:auto!important;pointer-events:auto!important;
- user-select:text!important;-webkit-user-select:text!important;
- -webkit-appearance:none!important;appearance:none!important;
-}
-body.tiger-live-auth-gate #authPanel select,
-body.tiger-live-auth-gate #authPanel button{
- width:100%!important;min-height:46px!important;pointer-events:auto!important;
-}
-body.tiger-live-auth-gate #authPanel input:focus{
- outline:2px solid #f5d27d!important;outline-offset:2px!important;
-}
-@media(max-width:520px){
- body.tiger-live-auth-gate>.container{padding:10px 10px calc(24px + env(safe-area-inset-bottom))!important}
- body.tiger-live-auth-gate #authPanel{width:100%!important;margin:8px auto 20px!important}
-}
-</style>
+
 <script id="mh4-live-login-clean-v2-script">
 (function(){
  "use strict";
