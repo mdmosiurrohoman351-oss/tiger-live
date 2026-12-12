@@ -1,22 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
 <defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#10152f"/><stop offset=".52" stop-color="#211344"/><stop offset="1" stop-color="#080d20"/></linearGradient>
- <linearGradient id="silver" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#ffffff"/><stop offset=".28" stop-color="#b9e8ff"/><stop offset=".62" stop-color="#579bc8"/><stop offset="1" stop-color="#d8f5ff"/></linearGradient>
- <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8deaff"/><stop offset=".45" stop-color="#278bdb"/><stop offset="1" stop-color="#124b9d"/></linearGradient>
- <radialGradient id="eye"><stop stop-color="#eaffff"/><stop offset=".3" stop-color="#65eaff"/><stop offset="1" stop-color="#1688ff"/></radialGradient>
- <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <radialGradient id="bg" cx="30%" cy="22%" r="85%"><stop offset="0" stop-color="#344d82"/><stop offset=".48" stop-color="#1c2449"/><stop offset="1" stop-color="#080e20"/></radialGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff2bc"/><stop offset=".42" stop-color="#e5bd65"/><stop offset="1" stop-color="#a8752e"/></linearGradient>
+ <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e1faff"/><stop offset=".5" stop-color="#7bdcff"/><stop offset="1" stop-color="#2788d6"/></linearGradient>
+ <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="16" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
-<rect width="1024" height="1024" rx="210" fill="url(#bg)"/>
-<circle cx="512" cy="490" r="390" fill="none" stroke="#42c8ff" stroke-width="18" opacity=".58" filter="url(#glow)"/>
-<path d="M205 300 118 105 368 220Q512 150 656 220L906 105 819 300Q895 450 837 650 770 850 512 888 254 850 187 650 129 450 205 300Z" fill="url(#silver)" stroke="#07152c" stroke-width="34" stroke-linejoin="round"/>
-<path d="M235 280 180 165 355 260 420 370 300 420Z M789 280 844 165 669 260 604 370 724 420Z" fill="#101a36" stroke="#51c9f8" stroke-width="15" stroke-linejoin="round"/>
-<path d="M278 382 430 420 386 475 260 455Z M746 382 594 420 638 475 764 455Z" fill="#071329"/>
-<path d="M315 452Q395 392 474 456L453 514Q385 478 330 520Z M709 452Q629 392 550 456L571 514Q639 478 694 520Z" fill="#f5fbff" stroke="#0b1d3b" stroke-width="15"/>
-<ellipse cx="414" cy="481" rx="44" ry="57" fill="url(#eye)" filter="url(#glow)"/><ellipse cx="610" cy="481" rx="44" ry="57" fill="url(#eye)" filter="url(#glow)"/>
-<path d="M414 444v74 M610 444v74" stroke="#071329" stroke-width="18" stroke-linecap="round"/>
-<path d="M512 525 446 596Q512 658 578 596Z" fill="#f8fcff" stroke="#0b1b35" stroke-width="20"/>
-<path d="M477 585Q512 550 547 585Q542 636 512 636Q482 636 477 585Z" fill="#278bdb" stroke="#07152c" stroke-width="12"/>
-<path d="M260 560 382 590 280 628 M764 560 642 590 744 628 M330 690 442 675 362 755 M694 690 582 675 662 755" fill="none" stroke="#10203e" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M418 750Q512 820 606 750" fill="none" stroke="#10203e" stroke-width="30" stroke-linecap="round"/>
-<path d="M512 185V325 M455 230 512 300 569 230" fill="none" stroke="#ffffff" stroke-width="20" opacity=".7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="512" cy="512" r="492" fill="#060b18"/>
+<circle cx="512" cy="512" r="470" fill="url(#bg)" stroke="url(#gold)" stroke-width="22"/>
+<circle cx="512" cy="512" r="430" fill="none" stroke="url(#blue)" stroke-width="8" opacity=".9" filter="url(#glow)"/>
+<circle cx="512" cy="512" r="400" fill="none" stroke="#ffffff" stroke-width="2" opacity=".22"/>
+<path d="M180 355Q512 110 844 355" fill="none" stroke="url(#gold)" stroke-width="12" stroke-linecap="round" opacity=".8"/>
+<text x="512" y="480" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="112" font-weight="900" letter-spacing="-4" fill="#fff1c5" stroke="#704c22" stroke-width="4" paint-order="stroke" filter="url(#glow)">MS Word</text>
+<path d="M286 540H738" stroke="url(#blue)" stroke-width="8" stroke-linecap="round" opacity=".9"/>
+<text x="512" y="660" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="112" font-weight="900" letter-spacing="12" fill="url(#blue)" stroke="#102d56" stroke-width="4" paint-order="stroke" filter="url(#glow)">LIVE</text>
+<path d="M180 700Q512 920 844 700" fill="none" stroke="url(#gold)" stroke-width="12" stroke-linecap="round" opacity=".8"/>
 </svg>
