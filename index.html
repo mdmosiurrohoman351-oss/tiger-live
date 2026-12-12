@@ -50,6 +50,13 @@ function message(id,text,bad=false){const el=$(id);el.textContent=text||"";el.cl
 function timeout(promise,ms,label){let timer;return Promise.race([promise,new Promise((_,reject)=>timer=setTimeout(()=>reject(new Error(label+" — সার্ভার সাড়া দিচ্ছে না। আবার চেষ্টা করুন।")),ms))]).finally(()=>clearTimeout(timer))}
 function fullPhone(){const code=$("country").value.replace(/\D/g,"");let digits=$("phone").value.replace(/\D/g,"");if(digits.startsWith(code))digits=digits.slice(code.length);digits=digits.replace(/^0+/,"");return code+digits}
 function phoneEmail(phone){return "p"+phone.replace(/\D/g,"")+"@login.tigerlive.com"}
+function phoneLoginAliases(phone){
+ const digits=phone.replace(/\D/g,""),country=$("country").value.replace(/\D/g,"");
+ let local=$("phone").value.replace(/\D/g,"");
+ if(local.startsWith(country))local=local.slice(country.length);
+ const noZero=local.replace(/^0+/g,"");
+ return [...new Set([phoneEmail(digits),"p"+local+"@login.tigerlive.com","p"+noZero+"@login.tigerlive.com","u"+digits+"@login.tigerlive.com","u"+local+"@login.tigerlive.com","Mosiuru"+digits+"@login.tigerlive.com"])];
+}
 function setAuthMode(register){isRegister=register;$("authHeading").textContent=register?"নতুন অ্যাকাউন্ট তৈরি করুন":"আপনার অ্যাকাউন্টে প্রবেশ করুন";$("authSub").textContent=register?"ফোন নম্বর ও পাসওয়ার্ড দিয়ে অ্যাকাউন্ট তৈরি করুন।":"ফোন নম্বর ও পাসওয়ার্ড দিয়ে নিরাপদে লগইন করুন।";$("authSubmit").textContent=register?"Register":"লগইন";$("modeToggle").textContent=register?"আগে অ্যাকাউন্ট আছে? লগইন করুন":"নতুন অ্যাকাউন্ট তৈরি করুন";$("password").autocomplete=register?"new-password":"current-password";message("authMessage","")}
 function show(which){["authCard","profileCard","homeCard"].forEach(id=>$(id).classList.toggle("hidden",id!==which))}
 async function submitAuth(){
@@ -58,7 +65,7 @@ async function submitAuth(){
  try{
   if(!client)throw new Error("লগইন সার্ভিস প্রস্তুত নয়। পেজ Refresh করুন।");
   if(isRegister){const {data,error}=await timeout(client.auth.signUp({email:phoneEmail(phone),password,options:{data:{phone_number:"+"+phone,login_method:"phone_password",app_name:"MH(4)LIFE"}}}),20000,"অ্যাকাউন্ট তৈরি");if(error)throw error;if(!data.session){message("authMessage","অ্যাকাউন্ট তৈরি হয়েছে। ইমেইল কনফার্মেশন চালু থাকলে আগে নিশ্চিত করুন।");return}user=data.user}
-  else{const aliases=[phoneEmail(phone),"p"+phone+"@login.tigerlive.com","u"+phone+"@login.tigerlive.com"];let result=null,last=null;for(const email of [...new Set(aliases)]){const attempt=await timeout(client.auth.signInWithPassword({email,password}),15000,"লগইন যাচাই");if(!attempt.error){result=attempt;break}last=attempt.error}if(!result)throw last||new Error("ফোন নম্বর বা পাসওয়ার্ড সঠিক নয়।");user=result.data.user}
+  else{const aliases=phoneLoginAliases(phone);let result=null,last=null;for(const email of aliases){const attempt=await timeout(client.auth.signInWithPassword({email,password}),15000,"লগইন যাচাই");if(!attempt.error){result=attempt;break}last=attempt.error}if(!result)throw last||new Error("ফোন নম্বর বা পাসওয়ার্ড সঠিক নয়।");user=result.data.user}
   await openHome(user);
  }catch(e){message("authMessage",e.message||"লগইন করা যায়নি।",true)}
  finally{busy=false;$("authSubmit").disabled=false;$("authSubmit").textContent=isRegister?"Register":"লগইন"}
