@@ -1,5 +1,8 @@
 name: Deploy MS(4)LIFE
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
 permissions:
   contents: read
