@@ -98,7 +98,7 @@
   $("send").onclick=()=>{const v=$("message").value.trim();if(!v)return;addMessage(myName,v);$("message").value=""};$("message").onkeydown=e=>{if(e.key==="Enter")$("send").click()};
  
   $("exitSeat").onclick=async()=>{if(mySeat!=null){await channel.untrack();await send("seat-left",{user_id:me,seat_no:mySeat});mySeat=null;renderSeats()}else location.href="./home.html"};
-  if(isHost){say("roomStatus","Audio Room • Host Seat 1")}setInterval(updateTimer,250);window.addEventListener("pagehide",()=>{if(channel)channel.untrack()});
- }catch(e){console.error("Audio room initialization:",e);say("hostName","");say("roomTimer","00:00");}
+  if(isHost){console.info("MS(4)LIFE audio room host ready")}setInterval(updateTimer,250);window.addEventListener("pagehide",()=>{if(channel)channel.untrack()});
+ }catch(e){console.error("Audio room initialization:",e);if(!$("hostName").textContent.trim())say("hostName","MS(4)LIFE User");updateTimer();}
 })();
 </script></body></html>
