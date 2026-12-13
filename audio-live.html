@@ -17,6 +17,18 @@
 <script>
 (async()=>{
  const $=id=>document.getElementById(id),db=window.mh4Supabase,params=new URLSearchParams(location.search),target=params.get("host")||null;
+ // Audio-room background is owner-managed only. Remove any stale/injected visible control label from this user-facing room.
+ const removeOwnerBackgroundControl=()=>{
+  document.querySelectorAll("body *").forEach(el=>{
+   const hasDirectLabel=[...el.childNodes].some(n=>n.nodeType===3&&/room\\s*background/i.test(n.textContent||""));
+   if(hasDirectLabel){
+    const control=el.closest("button,a,label,[role=button]")||el;
+    if(control!==document.body&&control!==document.documentElement)control.remove();
+   }
+  });
+ };
+ removeOwnerBackgroundControl();
+ new MutationObserver(removeOwnerBackgroundControl).observe(document.body,{childList:true,subtree:true,characterData:true});
  let me=null,host=null,channel=null,isHost=false,mySeat=null,joined={},locked=new Set(),muted=new Set(),pendingSeat=null,joinQueue=[],animating=false,roomMuted=false,roomStartedAt=Date.now(),callPending=false;const seatGiftTotals={},giftLookupPending=new Set();
  const say=(id,s)=>$(id).textContent=s;
 
