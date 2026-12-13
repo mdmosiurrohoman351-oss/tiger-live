@@ -82,7 +82,7 @@ body{padding-bottom:0}
   const setPhoto=url=>{$("photo").className=url?"":"fallback";$("photo").innerHTML=url?'<img class="avatar" src="'+esc(url)+'" alt="Profile photo">':'<div class="fallback">👤</div>'};
   const setProfile=profile=>{$("name").textContent=profile.display_name||profile.full_name||profile.username||"MS(4)LIFE User";$("identity").textContent="ID: "+(profile.tiger_id||profile.tiger_serial_id||"—");$("username").textContent=profile.username?"@"+profile.username:"";$("bio").textContent=profile.about_me||"";setPhoto(profile.avatar_url)};
   setProfile(p);
-  try{
+  if(isMine){try{
    const {data:stats,error:statsError}=await db.rpc("tiger_live_get_profile_diamond_stats",{p_profile_id:target});
    if(statsError)throw statsError;
    const stat=Array.isArray(stats)?stats[0]:stats;
@@ -92,7 +92,7 @@ body{padding-bottom:0}
    console.warn("Profile Diamond/ID Level unavailable",statsError);
    $("profileDiamondBalance").textContent="—";
    $("profileIdLevel").textContent="—";
-  }
+  }}else{$("profileEconomy").classList.add("hidden");$("profileWorkspace").classList.add("hidden");}
   const [f1,f2,v]=await Promise.all([db.from("tiger_live_follows").select("follower_id",{count:"exact",head:true}).eq("following_id",target),db.from("tiger_live_follows").select("following_id",{count:"exact",head:true}).eq("follower_id",target),db.from("tiger_live_profile_visits").select("visitor_id",{count:"exact",head:true}).eq("profile_id",target)]);
   $("followers").textContent=fmt(f1.count);$("following").textContent=fmt(f2.count);$("visits").textContent=fmt(v.count);
   if(isMine){
