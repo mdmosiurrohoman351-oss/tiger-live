@@ -98,7 +98,26 @@ body{padding-bottom:0}
   if(isMine){
    $("editToggle").classList.remove("hidden");$("displayName").value=p.display_name||p.full_name||"";$("about").value=p.about_me||"";
    $("editToggle").onclick=()=>$("editor").classList.toggle("hidden");
-   $("save").onclick=async()=>{const name=$("displayName").value.trim(),about=$("about").value.trim();if(!name){say("message","Name cannot be empty.");return}const {data,error}=await db.from("profiles").update({display_name:name,about_me:about}).eq("id",me).select("id").maybeSingle();if(error||!data){say("message","Save failed: "+(error?.message||"No profile row updated"));return}p.display_name=name;p.about_me=about;setProfile(p);say("message","Profile name and bio saved successfully.")};
+   $("save").onclick=async()=>{
+    const btn=$("save"),name=$("displayName").value.trim(),about=$("about").value.trim();
+    if(!name){say("message","Name cannot be empty.");return}
+    if(name.length>40||about.length>160){say("message","Name max 40 and bio max 160 characters.");return}
+    btn.disabled=true;btn.textContent="Saving…";say("message","Saving your profile…");
+    try{
+     const {data:updated,error:updateError}=await db.from("profiles").update({display_name:name,about_me:about}).eq("id",me).select("id,display_name,about_me").maybeSingle();
+     if(updateError)throw updateError;
+     if(!updated)throw new Error("Your profile row was not updated. Please sign out and sign in again, then retry.");
+     const {data:latest,error:readError}=await db.from("profiles").select("id,username,full_name,display_name,avatar_url,tiger_id,tiger_serial_id,about_me,created_at").eq("id",me).single();
+     if(readError)throw readError;
+     Object.assign(p,latest);setProfile(p);
+     $("displayName").value=p.display_name||p.full_name||"";
+     $("about").value=p.about_me||"";
+     say("message","✓ Profile saved and verified. It will remain after refresh.");
+    }catch(saveError){
+     console.error("Profile save failed",saveError);
+     say("message","Save failed: "+(saveError?.message||"Unknown database error"));
+    }finally{btn.disabled=false;btn.textContent="Save Name & Bio"}
+   };
    $("uploadAvatar").onclick=async()=>{const file=$("avatarFile").files?.[0];if(!file){say("message","Please choose a photo first.");return}if(!/^image\/(jpeg|png|webp)$/.test(file.type)||file.size>5*1024*1024){say("message","Choose JPG, PNG or WebP up to 5 MB.");return}const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg",path=me+"/avatar-"+Date.now()+"."+ext;const {error:upErr}=await db.storage.from("tiger-live-avatars").upload(path,file,{upsert:true,contentType:file.type});if(upErr){say("message","Photo upload failed: "+upErr.message);return}const {data:u}=db.storage.from("tiger-live-avatars").getPublicUrl(path);const {error:saveErr}=await db.from("profiles").update({avatar_url:u.publicUrl}).eq("id",me);if(saveErr){say("message","Photo uploaded but profile save failed: "+saveErr.message);return}p.avatar_url=u.publicUrl;setPhoto(u.publicUrl);say("message","Profile photo uploaded and saved.")};
   }else{
    $("follow").classList.remove("hidden");const {data:existing}=await db.from("tiger_live_follows").select("follower_id").eq("follower_id",me).eq("following_id",target).maybeSingle();$("follow").textContent=existing?"Following":"Follow";
