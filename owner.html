@@ -8,7 +8,27 @@
 <section class="section"><h2>💎 Create Diamonds</h2><div class="muted">নতুন Diamond Owner Reserve Wallet-এ যোগ হবে।</div><label class="fieldlabel" for="mintAmount">Diamond Amount</label><input id="mintAmount" type="number" min="1" max="1000000000" step="1" placeholder="যেমন: 100000"><label class="fieldlabel" for="mintNote">Description (ঐচ্ছিক)</label><input id="mintNote" maxlength="160" placeholder="Reserve mint note"><button class="btn" id="mintBtn">＋ Create Diamonds</button><div class="msg" id="mintMsg"></div></section>
 <section class="section"><h2>🎁 Send Diamonds to Host</h2><div class="muted">Host-এর TIGER ID / User ID লিখুন। পাঠানোর আগে প্রাপকের পরিচয় যাচাই হবে।</div><label class="fieldlabel" for="targetId">Host ID</label><div class="row"><input id="targetId" placeholder="TIGER ID / User ID"><button class="btn secondary" id="lookupBtn">Verify ID</button></div><div id="recipient" class="msg"></div><label class="fieldlabel" for="sendAmount">Diamond Amount</label><input id="sendAmount" type="number" min="1" max="1000000000" step="1" placeholder="কত Diamond পাঠাবেন?"><label class="fieldlabel" for="sendNote">Description (ঐচ্ছিক)</label><input id="sendNote" maxlength="160" placeholder="Transfer note"><button class="btn" id="sendBtn">➤ Send Diamonds</button><div class="msg" id="sendMsg"></div></section>
 <section class="section"><h2>📜 Diamond Transfer History</h2><div class="muted">সর্বশেষ ১০০টি Reserve থেকে পাঠানো লেনদেন।</div><button class="btn secondary" id="historyBtn">Load History</button><div class="list" id="history"></div><div class="msg" id="historyMsg"></div></section>
-<section class="section" id="permissionsSection"><h2>🛡️ Admin Permission</h2><div class="muted">Owner চাইলে Admin-কে Diamond Management-এর অনুমতি দিতে বা সরিয়ে নিতে পারবেন।</div><div class="list" id="admins"></div><div class="msg" id="adminMsg"></div><div class="warning">অনুমতি বন্ধ থাকলে Admin Diamond তৈরি বা পাঠাতে পারবে না।</div></section>
+
+<section class="section" id="vipManagement">
+<h2>👑 VIP Management</h2>
+<div class="muted">তিনটি আলাদা VIP ক্যাটাগরি। User/Host VIP 1–20; Agency VIP ও Reseller VIP একক VIP। VIP তৈরি ও প্রদান Owner-এর নিয়ন্ত্রণে থাকবে।</div>
+<label class="fieldlabel" for="vipCategory">VIP Category</label>
+<select id="vipCategory"><option value="user_host">User / Host VIP (1–20)</option><option value="agency">Agency VIP</option><option value="reseller">Reseller VIP</option></select>
+<div class="row"><div><label class="fieldlabel" for="vipLevel">VIP Level</label><select id="vipLevel"></select></div><div><label class="fieldlabel" for="vipDays">Validity (দিন)</label><input id="vipDays" type="number" min="0" max="3650" value="0" placeholder="0 = স্থায়ী"></div></div>
+<label class="fieldlabel" for="vipName">VIP Name</label><input id="vipName" maxlength="60" placeholder="VIP-এর নাম">
+<div class="row"><div><label class="fieldlabel" for="vipTheme">Theme Key</label><input id="vipTheme" maxlength="60" placeholder="vip_gold"></div><div><label class="fieldlabel" for="vipColor">Badge Color</label><input id="vipColor" type="color" value="#e6c66b"></div></div>
+<label class="fieldlabel" for="vipBenefits">Benefits (JSON)</label><textarea id="vipBenefits" rows="2" placeholder='{"profile_badge":true}'></textarea>
+<button class="btn" id="saveVipCatalog">Save VIP Design / Benefits</button><div class="msg" id="vipCatalogMsg"></div>
+<div class="list" id="vipCatalogList"></div>
+<div class="divider"></div>
+<h2 style="margin-top:18px">Assign / Revoke VIP</h2>
+<label class="fieldlabel" for="vipTargetType">Target Type</label><select id="vipTargetType"><option value="user">User / Host / Reseller</option><option value="agency">Agency</option></select>
+<label class="fieldlabel" for="vipTargetId">User ID / TIGER ID / Agency ID</label><input id="vipTargetId" placeholder="আইডি লিখুন">
+<label class="fieldlabel" for="vipDetails">Note (ঐচ্ছিক)</label><input id="vipDetails" maxlength="160" placeholder="কারণ / নোট">
+<div class="row"><button class="btn" id="grantVip">Grant / Update VIP</button><button class="btn secondary" id="revokeVip">Revoke VIP</button></div>
+<div class="msg" id="vipAssignMsg"></div>
+</section>
+\n<section class="section" id="permissionsSection"><h2>🛡️ Admin Permission</h2><div class="muted">Owner চাইলে Admin-কে Diamond Management-এর অনুমতি দিতে বা সরিয়ে নিতে পারবেন।</div><div class="list" id="admins"></div><div class="msg" id="adminMsg"></div><div class="warning">অনুমতি বন্ধ থাকলে Admin Diamond তৈরি বা পাঠাতে পারবে না।</div></section>
 </main>
 <script>
 (async()=>{
@@ -25,7 +45,15 @@ const owner=await rpc('is_tiger_live_owner');
 const allowed=owner||await rpc('tiger_live_admin_has_permission',{p_permission:'diamond_management'});
 if(!allowed){document.body.innerHTML='<main class="wrap"><section class="hero"><h1>Access Denied</h1><p class="muted">এই প্যানেল ব্যবহারের অনুমতি আপনার নেই।</p><a class="back" href="./home.html">Home</a></section></main>';return}
 if(!owner){$('permissionsSection').classList.add('hidden');$('mintBtn').classList.add('hidden')}
-async function refresh(){try{const b=await rpc('tiger_live_get_diamond_reserve_balance');$('balance').textContent=Number(b||0).toLocaleString()}catch(e){say('topMsg',e.message,true)}}
+
+const vipCategory=$('vipCategory'),vipLevel=$('vipLevel');
+function fillVipLevels(){const cat=vipCategory.value,max=cat==='user_host'?20:1;vipLevel.innerHTML=Array.from({length:max},(_,i)=>'<option value="'+(i+1)+'">'+(cat==='user_host'?'VIP '+(i+1):cat==='agency'?'Agency VIP':'Reseller VIP')+'</option>').join('');$('vipTargetType').value=cat==='agency'?'agency':'user'}
+async function loadVipCatalog(){try{const {data,error}=await c.from('tiger_live_vip_catalog').select('*').order('category').order('vip_level');if(error)throw error;$('vipCatalogList').innerHTML=(data||[]).map(v=>'<div class="item"><div><b>'+esc(v.vip_name)+'</b><small>'+esc(v.category)+' • Level '+v.vip_level+' • '+esc(v.theme_key)+' • '+(v.is_active?'Active':'Inactive')+'</small></div><div class="pill">'+esc(v.badge_color)+'</div></div>').join('')||'<div class="muted">VIP catalog empty</div>'}catch(e){say('vipCatalogMsg',e.message,true)}}
+vipCategory.onchange=()=>{fillVipLevels();loadVipCatalog()};
+$('saveVipCatalog').onclick=async()=>{try{const cat=vipCategory.value,level=Number(vipLevel.value),benefits=JSON.parse($('vipBenefits').value||'{}');const {error}=await c.from('tiger_live_vip_catalog').upsert({category:cat,vip_level:level,vip_name:$('vipName').value.trim()|| (cat==='user_host'?'VIP '+level:cat==='agency'?'Agency VIP':'Reseller VIP'),theme_key:$('vipTheme').value.trim()||cat+'_vip_'+level,benefits,badge_color:$('vipColor').value,updated_by:user.id,updated_at:new Date().toISOString()},{onConflict:'category,vip_level'});if(error)throw error;say('vipCatalogMsg','VIP design ও benefits সংরক্ষিত হয়েছে।');await loadVipCatalog()}catch(e){say('vipCatalogMsg',e.message,true)}};
+async function applyVip(active){try{const cat=vipCategory.value,subject=$('vipTargetType').value,identifier=$('vipTargetId').value.trim(),level=cat==='user_host'?Number(vipLevel.value):1,days=Number($('vipDays').value||0);if(!identifier)throw Error('প্রথমে ID লিখুন');if((cat==='agency')!==(subject==='agency'))throw Error('VIP Category এবং Target Type মিলছে না');const vipType=cat==='user_host'?'general':cat==='agency'?'agency':'reseller';await rpc('tiger_live_owner_set_vip_by_identifier',{p_subject_type:subject,p_identifier:identifier,p_vip_type:vipType,p_level:level,p_days:days,p_active:active,p_details:$('vipDetails').value.trim()||null});say('vipAssignMsg',active?'VIP সফলভাবে প্রদান / আপডেট হয়েছে।':'VIP বাতিল করা হয়েছে।');}catch(e){say('vipAssignMsg',e.message,true)}}
+$('grantVip').onclick=()=>applyVip(true);$('revokeVip').onclick=()=>applyVip(false);
+\nasync function refresh(){try{const b=await rpc('tiger_live_get_diamond_reserve_balance');$('balance').textContent=Number(b||0).toLocaleString()}catch(e){say('topMsg',e.message,true)}}
 $('refresh').onclick=refresh;
 $('mintBtn').onclick=async()=>{if(busy)return;const n=amount('mintAmount');if(!n)return say('mintMsg','সঠিক Diamond Amount লিখুন।',true);busy=true;$('mintBtn').disabled=true;say('mintMsg','Diamond তৈরি হচ্ছে…');try{const b=await rpc('tiger_live_owner_mint_diamonds',{p_diamonds:n,p_request_key:crypto.randomUUID(),p_description:$('mintNote').value.trim()||null});say('mintMsg','সফল! Reserve Balance: '+Number(b).toLocaleString());$('mintAmount').value='';await refresh()}catch(e){say('mintMsg',e.message,true)}finally{busy=false;$('mintBtn').disabled=false}};
 $('lookupBtn').onclick=async()=>{const id=$('targetId').value.trim();verified=null;if(!id)return say('recipient','প্রথমে Host ID লিখুন।',true);say('recipient','ID যাচাই হচ্ছে…');try{const {data,error}=await c.from('profiles').select('id,tiger_id,user_id,display_name,full_name,avatar_url').or('tiger_id.eq.'+id+',user_id.eq.'+id).limit(2);if(error)throw error;if(!data||data.length!==1)throw Error(data?.length?'একাধিক অ্যাকাউন্ট পাওয়া গেছে; সঠিক TIGER ID দিন।':'এই ID পাওয়া যায়নি।');verified=data[0];say('recipient','যাচাই হয়েছে: '+(verified.display_name||verified.full_name||'Host')+' • '+(verified.tiger_id||verified.user_id||verified.id))}catch(e){say('recipient',e.message,true)}};
@@ -34,7 +62,7 @@ async function history(){say('historyMsg','History লোড হচ্ছে…'
 $('historyBtn').onclick=history;
 async function loadAdmins(){if(!owner)return;try{const rows=await rpc('tiger_live_owner_list_admins');$('admins').innerHTML=(rows||[]).map(a=>'<div class="adminrow"><div><b>'+esc(a.username||a.tiger_id||'Admin')+'</b><small class="muted">'+esc(a.tiger_id||a.user_id)+'</small></div><label class="check"><input type="checkbox" data-admin="'+esc(a.user_id)+'"> Diamond Management</label></div>').join('')||'<div class="muted">এখনো কোনো Admin তৈরি করা হয়নি।</div>';for(const a of rows||[]){const perms=await rpc('tiger_live_owner_get_admin_permissions',{p_user_id:a.user_id});const cb=document.querySelector('[data-admin="'+a.user_id+'"]');if(cb)cb.checked=(perms||[]).some(p=>p.permission==='diamond_management'&&p.is_enabled)}$('admins').querySelectorAll('input[data-admin]').forEach(cb=>cb.onchange=async()=>{cb.disabled=true;try{await rpc('tiger_live_owner_set_permission',{p_user_id:cb.dataset.admin,p_permission:'diamond_management',p_enabled:cb.checked});say('adminMsg','Admin permission আপডেট হয়েছে।')}catch(e){cb.checked=!cb.checked;say('adminMsg',e.message,true)}finally{cb.disabled=false}})}catch(e){say('adminMsg',e.message,true)}}
 $('logout').onclick=async()=>{await c.auth.signOut();location.replace('./')};
-await refresh();await loadAdmins();
+fillVipLevels();await loadVipCatalog();await refresh();await loadAdmins();
 }catch(e){document.body.innerHTML='<main class="wrap"><section class="hero"><h1>Panel unavailable</h1><p class="muted">'+esc(e.message)+'</p><a class="back" href="./home.html">Home</a></section></main>'}
 })();
 </script></body></html>
