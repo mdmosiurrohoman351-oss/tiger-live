@@ -6,6 +6,8 @@ on:
     paths:
       - index.html
       - home.html
+      - audio-live.html
+      - video-live.html
       - supabase.js
       - .github/workflows/ms4life-pages.yml
 permissions:
@@ -31,7 +33,7 @@ jobs:
       - name: Prepare MS(4)LIFE site
         run: |
           mkdir -p public
-          cp index.html home.html supabase.js public/
+          cp index.html home.html audio-live.html video-live.html supabase.js public/
           touch public/.nojekyll
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
