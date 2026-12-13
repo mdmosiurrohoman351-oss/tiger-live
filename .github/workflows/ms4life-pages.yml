@@ -1,36 +1,41 @@
-name: Deploy MS(4)LIFE Clean Login
+name: Deploy MS(4)LIFE Login
 on:
   workflow_dispatch:
   push:
-    branches: [ms4life-clean-start]
-    paths: [index.html, supabase.js, .github/workflows/ms4life-pages.yml]
+    branches: [main, ms4life-clean-start]
+    paths:
+      - index.html
+      - supabase.js
+      - .github/workflows/ms4life-pages.yml
 permissions:
   contents: read
   pages: write
   id-token: write
 concurrency:
-  group: ms4life-clean-pages
+  group: ms4life-pages
   cancel-in-progress: true
 jobs:
   deploy:
+    runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ms4life-clean-start
-      - uses: actions/configure-pages@v5
+      - name: Checkout current deployment branch
+        uses: actions/checkout@v4
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
         with:
           enablement: true
-      - run: |
+      - name: Prepare clean login site
+        run: |
           mkdir -p public
           cp index.html supabase.js public/
           touch public/.nojekyll
-      - uses: actions/upload-pages-artifact@v3
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v3
         with:
           path: public
-      - name: Deploy
+      - name: Deploy site
         id: deployment
         uses: actions/deploy-pages@v4
