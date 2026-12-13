@@ -1,10 +1,11 @@
-name: Deploy MS(4)LIFE Login
+name: Deploy MS(4)LIFE
 on:
   workflow_dispatch:
   push:
     branches: [main, ms4life-clean-start]
     paths:
       - index.html
+      - home.html
       - supabase.js
       - .github/workflows/ms4life-pages.yml
 permissions:
@@ -27,10 +28,10 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
-      - name: Prepare clean login site
+      - name: Prepare MS(4)LIFE site
         run: |
           mkdir -p public
-          cp index.html supabase.js public/
+          cp index.html home.html supabase.js public/
           touch public/.nojekyll
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
