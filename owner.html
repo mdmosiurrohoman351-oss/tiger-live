@@ -12,6 +12,7 @@
 </style></head><body><main class="wrap">
 <header class="top"><a class="back" href="./home.html">← Home</a><div class="brand">MS(4)LIFE</div><button class="quiet" id="logout">Logout</button></header>
 <section class="hero"><div class="eyebrow">MASTER CONTROL • OWNER ONLY</div><h1>Master Owner Panel</h1><div class="muted">Diamond Reserve, Diamond Transfer এবং Admin Permission—সব কার্যক্রম সার্ভার যাচাইয়ের মাধ্যমে নিয়ন্ত্রিত।</div><div class="balance"><div><small>OWNER RESERVE DIAMONDS</small><strong id="balance">—</strong></div><button class="btn secondary" id="refresh">Refresh</button></div><div class="msg" id="topMsg"></div></section>
+<section class="section" id="audioRoomBackgroundSection"><h2>🎨 Audio Room Background — Master Owner Only</h2><div class="muted">এখানে ছবি বা ভিডিও আপলোড করলে সব Audio Room-এ একই ব্যাকগ্রাউন্ড দেখা যাবে। Live Room-এর ভেতরে Background পরিবর্তনের কোনো বাটন থাকবে না।</div><label class="fieldlabel" for="audioRoomBackgroundFile">Background Image / Video</label><input id="audioRoomBackgroundFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm"><button class="btn" id="saveAudioRoomBackground">Save Audio Room Background</button><button class="btn secondary" id="clearAudioRoomBackground">Remove Background</button><div class="msg" id="audioRoomBackgroundMsg"></div><div id="audioRoomBackgroundPreview" style="margin-top:10px;border-radius:12px;overflow:hidden"></div></section>
 <section class="section"><h2>💎 Create Diamonds</h2><div class="muted">নতুন Diamond Owner Reserve Wallet-এ যোগ হবে।</div><label class="fieldlabel" for="mintAmount">Diamond Amount</label><input id="mintAmount" type="number" min="1" max="1000000000" step="1" placeholder="যেমন: 100000"><label class="fieldlabel" for="mintNote">Description (ঐচ্ছিক)</label><input id="mintNote" maxlength="160" placeholder="Reserve mint note"><button class="btn" id="mintBtn">＋ Create Diamonds</button><div class="msg" id="mintMsg"></div></section>
 <section class="section"><h2>🎁 Send Diamonds to Host</h2><div class="muted">Host-এর TIGER ID / User ID লিখুন। পাঠানোর আগে প্রাপকের পরিচয় যাচাই হবে।</div><label class="fieldlabel" for="targetId">Host ID</label><div class="row"><input id="targetId" placeholder="TIGER ID / User ID"><button class="btn secondary" id="lookupBtn">Verify ID</button></div><div id="recipient" class="msg"></div><label class="fieldlabel" for="sendAmount">Diamond Amount</label><input id="sendAmount" type="number" min="1" max="1000000000" step="1" placeholder="কত Diamond পাঠাবেন?"><label class="fieldlabel" for="sendNote">Description (ঐচ্ছিক)</label><input id="sendNote" maxlength="160" placeholder="Transfer note"><button class="btn" id="sendBtn">➤ Send Diamonds</button><div class="msg" id="sendMsg"></div></section>
 <section class="section"><h2>📜 Diamond Transfer History</h2><div class="muted">সর্বশেষ ১০০টি Reserve থেকে পাঠানো লেনদেন।</div><button class="btn secondary" id="historyBtn">Load History</button><div class="list" id="history"></div><div class="msg" id="historyMsg"></div></section>
@@ -73,6 +74,44 @@ $('saveVipBackground').onclick=async()=>{const {cat,level}=selectedVip(),file=$(
 async function applyVip(active){try{const {cat,level}=selectedVip(),identifier=$('vipTargetId').value.trim();if(!identifier)throw Error('User ID / TIGER ID লিখুন');const subject=cat==='agency'?'agency':'user',vipType=cat==='user_host'?'general':cat==='agency'?'agency':'reseller',days=cat==='user_host'?Number($('vipValidity').value):0;if(cat==='user_host'&&![30,60,90,120,150,365].includes(days))throw Error('সঠিক VIP মেয়াদ নির্বাচন করুন');await rpc('tiger_live_owner_set_vip_by_identifier',{p_subject_type:subject,p_identifier:identifier,p_vip_type:vipType,p_level:level,p_days:days,p_active:active,p_details:null});say('vipAssignMsg',active?(cat==='user_host'?'VIP '+level+' নির্ধারিত মেয়াদে দেওয়া হয়েছে।':(cat==='agency'?'Agency VIP':'Reseller VIP')+' আনলিমিটেডভাবে দেওয়া হয়েছে।'):'VIP বাতিল করা হয়েছে।')}catch(e){say('vipAssignMsg',e.message,true)}}
 $('grantVip').onclick=()=>applyVip(true);$('revokeVip').onclick=()=>applyVip(false);
 
+
+async function loadAudioRoomBackground(){
+ try{
+  const {data,error}=await c.from('audio_room_settings').select('background_url,background_type').eq('id',1).maybeSingle();
+  if(error)throw error;
+  const p=$('audioRoomBackgroundPreview');p.replaceChildren();
+  if(data&&data.background_url){
+   const el=data.background_type&&data.background_type.startsWith('video/')?document.createElement('video'):document.createElement('img');
+   el.src=data.background_url;
+   if(el.tagName==='VIDEO'){el.autoplay=true;el.loop=true;el.muted=true;el.playsInline=true}
+   el.style.cssText='width:100%;max-height:180px;object-fit:cover;display:block';p.append(el);
+   say('audioRoomBackgroundMsg','বর্তমান ব্যাকগ্রাউন্ড লোড হয়েছে।');
+  }else say('audioRoomBackgroundMsg','এখনো কোনো ব্যাকগ্রাউন্ড সেট করা হয়নি।');
+ }catch(e){say('audioRoomBackgroundMsg',e.message,true)}
+}
+$('saveAudioRoomBackground').onclick=async()=>{
+ const file=$('audioRoomBackgroundFile').files?.[0];
+ if(!file)return say('audioRoomBackgroundMsg','প্রথমে ছবি বা ভিডিও নির্বাচন করুন।',true);
+ if(file.size>25*1024*1024)return say('audioRoomBackgroundMsg','ফাইল ২৫ MB-এর মধ্যে দিন।',true);
+ $('saveAudioRoomBackground').disabled=true;
+ try{
+  const ext=(file.name.split('.').pop()||'bin').toLowerCase(),path='master/room-background.'+ext;
+  const {error:upError}=await c.storage.from('audio-room-backgrounds').upload(path,file,{upsert:true,contentType:file.type});
+  if(upError)throw upError;
+  const {data:pub}=c.storage.from('audio-room-backgrounds').getPublicUrl(path);
+  const {error:saveError}=await c.from('audio_room_settings').upsert({id:1,background_url:pub.publicUrl,background_type:file.type,updated_by:user.id,updated_at:new Date().toISOString()},{onConflict:'id'});
+  if(saveError)throw saveError;
+  say('audioRoomBackgroundMsg','Audio Room-এর নতুন Background সংরক্ষিত হয়েছে।');
+  $('audioRoomBackgroundFile').value='';await loadAudioRoomBackground();
+ }catch(e){say('audioRoomBackgroundMsg',e.message,true)}finally{$('saveAudioRoomBackground').disabled=false}
+};
+$('clearAudioRoomBackground').onclick=async()=>{
+ if(!confirm('Audio Room-এর বর্তমান Background সরিয়ে দেবেন?'))return;
+ try{
+  const {error}=await c.from('audio_room_settings').update({background_url:null,background_type:null,updated_by:user.id,updated_at:new Date().toISOString()}).eq('id',1);
+  if(error)throw error;say('audioRoomBackgroundMsg','Background সরানো হয়েছে।');await loadAudioRoomBackground();
+ }catch(e){say('audioRoomBackgroundMsg',e.message,true)}
+};
 async function refresh(){try{const b=await rpc('tiger_live_get_diamond_reserve_balance');$('balance').textContent=Number(b||0).toLocaleString()}catch(e){say('topMsg',e.message,true)}}
 $('refresh').onclick=refresh;
 $('mintBtn').onclick=async()=>{if(busy)return;const n=amount('mintAmount');if(!n)return say('mintMsg','সঠিক Diamond Amount লিখুন।',true);busy=true;$('mintBtn').disabled=true;say('mintMsg','Diamond তৈরি হচ্ছে…');try{const b=await rpc('tiger_live_owner_mint_diamonds',{p_diamonds:n,p_request_key:crypto.randomUUID(),p_description:$('mintNote').value.trim()||null});say('mintMsg','সফল! Reserve Balance: '+Number(b).toLocaleString());$('mintAmount').value='';await refresh()}catch(e){say('mintMsg',e.message,true)}finally{busy=false;$('mintBtn').disabled=false}};
@@ -82,7 +121,7 @@ async function history(){say('historyMsg','History লোড হচ্ছে…'
 $('historyBtn').onclick=history;
 async function loadAdmins(){if(!owner)return;try{const rows=await rpc('tiger_live_owner_list_admins');$('admins').innerHTML=(rows||[]).map(a=>'<div class="adminrow"><div><b>'+esc(a.username||a.tiger_id||'Admin')+'</b><small class="muted">'+esc(a.tiger_id||a.user_id)+'</small></div><label class="check"><input type="checkbox" data-admin="'+esc(a.user_id)+'"> Diamond Management</label></div>').join('')||'<div class="muted">এখনো কোনো Admin তৈরি করা হয়নি।</div>';for(const a of rows||[]){const perms=await rpc('tiger_live_owner_get_admin_permissions',{p_user_id:a.user_id});const cb=document.querySelector('[data-admin="'+a.user_id+'"]');if(cb)cb.checked=(perms||[]).some(p=>p.permission==='diamond_management'&&p.is_enabled)}$('admins').querySelectorAll('input[data-admin]').forEach(cb=>cb.onchange=async()=>{cb.disabled=true;try{await rpc('tiger_live_owner_set_permission',{p_user_id:cb.dataset.admin,p_permission:'diamond_management',p_enabled:cb.checked});say('adminMsg','Admin permission আপডেট হয়েছে।')}catch(e){cb.checked=!cb.checked;say('adminMsg',e.message,true)}finally{cb.disabled=false}})}catch(e){say('adminMsg',e.message,true)}}
 $('logout').onclick=async()=>{await c.auth.signOut();location.replace('./')};
-fillVipLevels();await loadVipCatalog();await refresh();await loadAdmins();if(owner)await loadIdentityLists();
+fillVipLevels();await loadVipCatalog();await loadAudioRoomBackground();await refresh();await loadAdmins();if(owner)await loadIdentityLists();
 }catch(e){document.body.innerHTML='<main class="wrap"><section class="hero"><h1>Panel unavailable</h1><p class="muted">'+esc(e.message)+'</p><a class="back" href="./home.html">Home</a></section></main>'}
 })();
 </script></body></html>
