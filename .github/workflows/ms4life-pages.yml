@@ -1,19 +1,15 @@
-name: Deploy MH(4)LIFE Chrome Test
+name: Deploy MS(4)LIFE Clean Login
 on:
   workflow_dispatch:
   push:
-    branches:
-      - rebuild-clean-20261212
-    paths:
-      - "index.html"
-      - "supabase.js"
-      - ".github/workflows/mh4life-pages.yml"
+    branches: [ms4life-clean-start]
+    paths: [index.html, supabase.js, .github/workflows/ms4life-pages.yml]
 permissions:
   contents: read
   pages: write
   id-token: write
 concurrency:
-  group: mh4life-pages
+  group: ms4life-clean-pages
   cancel-in-progress: true
 jobs:
   deploy:
@@ -22,23 +18,19 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout MH(4)LIFE
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
-          ref: rebuild-clean-20261212
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
+          ref: ms4life-clean-start
+      - uses: actions/configure-pages@v5
         with:
           enablement: true
-      - name: Prepare website
-        run: |
+      - run: |
           mkdir -p public
           cp index.html supabase.js public/
           touch public/.nojekyll
-      - name: Upload website
-        uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v3
         with:
           path: public
-      - name: Deploy website
+      - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
