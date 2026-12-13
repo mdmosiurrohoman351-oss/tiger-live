@@ -37,7 +37,7 @@ body{padding-bottom:0}
 </style></head><body><main class="wrap"><header class="top"><button class="back" id="back">← Back</button><div class="brand">MS(4)LIFE</div><span style="font-size:10px;letter-spacing:1px;color:#b9cbbf">PROFILE</span></header>
 <section class="profile-shell"><div class="cover"><span class="cover-label">MS(4)LIFE COMMUNITY</span></div><div class="hero"><div class="avatar-wrap"><div id="photo"></div></div><div class="name" id="name">Loading profile…</div><div class="identity" id="identity">ID: —</div><div class="username" id="username"></div><div class="badges"><span class="badge">✦ VIP</span><span class="badge">✧ BFP</span></div>
 <div class="profile-economy" id="profileEconomy"><div class="economy-item"><span>💎 Diamonds</span><b id="profileDiamondBalance">Loading…</b></div><div class="economy-item"><span>⭐ ID Level</span><b id="profileIdLevel">Loading…</b></div></div><div class="bio" id="bio"></div><div class="stats"><div class="stat"><b id="followers">—</b><small>Followers</small></div><div class="stat"><b id="following">—</b><small>Following</small></div><div class="stat"><b id="visits">—</b><small>Profile Visits</small></div></div><div class="actions"><button class="btn hidden" id="follow">Follow</button><button class="btn secondary hidden" id="editToggle">Edit Profile</button><button class="btn hidden" id="ownerPanelAccess" type="button">♛ Master Owner Panel</button><button class="btn secondary" id="giftBtn" type="button">🎁 Gift</button></div></div></section>
-<section class="workspace">
+<section class="workspace" id="profileWorkspace">
 <aside class="sidebar" aria-label="Host profile menu"><div class="sidebar-title">HOST MENU</div>
 <button class="nav-item active" data-view="overview"><span class="nav-ico">⌂</span>Overview</button>
 <button class="nav-item" data-view="photos"><span class="nav-ico">🖼</span>Photos & Albums</button>
@@ -77,8 +77,8 @@ body{padding-bottom:0}
   const {data:{session},error:se}=await db.auth.getSession();if(se||!session){location.replace("./");return}
   const me=session.user.id,target=new URLSearchParams(location.search).get("id")||me,isMine=target===me;
   if(isMine){try{const {data:ownerAccess,error:ownerError}=await db.rpc("is_tiger_live_owner");if(!ownerError&&ownerAccess===true){$("ownerPanelAccess").classList.remove("hidden");$("ownerPanelAccess").onclick=()=>location.href="./owner.html"}}catch(ownerCheckError){console.warn("Owner access check unavailable",ownerCheckError)}}
-  const {data:p,error}=await db.from("profiles").select("id,username,full_name,display_name,avatar_url,tiger_id,tiger_serial_id,about_me,created_at").eq("id",target).maybeSingle();
-  if(error)throw error;if(!p)throw Error("Profile not found or access denied");
+  const {data:publicRows,error}=await db.rpc("get_public_profiles",{p_profile_ids:[target]});
+  if(error)throw error;const p=(publicRows||[])[0];if(!p)throw Error("Profile not found or unavailable");
   const setPhoto=url=>{$("photo").className=url?"":"fallback";$("photo").innerHTML=url?'<img class="avatar" src="'+esc(url)+'" alt="Profile photo">':'<div class="fallback">👤</div>'};
   const setProfile=profile=>{$("name").textContent=profile.display_name||profile.full_name||profile.username||"MS(4)LIFE User";$("identity").textContent="ID: "+(profile.tiger_id||profile.tiger_serial_id||"—");$("username").textContent=profile.username?"@"+profile.username:"";$("bio").textContent=profile.about_me||"";setPhoto(profile.avatar_url)};
   setProfile(p);
@@ -107,7 +107,7 @@ body{padding-bottom:0}
      const {data:updated,error:updateError}=await db.from("profiles").update({display_name:name,about_me:about}).eq("id",me).select("id,display_name,about_me").maybeSingle();
      if(updateError)throw updateError;
      if(!updated)throw new Error("Your profile row was not updated. Please sign out and sign in again, then retry.");
-     const {data:latest,error:readError}=await db.from("profiles").select("id,username,full_name,display_name,avatar_url,tiger_id,tiger_serial_id,about_me,created_at").eq("id",me).single();
+     const {data:latestRows,error:readError}=await db.rpc("get_public_profiles",{p_profile_ids:[me]});const latest=(latestRows||[])[0];
      if(readError)throw readError;
      Object.assign(p,latest);setProfile(p);
      $("displayName").value=p.display_name||p.full_name||"";
@@ -120,6 +120,7 @@ body{padding-bottom:0}
    };
    $("uploadAvatar").onclick=async()=>{const file=$("avatarFile").files?.[0];if(!file){say("message","Please choose a photo first.");return}if(!/^image\/(jpeg|png|webp)$/.test(file.type)||file.size>5*1024*1024){say("message","Choose JPG, PNG or WebP up to 5 MB.");return}const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg",path=me+"/avatar-"+Date.now()+"."+ext;const {error:upErr}=await db.storage.from("tiger-live-avatars").upload(path,file,{upsert:true,contentType:file.type});if(upErr){say("message","Photo upload failed: "+upErr.message);return}const {data:u}=db.storage.from("tiger-live-avatars").getPublicUrl(path);const {error:saveErr}=await db.from("profiles").update({avatar_url:u.publicUrl}).eq("id",me);if(saveErr){say("message","Photo uploaded but profile save failed: "+saveErr.message);return}p.avatar_url=u.publicUrl;setPhoto(u.publicUrl);say("message","Profile photo uploaded and saved.")};
   }else{
+   $("profileEconomy").classList.add("hidden");$("profileWorkspace").classList.add("hidden");
    $("follow").classList.remove("hidden");const {data:existing}=await db.from("tiger_live_follows").select("follower_id").eq("follower_id",me).eq("following_id",target).maybeSingle();$("follow").textContent=existing?"Following":"Follow";
    $("follow").onclick=async()=>{const btn=$("follow");btn.disabled=true;const res=existing||btn.textContent==="Following"?await db.from("tiger_live_follows").delete().eq("follower_id",me).eq("following_id",target):await db.from("tiger_live_follows").insert({follower_id:me,following_id:target});btn.disabled=false;if(res.error){alert(res.error.message);return}location.reload()};
    await db.from("tiger_live_profile_visits").upsert({profile_id:target,visitor_id:me,last_visited_at:new Date().toISOString()},{onConflict:"profile_id,visitor_id"});
