@@ -1,15 +1,6 @@
 name: Deploy MS(4)LIFE
 on:
   workflow_dispatch:
-  push:
-    branches: [main, ms4life-clean-start]
-    paths:
-      - index.html
-      - home.html
-      - audio-live.html
-      - video-live.html
-      - supabase.js
-      - .github/workflows/ms4life-pages.yml
 permissions:
   contents: read
   pages: write
