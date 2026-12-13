@@ -76,7 +76,8 @@
   channel.on("broadcast",{event:"seat-kick"},async({payload})=>{if(payload?.user_id===me){mySeat=null;await channel.untrack();alert("হোস্ট আপনাকে সিট থেকে সরিয়েছেন।")}});
   channel.on("broadcast",{event:"seat-left"},()=>renderSeats());
   channel.on("broadcast",{event:"chat"},({payload})=>{if(payload?.user_id!==me){const sender=joined[payload?.user_id];addMessage(payload.name,payload.text,false,payload.avatar_url||avatarUrl(sender)||"")}});
-  await loadGiftCatalog();\n  await channel.subscribe(async status=>{if(status==="SUBSCRIBED"){if(isHost)roomStartedAt=Date.now();mySeat=isHost?1:null;await channel.track({...myProfile,user_id:me,display_name:myName,seat_no:mySeat,room_started_at:isHost?roomStartedAt:null});if(isHost){$("liveOff").style.display="inline-flex"}updateTimer()}});
+  await loadGiftCatalog();
+  await channel.subscribe(async status=>{if(status==="SUBSCRIBED"){if(isHost)roomStartedAt=Date.now();mySeat=isHost?1:null;await channel.track({...myProfile,user_id:me,display_name:myName,seat_no:mySeat,room_started_at:isHost?roomStartedAt:null});if(isHost){$("liveOff").style.display="inline-flex"}updateTimer()}});
     $("liveOff").onclick=async()=>{if(!isHost)return;const a=$("musicPlayer");a.pause();await send("room-closed",{host_id:me});await channel.untrack();await channel.unsubscribe();location.replace("./home.html")};
   $("mute").onclick=async()=>{if(isHost){alert("হোস্টের মিউট কন্ট্রোল সিটে থাকা ইউজার নির্বাচন করে ব্যবহার করুন।");return}roomMuted=!roomMuted;$("mute").classList.toggle("active",roomMuted);$("mute").querySelector("small").textContent=roomMuted?"Muted":"Mute";await send("user-mute-status",{user_id:me,muted:roomMuted})};
   channel.on("broadcast",{event:"user-mute-status"},({payload})=>{if(isHost){if(payload.muted)muted.add(payload.user_id);else muted.delete(payload.user_id);renderSeats()}});
