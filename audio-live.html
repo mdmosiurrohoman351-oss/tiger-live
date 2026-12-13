@@ -74,7 +74,14 @@
   bgRoot.style.cssText="position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0,#54345e,#151222 48%,#090811);background-size:cover;background-position:center;background-repeat:no-repeat";
   function applyRoomBg(url,type){bgRoot.replaceChildren();bgRoot.style.backgroundImage="none";if(type&&type.startsWith("video/")){const v=document.createElement("video");v.src=url;v.autoplay=true;v.loop=true;v.muted=true;v.playsInline=true;v.style.cssText="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75";bgRoot.append(v)}else if(url){bgRoot.style.backgroundImage="linear-gradient(#09081155,#09081166),url(\""+url+"\")"}}
   async function loadRoomBg(){try{const {data,error}=await db.from("audio_room_settings").select("background_url,background_type").eq("id",1).maybeSingle();if(!error&&data?.background_url)applyRoomBg(data.background_url,data.background_type)}catch(e){console.warn("Room background load",e)}}
-  loadRoomBg();$("musicFile").onchange=async()=>{const f=$("musicFile").files?.[0];if(!f)return;const a=$("musicPlayer");a.src=URL.createObjectURL(f);try{await a.play();$("musicBtn").classList.add("active")}catch(e){alert("এই ডিভাইসে গান চালানো যায়নি")}};
+  loadRoomBg();
+  const roomBgChannel=db.channel("mh4life-audio-room-background")
+    .on("postgres_changes",{event:"UPDATE",schema:"public",table:"audio_room_settings",filter:"id=eq.1"},payload=>{
+      const next=payload.new||{};
+      applyRoomBg(next.background_url||null,next.background_type||null);
+    })
+    .subscribe();
+  $("musicFile").onchange=async()=>{const f=$("musicFile").files?.[0];if(!f)return;const a=$("musicPlayer");a.src=URL.createObjectURL(f);try{await a.play();$("musicBtn").classList.add("active")}catch(e){alert("এই ডিভাইসে গান চালানো যায়নি")}};
   $("send").onclick=()=>{const v=$("message").value.trim();if(!v)return;addMessage(myName,v);$("message").value=""};$("message").onkeydown=e=>{if(e.key==="Enter")$("send").click()};
  
   $("exitSeat").onclick=async()=>{if(mySeat!=null){await channel.untrack();await send("seat-left",{user_id:me,seat_no:mySeat});mySeat=null;renderSeats()}else location.href="./home.html"};
