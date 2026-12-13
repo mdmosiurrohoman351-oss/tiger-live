@@ -57,7 +57,7 @@ const {data,error}=await c.auth.getSession();if(error||!data.session){location.r
 const owner=await rpc('is_tiger_live_owner');
 const allowed=owner||await rpc('tiger_live_admin_has_permission',{p_permission:'diamond_management'});
 if(!allowed){document.body.innerHTML='<main class="wrap"><section class="hero"><h1>Access Denied</h1><p class="muted">এই প্যানেল ব্যবহারের অনুমতি আপনার নেই।</p><a class="back" href="./home.html">Home</a></section></main>';return}
-if(!owner){$('permissionsSection').classList.add('hidden');$('mintBtn').classList.add('hidden');$('identityManagement').classList.add('hidden');$('vipManagement').classList.add('hidden')}
+if(!owner){$('audioRoomBackgroundSection').classList.add('hidden');$('permissionsSection').classList.add('hidden');$('mintBtn').classList.add('hidden');$('identityManagement').classList.add('hidden');$('vipManagement').classList.add('hidden')}
 
 
 async function loadIdentityLists(){if(!owner)return;try{const [rs,ag]=await Promise.all([rpc('tiger_live_owner_list_resellers'),rpc('tiger_live_owner_list_agencies')]);$('resellerList').innerHTML=(rs||[]).map(x=>'<div class="item"><div><b>'+esc(x.reseller_code)+'</b><small>'+esc(x.display_name)+' • TIGER ID: '+esc(x.tiger_id||'—')+'</small></div><div class="pill">'+(x.is_active?'Active':'Inactive')+'</div></div>').join('')||'<div class="muted">এখনো Reseller ID তৈরি হয়নি।</div>';$('agencyList').innerHTML=(ag||[]).map(x=>'<div class="item"><div><b>'+esc(x.agency_name)+' • '+esc(x.agency_code)+'</b><small>'+esc(x.display_name)+' • TIGER ID: '+esc(x.tiger_id||'—')+'</small></div><div class="pill">'+(x.is_active?'Active':'Inactive')+'</div></div>').join('')||'<div class="muted">এখনো Agency ID তৈরি হয়নি।</div>'}catch(e){say('resellerMsg',e.message,true)}}
