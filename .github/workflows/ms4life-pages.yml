@@ -7,6 +7,8 @@ on:
       - index.html
       - home.html
       - audio-live.html
+      - profile.html
+      - chats.html
       - supabase.js
       - .github/workflows/ms4life-pages.yml
 permissions:
@@ -27,11 +29,10 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-        with:
       - name: Prepare MS(4)LIFE site
         run: |
           mkdir -p public
-          cp index.html home.html audio-live.html supabase.js public/
+          cp index.html home.html audio-live.html profile.html chats.html supabase.js public/
           touch public/.nojekyll
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
