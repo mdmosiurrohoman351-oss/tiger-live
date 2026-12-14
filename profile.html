@@ -1,5 +1,186 @@
-<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10091d"><title>My Profile | MS(4)LIFE</title><style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#54336b,transparent 45%),#090711;color:#fff;font:14px system-ui}.wrap{max-width:620px;margin:auto;padding:18px 14px 40px}.bar{display:flex;justify-content:space-between;align-items:center}.btn{border:1px solid #e7c77b77;background:#ffffff10;color:#f4d58e;border-radius:12px;padding:10px 13px}.card{margin-top:18px;padding:20px;border:1px solid #e7c77b66;border-radius:20px;background:linear-gradient(145deg,#30213e,#100d1b)}h1{font-size:21px;color:#f4d58e;margin:0}label{display:block;margin:13px 0 6px;color:#d9cfe2}input,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #ffffff25;background:#100d1b;color:#fff;font:inherit}textarea{min-height:90px;resize:vertical}.avatar{width:100px;height:100px;border-radius:50%;object-fit:cover;border:2px solid #f4d58e;background:#2b2037;display:block;margin:18px auto 8px}.id{text-align:center;color:#bfb0cf}.save{width:100%;margin-top:18px;background:linear-gradient(120deg,#f1d08b,#b77b47);color:#24152d;font-weight:800;border:0;border-radius:13px;padding:14px}.status{color:#f4d58e;min-height:20px;margin-top:10px}
-</style></head><body><main class="wrap"><div class="bar"><button class="btn" id="back">← Home</button><button class="btn" id="logout">Logout</button></div><section class="card"><h1>My Profile</h1><img id="avatar" class="avatar" alt="Profile photo"><div id="serial" class="id">Profile loading…</div><label for="name">Display Name</label><input id="name" maxlength="60"><label for="avatarUrl">Profile Photo URL</label><input id="avatarUrl" type="url" placeholder="https://…"><label for="about">About Me</label><textarea id="about" maxlength="500"></textarea><button id="save" class="save">Save Profile</button><div id="status" class="status" role="status"></div></section></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase.js"></script><script>
-(async()=>{const db=window.mh4Supabase,$=id=>document.getElementById(id);const {data:{session},error}=await db.auth.getSession();if(error||!session){location.replace("./");return}const me=session.user.id;let profile=null;const say=t=>$("status").textContent=t;$("back").onclick=()=>location.href="./home.html";$("logout").onclick=async()=>{await db.auth.signOut();location.replace("./")};async function load(){const {data,error}=await db.from("profiles").select("id,full_name,display_name,avatar_url,about_me,tiger_id,tiger_serial_id").eq("id",me).maybeSingle();if(error||!data){say("Profile load failed: "+(error?.message||"No profile"));return}profile=data;$("name").value=data.display_name||data.full_name||"";$("avatarUrl").value=data.avatar_url||"";$("about").value=data.about_me||"";$("serial").textContent="ID: "+(data.tiger_serial_id||data.tiger_id||"—");$("avatar").src=data.avatar_url||"";$("avatar").style.visibility=data.avatar_url?"visible":"hidden"}$("avatarUrl").addEventListener("input",()=>{$("avatar").src=$("avatarUrl").value.trim();$("avatar").style.visibility=$("avatarUrl").value.trim()?"visible":"hidden"});$("save").onclick=async()=>{const name=$("name").value.trim(),url=$("avatarUrl").value.trim(),about=$("about").value.trim();if(name.length<2){say("নাম কমপক্ষে ২ অক্ষরের হতে হবে।");return}if(url&&!/^https?:\/\//i.test(url)){say("সঠিক https/http Photo URL দিন।");return}$("save").disabled=true;say("Saving…");const {error}=await db.from("profiles").update({display_name:name,full_name:name,avatar_url:url||null,about_me:about}).eq("id",me);$("save").disabled=false;say(error?"Save failed: "+error.message:"Profile saved successfully.");if(!error)await load()};await load()})();
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07130f"><title>MS(4)LIFE — Profile</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -8%,#286c4d 0%,transparent 48%),#07130f;color:#f5f7f5;font:14px system-ui,sans-serif;min-height:100vh;padding-bottom:34px}.wrap{max-width:620px;margin:auto;padding:14px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.back{background:#ffffff10;border:1px solid #ffffff20;color:white;border-radius:11px;padding:9px 12px}.brand{font-weight:900;letter-spacing:1px;color:#e8d19a}.profile-shell{overflow:hidden;border:1px solid #c6a45c55;border-radius:22px;background:linear-gradient(145deg,#142d21,#0c1913 65%,#1b2d20);box-shadow:0 12px 35px #0008, inset 0 1px #ffffff18}.cover{height:142px;background:radial-gradient(circle at 75% 20%,#b08b4933,transparent 35%),linear-gradient(125deg,#173d2b,#244d37 48%,#101d16);position:relative}.cover:after{content:"";position:absolute;inset:9px;border:1px solid #d7bd7850;border-radius:15px}.cover-label{position:absolute;right:18px;top:18px;color:#e5d09d;font-size:10px;letter-spacing:2px}.hero{text-align:center;padding:0 17px 18px}.avatar-wrap{width:112px;height:112px;margin:-56px auto 0;position:relative;z-index:1;padding:4px;border-radius:50%;background:linear-gradient(135deg,#fff0b0,#a77b32,#f4dfa0,#795321);box-shadow:0 0 0 5px #0d1c14,0 0 25px #c6a45c55}.avatar-wrap{width:112px;height:112px;min-width:112px;min-height:112px;flex:0 0 112px;overflow:hidden;isolation:isolate}.avatar-wrap #photo{display:block;width:100%;height:100%;min-width:0;min-height:0;border-radius:50%;overflow:hidden;line-height:0}.avatar{display:block;width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;object-position:center;border-radius:50%;border:3px solid #13251a;background:#254638}.fallback{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:#254638;font-size:42px}.name{font-size:23px;font-weight:850;margin:12px 0 5px;letter-spacing:.2px}.identity{color:#e2ca8d;font-size:12px;font-weight:700;letter-spacing:.5px}.username{color:#b9cbbf;font-size:11px;margin-top:4px}.badges{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:10px 0}.badge{border:1px solid #c8a86a66;background:linear-gradient(135deg,#624b22,#302515);color:#f5dfa1;border-radius:20px;padding:4px 10px;font-size:10px;font-weight:800}.profile-economy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px auto 0;max-width:390px}.economy-item{display:flex;flex-direction:column;gap:5px;padding:10px 8px;border:1px solid #d6b86d55;border-radius:12px;background:linear-gradient(145deg,#ffffff12,#ffffff05);box-shadow:inset 0 1px #fff2}.economy-item span{font-size:10px;color:#cbbd91;font-weight:700}.economy-item b{font-size:16px;color:#ffe6a3;font-variant-numeric:tabular-nums}.economy-item:last-child b{color:#a9e9cf}.bio{color:#d5e1d9;line-height:1.5;margin:12px auto 0;max-width:440px;font-size:12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:17px 0 0}.stat{background:#ffffff09;border:1px solid #ffffff12;border-radius:13px;padding:10px 5px}.stat b{display:block;font-size:18px;color:#f4e4b8}.stat small{font-size:10px;color:#b8c9c0}.actions{display:flex;justify-content:center;gap:9px;margin-top:15px;flex-wrap:wrap}.btn{border:0;border-radius:11px;padding:10px 18px;font-weight:750;background:linear-gradient(135deg,#f1d995,#b58b43);color:#1a211b}.btn.secondary{background:#ffffff12;color:white;border:1px solid #ffffff25}.section{margin-top:13px;background:#10221b;border:1px solid #ffffff18;border-radius:17px;padding:14px}.section h2{font-size:13px;margin:0 0 11px;color:#ecd69c}.menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.menu-item{display:flex;align-items:center;gap:9px;padding:11px 10px;border-radius:12px;background:#ffffff08;border:1px solid #ffffff10;color:#e3ece6;font-size:12px}.menu-item span{font-size:17px}.field{display:block;width:100%;margin:8px 0;padding:11px;border-radius:10px;border:1px solid #ffffff20;background:#091710;color:white}.hidden{display:none!important}.notice{font-size:12px;color:#b8c9c0;min-height:18px}
+
+/* MS(4)LIFE host workspace — additive styles, preserving the existing luxury green/gold profile */
+body{padding-bottom:0}
+.workspace{display:grid;grid-template-columns:132px minmax(0,1fr);gap:10px;margin-top:13px;align-items:stretch}
+.sidebar{position:sticky;top:8px;align-self:start;max-height:calc(100svh - 16px);overflow:auto;background:linear-gradient(160deg,#142b20,#0c1913);border:1px solid #c6a45c55;border-radius:17px;padding:8px;box-shadow:0 10px 28px #0007}
+.sidebar-title{font-size:9px;letter-spacing:1.4px;color:#e2ca8d;font-weight:900;padding:7px 6px 10px}
+.nav-item{width:100%;display:flex;align-items:center;gap:7px;text-align:left;border:1px solid transparent;border-radius:10px;padding:10px 7px;margin:2px 0;background:transparent;color:#dce8df;font:650 10px system-ui;cursor:pointer;min-height:39px}
+.nav-item .nav-ico{font-size:15px;width:18px;text-align:center;flex:none}
+.nav-item.active{background:linear-gradient(120deg,#594525,#2b281b);border-color:#d6b86d77;color:#ffe8ad;box-shadow:inset 0 1px #fff2}
+.page-panel{min-width:0;min-height:440px;background:linear-gradient(145deg,#14291f,#0b1711 70%,#18291e);border:1px solid #c6a45c44;border-radius:17px;padding:14px;box-shadow:0 12px 30px #0006}
+.page-head{display:flex;align-items:center;gap:9px;border-bottom:1px solid #ffffff18;padding-bottom:11px;margin-bottom:13px}
+.page-head h2{margin:0;color:#ecd69c;font-size:15px;flex:1}
+.page-back{display:none;border:1px solid #c6a45c66;background:#ffffff0c;color:#f5e6bd;border-radius:9px;padding:7px 10px}
+.page-sub{color:#b9cbbf;font-size:11px;line-height:1.5;margin:-3px 0 13px}
+.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.feature-card{background:#ffffff09;border:1px solid #ffffff18;border-radius:13px;padding:12px;min-width:0}
+.feature-card b{display:block;color:#f1dfb4;font-size:12px;margin-bottom:5px}
+.feature-card p{margin:0;color:#b9cbbf;font-size:10px;line-height:1.5}
+.feature-icon{font-size:21px;margin-bottom:7px}
+.action-btn{border:1px solid #d5b66d88;border-radius:9px;background:linear-gradient(130deg,#e9d18e,#a87c37);color:#172017;font-weight:800;padding:9px 12px;font-size:11px;cursor:pointer}
+.action-btn.alt{background:#ffffff0d;color:#f0e3c3;border-color:#ffffff2b}
+.page-field{width:100%;background:#08150f;color:white;border:1px solid #ffffff28;border-radius:9px;padding:10px;margin:5px 0 10px}
+.seat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.seat{border:1px solid #c6a45c55;background:#ffffff08;color:#e9dfc8;border-radius:12px;min-height:68px;padding:8px 3px;font-size:10px;cursor:pointer}
+.seat.locked{border-color:#a65b5b;background:#5b202033;color:#ffc2b8}
+.seat.selected{outline:2px solid #e6c879;background:#6a552633}
+.mini-list{display:grid;gap:8px}
+.mini-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;border-radius:10px;background:#ffffff08;border:1px solid #ffffff13;color:#dce8df;font-size:11px}
+#workspaceContent .section{margin-top:12px}
+@media(max-width:430px){.wrap{padding:9px}.workspace{grid-template-columns:108px minmax(0,1fr);gap:7px}.sidebar{padding:6px;border-radius:13px}.nav-item{font-size:9px;padding:9px 5px;gap:5px}.nav-item .nav-ico{font-size:14px;width:16px}.page-panel{padding:10px;border-radius:13px}.feature-grid{grid-template-columns:1fr}.seat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.page-head h2{font-size:13px}}
+@media(min-width:700px){.workspace{grid-template-columns:165px minmax(0,1fr)}.nav-item{font-size:11px}.feature-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+</style></head><body><main class="wrap"><header class="top"><button class="back" id="back">← Back</button><div class="brand">MS(4)LIFE</div><span style="font-size:10px;letter-spacing:1px;color:#b9cbbf">PROFILE</span></header>
+<section class="profile-shell"><div class="cover"><span class="cover-label">MS(4)LIFE COMMUNITY</span></div><div class="hero"><div class="avatar-wrap"><div id="photo"></div></div><div class="name" id="name">Loading profile…</div><div class="identity" id="identity">ID: —</div><div class="username" id="username"></div><div class="badges"><span class="badge">✦ VIP</span><span class="badge">✧ BFP</span></div>
+<div class="profile-economy" id="profileEconomy"><div class="economy-item"><span>💎 Diamonds</span><b id="profileDiamondBalance">Loading…</b></div><div class="economy-item"><span>⭐ ID Level</span><b id="profileIdLevel">Loading…</b></div></div><div class="bio" id="bio"></div><div class="stats"><div class="stat"><b id="followers">—</b><small>Followers</small></div><div class="stat"><b id="following">—</b><small>Following</small></div><div class="stat"><b id="visits">—</b><small>Profile Visits</small></div></div><div class="actions"><button class="btn hidden" id="follow">Follow</button><button class="btn secondary hidden" id="editToggle">Edit Profile</button><button class="btn hidden" id="ownerPanelAccess" type="button">♛ Master Owner Panel</button><button class="btn secondary" id="giftBtn" type="button">🎁 Gift</button><button class="btn secondary" id="shareProfile" type="button">↗ Share Profile</button></div></div></section>
+<section class="workspace" id="profileWorkspace">
+<aside class="sidebar" aria-label="Host profile menu"><div class="sidebar-title">HOST MENU</div>
+<button class="nav-item active" data-view="overview"><span class="nav-ico">⌂</span>Overview</button>
+<button class="nav-item" data-view="photos"><span class="nav-ico">🖼</span>Photos & Albums</button>
+<button class="nav-item" data-view="history"><span class="nav-ico">📡</span>Live History</button>
+<button class="nav-item" data-view="gifts"><span class="nav-ico">🎁</span>My Gifts</button>
+<button class="nav-item" data-view="vip"><span class="nav-ico">🏅</span>VIP & Badges</button>
+<button class="nav-item" data-view="agency"><span class="nav-ico">🏢</span>Agency</button>
+<button class="nav-item" data-view="locker"><span class="nav-ico">🔐</span>My Locker</button>
+<button class="nav-item" data-view="seating"><span class="nav-ico">💺</span>Seating</button>
+<button class="nav-item" data-view="wallet"><span class="nav-ico">💎</span>My Wallet</button>
+<button class="nav-item" data-view="friends"><span class="nav-ico">👥</span>Friends</button>
+<button class="nav-item" data-view="family"><span class="nav-ico">👨‍👩‍👧</span>Family</button>
+<button class="nav-item" data-view="ranking"><span class="nav-ico">🏆</span>Ranking</button>
+<button class="nav-item" data-view="tasks"><span class="nav-ico">🎯</span>Tasks & Rewards</button>
+<button class="nav-item" data-view="messages"><span class="nav-ico">💬</span>Messages</button>
+<button class="nav-item" data-view="privacy"><span class="nav-ico">🛡</span>Privacy</button>
+<button class="nav-item" data-view="settings"><span class="nav-ico">⚙</span>Settings</button>
+</aside>
+<div id="workspaceContent" class="page-panel">
+<div class="page-head"><button class="page-back" id="pageBack">← Back</button><h2 id="pageTitle">Profile Overview</h2></div>
+<div id="pageBody"><p class="page-sub">Your host profile at a glance.</p><div class="feature-grid">
+<div class="feature-card"><div class="feature-icon">👤</div><b>Personal Profile</b><p>Display name, ID, profile photo and introduction.</p></div>
+<div class="feature-card"><div class="feature-icon">📊</div><b>Profile Statistics</b><p>Followers, following and profile visits.</p></div>
+<div class="feature-card"><div class="feature-icon">✨</div><b>Host Tools</b><p>Open a menu item to manage each part separately.</p></div>
+</div></div>
+<section class="section hidden" id="editor"><h2>Edit Your Profile</h2><label class="page-sub">Profile photo</label><input class="field" id="avatarFile" type="file" accept="image/jpeg,image/png,image/webp"><button class="btn secondary" id="uploadAvatar" type="button">Upload & Save Photo</button><input class="field" id="displayName" maxlength="40" placeholder="Display name"><textarea class="field" id="about" maxlength="160" rows="3" placeholder="About me (max 160 characters)"></textarea><button class="btn" id="save">Save Name & Bio</button><div class="notice" id="message"></div></section>
+</div></section></main><script>
+(async()=>{
+ const $=id=>document.getElementById(id), c=window.mh4Supabase;
+ $("back").onclick=()=>location.href="./home.html";
+ const say=(id,msg)=>{const el=$(id);if(el)el.textContent=msg};
+ const esc=s=>String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+ const fmt=n=>Number(n||0).toLocaleString();
+ try{
+  if(!c){const load=src=>new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)});await load("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2");await load("./supabase.js");}
+  const db=window.mh4Supabase;if(!db)throw Error("Database client unavailable");
+  const {data:{session},error:se}=await db.auth.getSession();if(se||!session){location.replace("./");return}
+  const me=session.user.id,target=new URLSearchParams(location.search).get("id")||me,isMine=target===me;
+  if(isMine){try{const {data:ownerAccess,error:ownerError}=await db.rpc("is_tiger_live_owner");if(!ownerError&&ownerAccess===true){$("ownerPanelAccess").classList.remove("hidden");$("ownerPanelAccess").onclick=()=>location.href="./owner.html"}}catch(ownerCheckError){console.warn("Owner access check unavailable",ownerCheckError)}}
+  const {data:publicRows,error}=await db.rpc("get_public_profiles",{p_profile_ids:[target]});
+  if(error)throw error;const p=(publicRows||[])[0];if(!p)throw Error("Profile not found or unavailable");
+  const setPhoto=url=>{$("photo").className=url?"":"fallback";$("photo").innerHTML=url?'<img class="avatar" src="'+esc(url)+'" alt="Profile photo">':'<div class="fallback">👤</div>'};
+  const setProfile=profile=>{$("name").textContent=profile.display_name||profile.full_name||profile.username||"MS(4)LIFE User";$("identity").textContent="ID: "+(profile.tiger_id||profile.tiger_serial_id||"—");$("username").textContent=profile.username?"@"+profile.username:"";$("bio").textContent=profile.about_me||"";setPhoto(profile.avatar_url)};
+  setProfile(p);
+  $("shareProfile").onclick=async()=>{const shareUrl=location.href,shareTitle=($("name").textContent||"MS(4)LIFE Profile"),shareText="View "+shareTitle+"'s MS(4)LIFE profile";try{if(navigator.share){await navigator.share({title:shareTitle,text:shareText,url:shareUrl});return}if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(shareUrl);alert("Profile link copied.");return}prompt("Copy profile link:",shareUrl)}catch(err){if(err?.name!=="AbortError")alert("Could not share this profile. Please copy the link manually.");}};
+  if(isMine){try{
+   const {data:stats,error:statsError}=await db.rpc("tiger_live_get_profile_diamond_stats",{p_profile_id:target});
+   if(statsError)throw statsError;
+   const stat=Array.isArray(stats)?stats[0]:stats;
+   $("profileDiamondBalance").textContent=Number(stat?.diamond_balance||0).toLocaleString();
+   $("profileIdLevel").textContent="Level "+Number(stat?.id_level||0).toLocaleString();
+  }catch(statsError){
+   console.warn("Profile Diamond/ID Level unavailable",statsError);
+   $("profileDiamondBalance").textContent="—";
+   $("profileIdLevel").textContent="—";
+  }}else{$("profileEconomy").classList.add("hidden");$("profileWorkspace").classList.add("hidden");}
+  const [f1,f2,v]=await Promise.all([db.from("tiger_live_follows").select("follower_id",{count:"exact",head:true}).eq("following_id",target),db.from("tiger_live_follows").select("following_id",{count:"exact",head:true}).eq("follower_id",target),db.from("tiger_live_profile_visits").select("visitor_id",{count:"exact",head:true}).eq("profile_id",target)]);
+  $("followers").textContent=fmt(f1.count);$("following").textContent=fmt(f2.count);$("visits").textContent=fmt(v.count);
+  if(isMine){
+   $("editToggle").classList.remove("hidden");$("displayName").value=p.display_name||p.full_name||"";$("about").value=p.about_me||"";
+   $("editToggle").onclick=()=>$("editor").classList.toggle("hidden");
+   $("save").onclick=async()=>{
+    const btn=$("save"),name=$("displayName").value.trim(),about=$("about").value.trim();
+    if(!name){say("message","Name cannot be empty.");return}
+    if(name.length>40||about.length>160){say("message","Name max 40 and bio max 160 characters.");return}
+    btn.disabled=true;btn.textContent="Saving…";say("message","Saving your profile…");
+    try{
+     const {data:updated,error:updateError}=await db.from("profiles").update({display_name:name,about_me:about}).eq("id",me).select("id,display_name,about_me").maybeSingle();
+     if(updateError)throw updateError;
+     if(!updated)throw new Error("Your profile row was not updated. Please sign out and sign in again, then retry.");
+     const {data:latestRows,error:readError}=await db.rpc("get_public_profiles",{p_profile_ids:[me]});const latest=(latestRows||[])[0];
+     if(readError)throw readError;
+     Object.assign(p,latest);setProfile(p);
+     $("displayName").value=p.display_name||p.full_name||"";
+     $("about").value=p.about_me||"";
+     say("message","✓ Profile saved and verified. It will remain after refresh.");
+    }catch(saveError){
+     console.error("Profile save failed",saveError);
+     say("message","Save failed: "+(saveError?.message||"Unknown database error"));
+    }finally{btn.disabled=false;btn.textContent="Save Name & Bio"}
+   };
+   $("uploadAvatar").onclick=async()=>{const file=$("avatarFile").files?.[0];if(!file){say("message","Please choose a photo first.");return}if(!/^image\/(jpeg|png|webp)$/.test(file.type)||file.size>5*1024*1024){say("message","Choose JPG, PNG or WebP up to 5 MB.");return}const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg",path=me+"/avatar-"+Date.now()+"."+ext;const {error:upErr}=await db.storage.from("tiger-live-avatars").upload(path,file,{upsert:true,contentType:file.type});if(upErr){say("message","Photo upload failed: "+upErr.message);return}const {data:u}=db.storage.from("tiger-live-avatars").getPublicUrl(path);const {error:saveErr}=await db.from("profiles").update({avatar_url:u.publicUrl}).eq("id",me);if(saveErr){say("message","Photo uploaded but profile save failed: "+saveErr.message);return}p.avatar_url=u.publicUrl;setPhoto(u.publicUrl);say("message","Profile photo uploaded and saved.")};
+  }else{
+   $("profileEconomy").classList.add("hidden");$("profileWorkspace").classList.add("hidden");
+   $("follow").classList.remove("hidden");const {data:existing}=await db.from("tiger_live_follows").select("follower_id").eq("follower_id",me).eq("following_id",target).maybeSingle();$("follow").textContent=existing?"Following":"Follow";
+   $("follow").onclick=async()=>{const btn=$("follow");btn.disabled=true;const res=existing||btn.textContent==="Following"?await db.from("tiger_live_follows").delete().eq("follower_id",me).eq("following_id",target):await db.from("tiger_live_follows").insert({follower_id:me,following_id:target});btn.disabled=false;if(res.error){alert(res.error.message);return}location.reload()};
+   await db.from("tiger_live_profile_visits").upsert({profile_id:target,visitor_id:me,last_visited_at:new Date().toISOString()},{onConflict:"profile_id,visitor_id"});
+   $("giftBtn").onclick=()=>alert("Gift sending is handled from a live room.");
+  }
+  const viewData={
+   photos:["Photos & Albums","Upload and manage images saved to your host profile."],
+   history:["Live History","Your recorded live sessions."],gifts:["My Gifts","Gift records received by this host."],
+   vip:["VIP & Badges","Your active VIP assignment and available profile frames."],
+   agency:["Agency","Your agency membership and assigned agency details."],
+   wallet:["My Wallet","Your wallet balance and transaction activity."],
+   friends:["Friends","Your accepted friends and friend requests."],family:["Family","Family membership and family activity."],
+   ranking:["Ranking","Host rankings and performance records."],tasks:["Tasks & Rewards","Host tasks and available rewards."],
+   messages:["Messages","Your recent conversations."],privacy:["Privacy & Security","Profile privacy and account security."],settings:["Settings","Manage your host profile settings."]
+  };
+  function pageHead(title,desc){$("pageTitle").textContent=title;$("pageBack").style.display="inline-block";$("pageBody").innerHTML='<p class="page-sub">'+esc(desc)+'</p>'}
+  function rows(items){return '<div class="mini-list">'+items.map(x=>'<div class="mini-row"><span>'+esc(x[0])+'</span><b>'+esc(x[1])+'</b></div>').join("")+'</div>'}
+  async function loadPhotos(){
+   pageHead("Photos & Albums","Upload images to your profile media album. Files are stored in your account.");
+   $("pageBody").innerHTML+='<input class="page-field" id="albumFile" type="file" accept="image/jpeg,image/png,image/webp"><input class="page-field" id="albumCaption" maxlength="100" placeholder="Photo caption"><select class="page-field" id="albumVisibility"><option value="public">Public</option><option value="private">Private</option></select><button class="action-btn" id="albumUpload">Upload Photo</button><div id="albumMessage" class="page-sub"></div><div id="albumList" class="mini-list"></div>';
+   const refresh=async()=>{const {data,error}=await db.from("host_profile_albums").select("id,storage_path,caption,visibility,created_at").eq("user_id",target).order("created_at",{ascending:false});if(error){say("albumList","Could not load albums: "+error.message);return} $("albumList").innerHTML=(data||[]).map(a=>'<div class="feature-card"><b>'+esc(a.caption||"Photo")+'</b><p>'+esc(a.visibility)+" · "+new Date(a.created_at).toLocaleDateString()+'</p><img src="'+esc(db.storage.from("host-profile-media").getPublicUrl(a.storage_path).data.publicUrl)+'" alt="" style="width:100%;border-radius:9px;margin:8px 0"><button class="action-btn alt" data-delete="'+a.id+'">Delete</button></div>').join("")||'<p class="page-sub">No photos uploaded yet.</p>';};
+   if(isMine){$("albumUpload").onclick=async()=>{const file=$("albumFile").files?.[0];if(!file||!/^image\/(jpeg|png|webp)$/.test(file.type)||file.size>10*1024*1024){say("albumMessage","Choose JPG, PNG or WebP up to 10 MB.");return}const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg",path=me+"/album-"+Date.now()+"."+ext;const up=await db.storage.from("host-profile-media").upload(path,file,{contentType:file.type});if(up.error){say("albumMessage",up.error.message);return}const ins=await db.from("host_profile_albums").insert({user_id:me,storage_path:path,caption:$("albumCaption").value.trim(),visibility:$("albumVisibility").value});if(ins.error){await db.storage.from("host-profile-media").remove([path]);say("albumMessage",ins.error.message);return}say("albumMessage","Photo uploaded.");await refresh()};$("albumList").onclick=async ev=>{const id=ev.target?.dataset?.delete;if(!id)return;const {data}=await db.from("host_profile_albums").select("id,storage_path").eq("id",id).eq("user_id",me).maybeSingle();if(!data)return;const del=await db.from("host_profile_albums").delete().eq("id",id).eq("user_id",me);if(del.error){say("albumMessage",del.error.message);return}await db.storage.from("host-profile-media").remove([data.storage_path]);await refresh()}}
+   await refresh();
+  }
+  async function loadLocker(){
+   pageHead("My Locker","Set a secure PIN. Five incorrect attempts trigger a 15-minute lockout.");
+   $("pageBody").innerHTML+='<div class="feature-card"><b id="lockerStatus">Checking locker…</b><input class="page-field" id="lockerPin" type="password" inputmode="numeric" maxlength="6" placeholder="4–6 digit PIN"><div style="display:flex;gap:7px;flex-wrap:wrap"><button class="action-btn" id="lockerSet">Set / Change PIN</button><button class="action-btn" id="lockerUnlock">Unlock</button><button class="action-btn alt" id="lockerLock">Lock Now</button></div><p id="lockerMessage" class="page-sub"></p></div>';
+   const status=async()=>{const {data,error}=await db.rpc("host_locker_status");if(error){say("lockerStatus","Locker status unavailable: "+error.message);return}say("lockerStatus",data.has_pin?(data.is_locked?"Locker is locked":"Locker is unlocked"):"No PIN set yet.")};await status();
+   $("lockerSet").onclick=async()=>{const pin=$("lockerPin").value;if(!/^\d{4,6}$/.test(pin)){say("lockerMessage","PIN must be 4–6 digits.");return}const {error}=await db.rpc("host_locker_set_pin",{p_pin:pin});say("lockerMessage",error?error.message:"PIN saved. Locker is now locked.");$("lockerPin").value="";await status()};
+   $("lockerUnlock").onclick=async()=>{const {error}=await db.rpc("host_locker_unlock",{p_pin:$("lockerPin").value});say("lockerMessage",error?error.message:"Locker unlocked.");$("lockerPin").value="";await status()};
+   $("lockerLock").onclick=async()=>{const {error}=await db.rpc("host_locker_lock");say("lockerMessage",error?error.message:"Locker locked.");await status()};
+  }
+  async function loadSeats(){
+   pageHead("Seating System","Manage your 18 host-room seats. Changes are saved to your account.");
+   $("pageBody").innerHTML+='<p class="page-sub">Tap a seat to lock or unlock it. Add a user UUID to assign a seat.</p><input class="page-field" id="seatUser" placeholder="User UUID for seat assignment (optional)"><div id="seatGrid" class="seat-grid"></div><p id="seatMessage" class="page-sub"></p>';
+   const {data,error}=await db.from("host_profile_seats").select("*").eq("user_id",target).order("seat_no");
+   if(error){say("seatMessage","Seat system unavailable: "+error.message);return}
+   const map=new Map((data||[]).map(s=>[s.seat_no,s]));const grid=$("seatGrid");
+   for(let i=1;i<=18;i++){let s=map.get(i);if(!s)s={seat_no:i,is_locked:false,occupant_user_id:null};const b=document.createElement("button");b.className="seat"+(s.is_locked?" locked":"")+(s.occupant_user_id?" selected":"");b.innerHTML=(s.is_locked?"🔒":"💺")+" Seat "+i+"<br><small>"+(s.is_locked?"Locked":s.occupant_user_id?"Assigned":"Available")+"</small>";b.onclick=async()=>{if(!isMine)return;const assign=$("seatUser").value.trim();const next={user_id:me,seat_no:i,is_locked:assign?false:!s.is_locked,occupant_user_id:assign||null,updated_at:new Date().toISOString()};const {error}=await db.from("host_profile_seats").upsert(next,{onConflict:"user_id,seat_no"});if(error){say("seatMessage",error.message);return}say("seatMessage",assign?"Seat "+i+" assigned to "+assign+".":"Seat "+i+" lock status saved.");$("seatUser").value="";await loadSeats()};b.disabled=!isMine;grid.appendChild(b)}
+   if(isMine){grid.addEventListener("contextmenu",ev=>ev.preventDefault());}
+  }
+  async function loadDataView(key){
+   const [title,desc]=viewData[key];pageHead(title,desc);
+   if(key==="photos")return loadPhotos();if(key==="locker")return loadLocker();if(key==="seating")return loadSeats();
+   if(key==="history"){const {data,error}=await db.from("tiger_live_live_rooms").select("room_title,room_type,created_at,ended_at,is_live").eq("host_user_id",target).order("created_at",{ascending:false}).limit(30);$("pageBody").innerHTML+=error?'<p class="page-sub">'+esc(error.message)+'</p>':rows((data||[]).map(x=>[x.room_title||x.room_type||"Live",new Date(x.created_at).toLocaleString()]))||'<p class="page-sub">No live sessions found.</p>';return}
+   if(key==="gifts"){const {data,error}=await db.from("gift_events").select("gift_name,total_diamonds,created_at").eq("host_id",target).order("created_at",{ascending:false}).limit(50);$("pageBody").innerHTML+=error?'<p class="page-sub">'+esc(error.message)+'</p>':rows((data||[]).map(x=>[x.gift_name,fmt(x.total_diamonds)+" 💎"]));return}
+   if(key==="wallet"){const {data,error}=await db.from("tiger_live_wallets").select("wallet_balance,diamond_balance,updated_at").eq("user_id",target).maybeSingle();$("pageBody").innerHTML+=error?'<p class="page-sub">'+esc(error.message)+'</p>':rows([["Wallet balance",fmt(data?.wallet_balance)],["Diamonds",fmt(data?.diamond_balance)],["Updated",data?.updated_at?new Date(data.updated_at).toLocaleString():"—"]]);return}
+   if(key==="agency"){const {data,error}=await db.from("tiger_live_agency_memberships").select("status,audio_host_active,video_host_active,agency_id,tiger_live_agencies(agency_code,agency_name)").eq("user_id",target).order("requested_at",{ascending:false}).limit(10);$("pageBody").innerHTML+=error?'<p class="page-sub">'+esc(error.message)+'</p>':rows((data||[]).map(x=>[x.tiger_live_agencies?.agency_name||x.agency_id,x.status+" · "+(x.audio_host_active?"Audio ":"")+(x.video_host_active?"Video":"")]));return}
+   if(key==="vip"){const {data,error}=await db.from("tiger_live_user_vip_frames").select("is_active,tiger_live_vip_frames(frame_name,frame_category)").eq("user_id",target);$("pageBody").innerHTML+=error?'<p class="page-sub">'+esc(error.message)+'</p>':rows((data||[]).map(x=>[x.tiger_live_vip_frames?.frame_name||"VIP Frame",x.is_active?"Active":"Inactive"]));return}
+   if(key==="friends"){const [a,b]=await Promise.all([db.from("tiger_live_friends").select("user_low,user_high,created_at").or("user_low.eq."+target+",user_high.eq."+target),db.from("tiger_live_friend_requests").select("sender_id,receiver_id,status,created_at").or("sender_id.eq."+target+",receiver_id.eq."+target).order("created_at",{ascending:false}).limit(20)]);$("pageBody").innerHTML+=rows([["Accepted friends",fmt(a.data?.length)],["Friend requests",fmt(b.data?.length)]]);return}
+   if(key==="messages"){const {data,error}=await db.from("tiger_live_messages").select("sender_id,receiver_id,body,created_at").or("sender_id.eq."+target+",receiver_id.eq."+target).order("created_at",{ascending:false}).limit(20);$("pageBody").innerHTML+=error?'<p class="page-sub">'+esc(error.message)+'</p>':rows((data||[]).map(x=>[x.sender_id===target?"Sent":"Received",String(x.body||"").slice(0,50)]));return}
+   if(key==="privacy"){ $("pageBody").innerHTML+='<div class="feature-card"><b>Profile visibility</b><p>Public profile details are controlled by your account privacy settings.</p><button class="action-btn alt" id="privacyInfo">Review account security</button></div>';return}
+   if(key==="settings"){ $("pageBody").innerHTML+='<div class="feature-card"><b>Profile preferences</b><p>Update your display name, bio and photo from Edit Profile.</p><button class="action-btn" id="settingsEdit">Edit Profile</button></div>'; $("settingsEdit").onclick=()=>$("editor").classList.remove("hidden");return}
+   $("pageBody").innerHTML+='<p class="page-sub">No active records are available for this section yet.</p>';
+  }
+  function renderView(key){document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===key));if(key==="overview"){$("pageTitle").textContent="Profile Overview";$("pageBack").style.display="none";$("pageBody").innerHTML='<p class="page-sub">Your host profile at a glance.</p><div class="feature-grid"><div class="feature-card"><b>Personal Profile</b><p>Photo, name and introduction.</p></div><div class="feature-card"><b>Profile Statistics</b><p>Followers, following and visits.</p></div><div class="feature-card"><b>Host Tools</b><p>Select a section from the menu.</p></div></div>';return}loadDataView(key).catch(e=>{pageHead(viewData[key]?.[0]||"Profile", "Could not load this section.");$("pageBody").innerHTML+='<p class="page-sub">'+esc(e.message)+'</p>'})}
+  document.querySelectorAll(".nav-item").forEach(b=>b.addEventListener("click",()=>renderView(b.dataset.view)));
+  $("pageBack").onclick=()=>renderView("overview");
+  if(!isMine){$("editor").classList.add("hidden");$("giftBtn").onclick=()=>alert("Gift sending is handled from a live room.")}
+ }catch(e){$("name").textContent="Profile could not be loaded";$("bio").textContent=e.message;console.error(e)}
+})();
 </script></body></html>
