@@ -27,7 +27,7 @@
   let rows=state.rooms.filter(r=>{
    if(state.category==="Audio"&&r.room_type!=="audio")return false;
    if(state.category==="Video"&&r.room_type!=="video")return false;
-   if(state.category==="Following"&&!state.following.has(r.id))return false;
+   if(state.category==="Following"&&!state.following.has(r.host_user_id))return false;
    const hay=[r.host_display_name,r.room_title,r.host_serial_id,r.room_type].join(" ").toLocaleLowerCase();
    return !term||hay.includes(term);
   });
@@ -69,13 +69,13 @@
   const unread=rows.filter(n=>!n.is_read).map(n=>n.id);if(unread.length)await db.from("tiger_live_notifications").update({is_read:true}).in("id",unread).eq("user_id",state.user.id);
  }
  async function showAnnouncements(){
-  const {data,error}=await db.from("tiger_live_announcements").select("*").order("created_at",{ascending:false}).limit(25);
+  const {data,error}=await db.from("tiger_live_announcements").select("id,message,is_active,created_at").eq("is_active",true).order("sort_order",{ascending:true}).limit(25);
   if(error){panel("Announcements",'<p>ঘোষণা লোড করা যায়নি: '+escapeHTML(error.message)+'</p>');return}
-  panel("Announcements",(data||[]).length?(data||[]).map(x=>'<div class="panelitem"><b>'+escapeHTML(x.title||x.message||"Announcement")+'</b><small>'+escapeHTML(x.body||x.description||"")+'</small></div>').join(""):'<p>এখনো কোনো ঘোষণা প্রকাশ করা হয়নি।</p>');
+  panel("Announcements",(data||[]).length?(data||[]).map(x=>'<div class="panelitem"><b>'+escapeHTML(x.message||"Announcement")+'</b><small>'+escapeHTML(new Date(x.created_at).toLocaleString())+'</small></div>').join(""):'<p>এখনো কোনো ঘোষণা প্রকাশ করা হয়নি।</p>');
  }
  $("notificationsBtn").onclick=showNotifications;
  $("announcementsBtn").onclick=showAnnouncements;
- $("vipBtn").onclick=async()=>{const {data,error}=await db.from("tiger_live_vips").select("*").eq("user_id",state.user.id).limit(1).maybeSingle();panel("My VIP",error?'<p>VIP তথ্য লোড করা যায়নি।</p>':data?'<div class="panelitem"><b>VIP '+escapeHTML(data.vip_level??data.level??"")+'</b><small>আপনার বর্তমান VIP তথ্য</small></div>':'<p>আপনার অ্যাকাউন্টে এখনো VIP বরাদ্দ নেই। VIP অনুমোদন কর্তৃপক্ষের মাধ্যমে হয়।')};
+ $("vipBtn").onclick=async()=>{const {data,error}=await db.from("tiger_live_vips").select("*").eq("subject_id",state.user.id).eq("subject_type","user").eq("is_active",true).limit(1).maybeSingle();panel("My VIP",error?'<p>VIP তথ্য লোড করা যায়নি।</p>':data?'<div class="panelitem"><b>VIP '+escapeHTML(data.vip_level??"")+'</b><small>আপনার বর্তমান VIP তথ্য</small></div>':'<p>আপনার অ্যাকাউন্টে এখনো VIP বরাদ্দ নেই। VIP অনুমোদন কর্তৃপক্ষের মাধ্যমে হয়।')};
  document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));state.category=b.dataset.category;renderRooms()}));
  $("searchBtn").onclick=renderRooms;$("hostSearch").addEventListener("input",renderRooms);$("hostSearch").addEventListener("keydown",e=>{if(e.key==="Enter")renderRooms()});
  document.querySelectorAll("[data-nav]").forEach(b=>b.addEventListener("click",()=>{
