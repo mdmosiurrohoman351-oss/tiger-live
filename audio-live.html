@@ -31,6 +31,15 @@
 @media(max-height:700px){.seat-scroll{min-height:125px}.profile{margin-top:2px;margin-bottom:3px}.stats{margin-top:2px;margin-bottom:3px}.entrants{min-height:39px;padding-top:1px;padding-bottom:4px}.joinbar{height:30px;margin-bottom:3px}.chat{min-height:28px;max-height:54px;padding-top:3px;padding-bottom:2px}}
 
 
+/* Compact 18-seat layout: show all seats together in 3 rows without seat-area scrolling. */
+.seat-scroll{flex:0 0 auto!important;min-height:0!important;max-height:none!important;overflow:hidden!important;padding:0 1px 2px!important}
+.seats{grid-template-columns:repeat(6,minmax(0,1fr))!important;align-content:start;gap:7px 3px!important;margin:2px 0 3px!important;padding:0!important}
+.seat{min-height:64px!important;padding:0!important}
+.seat .ring{width:43px!important;height:43px!important;flex:0 0 43px!important;padding:2px!important;border-radius:15px!important}
+.ring img,.ring .empty{border-radius:13px!important;font-size:18px!important}
+.seatname{margin-top:3px!important;font-size:9px!important;line-height:1.1!important}
+.seatstate{font-size:8px!important;margin-top:1px!important;line-height:1.1!important}
+.seatgift{font-size:8px!important;margin-top:2px!important;padding:1px 4px!important}
 /* Lift host photo, name, timer, Follow and stats upward by removing the empty OFF-row gap. */
 .live-close-row{min-height:0!important;height:0!important;margin:0!important;padding:0!important;overflow:visible!important}
 /* MS(4)LIFE Audio Room: keep the bottom controls in their exact positions; remove the entire outer card only. */
