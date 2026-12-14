@@ -14,6 +14,21 @@
 .chat{max-height:74px;min-height:34px}
 .like-activity{max-height:48px;padding-bottom:3px}
 @media(min-width:600px){.wrap{padding:16px 16px calc(76px + env(safe-area-inset-bottom))}.seat-scroll{padding-left:4px;padding-right:4px}}
+
+/* Seat visibility and full-name marquee refinements. */
+.host-name-window{display:block;width:100%;max-width:calc(100vw - 105px);min-width:0;overflow:hidden;white-space:nowrap;flex:1 1 auto}
+.host-name-marquee{display:inline-block!important;width:max-content!important;max-width:none!important;min-width:100%;padding:0 38px 0 0!important;white-space:nowrap!important;overflow:visible!important;overflow-wrap:normal!important;word-break:normal!important;animation:hostNameScroll 9s linear infinite!important;transform:none;color:#ffd36f;text-shadow:0 0 8px #ffb347,0 1px 5px #000;font-weight:900;letter-spacing:.25px;line-height:1.35}
+@keyframes hostNameScroll{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
+.seat-scroll{flex:1 1 0;min-height:165px;min-width:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:5px 3px 14px;scrollbar-width:thin;scrollbar-color:#8e79b5 #171323}
+.seats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;align-items:start;gap:13px 8px;margin:5px 0 9px;padding-bottom:8px}
+.seat{min-height:94px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.seat .ring{flex:0 0 62px}
+.like-activity{display:flex;flex-direction:column;align-items:stretch;gap:4px;min-height:0;max-height:84px;overflow-x:hidden;overflow-y:auto;padding:3px 4px 5px;scrollbar-width:none;overscroll-behavior:contain}
+.like-activity:empty{display:none}
+.like-person{width:max-content;max-width:min(78vw,260px);min-height:34px;flex:0 0 auto;padding:3px 9px 3px 4px;animation:likeProfileRise .35s ease-out both}
+@keyframes likeProfileRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.like-float{z-index:9}
+@media(max-height:700px){.seat-scroll{min-height:125px}.profile{margin-top:2px;margin-bottom:3px}.stats{margin-top:2px;margin-bottom:3px}.entrants{min-height:39px;padding-top:1px;padding-bottom:4px}.joinbar{height:30px;margin-bottom:3px}.chat{min-height:28px;max-height:54px;padding-top:3px;padding-bottom:2px}}
 </style></head><body>
 <div id="roomBackground" aria-hidden="true"></div><main class="wrap">
 <section class="room-header">
@@ -103,7 +118,7 @@
   $("liveOff").onclick=async()=>{if(!isHost)return;const a=$("musicPlayer");a.pause();await send("room-closed",{host_id:me});await db.rpc("audio_room_leave",{p_host_user_id:hostId});if(window.audioRoomHeartbeat)clearInterval(window.audioRoomHeartbeat);if(window.audioRoomTimer)clearInterval(window.audioRoomTimer);await channel.untrack();await channel.unsubscribe();location.replace("./home.html")};
   $("mute").onclick=async()=>{if(isHost){alert("হোস্টের মিউট কন্ট্রোল সিটে থাকা ইউজার নির্বাচন করে ব্যবহার করুন।");return}roomMuted=!roomMuted;$("mute").classList.toggle("active",roomMuted);$("mute").querySelector("small").textContent=roomMuted?"Muted":"Mute";await send("user-mute-status",{user_id:me,muted:roomMuted})};
   channel.on("broadcast",{event:"user-mute-status"},({payload})=>{if(isHost){if(payload.muted)muted.add(payload.user_id);else muted.delete(payload.user_id);renderSeats()}});
-  $("likeLive").onclick=async()=>{showLike();likeUsers.delete(me);likeUsers.set(me,{user_id:me,display_name:myName,avatar_url:avatarUrl(myProfile)});renderLikeActivity();await send("live-like",{user_id:me,display_name:myName,avatar_url:avatarUrl(myProfile)})};
+  $("likeLive").onclick=async()=>{const liked={user_id:me,display_name:myName,avatar_url:avatarUrl(myProfile)};showLike(liked);await send("live-like",liked)};
 
   function giftAsset(path){return path?db.storage.from("tiger-gift-assets").getPublicUrl(path).data.publicUrl:""}
   async function refreshGiftWallet(){return}
@@ -176,9 +191,9 @@
 
 
   $("callInBtn").onclick=async()=>{if(isHost){alert("অন্য সদস্য Call In অনুরোধ পাঠালে এখানে হোস্টের অনুমতি চাওয়া হবে।");return}if(callPending)return;callPending=true;$("callInBtn").disabled=true;$("callInBtn").textContent="…";await send("call-in-request",{user_id:me,user_name:myName});alert("আপনার Call In অনুরোধ হোস্টের কাছে পাঠানো হয়েছে।");setTimeout(()=>{if(callPending){callPending=false;$("callInBtn").disabled=false;$("callInBtn").textContent="📞"}},20000)};
-  function showLike(){const el=document.createElement("div");el.className="like-float";el.textContent=["♥","💗","💖","❤️"][Math.floor(Math.random()*4)];el.style.right=(72+Math.floor(Math.random()*55))+"px";document.body.append(el);setTimeout(()=>el.remove(),1500)}
-  function renderLikeActivity(){const root=$("likeActivity");root.replaceChildren();Array.from(likeUsers.values()).slice(-8).reverse().forEach(p=>{const b=document.createElement("button");b.type="button";b.className="like-person";const photo=p.avatar_url||"";if(photo){const im=document.createElement("img");im.src=photo;im.alt="";b.append(im)}else{const fallback=document.createElement("span");fallback.className="like-avatar";fallback.textContent=(p.display_name||"U").slice(0,1);b.append(fallback)}const nm=document.createElement("span");nm.textContent=p.display_name||"User";const heart=document.createElement("b");heart.textContent="♥";b.append(nm,heart);b.onclick=()=>location.href="./profile.html?id="+encodeURIComponent(p.user_id);root.append(b)})}
-channel.on("broadcast",{event:"live-like"},({payload})=>{if(!payload?.user_id)return;showLike();const p=joined[payload.user_id]||{};likeUsers.delete(payload.user_id);likeUsers.set(payload.user_id,{user_id:payload.user_id,display_name:payload.display_name||profileName(p,"User"),avatar_url:payload.avatar_url||avatarUrl(p)});renderLikeActivity()});
+  function showLike(profile){const el=document.createElement("div");el.className="like-float";el.textContent=["♥","💗","💖","❤️"][Math.floor(Math.random()*4)];el.style.right=(72+Math.floor(Math.random()*55))+"px";document.body.append(el);let shown=false;const reveal=()=>{if(shown)return;shown=true;el.remove();if(profile?.user_id)renderLikeActivity(profile)};el.addEventListener("animationend",reveal,{once:true});setTimeout(reveal,1700)}
+  function renderLikeActivity(profile){if(!profile?.user_id)return;const root=$("likeActivity");const b=document.createElement("button");b.type="button";b.className="like-person";const photo=profile.avatar_url||"";if(photo){const im=document.createElement("img");im.src=photo;im.alt="";im.onerror=()=>{im.remove();const fb=document.createElement("span");fb.className="like-avatar";fb.textContent=(profile.display_name||"U").slice(0,1);b.prepend(fb)};b.append(im)}else{const fallback=document.createElement("span");fallback.className="like-avatar";fallback.textContent=(profile.display_name||"U").slice(0,1);b.append(fallback)}const nm=document.createElement("span");nm.textContent=profile.display_name||"User";const heart=document.createElement("b");heart.textContent="♥";b.append(nm,heart);b.onclick=()=>location.href="./profile.html?id="+encodeURIComponent(profile.user_id);root.append(b);while(root.children.length>8)root.firstElementChild.remove();root.scrollTop=root.scrollHeight}
+channel.on("broadcast",{event:"live-like"},({payload})=>{if(!payload?.user_id||payload.user_id===me)return;const p=joined[payload.user_id]||{};showLike({user_id:payload.user_id,display_name:payload.display_name||profileName(p,"User"),avatar_url:payload.avatar_url||avatarUrl(p)})});
   document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>sheet(b.dataset.close,false));
   document.querySelectorAll(".sheet").forEach(s=>s.onclick=e=>{if(e.target===s)sheet(s.id,false)});
   $("share").onclick=async()=>{try{if(navigator.share)await navigator.share({title:"MS(4)LIFE Audio Room",url:location.href});else{await navigator.clipboard.writeText(location.href);alert("লিংক কপি হয়েছে")}}catch(e){}};
