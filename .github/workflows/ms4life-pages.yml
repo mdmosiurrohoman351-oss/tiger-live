@@ -20,7 +20,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     environment:
-      name: github-pages
+      name: ms4life-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout current deployment branch
@@ -28,7 +28,6 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
-          enablement: true
       - name: Prepare MS(4)LIFE site
         run: |
           mkdir -p public
