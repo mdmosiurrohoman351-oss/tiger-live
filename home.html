@@ -48,9 +48,10 @@
   $("hostGrid").innerHTML=rows.map(r=>{
    const avatar=r.host_avatar_url?'<img alt="" src="'+escapeHTML(r.host_avatar_url)+'" loading="lazy">':'<span style="font-size:38px">👤</span>';
    const type=r.room_type==="audio"?"🎙 AUDIO":"📹 VIDEO";
-   return '<article class="hostcard" role="button" tabindex="0" data-room="'+escapeHTML(r.id)+'" data-type="'+escapeHTML(r.room_type)+'" data-host="'+escapeHTML(r.host_user_id||r.id)+'"><div class="hostcover">'+avatar+'</div><div class="hostmeta"><b>'+escapeHTML(r.host_display_name||"MS(4)LIFE Member")+'</b><small>'+escapeHTML(r.room_title||"Live Room")+(r.host_serial_id?" • ID "+escapeHTML(r.host_serial_id):"")+'</small><span class="livepill">'+type+' • LIVE NOW</span></div></article>';
+   return '<article class="hostcard" role="button" tabindex="0" data-room="'+escapeHTML(r.id)+'" data-type="'+escapeHTML(r.room_type)+'" data-host="'+escapeHTML(r.host_user_id||r.id)+'"><div class="hostcover">'+avatar+'</div><div class="hostmeta"><b>'+escapeHTML(r.host_display_name||"MS(4)LIFE Member")+'</b><small>'+escapeHTML(r.room_title||"Live Room")+(r.host_serial_id?" • ID "+escapeHTML(r.host_serial_id):"")+'</small><span class="livepill">'+type+' • LIVE NOW</span><button class="profile-link" type="button" data-open-profile="'+escapeHTML(r.host_user_id||r.id)+'" style="margin:9px 0 0;padding:7px 11px;border-radius:10px;border:1px solid #e7c77b77;background:#ffffff10;color:#f4d58e;font-weight:700">View Profile</button></div></article>';
   }).join("");
   $("hostGrid").querySelectorAll(".hostcard").forEach(card=>{
+   card.querySelector("[data-open-profile]")?.addEventListener("click",ev=>{ev.stopPropagation();const host=ev.currentTarget.dataset.openProfile;if(host)location.href="./profile.html?id="+encodeURIComponent(host)});
    const open=()=>{const type=card.dataset.type,host=card.dataset.host;if(type==="audio")location.href="./audio-live.html?host="+encodeURIComponent(host);else panel("Video Live",'<p>এই Video Room-এর জন্য ভিডিও-লাইভ পেজ এখনো এই ব্রাঞ্চে তৈরি হয়নি। ভুল পেজে পাঠানো হচ্ছে না।</p>')};
    card.addEventListener("click",open);card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}});
   });
