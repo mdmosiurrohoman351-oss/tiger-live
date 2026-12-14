@@ -9,11 +9,11 @@
 <section><div class="sectionhead"><h2>🏆 Agency Information</h2><span class="muted">AGENCY</span></div><div class="agency"><div class="agencytop"><div class="agencytitle">✦ FEATURED AGENCY</div><span class="tag">AGENCY INFO</span></div><div class="agencygrid" id="agencyGrid"><div class="metric"><small>Agency Name</small><b>—</b></div><div class="metric"><small>Active Hosts</small><b>0</b></div><div class="metric"><small>Diamonds</small><b>💎 0</b></div></div><p class="muted" id="agencyNote">Agency information will appear here when an agency is connected.</p></div></section>
 <div class="sectionhead"><h2>🔴 Live Hosts</h2><span class="muted" id="hostCount">0 LIVE</span></div><div class="searchrow"><input id="hostSearch" type="search" placeholder="Search host name or agency…" aria-label="Search host"><button class="searchbtn" id="searchBtn">Search</button></div><section class="hostgrid" id="hostGrid"><div class="empty"><strong>এখনো কোনো Live Host নেই</strong>লাইভ হোস্ট সম্প্রচার শুরু করলে তাদের Video Card এখানে দেখা যাবে।</div></section>
 </main><div class="panel" id="homePanel" aria-hidden="true"><section class="panelbox"><div class="panelhead"><h3 id="panelTitle">MS(4)LIFE</h3><button class="panelclose" id="panelClose">বন্ধ করুন ✕</button></div><div id="panelBody"></div></section></div><footer class="bottom"><nav class="nav"><button class="active" data-nav="Home"><span>⌂</span>Home</button><button data-nav="Audio"><span>♫</span>Audio</button><button class="live" data-nav="Live"><span>＋</span>LIVE</button><button data-nav="Chats"><span>▤</span>Chats</button><button data-nav="Profile"><span>◉</span>Profile</button></nav></footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./supabase.js"></script>
 <script>
 (async()=>{
- const $=id=>document.getElementById(id),db=window.mh4Supabase;
+ const $=id=>document.getElementById(id);
+ const loadScript=src=>new Promise((resolve,reject)=>{const s=document.createElement("script");s.src=src;s.onload=resolve;s.onerror=()=>reject(new Error("লোড করা যায়নি: "+src));document.head.appendChild(s)});
+ let db=null;
  const state={user:null,rooms:[],category:"All",following:new Set(),agency:null};
  const escapeHTML=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const panel=(title,html)=>{$("panelTitle").textContent=title;$("panelBody").innerHTML=html;$("homePanel").classList.add("open");$("homePanel").setAttribute("aria-hidden","false")};
@@ -21,8 +21,18 @@
  $("panelClose").onclick=closePanel;$("homePanel").addEventListener("click",e=>{if(e.target===$("homePanel"))closePanel()});
  const showError=msg=>{$("hostGrid").innerHTML='<div class="hostempty"><strong>তথ্য লোড করা যায়নি</strong>'+escapeHTML(msg)+'</div>'};
  try{
-  const {data:{session},error}=await db.auth.getSession();if(error||!session){location.replace("./");return}state.user=session.user;
- }catch(e){location.replace("./");return}
+  try{await loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2")}catch{await loadScript("https://unpkg.com/@supabase/supabase-js@2")}
+  await loadScript("./supabase.js");
+  db=window.mh4Supabase;
+  if(!db)throw new Error("Supabase client তৈরি হয়নি।");
+  const {data:{session},error}=await db.auth.getSession();
+  if(error)throw error;
+  if(!session){location.replace("./");return}
+  state.user=session.user;
+ }catch(e){
+  $("hostGrid").innerHTML='<div class="hostempty"><strong>Home সংযোগে সমস্যা</strong>'+escapeHTML(e.message||"Supabase সংযোগ করা যায়নি")+'<br><button onclick="location.reload()" style="margin-top:12px;padding:9px 16px;border-radius:10px">আবার চেষ্টা করুন</button></div>';
+  return;
+ }
  async function loadFollowing(){const {data,error}=await db.from("tiger_live_follows").select("following_id").eq("follower_id",state.user.id);if(!error)state.following=new Set((data||[]).map(x=>x.following_id))}
  function renderRooms(){
   const term=$("hostSearch").value.trim().toLocaleLowerCase();
