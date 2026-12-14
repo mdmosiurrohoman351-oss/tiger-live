@@ -87,7 +87,7 @@
   $("liveOff").onclick=async()=>{if(!isHost)return;const a=$("musicPlayer");a.pause();await send("room-closed",{host_id:me});await db.rpc("audio_room_leave",{p_host_user_id:hostId});if(window.audioRoomHeartbeat)clearInterval(window.audioRoomHeartbeat);if(window.audioRoomTimer)clearInterval(window.audioRoomTimer);await channel.untrack();await channel.unsubscribe();location.replace("./home.html")};
   $("mute").onclick=async()=>{if(isHost){alert("হোস্টের মিউট কন্ট্রোল সিটে থাকা ইউজার নির্বাচন করে ব্যবহার করুন।");return}roomMuted=!roomMuted;$("mute").classList.toggle("active",roomMuted);$("mute").querySelector("small").textContent=roomMuted?"Muted":"Mute";await send("user-mute-status",{user_id:me,muted:roomMuted})};
   channel.on("broadcast",{event:"user-mute-status"},({payload})=>{if(isHost){if(payload.muted)muted.add(payload.user_id);else muted.delete(payload.user_id);renderSeats()}});
-  $("likeLive").onclick=async()=>{showLike();await send("live-like",{user_id:me,display_name:myName,avatar_url:avatarUrl(myProfile)})};
+  $("likeLive").onclick=async()=>{showLike();likeUsers.delete(me);likeUsers.set(me,{user_id:me,display_name:myName,avatar_url:avatarUrl(myProfile)});renderLikeActivity();await send("live-like",{user_id:me,display_name:myName,avatar_url:avatarUrl(myProfile)})};
 
   function giftAsset(path){return path?db.storage.from("tiger-gift-assets").getPublicUrl(path).data.publicUrl:""}
   async function refreshGiftWallet(){return}
