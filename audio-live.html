@@ -82,7 +82,7 @@
  };
  removeBackgroundLabel();
  new MutationObserver(removeBackgroundLabel).observe(document.body,{childList:true,subtree:true,characterData:true});
- let me=null,host=null,hostId=null,channel=null,isHost=false,mySeat=null,joined={},locked=new Set(),muted=new Set(),pendingSeat=null,joinQueue=[],animating=false,roomMuted=false,roomStartedAt=null,callPending=false;const seatGiftTotals={},giftLookupPending=new Set(),likeUsers=new Map();
+ let me=null,host=null,hostId=null,channel=null,isHost=false,liveRoomRowId=null,joined={},locked=new Set(),muted=new Set(),pendingSeat=null,joinQueue=[],animating=false,roomMuted=false,roomStartedAt=null,callPending=false;const seatGiftTotals={},giftLookupPending=new Set(),likeUsers=new Map();
  const say=(id,s)=>$(id).textContent=s;
 
  function profileName(p,fallback=""){const meta=p?.user_metadata||p?.raw_user_meta_data||{};return String(p?.display_name||p?.full_name||p?.name||p?.username||meta.display_name||meta.full_name||meta.name||fallback||"").trim()}
@@ -111,6 +111,22 @@
   if(!db)throw Error("Database client unavailable");const {data:{session},error:authErr}=await db.auth.getSession();if(authErr)throw authErr;if(!session){location.replace("./");return}me=session.user.id;
   hostId=target||me;isHost=hostId===me;if(isHost){$("liveOff").style.display="inline-flex";}
   const {data:publicHostRows,error}=await db.rpc("get_public_profiles",{p_profile_ids:[hostId]});if(error)throw error;const p=(publicHostRows||[])[0];if(!p)throw Error("Host profile not found");host=p;
+  if(isHost){
+    const roomKey="audio-"+me+"-"+Date.now();
+    const {data:createdRoom,error:createRoomError}=await db.from("tiger_live_live_rooms").insert({
+      host_user_id:me,room_id:roomKey,room_type:"audio",
+      room_title:(profileName(p,"MS(4)LIFE")+" Audio Room").slice(0,100),
+      host_display_name:profileName(p,"MS(4)LIFE Member"),
+      host_username:p.username||String(me).slice(0,8),
+      host_avatar:avatarUrl(p)||null,is_live:false
+    }).select("id").single();
+    if(createRoomError)throw Error("লাইভ রুম তৈরি করা যায়নি: "+createRoomError.message);
+    liveRoomRowId=createdRoom.id;
+    const {error:activateError}=await db.from("tiger_live_live_rooms").update({is_live:true,updated_at:new Date().toISOString(),ended_at:null}).eq("id",liveRoomRowId).eq("host_user_id",me);
+    if(activateError)throw Error("লাইভ রুম চালু করা যায়নি: "+activateError.message);
+    if(window.homeLiveHeartbeat)clearInterval(window.homeLiveHeartbeat);
+    window.homeLiveHeartbeat=setInterval(()=>db.from("tiger_live_live_rooms").update({updated_at:new Date().toISOString()}).eq("id",liveRoomRowId).eq("host_user_id",me).eq("is_live",true),45000);
+  }
   say("hostName",profileName(p,session.user?.user_metadata?.display_name||session.user?.user_metadata?.full_name||session.user?.user_metadata?.name||"MS(4)LIFE User"));
 
   const hostAvatar=avatarUrl(p)||avatarUrl(session.user)||"";$("hostPhoto").style.cursor="pointer";$("hostFallback").style.cursor="pointer";$("hostPhoto").onclick=$("hostFallback").onclick=()=>location.href="./profile.html?id="+encodeURIComponent(hostId);if(hostAvatar){$("hostPhoto").src=hostAvatar;$("hostPhoto").style.display="block";$("hostFallback").style.display="none"}
@@ -134,7 +150,7 @@
   channel.on("broadcast",{event:"chat"},({payload})=>{if(payload?.user_id!==me){const sender=joined[payload?.user_id];addMessage(payload.name,payload.text,false,payload.avatar_url||avatarUrl(sender)||"")}});
   await loadGiftCatalog().catch(e=>{console.error("Gift catalog:",e);showRoomStatus("গিফট তালিকা লোড হয়নি: "+(e.message||e));});
   await channel.subscribe(async status=>{if(status==="SUBSCRIBED"){hideRoomStatus();if(isHost){roomStartedAt=Date.now();mySeat=1;$("liveOff").style.display="inline-flex"}else{mySeat=null}const presence={...myProfile,user_id:me,display_name:myName,seat_no:mySeat,room_started_at:isHost?roomStartedAt:null,};const trackResult=await channel.track(presence);if(trackResult==="error"||trackResult?.status==="error")showRoomStatus("রুমে আপনার উপস্থিতি যুক্ত হয়নি। নেটওয়ার্ক পরীক্ষা করে আবার চেষ্টা করুন।");joined[me]=presence;renderSeats();renderEntrants();updateViews();updateTimer();if(window.audioRoomTimer)clearInterval(window.audioRoomTimer);window.audioRoomTimer=setInterval(updateTimer,250);if(window.audioRoomHeartbeat)clearInterval(window.audioRoomHeartbeat);window.audioRoomHeartbeat=setInterval(()=>db.rpc("audio_room_heartbeat",{p_host_user_id:hostId}),25000)}else if(status==="CHANNEL_ERROR"||status==="TIMED_OUT"||status==="CLOSED"){console.error("Audio room channel status:",status);showRoomStatus("অডিও রুম সংযোগ হয়নি ("+status+")। ইন্টারনেট পরীক্ষা করে পেজটি রিফ্রেশ করুন।")}});
-  $("liveOff").onclick=async()=>{if(!isHost)return;const a=$("musicPlayer");a.pause();await send("room-closed",{host_id:me});await db.rpc("audio_room_leave",{p_host_user_id:hostId});if(window.audioRoomHeartbeat)clearInterval(window.audioRoomHeartbeat);if(window.audioRoomTimer)clearInterval(window.audioRoomTimer);await channel.untrack();await channel.unsubscribe();location.replace("./home.html")};
+  $("liveOff").onclick=async()=>{if(!isHost)return;const a=$("musicPlayer");a.pause();await send("room-closed",{host_id:me});await db.rpc("audio_room_leave",{p_host_user_id:hostId});if(liveRoomRowId)await db.from("tiger_live_live_rooms").update({is_live:false,ended_at:new Date().toISOString(),updated_at:new Date().toISOString()}).eq("id",liveRoomRowId).eq("host_user_id",me);if(window.homeLiveHeartbeat)clearInterval(window.homeLiveHeartbeat);if(window.audioRoomHeartbeat)clearInterval(window.audioRoomHeartbeat);if(window.audioRoomTimer)clearInterval(window.audioRoomTimer);await channel.untrack();await channel.unsubscribe();location.replace("./home.html")};
   $("mute").onclick=async()=>{if(isHost){alert("হোস্টের মিউট কন্ট্রোল সিটে থাকা ইউজার নির্বাচন করে ব্যবহার করুন।");return}roomMuted=!roomMuted;$("mute").classList.toggle("active",roomMuted);$("mute").querySelector("small").textContent=roomMuted?"Muted":"Mute";await send("user-mute-status",{user_id:me,muted:roomMuted})};
   channel.on("broadcast",{event:"user-mute-status"},({payload})=>{if(isHost){if(payload.muted)muted.add(payload.user_id);else muted.delete(payload.user_id);renderSeats()}});
   $("likeLive").onclick=async()=>{const liked={user_id:me,display_name:myName,avatar_url:avatarUrl(myProfile)};showLike(liked);await send("live-like",liked)};
@@ -232,7 +248,7 @@ channel.on("broadcast",{event:"live-like"},({payload})=>{if(!payload?.user_id||p
   $("send").onclick=()=>{const v=$("message").value.trim();if(!v)return;addMessage(myName,v);$("message").value=""};$("message").onkeydown=e=>{if(e.key==="Enter")$("send").click()};
  
   $("exitSeat").onclick=async()=>{if(isHost){$("liveOff").click();return}if(mySeat!=null){const {error}=await db.rpc("audio_room_clear_seat",{p_host_user_id:hostId});if(error){alert(error.message);return}mySeat=null;await channel.track({...myProfile,user_id:me,display_name:myName,seat_no:null});await send("seat-left",{user_id:me});renderSeats();renderEntrants();renderGiftRecipients()}else location.href="./home.html"};
-  if(isHost){console.info("MS(4)LIFE audio room host ready")}setInterval(updateTimer,250);window.addEventListener("pagehide",()=>{if(window.audioRoomTimer)clearInterval(window.audioRoomTimer);if(channel)channel.untrack()});
+  if(isHost){console.info("MS(4)LIFE audio room host ready")}setInterval(updateTimer,250);window.addEventListener("pagehide",()=>{if(window.audioRoomTimer)clearInterval(window.audioRoomTimer);if(window.homeLiveHeartbeat)clearInterval(window.homeLiveHeartbeat);if(channel)channel.untrack()});
  }catch(e){console.error("Audio room initialization:",e);if(!$("hostName").textContent.trim())say("hostName","MS(4)LIFE User");updateTimer();}
 })();
 </script></body></html>
