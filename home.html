@@ -15,11 +15,32 @@
 .livepill{display:none!important}
 .hostmeta-profile{display:flex;align-items:center;gap:8px;min-width:0}.hostmeta-profile b{display:block;flex:0 0 auto;width:max-content;min-width:100%;white-space:nowrap;animation:hostNameMarquee 9s linear infinite}.hostmeta-profile{display:block;overflow:hidden;white-space:nowrap;min-width:0}.hostmeta-profile b:hover{animation-play-state:paused}@keyframes hostNameMarquee{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
 .hostmeta-avatar{width:30px;height:30px;flex:0 0 30px;border-radius:50%;overflow:hidden;display:grid;place-items:center;border:1.5px solid #eacb87;background:#281f36;color:#fff;font-size:17px}.hostmeta-avatar img{width:100%;height:100%;object-fit:cover;display:block}.hostmeta{padding:7px 9px}.hostmeta small{margin-top:3px}.hostcover{height:82px}
-.hostcover{position:relative}.host-vip-inline{position:absolute;right:9px;bottom:15px;z-index:4;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;padding:2px;border:2px solid var(--vip-color,#ffe39b);border-radius:50%;background:linear-gradient(135deg,#8b5b13,#f3d47d 48%,#9c6719);color:var(--vip-letter,#251600);font-size:12px;font-weight:1000;line-height:1;letter-spacing:.2px;text-align:center;text-shadow:0 1px 2px #fff8;box-shadow:0 3px 12px #000c,0 0 0 2px #ffffff22;white-space:nowrap}.host-vip-inline.has-frame{font-size:0;background-repeat:no-repeat;background-position:center;background-size:cover;}</style></head><body><main class="wrap">
+.hostcover{position:relative}.host-vip-inline{position:absolute;right:9px;bottom:15px;z-index:4;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;padding:2px;border:2px solid var(--vip-color,#ffe39b);border-radius:50%;background:linear-gradient(135deg,#8b5b13,#f3d47d 48%,#9c6719);color:var(--vip-letter,#251600);font-size:12px;font-weight:1000;line-height:1;letter-spacing:.2px;text-align:center;text-shadow:0 1px 2px #fff8;box-shadow:0 3px 12px #000c,0 0 0 2px #ffffff22;white-space:nowrap}.host-vip-inline.has-frame{font-size:0;background-repeat:no-repeat;background-position:center;background-size:cover;}
+/* Home viewport: keep header/controls fixed; only live-host cards scroll vertically. */
+html,body{height:100%;min-height:100%;overflow:hidden}
+body{height:100dvh;padding-bottom:0;overscroll-behavior:none}
+.wrap{height:calc(100dvh - 70px);max-height:calc(100dvh - 70px);overflow:hidden;display:flex;flex-direction:column;padding-bottom:8px}
+.top,.welcome,.tabs,.searchrow,.sectionhead{flex:0 0 auto}
+#agencySection{flex:0 0 auto;min-height:0;overflow:hidden}
+#agencySection[hidden]{display:none!important}
+.agency-carousel{width:100%;overflow:hidden;border:1px solid #e5bc6a66;border-radius:16px;background:linear-gradient(120deg,#173b43,#171a32 65%,#302044);padding:9px 0}
+.agency-track{display:flex;width:max-content;gap:10px;animation:agencyAutoSlide 24s linear infinite}
+.agency-carousel:hover .agency-track{animation-play-state:paused}
+.agency-card{width:min(78vw,280px);flex:0 0 auto;display:flex;align-items:center;gap:9px;padding:8px 11px;border:1px solid #ffffff20;border-radius:12px;background:#ffffff0b}
+.agency-card img,.agency-avatar{width:38px;height:38px;flex:0 0 38px;border-radius:50%;object-fit:cover;border:1px solid #e7c77b}
+.agency-card-info{min-width:0;flex:1}
+.agency-card-info b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f6d995;font-size:12px}
+.agency-card-info small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#d2c8dc;font-size:10px;margin-top:3px}
+.agency-live-count{flex:0 0 auto;color:#9cf0c4;font-size:10px;font-weight:800}
+@keyframes agencyAutoSlide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+#hostGrid{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;align-content:start;padding:0 2px 10px;scrollbar-width:thin}
+#hostGrid::-webkit-scrollbar{width:4px}
+#hostGrid::-webkit-scrollbar-thumb{background:#b99b6a88;border-radius:8px}
+</style></head><body><main class="wrap">
 <header class="top"><div class="brand"><div class="logo">MS</div><div><h1>MS(4)LIFE</h1><small>LIVE • COMMUNITY</small></div></div><div class="actions"><button class="iconbtn" id="notificationsBtn" aria-label="Notifications">♧</button><button class="iconbtn" id="vipBtn" aria-label="VIP">♛</button><button class="iconbtn" id="announcementsBtn" aria-label="Announcements">▤</button></div></header>
 <section class="welcome"><b>WELCOME ANNOUNCEMENT</b><div class="ticker"><span>Welcome to MS(4)LIFE • Bangla • English • Live Community • Stay connected and enjoy the community</span></div></section>
 <nav class="tabs" aria-label="Live categories"><button class="tab active" data-category="All">All</button><button class="tab" data-category="Video">Video</button><button class="tab" data-category="Audio">Audio</button><button class="tab" data-category="Following">Following</button></nav>
-<section><div class="sectionhead"><h2>🏆 Agency Information</h2><span class="muted">AGENCY</span></div><div class="agency"><div class="agencytop"><div class="agencytitle">✦ FEATURED AGENCY</div><span class="tag">AGENCY INFO</span></div><div class="agencygrid" id="agencyGrid"><div class="metric"><small>Agency Name</small><b>—</b></div><div class="metric"><small>Active Hosts</small><b>0</b></div><div class="metric"><small>Diamonds</small><b>💎 0</b></div></div><p class="muted" id="agencyNote">Agency information will appear here when an agency is connected.</p></div></section>
+<section id="agencySection" hidden><div class="sectionhead"><h2>🏆 Active Agencies</h2><span class="muted">LIVE HOSTS ONLY</span></div><div class="agency-carousel"><div class="agency-track" id="agencyTrack"></div></div></section>
 <div class="sectionhead"><h2>🔴 Live Hosts</h2><span class="muted" id="hostCount">0 LIVE</span></div><div class="searchrow"><input id="hostSearch" type="search" placeholder="Search host name or agency…" aria-label="Search host"><button class="searchbtn" id="searchBtn">Search</button></div><section class="hostgrid" id="hostGrid"><div class="empty"><strong>এখনো কোনো Live Host নেই</strong>লাইভ হোস্ট সম্প্রচার শুরু করলে তাদের Video Card এখানে দেখা যাবে।</div></section>
 </main><div class="panel" id="homePanel" aria-hidden="true"><section class="panelbox"><div class="panelhead"><h3 id="panelTitle">MS(4)LIFE</h3><button class="panelclose" id="panelClose">বন্ধ করুন ✕</button></div><div id="panelBody"></div></section></div><footer class="bottom"><nav class="nav"><button class="active" data-nav="Home"><span>⌂</span>Home</button><button data-nav="Audio"><span>♫</span>Audio</button><button class="live" data-nav="Live"><span>＋</span>LIVE</button><button data-nav="Chats"><span>▤</span>Chats</button><button data-nav="Profile"><span>◉</span>Profile</button></nav></footer>
 <script>
@@ -81,13 +102,33 @@
   renderRooms();
  }
  async function loadAgency(){
-  const {data:membership}=await db.from("tiger_live_agency_memberships").select("agency_id").eq("user_id",state.user.id).eq("status","active").limit(1).maybeSingle();
-  if(!membership)return;
-  const {data:agency}=await db.from("tiger_live_agencies").select("id,agency_name,agency_code").eq("id",membership.agency_id).eq("is_active",true).maybeSingle();
-  if(!agency)return;
-  const {count}=await db.from("tiger_live_agency_memberships").select("id",{count:"exact",head:true}).eq("agency_id",agency.id).eq("status","active");
-  $("agencyGrid").innerHTML='<div class="metric"><small>Agency Name</small><b>'+escapeHTML(agency.agency_name||"—")+'</b></div><div class="metric"><small>Active Hosts</small><b>'+Number(count||0)+'</b></div><div class="metric"><small>Agency ID</small><b>'+escapeHTML(agency.agency_code||"—")+'</b></div>';
-  $("agencyNote").textContent="আপনার যুক্ত থাকা Agency";
+  const section=$("agencySection"),track=$("agencyTrack");
+  section.hidden=true;track.innerHTML="";
+  try{
+   const {data:agencies,error:ae}=await db.from("tiger_live_agencies").select("id,agency_code,agency_name,agency_user_id").eq("is_active",true).order("created_at",{ascending:false});
+   if(ae)throw ae;if(!agencies?.length)return;
+   const [{data:profiles,error:pe},{data:members,error:me}]=await Promise.all([
+    db.from("profiles").select("id,full_name,display_name,avatar_url").in("id",agencies.map(a=>a.agency_user_id).filter(Boolean)),
+    db.from("tiger_live_agency_memberships").select("agency_id,user_id").eq("status","active").in("agency_id",agencies.map(a=>a.id))
+   ]);
+   if(pe)throw pe;if(me)throw me;
+   const liveHostIds=new Set(state.rooms.map(r=>r.host_user_id).filter(Boolean));
+   const activeCounts=new Map();
+   (members||[]).forEach(m=>{if(liveHostIds.has(m.user_id))activeCounts.set(m.agency_id,(activeCounts.get(m.agency_id)||0)+1)});
+   const profileMap=new Map((profiles||[]).map(p=>[p.id,p]));
+   const active=agencies.filter(a=>(activeCounts.get(a.id)||0)>0);
+   if(!active.length)return;
+   const safe=s=>escapeHTML(s??"");
+   const card=a=>{
+    const p=profileMap.get(a.agency_user_id)||{},name=a.agency_name||"Agency";
+    const owner=p.display_name||p.full_name||"Agency Owner",count=activeCounts.get(a.id)||0;
+    const avatar=p.avatar_url?'<img src="'+safe(p.avatar_url)+'" alt="" loading="lazy">':'<div class="agency-avatar">MS</div>';
+    return '<article class="agency-card">'+avatar+'<div class="agency-card-info"><b>'+safe(name)+'</b><small>ID: '+safe(a.agency_code)+' · '+safe(owner)+'</small></div><span class="agency-live-count">● '+count+' LIVE</span></article>';
+   };
+   const cards=active.map(card).join("");
+   track.innerHTML=cards+cards;
+   section.hidden=false;
+  }catch(err){console.warn("Active agency list could not be loaded:",err);section.hidden=true}
  }
  async function showNotifications(){
   const {data,error}=await db.from("tiger_live_notifications").select("id,title,body,notification_type,is_read,created_at").eq("user_id",state.user.id).order("created_at",{ascending:false}).limit(30);
