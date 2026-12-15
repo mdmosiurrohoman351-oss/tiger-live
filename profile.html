@@ -168,10 +168,10 @@ async function loadGeneralVipRoom(){
    $("pageBody").innerHTML+='<div class="vip-catalog-head"><div><b>🏅 GENERAL USER VIP COLLECTION</b><small>VIP 1–20 · Select any level to view its design</small></div></div><div class="vip-current" id="myVipStatus">Checking your current VIP status…</div><div class="vip-grid" id="generalVipGrid"><p class="page-sub">Loading VIP collection…</p></div><div class="vip-selected-preview" id="vipSelectedPreview"><h3>Select a VIP level</h3><p>Tap any VIP card above to see its badge design.</p></div><p class="vip-note">এখানে VIP ডিজাইন দেখা ও পছন্দ করে Preview করা যাবে। VIP নিজে থেকে চালু হবে না; VIP প্রদান বা পরিবর্তন Super Owner-এর অনুমোদনে হবে।</p>';
    const [catalog,assigned]=await Promise.all([
     db.from("tiger_live_vip_tiers").select("tier_number,tier_name,power_rank,is_active,benefits,theme_key,frame_url,letter_color").eq("is_active",true).order("tier_number"),
-    db.from("tiger_live_vips").select("vip_level,expires_at").eq("subject_type","user").eq("subject_id",target).eq("vip_type","general").eq("is_active",true).order("created_at",{ascending:false}).limit(1)
+    db.rpc("tiger_live_get_my_vips")
    ]);
    if(catalog.error){$("generalVipGrid").innerHTML='<p class="page-sub">VIP collection could not be loaded: '+esc(catalog.error.message)+'</p>';return}
-   const tiers=catalog.data||[],current=(assigned.data||[])[0];
+   const tiers=catalog.data||[],current=(assigned.data||[]).find(x=>x.subject_id===target&&x.subject_type==="user"&&x.vip_type==="general"&&x.is_active);
    $("myVipStatus").textContent=current?"Your current General VIP: VIP "+current.vip_level+(current.expires_at?" · Expires "+new Date(current.expires_at).toLocaleDateString():" · Active"):"Your current General VIP: Not assigned yet";
    if(assigned.error)$("myVipStatus").textContent="Your current VIP status is not available right now.";
    if(!tiers.length){$("generalVipGrid").innerHTML='<p class="page-sub">No active General User VIP levels are available.</p>';return}
