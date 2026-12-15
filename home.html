@@ -48,7 +48,7 @@ body{height:100dvh;padding-bottom:0;overscroll-behavior:none}
 <section class="welcome"><b>WELCOME</b><div class="ticker"><span>Welcome to MS(4)LIFE • Bangla • English • Live Community • Stay connected and enjoy the community</span></div></section>
 <nav class="tabs" aria-label="Live categories"><button class="tab active" data-category="All">All</button><button class="tab" data-category="Video">Video</button><button class="tab" data-category="Audio">Audio</button><button class="tab" data-category="Following">Following</button></nav>
 <section class="banner-ad-section" id="homeBannerSection" hidden aria-label="Advertisements"><div class="banner-ad-viewport"><div class="banner-ad-track" id="homeBannerTrack"></div></div></section>\n<section id="agencySection" hidden><div class="sectionhead"><h2>🏆 Active Agencies</h2><span class="muted">LIVE HOSTS ONLY</span></div><div class="agency-carousel"><div class="agency-track" id="agencyTrack"></div></div></section>
-<div class="sectionhead"><h2>🔴 Live Hosts</h2><span class="muted" id="hostCount">0 LIVE</span></div><div class="searchrow"><input id="hostSearch" type="search" placeholder="Search host name or agency…" aria-label="Search host"><button class="searchbtn" id="searchBtn">Search</button></div><section class="hostgrid" id="hostGrid"><div class="empty"><strong>এখনো কোনো Live Host নেই</strong>লাইভ হোস্ট সম্প্রচার শুরু করলে তাদের Video Card এখানে দেখা যাবে।</div></section>
+<section class="hostgrid" id="hostGrid"></section>
 </main><div class="panel" id="homePanel" aria-hidden="true"><section class="panelbox"><div class="panelhead"><h3 id="panelTitle">MS(4)LIFE</h3><button class="panelclose" id="panelClose">বন্ধ করুন ✕</button></div><div id="panelBody"></div></section></div><footer class="bottom"><nav class="nav"><button class="active" data-nav="Home"><span>⌂</span>Home</button><button data-nav="Audio"><span>♫</span>Audio</button><button class="live" data-nav="Live"><span>＋</span>LIVE</button><button data-nav="Chats"><span>▤</span>Chats</button><button data-nav="Profile"><span>◉</span>Profile</button></nav></footer>
 <script>
 (async()=>{
@@ -76,7 +76,7 @@ body{height:100dvh;padding-bottom:0;overscroll-behavior:none}
  }
  async function loadFollowing(){const {data,error}=await db.from("tiger_live_follows").select("following_id").eq("follower_id",state.user.id);if(!error)state.following=new Set((data||[]).map(x=>x.following_id))}
  function renderRooms(){
-  const term=$("hostSearch").value.trim().toLocaleLowerCase();
+  const term="";
   let rows=state.rooms.filter(r=>{
    if(state.category==="Audio"&&r.room_type!=="audio")return false;
    if(state.category==="Video"&&r.room_type!=="video")return false;
@@ -84,8 +84,7 @@ body{height:100dvh;padding-bottom:0;overscroll-behavior:none}
    const hay=[r.host_display_name,r.room_title,r.host_serial_id,r.room_type].join(" ").toLocaleLowerCase();
    return !term||hay.includes(term);
   });
-  $("hostCount").textContent=rows.length+" LIVE";
-  if(!rows.length){const label=term?"আপনার অনুসন্ধানে কোনো Live Host পাওয়া যায়নি":state.category==="Following"?"আপনি এখনো কাউকে Follow করেননি": "এখনো কোনো Live Host নেই";$("hostGrid").innerHTML='<div class="hostempty"><strong>'+escapeHTML(label)+'</strong>হোস্ট লাইভ শুরু করলে তার কার্ড এখানে দেখা যাবে।</div>';return}
+  if(!rows.length){$("hostGrid").innerHTML="";return}
   $("hostGrid").innerHTML=rows.map(r=>{
    const avatar=r.host_avatar_url?'<img alt="" src="'+escapeHTML(r.host_avatar_url)+'" loading="lazy">':'<span style="font-size:38px">👤</span>';
    const type=r.room_type==="audio"?"🎙 AUDIO":"📹 VIDEO";
@@ -99,7 +98,7 @@ body{height:100dvh;padding-bottom:0;overscroll-behavior:none}
   });
  }
  async function loadRooms(){
-  $("hostGrid").innerHTML='<div class="hostempty">Live Host লোড হচ্ছে…</div>';
+  $("hostGrid").innerHTML="";
   const {data,error}=await db.rpc("mh4life_list_active_rooms");
   if(error){showError("Live Host তালিকা পাওয়া যায়নি: "+error.message);return}
   state.rooms=(data||[]).map(r=>({...r,host_user_id:r.host_user_id||r.id}));
@@ -168,7 +167,7 @@ body{height:100dvh;padding-bottom:0;overscroll-behavior:none}
  $("announcementsBtn").onclick=showAnnouncements;
  $("vipBtn").onclick=async()=>{const {data,error}=await db.from("tiger_live_vips").select("*").eq("subject_id",state.user.id).eq("subject_type","user").eq("is_active",true).limit(1).maybeSingle();panel("My VIP",error?'<p>VIP তথ্য লোড করা যায়নি।</p>':data?'<div class="panelitem"><b>VIP '+escapeHTML(data.vip_level??"")+'</b><small>আপনার বর্তমান VIP তথ্য</small></div>':'<p>আপনার অ্যাকাউন্টে এখনো VIP বরাদ্দ নেই। VIP অনুমোদন কর্তৃপক্ষের মাধ্যমে হয়।')};
  document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));state.category=b.dataset.category;renderRooms()}));
- $("searchBtn").onclick=renderRooms;$("hostSearch").addEventListener("input",renderRooms);$("hostSearch").addEventListener("keydown",e=>{if(e.key==="Enter")renderRooms()});
+
  document.querySelectorAll("[data-nav]").forEach(b=>b.addEventListener("click",()=>{
   const dest=b.dataset.nav;
   if(dest==="Home"){location.href="./home.html";return}
