@@ -157,10 +157,10 @@
 
   async function showHostVipBadge(userId){
    const badge=$("hostVipBadge");if(!badge)return;
+   badge.style.display="none";badge.textContent="";badge.title="";badge.style.backgroundImage="";badge.classList.remove("has-frame");
    try{
-    const {data:v,error:vError}=await db.rpc("tiger_live_get_public_user_vip",{p_user_id:userId});
-    if(vError||!v||!v.length||!v[0].vip_level)return;
-    const t=v[0];
+    const t=await getAssignedVip(userId);
+    if(!t?.vip_level)return;
     badge.textContent="VIP";
     badge.title="VIP "+t.vip_level;
     badge.style.setProperty("--vip-color",t.letter_color||"#ffe39b");
@@ -309,6 +309,10 @@ channel.on("broadcast",{event:"live-like"},({payload})=>{if(!payload?.user_id||p
 
 
 <style>
+/* Force the host's own profile photo and fallback to remain perfectly circular. */
+.host-avatar-wrap{position:relative!important;width:49px!important;height:49px!important;flex:0 0 49px!important;border-radius:50%!important;overflow:visible!important}
+.host-avatar-wrap>#hostPhoto,.host-avatar-wrap>#hostFallback{position:absolute!important;inset:0!important;width:49px!important;height:49px!important;min-width:49px!important;min-height:49px!important;border-radius:50%!important;clip-path:circle(50%)!important;overflow:hidden!important;object-fit:cover!important}
+.host-avatar-wrap>#hostVipBadge{position:absolute!important;right:-5px!important;bottom:-6px!important;z-index:8!important;width:27px!important;height:27px!important;border-radius:50%!important;display:none;place-items:center!important}
 /* General VIP badge attached to the lower-left edge of the live host avatar. */
 .host-avatar-wrap{position:relative;width:55px;height:55px;flex:0 0 55px;isolation:isolate}
 .host-avatar-wrap>.avatar{position:absolute;inset:0;width:55px;height:55px}
