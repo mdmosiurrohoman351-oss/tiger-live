@@ -21,7 +21,7 @@
 .banner-ad-viewport{width:100%;height:clamp(88px,25vw,132px);overflow:hidden;border:1px solid #d7b56a88;border-radius:15px;background:#101326;position:relative}
 .banner-ad-track{display:flex;width:max-content;height:100%;animation:homeBannerTravel 42s linear infinite;will-change:transform}
 .banner-ad-viewport:hover .banner-ad-track{animation-play-state:paused}
-.banner-ad-slide{display:block;flex:0 0 100%;width:100%;height:100%;overflow:hidden}
+.banner-ad-slide{display:block;flex:0 0 min(732px,calc(100vw - 30px));width:min(732px,calc(100vw - 30px));height:100%;overflow:hidden}
 .banner-ad-slide img{display:block;width:100%;height:100%;object-fit:cover}
 @keyframes homeBannerTravel{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.banner-ad-track{animation-duration:90s}}
@@ -109,6 +109,7 @@ body{height:100dvh;padding-bottom:0;overscroll-behavior:none}
   const ids=(data||[]).map(r=>r.id).filter(Boolean);
   if(ids.length){const {data:rooms}=await db.from("tiger_live_live_rooms").select("id,host_user_id").in("id",ids);const map=new Map((rooms||[]).map(x=>[x.id,x.host_user_id]));state.rooms=state.rooms.map(r=>({...r,host_user_id:map.get(r.id)||r.id}))}
   renderRooms();
+  await loadAgency();
  }
  async function loadHomeBannerAds(){
  const section=$("homeBannerSection"),track=$("homeBannerTrack");
@@ -173,7 +174,7 @@ body{height:100dvh;padding-bottom:0;overscroll-behavior:none}
   if(dest==="Profile"){location.href="./profile.html";return}
   if(dest==="Chats"){location.href="./chats.html";return}
  }));
- try{await loadFollowing();await Promise.all([loadRooms(),loadAgency(),loadHomeBannerAds()])}catch(e){showError(e.message||"অজানা সমস্যা")}
+ try{await loadFollowing();await Promise.all([loadRooms(),loadHomeBannerAds()])}catch(e){showError(e.message||"অজানা সমস্যা")}
  const feed=db.channel("ms4life-home-live-feed").on("postgres_changes",{event:"*",schema:"public",table:"tiger_live_live_rooms"},()=>loadRooms()).subscribe();
  window.addEventListener("pagehide",()=>db.removeChannel(feed));
  setInterval(loadRooms,45000);
