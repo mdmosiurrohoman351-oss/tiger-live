@@ -275,7 +275,22 @@ channel.on("broadcast",{event:"live-like"},({payload})=>{if(!payload?.user_id||p
   if(isHost){console.info("MS(4)LIFE audio room host ready")}setInterval(updateTimer,250);window.addEventListener("pagehide",()=>{if(window.audioRoomTimer)clearInterval(window.audioRoomTimer);if(window.homeLiveHeartbeat)clearInterval(window.homeLiveHeartbeat);if(channel)channel.untrack()});
  }catch(e){console.error("Audio room initialization:",e);if(!$("hostName").textContent.trim())say("hostName","MS(4)LIFE User");showRoomStatus("অডিও রুম চালু করা যায়নি: "+(e?.message||"আবার চেষ্টা করুন"));updateTimer();}
 })();
-</script></body></html>
+</script>
+<style>
+/* High-contrast info chips for the host identity and live statistics. */
+.host-timer{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:27px!important;padding:4px 8px!important;border:1px solid #69d9f0!important;border-radius:9px!important;background:linear-gradient(135deg,#123b58,#176b79)!important;color:#ffffff!important;font-size:11px!important;font-weight:900!important;line-height:1.2!important;text-shadow:0 1px 2px #000!important;box-shadow:0 2px 9px #13b8d455!important;white-space:nowrap!important}
+.timer-follow>.follow{min-height:27px!important;padding:4px 10px!important;border:1px solid #ffe3a0!important;border-radius:9px!important;background:linear-gradient(135deg,#ffe7a6,#d99a39)!important;color:#24162b!important;font-size:11px!important;font-weight:900!important;line-height:1.2!important;text-shadow:none!important;box-shadow:0 2px 9px #d99a3955!important}
+.host-id{display:inline-flex!important;align-items:center!important;min-height:23px!important;margin-top:3px!important;padding:3px 8px!important;border:1px solid #a9a0ff!important;border-radius:8px!important;background:linear-gradient(135deg,#30245e,#51418a)!important;color:#ffffff!important;font-size:10px!important;font-weight:900!important;line-height:1.2!important;letter-spacing:.2px!important;text-shadow:0 1px 2px #000!important;box-shadow:0 2px 8px #5747a955!important}
+.stats{display:flex!important;align-items:center!important;gap:6px!important;flex-wrap:wrap!important;margin:5px 0 6px!important}
+.stats .stat{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;min-height:27px!important;padding:4px 9px!important;border:1px solid #ffffff55!important;border-radius:9px!important;background:linear-gradient(135deg,#263b58,#315d78)!important;color:#ffffff!important;font-size:10px!important;font-weight:800!important;line-height:1.2!important;text-shadow:0 1px 2px #000!important;box-shadow:0 2px 8px #0005!important}
+.stats .stat.diamond{border-color:#ffe19a!important;background:linear-gradient(135deg,#60451b,#a8792b)!important;color:#fff5d7!important}
+.stats .stat:nth-child(2){border-color:#d6b5ff!important;background:linear-gradient(135deg,#42285e,#704a91)!important;color:#fff!important}
+.stats .stat:nth-child(3){border-color:#8ce6ce!important;background:linear-gradient(135deg,#174b45,#24766b)!important;color:#fff!important}
+.stats .stat b{color:#ffffff!important;font-weight:900!important;font-variant-numeric:tabular-nums!important}
+@media(max-width:390px){.host-timer,.timer-follow>.follow{font-size:10px!important;padding-left:7px!important;padding-right:7px!important}.host-id{font-size:9px!important}.stats{gap:4px!important}.stats .stat{padding:4px 7px!important}}
+</style>
+
+</body></html>
 <style>
 /* Participant profiles: centered directly above Follow, swipe horizontally for more users. */
 .entrants-top{display:flex!important;justify-content:center!important;align-items:center!important;width:100%;max-width:100%;min-height:38px;max-height:42px;gap:8px;padding:3px 8px 5px;margin:0 0 5px 0!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:thin;scrollbar-color:#b68a55 transparent;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;animation:entrantStripEnter 1s ease-out both}
