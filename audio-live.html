@@ -48,11 +48,22 @@
 .live-close-row{min-height:0!important;height:0!important;margin:0!important;padding:0!important;overflow:visible!important}
 /* MS(4)LIFE Audio Room: keep the bottom controls in their exact positions; remove the entire outer card only. */
 .bottom{background:none!important;background-color:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;outline:0!important}
- .room-live-label{display:inline-flex;align-items:center;gap:5px;margin:0 0 5px 65px;padding:3px 8px;border:1px solid #ff777766;border-radius:20px;background:#8e253344;color:#ffb4bd;font-size:9px;font-weight:900;letter-spacing:.7px}</style></head><body>
+ .room-live-label{display:inline-flex;align-items:center;gap:5px;margin:0 0 5px 65px;padding:3px 8px;border:1px solid #ff777766;border-radius:20px;background:#8e253344;color:#ffb4bd;font-size:9px;font-weight:900;letter-spacing:.7px}
+/* Final compact host header: static single name, timer above name, ID below. */
+.host-name-window{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow:hidden!important;white-space:nowrap!important;flex:1 1 auto!important}
+.host-name-marquee{display:block!important;min-width:0!important;width:100%!important;max-width:100%!important;padding:0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;overflow-wrap:normal!important;word-break:normal!important;animation:none!important;transform:none!important;color:#ffd36f!important;text-shadow:0 0 8px #ffb347,0 1px 5px #000!important;font-weight:900!important;letter-spacing:.25px!important;line-height:1.25!important}
+.room-live-label{display:inline-flex!important;align-items:center!important;margin:0 0 3px 0!important;padding:2px 7px!important;font-size:8px!important;line-height:1.2!important;letter-spacing:.5px!important}
+.profile{align-items:center!important;gap:9px!important;margin:2px 0 5px!important}
+.avatar{width:49px!important;height:49px!important}
+.info{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:2px!important}
+.timer-follow{order:0!important;margin:0!important;gap:7px!important}
+.name-line{order:1!important;max-width:100%!important}
+.host-id{order:2!important;display:block!important;color:#d8c8e8!important;font-size:9px!important;line-height:1.2!important;margin:0!important}
+</style></head><body>
 <div id="roomBackground" aria-hidden="true"></div><main class="wrap">
 <section class="room-header">
 <div class="live-close-row"><button id="liveOff" class="live-off" type="button">⏻ OFF</button></div>
-<div class="room-live-label">● AUDIO LIVE</div><section class="profile"><img class="avatar" id="hostPhoto" alt="Host photo" style="display:none"><div class="avatar" id="hostFallback">👤</div><div class="info"><div class="name-line host-name-window"><b id="hostName" class="host-name-marquee"></b></div><div class="timer-follow"><small><span id="roomTimer">00:00</span></small><button class="follow" id="follow">Follow</button></div></div></section>
+<div class="room-live-label">● AUDIO LIVE</div><section class="profile"><img class="avatar" id="hostPhoto" alt="Host photo" style="display:none"><div class="avatar" id="hostFallback">👤</div><div class="info"><div class="timer-follow"><small>⏱ <span id="roomTimer">00:00</span></small><button class="follow" id="follow">Follow</button></div><div class="name-line host-name-window"><b id="hostName" class="host-name-marquee"></b></div><small class="host-id" id="hostIdLabel">ID —</small></div></section>
 <div class="stats"><span class="stat diamond">💎 <b id="diamondCount">0</b></span><span class="stat">⭐ <b id="starCount">0</b></span><span class="stat">👁 <b id="viewCount">1</b></span></div>
 <div class="room-status" id="roomStatus" role="status"></div>
 </section>
@@ -127,7 +138,7 @@
     if(window.homeLiveHeartbeat)clearInterval(window.homeLiveHeartbeat);
     window.homeLiveHeartbeat=setInterval(()=>db.from("tiger_live_live_rooms").update({updated_at:new Date().toISOString()}).eq("id",liveRoomRowId).eq("host_user_id",me).eq("is_live",true),45000);
   }
-  say("hostName",profileName(p,session.user?.user_metadata?.display_name||session.user?.user_metadata?.full_name||session.user?.user_metadata?.name||"MS(4)LIFE User"));
+  say("hostName",profileName(p,session.user?.user_metadata?.display_name||session.user?.user_metadata?.full_name||session.user?.user_metadata?.name||"MS(4)LIFE User"));say("hostIdLabel","ID "+String(p.tiger_serial_id||p.tiger_id||p.username||"—"));
 
   const hostAvatar=avatarUrl(p)||avatarUrl(session.user)||"";$("hostPhoto").style.cursor="pointer";$("hostFallback").style.cursor="pointer";$("hostPhoto").onclick=$("hostFallback").onclick=()=>location.href="./profile.html?id="+encodeURIComponent(hostId);$("hostPhoto").onload=()=>{$("hostPhoto").style.display="block";$("hostFallback").style.display="none"};$("hostPhoto").onerror=()=>{$("hostPhoto").style.display="none";$("hostFallback").style.display="grid"};if(hostAvatar){$("hostPhoto").src=hostAvatar}else{$("hostPhoto").style.display="none";$("hostFallback").style.display="grid"}
   const {data:ds}=await db.rpc("tiger_live_get_profile_diamond_stats",{p_profile_id:hostId});const d=Array.isArray(ds)?ds[0]:ds;const diamonds=Number(d?.diamond_balance||0);say("diamondCount",diamonds.toLocaleString());say("starCount",Math.floor(diamonds/100000).toLocaleString());
