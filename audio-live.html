@@ -75,7 +75,7 @@
 <div id="roomBackground" aria-hidden="true"></div><main class="wrap">
 <section class="room-header">
 <div class="live-close-row"><button id="liveOff" class="live-off" type="button">⏻ OFF</button></div>
-<div class="room-live-label">● AUDIO LIVE</div><section class="profile"><img class="avatar" id="hostPhoto" alt="Host photo" style="display:none"><div class="avatar" id="hostFallback">👤</div><div class="info"><div class="timer-follow"><small class="host-timer">⏱ <span id="roomTimer">00:00</span></small><button class="follow" id="follow">Follow</button><div class="entrants-top" id="entrantsTop" aria-label="Room participants"></div></div><div class="name-line host-name-window"><b id="hostName" class="host-name-marquee"></b></div><small class="host-id" id="hostIdLabel">ID —</small></div></section>
+<div class="room-live-label">● AUDIO LIVE</div><section class="profile"><div class="host-avatar-wrap"><img class="avatar" id="hostPhoto" alt="Host photo" style="display:none"><div class="avatar" id="hostFallback">👤</div><span id="hostVipBadge" class="host-vip-badge" aria-label="Host VIP badge"></span></div><div class="info"><div class="timer-follow"><small class="host-timer">⏱ <span id="roomTimer">00:00</span></small><button class="follow" id="follow">Follow</button><div class="entrants-top" id="entrantsTop" aria-label="Room participants"></div></div><div class="name-line host-name-window"><b id="hostName" class="host-name-marquee"></b></div><small class="host-id" id="hostIdLabel">ID —</small></div></section>
 <div class="stats"><span class="stat diamond">💎 <b id="diamondCount">0</b></span><span class="stat">⭐ <b id="starCount">0</b></span><span class="stat">👁 <b id="viewCount">1</b></span></div>
 <div class="room-status" id="roomStatus" role="status"></div>
 </section>
@@ -152,7 +152,20 @@
   }
   say("hostName",profileName(p,session.user?.user_metadata?.display_name||session.user?.user_metadata?.full_name||session.user?.user_metadata?.name||"MS(4)LIFE User"));say("hostIdLabel","ID "+String(p.tiger_serial_id||p.tiger_id||p.username||"—"));
 
-  const hostAvatar=avatarUrl(p)||avatarUrl(session.user)||"";$("hostPhoto").style.cursor="pointer";$("hostFallback").style.cursor="pointer";$("hostPhoto").onclick=$("hostFallback").onclick=()=>location.href="./profile.html?id="+encodeURIComponent(hostId);$("hostPhoto").onload=()=>{$("hostPhoto").style.display="block";$("hostFallback").style.display="none"};$("hostPhoto").onerror=()=>{$("hostPhoto").style.display="none";$("hostFallback").style.display="grid"};if(hostAvatar){$("hostPhoto").src=hostAvatar}else{$("hostPhoto").style.display="none";$("hostFallback").style.display="grid"}
+  async function showHostVipBadge(userId){
+   const badge=$("hostVipBadge");if(!badge)return;
+   try{
+    const {data:v,error:vError}=await db.from("tiger_live_vips").select("vip_level,vip_type,expires_at").eq("subject_id",userId).eq("subject_type","user").eq("vip_type","general").eq("is_active",true).limit(1).maybeSingle();
+    if(vError||!v||!v.vip_level)return;
+    if(v.expires_at&&Date.parse(v.expires_at)<=Date.now())return;
+    const {data:t}=await db.from("tiger_live_vip_tiers").select("tier_number,frame_url,letter_color").eq("tier_number",v.vip_level).maybeSingle();
+    badge.textContent="VIP "+v.vip_level;
+    badge.style.setProperty("--vip-color",t?.letter_color||"#ffe39b");
+    if(t?.frame_url){badge.style.backgroundImage='url("'+String(t.frame_url).replace(/"/g,"%22")+'")';badge.classList.add("has-frame")}
+    badge.style.display="grid";
+   }catch(e){console.warn("Host VIP badge unavailable",e)}
+  }
+  await showHostVipBadge(hostId);\n  const hostAvatar=avatarUrl(p)||avatarUrl(session.user)||"";$("hostPhoto").style.cursor="pointer";$("hostFallback").style.cursor="pointer";$("hostPhoto").onclick=$("hostFallback").onclick=()=>location.href="./profile.html?id="+encodeURIComponent(hostId);$("hostPhoto").onload=()=>{$("hostPhoto").style.display="block";$("hostFallback").style.display="none"};$("hostPhoto").onerror=()=>{$("hostPhoto").style.display="none";$("hostFallback").style.display="grid"};if(hostAvatar){$("hostPhoto").src=hostAvatar}else{$("hostPhoto").style.display="none";$("hostFallback").style.display="grid"}
   const {data:ds}=await db.rpc("tiger_live_get_profile_diamond_stats",{p_profile_id:hostId});const d=Array.isArray(ds)?ds[0]:ds;const diamonds=Number(d?.diamond_balance||0);say("diamondCount",diamonds.toLocaleString());say("starCount",Math.floor(diamonds/100000).toLocaleString());
   // Live viewers are counted from Realtime presence below, not profile-visit rows.
   const {data:meP}=await db.from("profiles").select("*").eq("id",me).maybeSingle();myProfile=meP||{};myName=profileName(myProfile,session.user?.user_metadata?.display_name||session.user?.user_metadata?.full_name||session.user?.user_metadata?.name||"MS(4)LIFE User");myProfile={...myProfile,display_name:myName,avatar_url:avatarUrl(myProfile)||avatarUrl(session.user)};if(isHost)say("hostName",myName);
@@ -290,6 +303,14 @@ channel.on("broadcast",{event:"live-like"},({payload})=>{if(!payload?.user_id||p
 @media(max-width:390px){.host-timer,.timer-follow>.follow{font-size:10px!important;padding-left:7px!important;padding-right:7px!important}.host-id{font-size:9px!important}.stats{gap:4px!important}.stats .stat{padding:4px 7px!important}}
 </style>
 
+
+<style>
+/* General VIP badge attached to the lower-left edge of the live host avatar. */
+.host-avatar-wrap{position:relative;width:55px;height:55px;flex:0 0 55px;isolation:isolate}
+.host-avatar-wrap>.avatar{position:absolute;inset:0;width:55px;height:55px}
+.host-vip-badge{position:absolute;left:-4px;bottom:-4px;z-index:5;width:30px;height:30px;display:none;place-items:center;border:1.5px solid var(--vip-color,#ffe39b);border-radius:50%;background:linear-gradient(145deg,#62451b,#d8a94f 58%,#fff0b8);background-size:cover;background-position:center;color:#fff;font-size:7px;font-weight:1000;line-height:1;text-align:center;text-shadow:0 1px 3px #000;box-shadow:0 2px 8px #0009,0 0 8px var(--vip-color,#ffe39b);overflow:hidden}
+.host-vip-badge.has-frame{font-size:0;background-color:#21172b;background-repeat:no-repeat}
+</style>
 </body></html>
 <style>
 /* Participant profiles: centered directly above Follow, swipe horizontally for more users. */
