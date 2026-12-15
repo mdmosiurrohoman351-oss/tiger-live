@@ -71,7 +71,15 @@
 .entrants-top .entrant-card.no-photo{color:#fff!important;font-size:13px!important}
 .entrants-top .entrant-card-fallback{display:grid!important;place-items:center!important;width:100%!important;height:100%!important}
 
-</style></head><body>
+</style><style id="host-profile-final-fix">
+/* Match the profile page: circular host photo with the same VIP frame badge. */
+.host-avatar-wrap{position:relative!important;display:block!important;width:49px!important;height:49px!important;min-width:49px!important;min-height:49px!important;flex:0 0 49px!important;border-radius:50%!important;overflow:visible!important;isolation:isolate!important}
+.host-avatar-wrap>#hostPhoto,.host-avatar-wrap>#hostFallback{position:absolute!important;top:0!important;left:0!important;right:auto!important;bottom:auto!important;display:block!important;width:49px!important;height:49px!important;min-width:49px!important;min-height:49px!important;max-width:49px!important;max-height:49px!important;box-sizing:border-box!important;border-radius:50%!important;clip-path:circle(50%)!important;overflow:hidden!important;object-fit:cover!important}
+.host-avatar-wrap>#hostFallback{display:grid!important;place-items:center!important}
+.host-avatar-wrap>#hostPhoto[style*="display: block"]{display:block!important}
+.host-avatar-wrap>#hostVipBadge{position:absolute!important;left:-3px!important;right:auto!important;bottom:-3px!important;top:auto!important;z-index:10!important;width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;box-sizing:border-box!important;border-radius:50%!important;display:none;place-items:center!important;font-size:8px!important;font-weight:1000!important;line-height:1!important;text-align:center!important;overflow:hidden!important;pointer-events:none!important}
+</style>
+</head><body>
 <div id="roomBackground" aria-hidden="true"></div><main class="wrap">
 <section class="room-header">
 <div class="live-close-row"><button id="liveOff" class="live-off" type="button">⏻ OFF</button></div>
@@ -159,16 +167,19 @@
    const badge=$("hostVipBadge");if(!badge)return;
    badge.style.display="none";badge.textContent="";badge.title="";badge.style.backgroundImage="";badge.classList.remove("has-frame");
    try{
-    const t=await getAssignedVip(userId);
+    const lookupId=host?.id||userId;
+    const {data:v,error:vError}=await db.rpc("tiger_live_get_public_user_vip",{p_user_id:lookupId});
+    if(vError)throw vError;
+    const t=Array.isArray(v)?v[0]:v;
     if(!t?.vip_level)return;
-    badge.textContent="VIP";
+    badge.textContent="VIP "+t.vip_level;
     badge.title="VIP "+t.vip_level;
     badge.style.setProperty("--vip-color",t.letter_color||"#ffe39b");
     if(t.frame_url){badge.style.backgroundImage='url("'+String(t.frame_url).replace(/"/g,"%22")+'")';badge.classList.add("has-frame")}
     badge.style.display="grid";
    }catch(e){console.warn("Host VIP badge unavailable",e)}
   }
-  await showHostVipBadge(hostId);
+  await showHostVipBadge(host?.id||hostId);
   const hostAvatar=avatarUrl(p)||avatarUrl(session.user)||"";$("hostPhoto").style.cursor="pointer";$("hostFallback").style.cursor="pointer";$("hostPhoto").onclick=$("hostFallback").onclick=()=>location.href="./profile.html?id="+encodeURIComponent(hostId);$("hostPhoto").onload=()=>{$("hostPhoto").style.display="block";$("hostFallback").style.display="none"};$("hostPhoto").onerror=()=>{$("hostPhoto").style.display="none";$("hostFallback").style.display="grid"};if(hostAvatar){$("hostPhoto").src=hostAvatar}else{$("hostPhoto").style.display="none";$("hostFallback").style.display="grid"}
   const {data:ds}=await db.rpc("tiger_live_get_profile_diamond_stats",{p_profile_id:hostId});const d=Array.isArray(ds)?ds[0]:ds;const diamonds=Number(d?.diamond_balance||0);say("diamondCount",diamonds.toLocaleString());say("starCount",Math.floor(diamonds/100000).toLocaleString());
   // Live viewers are counted from Realtime presence below, not profile-visit rows.
@@ -309,10 +320,6 @@ channel.on("broadcast",{event:"live-like"},({payload})=>{if(!payload?.user_id||p
 
 
 <style>
-/* Force the host's own profile photo and fallback to remain perfectly circular. */
-.host-avatar-wrap{position:relative!important;width:49px!important;height:49px!important;flex:0 0 49px!important;border-radius:50%!important;overflow:visible!important}
-.host-avatar-wrap>#hostPhoto,.host-avatar-wrap>#hostFallback{position:absolute!important;inset:0!important;width:49px!important;height:49px!important;min-width:49px!important;min-height:49px!important;border-radius:50%!important;clip-path:circle(50%)!important;overflow:hidden!important;object-fit:cover!important}
-.host-avatar-wrap>#hostVipBadge{position:absolute!important;right:-5px!important;bottom:-6px!important;z-index:8!important;width:27px!important;height:27px!important;border-radius:50%!important;display:none;place-items:center!important}
 /* General VIP badge attached to the lower-left edge of the live host avatar. */
 .host-avatar-wrap{position:relative;width:55px;height:55px;flex:0 0 55px;isolation:isolate}
 .host-avatar-wrap>.avatar{position:absolute;inset:0;width:55px;height:55px}
