@@ -263,7 +263,7 @@
   }
   async function loadGiftBoxBackground(){const {data,error}=await db.from("tiger_live_gift_box_background").select("selected_gift_ids,video_url").eq("id",1).maybeSingle();if(error)throw error;giftBoxBackground={selected_gift_ids:data?.selected_gift_ids||[],video_url:data?.video_url||null};const v=$("giftBoxBgVideo");if(v){if(giftBoxBackground.video_url){v.src=giftBoxBackground.video_url;v.load()}else{v.pause();v.removeAttribute("src");v.load()}}}
   async function loadGiftCatalog(){const {data,error}=await db.from("tiger_live_gift_catalog").select("id,gift_name,diamond_price,icon,image_path,animation_path,music_path,is_active").eq("is_active",true).order("diamond_price",{ascending:true});if(error)throw error;giftCatalog=data||[];renderGiftCatalog();syncGiftBoxBackground();await refreshGiftWallet()}
-  async function openGiftFor(userId){if(!userId||userId===me)return;selectedGiftRecipientId=userId;sheet("giftSheet",true);try{if(!giftCatalog.length)await loadGiftCatalog();await renderGiftRecipients()}catch(e){$("giftStatus").style.display="block";$("giftStatus").textContent="গিফট লোড হয়নি: "+e.message}}
+  async function openGiftFor(userId){if(!userId||userId===me)return;selectedGiftRecipientId=userId;sheet("giftSheet",true);try{await loadGiftBoxBackground();if(!giftCatalog.length)await loadGiftCatalog();else syncGiftBoxBackground();await renderGiftRecipients()}catch(e){$("giftStatus").style.display="block";$("giftStatus").textContent="গিফট লোড হয়নি: "+e.message}}
   async function showGiftEffect(g,sender){const box=$("giftEffect"),content=$("giftEffectContent"),audio=$("giftEffectAudio");content.replaceChildren();box.style.display="flex";if(g.animation_path){const url=giftAsset(g.animation_path);if(/\.(mp4|webm)(\?|$)/i.test(url)){const v=document.createElement("video");v.src=url;v.autoplay=true;v.muted=true;v.playsInline=true;v.className="gift-effect-video";content.append(v);v.play().catch(()=>{})}else{const im=document.createElement("img");im.src=url;im.className="gift-effect-image";content.append(im)}}else{const im=document.createElement("div");im.style.fontSize="90px";im.textContent=g.icon||"🎁";content.append(im)}const label=document.createElement("div");label.className="gift-effect-name";label.textContent=sender+" sent "+g.gift_name+" • 💎 "+Number(g.diamond_price).toLocaleString();content.append(label);setTimeout(()=>{box.style.display="none";audio.pause();audio.removeAttribute("src")},5000)}
   async function sendGift(){
     const button=$("giftSendBtn"),g=selectedGift,recipient=giftRecipientProfiles().find(p=>p.user_id===selectedGiftRecipientId);
@@ -279,7 +279,7 @@
     finally{renderGiftRecipients()}
   }
   channel.on("broadcast",{event:"gift-sent"},({payload})=>{if(payload?.sender_id===me)return;const g=giftCatalog.find(x=>x.id===payload?.gift_id)||payload;if(g)showGiftEffect(g,payload.sender_name||"একজন সদস্য")});
-  $("giftBtn").onclick=async()=>{sheet("giftSheet",true);renderGiftRecipients();try{if(!giftCatalog.length)await loadGiftCatalog();}catch(e){$("giftStatus").style.display="block";$("giftStatus").textContent="গিফট লোড হয়নি: "+e.message}};
+  $("giftBtn").onclick=async()=>{sheet("giftSheet",true);renderGiftRecipients();try{await loadGiftBoxBackground();if(!giftCatalog.length)await loadGiftCatalog();else syncGiftBoxBackground();}catch(e){$("giftStatus").style.display="block";$("giftStatus").textContent="Gift Box Background / গিফট লোড হয়নি: "+e.message}};
   $("giftSearch").oninput=renderGiftCatalog;$("giftSendBtn").onclick=sendGift;
 
 
