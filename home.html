@@ -16,7 +16,16 @@
 .hostmeta-profile{display:flex;align-items:center;gap:8px;min-width:0}.hostmeta-profile b{display:block;flex:0 0 auto;width:max-content;min-width:100%;white-space:nowrap;animation:hostNameMarquee 9s linear infinite}.hostmeta-profile{display:block;overflow:hidden;white-space:nowrap;min-width:0}.hostmeta-profile b:hover{animation-play-state:paused}@keyframes hostNameMarquee{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
 .hostmeta-avatar{width:30px;height:30px;flex:0 0 30px;border-radius:50%;overflow:hidden;display:grid;place-items:center;border:1.5px solid #eacb87;background:#281f36;color:#fff;font-size:17px}.hostmeta-avatar img{width:100%;height:100%;object-fit:cover;display:block}.hostmeta{padding:7px 9px}.hostmeta small{margin-top:3px}.hostcover{height:82px}
 .hostcover{position:relative}.host-vip-inline{position:absolute;right:9px;bottom:15px;z-index:4;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;padding:2px;border:2px solid var(--vip-color,#ffe39b);border-radius:50%;background:linear-gradient(135deg,#8b5b13,#f3d47d 48%,#9c6719);color:var(--vip-letter,#251600);font-size:12px;font-weight:1000;line-height:1;letter-spacing:.2px;text-align:center;text-shadow:0 1px 2px #fff8;box-shadow:0 3px 12px #000c,0 0 0 2px #ffffff22;white-space:nowrap}.host-vip-inline.has-frame{font-size:0;background-repeat:no-repeat;background-position:center;background-size:cover;}
-/* Home viewport: keep header/controls fixed; only live-host cards scroll vertically. */
+/* Home advertisement carousel: each uploaded banner travels across the full width in sequence. */
+.banner-ad-section{flex:0 0 auto;margin:4px 0 8px;overflow:hidden}
+.banner-ad-viewport{width:100%;height:clamp(88px,25vw,132px);overflow:hidden;border:1px solid #d7b56a88;border-radius:15px;background:#101326;position:relative}
+.banner-ad-track{display:flex;width:max-content;height:100%;animation:homeBannerTravel 42s linear infinite;will-change:transform}
+.banner-ad-viewport:hover .banner-ad-track{animation-play-state:paused}
+.banner-ad-slide{display:block;flex:0 0 min(100vw - 28px,732px);width:min(100vw - 28px,732px);height:100%;overflow:hidden}
+.banner-ad-slide img{display:block;width:100%;height:100%;object-fit:cover}
+@keyframes homeBannerTravel{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.banner-ad-track{animation-duration:90s}}
+\n/* Home viewport: keep header/controls fixed; only live-host cards scroll vertically. */
 html,body{height:100%;min-height:100%;overflow:hidden}
 body{height:100dvh;padding-bottom:0;overscroll-behavior:none}
 .wrap{height:calc(100dvh - 70px);max-height:calc(100dvh - 70px);overflow:hidden;display:flex;flex-direction:column;padding-bottom:8px}
@@ -40,7 +49,7 @@ body{height:100dvh;padding-bottom:0;overscroll-behavior:none}
 <header class="top"><div class="brand"><div class="logo">MS</div><div><h1>MS(4)LIFE</h1><small>LIVE • COMMUNITY</small></div></div><div class="actions"><button class="iconbtn" id="notificationsBtn" aria-label="Notifications">♧</button><button class="iconbtn" id="vipBtn" aria-label="VIP">♛</button><button class="iconbtn" id="announcementsBtn" aria-label="Announcements">▤</button></div></header>
 <section class="welcome"><b>WELCOME ANNOUNCEMENT</b><div class="ticker"><span>Welcome to MS(4)LIFE • Bangla • English • Live Community • Stay connected and enjoy the community</span></div></section>
 <nav class="tabs" aria-label="Live categories"><button class="tab active" data-category="All">All</button><button class="tab" data-category="Video">Video</button><button class="tab" data-category="Audio">Audio</button><button class="tab" data-category="Following">Following</button></nav>
-<section id="agencySection" hidden><div class="sectionhead"><h2>🏆 Active Agencies</h2><span class="muted">LIVE HOSTS ONLY</span></div><div class="agency-carousel"><div class="agency-track" id="agencyTrack"></div></div></section>
+<section class="banner-ad-section" id="homeBannerSection" hidden aria-label="Advertisements"><div class="banner-ad-viewport"><div class="banner-ad-track" id="homeBannerTrack"></div></div></section>\n<section id="agencySection" hidden><div class="sectionhead"><h2>🏆 Active Agencies</h2><span class="muted">LIVE HOSTS ONLY</span></div><div class="agency-carousel"><div class="agency-track" id="agencyTrack"></div></div></section>
 <div class="sectionhead"><h2>🔴 Live Hosts</h2><span class="muted" id="hostCount">0 LIVE</span></div><div class="searchrow"><input id="hostSearch" type="search" placeholder="Search host name or agency…" aria-label="Search host"><button class="searchbtn" id="searchBtn">Search</button></div><section class="hostgrid" id="hostGrid"><div class="empty"><strong>এখনো কোনো Live Host নেই</strong>লাইভ হোস্ট সম্প্রচার শুরু করলে তাদের Video Card এখানে দেখা যাবে।</div></section>
 </main><div class="panel" id="homePanel" aria-hidden="true"><section class="panelbox"><div class="panelhead"><h3 id="panelTitle">MS(4)LIFE</h3><button class="panelclose" id="panelClose">বন্ধ করুন ✕</button></div><div id="panelBody"></div></section></div><footer class="bottom"><nav class="nav"><button class="active" data-nav="Home"><span>⌂</span>Home</button><button data-nav="Audio"><span>♫</span>Audio</button><button class="live" data-nav="Live"><span>＋</span>LIVE</button><button data-nav="Chats"><span>▤</span>Chats</button><button data-nav="Profile"><span>◉</span>Profile</button></nav></footer>
 <script>
@@ -101,6 +110,17 @@ body{height:100dvh;padding-bottom:0;overscroll-behavior:none}
   if(ids.length){const {data:rooms}=await db.from("tiger_live_live_rooms").select("id,host_user_id").in("id",ids);const map=new Map((rooms||[]).map(x=>[x.id,x.host_user_id]));state.rooms=state.rooms.map(r=>({...r,host_user_id:map.get(r.id)||r.id}))}
   renderRooms();
  }
+ async function loadHomeBannerAds(){
+ const section=$("homeBannerSection"),track=$("homeBannerTrack");
+ try{
+  const {data,error}=await db.from("tiger_live_home_banners").select("slot,image_url,target_url").eq("is_active",true).order("slot",{ascending:true}).limit(10);
+  if(error)throw error;
+  const banners=(data||[]).filter(x=>x.image_url);
+  if(!banners.length){section.hidden=true;track.innerHTML="";return}
+  const make=x=>{const a=document.createElement(x.target_url?"a":"div");a.className="banner-ad-slide";if(x.target_url){a.href=x.target_url;a.target="_blank";a.rel="noopener noreferrer"}const img=document.createElement("img");img.src=x.image_url;img.alt="Advertisement banner "+x.slot;img.loading="lazy";a.append(img);return a};
+  track.replaceChildren(...banners.map(make),...banners.map(make));track.style.animationDuration=Math.max(30,banners.length*5)+"s";section.hidden=false;
+ }catch(e){console.warn("Home banner ads could not be loaded:",e);section.hidden=true}
+}
  async function loadAgency(){
   const section=$("agencySection"),track=$("agencyTrack");
   section.hidden=true;track.innerHTML="";
@@ -153,7 +173,7 @@ body{height:100dvh;padding-bottom:0;overscroll-behavior:none}
   if(dest==="Profile"){location.href="./profile.html";return}
   if(dest==="Chats"){location.href="./chats.html";return}
  }));
- try{await loadFollowing();await Promise.all([loadRooms(),loadAgency()])}catch(e){showError(e.message||"অজানা সমস্যা")}
+ try{await loadFollowing();await Promise.all([loadRooms(),loadAgency(),loadHomeBannerAds()])}catch(e){showError(e.message||"অজানা সমস্যা")}
  const feed=db.channel("ms4life-home-live-feed").on("postgres_changes",{event:"*",schema:"public",table:"tiger_live_live_rooms"},()=>loadRooms()).subscribe();
  window.addEventListener("pagehide",()=>db.removeChannel(feed));
  setInterval(loadRooms,45000);
