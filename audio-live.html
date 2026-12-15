@@ -112,7 +112,7 @@
   hostId=target||me;isHost=hostId===me;if(isHost){$("liveOff").style.display="inline-flex";}
   const {data:publicHostRows,error}=await db.rpc("get_public_profiles",{p_profile_ids:[hostId]});if(error)throw error;const p=(publicHostRows||[])[0];if(!p)throw Error("Host profile not found");host=p;
   if(isHost){
-    const roomKey="audio-"+crypto.randomUUID();
+    const roomUuid=window.crypto?.randomUUID?window.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,ch=>{const r=Math.random()*16|0;return(ch==="x"?r:(r&3|8)).toString(16)});const roomKey="audio-"+roomUuid;
     const {data:createdRoom,error:createRoomError}=await db.from("tiger_live_live_rooms").insert({
       host_user_id:me,room_id:roomKey,room_type:"audio",
       room_title:(profileName(p,"MS(4)LIFE")+" Audio Room").slice(0,100),
