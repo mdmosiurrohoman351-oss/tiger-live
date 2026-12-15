@@ -92,13 +92,12 @@ body{padding-bottom:0}
   async function showProfileVipBadge(userId){
    const badge=$("profileVipBadge");if(!badge)return;
    try{
-    const {data:v,error:vError}=await db.from("tiger_live_vips").select("vip_level,vip_type,expires_at").eq("subject_id",userId).eq("subject_type","user").eq("vip_type","general").eq("is_active",true).limit(1).maybeSingle();
-    if(vError||!v||!v.vip_level)return;
-    if(v.expires_at&&Date.parse(v.expires_at)<=Date.now())return;
-    const {data:t}=await db.from("tiger_live_vip_tiers").select("tier_number,frame_url,letter_color").eq("tier_number",v.vip_level).maybeSingle();
-    badge.textContent="VIP "+v.vip_level;
-    badge.style.setProperty("--vip-color",t?.letter_color||"#ffe39b");
-    if(t?.frame_url){badge.style.backgroundImage='url("'+String(t.frame_url).replace(/"/g,"%22")+'")';badge.classList.add("has-frame")}
+    const {data:v,error:vError}=await db.rpc("tiger_live_get_public_user_vip",{p_user_id:userId});
+    if(vError||!v||!v.length||!v[0].vip_level)return;
+    const t=v[0];
+    badge.textContent="VIP "+t.vip_level;
+    badge.style.setProperty("--vip-color",t.letter_color||"#ffe39b");
+    if(t.frame_url){badge.style.backgroundImage='url("'+String(t.frame_url).replace(/"/g,"%22")+'")';badge.classList.add("has-frame")}
     badge.style.display="grid";
    }catch(e){console.warn("Profile VIP badge unavailable",e)}
   }
