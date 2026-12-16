@@ -98,10 +98,10 @@
 <div class="stats"><span class="stat diamond">💎 <b id="diamondCount">0</b></span><span class="stat">⭐ <b id="starCount">0</b></span><span class="stat">👁 <b id="viewCount">1</b></span></div>
 <div class="room-status" id="roomStatus" role="status"></div>
 </section>
-<div class="seat-scroll" id="seatScroll"><section class="host-seat-card" id="hostSeatCard" aria-label="Host seat"><div class="host-seat-photo" id="hostSeatPhoto">👑</div><div class="host-seat-details"><b id="hostSeatName"></b><small id="hostSeatLabel"></small></div></section><section class="seats" id="seats" aria-label="16 guest seats"></section></div>
+<div class="seat-scroll" id="seatScroll"><section class="host-seat-card" id="hostSeatCard" aria-label="Host seat"><div class="host-seat-photo" id="hostSeatPhoto">👑</div><div class="host-seat-details"><b id="hostSeatName"></b><small id="hostSeatLabel"></small></div></section><section class="seats" id="seats" aria-label="Unlimited guest call seats"></section></div>
 <section class="activity-feed" id="activityFeed" aria-label="লাইভের কমেন্ট, লাইক ও যোগদানের কার্যকলাপ"></section>
 </main>
-<div class="bottom"><input class="comment" id="message" maxlength="180" placeholder="" aria-label="Write a comment"><button class="send" id="send">➤</button><button class="like-live" id="likeLive" aria-label="Like Live">♥</button><button id="giftBtn" aria-label="Gift">🎁</button><button id="cameraToggle" aria-label="Camera On/Off">📷</button><button id="callInBtn" aria-label="Call In" style="display:none">📞</button></div>
+<div class="bottom"><input class="comment" id="message" maxlength="180" placeholder="" aria-label="Write a comment"><button class="send" id="send">➤</button><button class="like-live" id="likeLive" aria-label="Like Live">♥</button><button id="giftBtn" aria-label="Gift">🎁</button><button id="cameraToggle" aria-label="Camera On/Off">📷</button><button id="callInBtn" aria-label="হোস্টকে ভিডিও কলে যোগ দেওয়ার অনুরোধ" style="display:none">📞 কল দিন</button></div>
 <aside class="rail"><button id="mute">🎙️<small>Mute</small></button><button id="share">↗<small>Share</small></button><button id="musicBtn" style="display:none">♫<small>Music</small></button><button id="exitSeat">↘<small>Leave</small></button></aside>
 <input id="musicFile" type="file" accept="audio/*"><audio id="musicPlayer" loop></audio>
 <div class="sheet" id="seatSheet"><section class="panel"><div class="panelhead"><b id="seatTitle">Seat options</b><button data-close="seatSheet">×</button></div><div class="actionlist" id="seatActions"></div></section></div>
@@ -153,8 +153,7 @@
   const hostCard=$("hostSeatCard");
   root.replaceChildren();
   if(hostCard&&host){hostCard.classList.add("in-seat-grid");root.append(hostCard)}
-  const people=Object.values(joined).filter(p=>p?.user_id&&p.user_id!==hostId&&Number(p.seat_no)>=1&&Number(p.seat_no)<=16)
-   .sort((a,b)=>Number(a.seat_no)-Number(b.seat_no)).slice(0,16);
+  const people=Object.values(joined).filter(p=>p?.user_id&&p.user_id!==hostId&&Number.isInteger(Number(p.seat_no))&&Number(p.seat_no)>=1).sort((a,b)=>Number(a.seat_no)-Number(b.seat_no));
   people.forEach(p=>{
    const no=Number(p.seat_no),b=document.createElement("button");b.className="seat occupied";b.type="button";b.setAttribute("aria-label","Seat "+no+" "+profileName(p,"User"));
    const ring=document.createElement("div");ring.className="ring";
@@ -292,19 +291,17 @@
   channel.on("broadcast",{event:"call-in-request"},async({payload})=>{
    if(!isHost||!payload?.user_id)return;
    const caller=payload.user_name||"একজন ইউজার";
-   const occupied=new Set(Object.values(joined).filter(v=>v?.user_id!==hostId).map(v=>Number(v.seat_no)).filter(n=>n>=1&&n<=16));
-   let free=0;for(let n=1;n<=16;n++)if(!occupied.has(n)&&!reservedVideoSeats.has(n)){free=n;break}
-   if(!free){await send("call-in-response",{user_id:payload.user_id,accepted:false,reason:"১৬টি সিট পূর্ণ"});return}
+   const occupied=new Set(Object.values(joined).filter(v=>v?.user_id!==hostId).map(v=>Number(v.seat_no)).filter(n=>Number.isInteger(n)&&n>=1));let free=1;while(occupied.has(free)||reservedVideoSeats.has(free))free++;
    const ok=confirm(caller+" কল ইন করতে চান। সিট "+free+"-এ বসতে দেবেন?");
    if(!ok){await send("call-in-response",{user_id:payload.user_id,accepted:false,reason:"হোস্ট অনুরোধ গ্রহণ করেননি"});return}
    reservedVideoSeats.add(free);
    await send("seat-grant",{user_id:payload.user_id,seat_no:free});
    await send("call-in-response",{user_id:payload.user_id,accepted:true,seat_no:free});
-   setTimeout(()=>reservedVideoSeats.delete(free),30000);
+   setTimeout(()=>{if(!Object.values(joined).some(v=>Number(v?.seat_no)===free))reservedVideoSeats.delete(free)},60000);
   });
 
   channel.on("broadcast",{event:"room-closed"},async()=>{stopAllVideo();if(window.audioRoomHeartbeat)clearInterval(window.audioRoomHeartbeat);Promise.resolve();location.replace("./home.html")});
-  channel.on("broadcast",{event:"call-in-response"},({payload})=>{if(payload?.user_id===me){callPending=false;$("callInBtn").disabled=false;$("callInBtn").textContent="📞";if(payload.accepted){$("callInBtn").style.display="none"}else{alert(payload.reason||"হোস্ট এই মুহূর্তে Call In গ্রহণ করেননি।")}}});
+  channel.on("broadcast",{event:"call-in-response"},({payload})=>{if(payload?.user_id===me){callPending=false;$("callInBtn").disabled=false;$("callInBtn").textContent="📞 কল দিন";if(payload.accepted){$("callInBtn").style.display="none"}else{alert(payload.reason||"হোস্ট এই মুহূর্তে Call In গ্রহণ করেননি।")}}});
   channel.on("broadcast",{event:"seat-grant"},async({payload})=>{if(payload?.user_id===me){mySeat=Number(payload.seat_no);await channel.track({...myProfile,user_id:me,display_name:myName,seat_no:mySeat});announce(myProfile);renderSeats();renderEntrants();updateViews();renderGiftRecipients();$("callInBtn").style.display="none"}});
   channel.on("broadcast",{event:"seat-lock"},({payload})=>{const no=Number(payload?.seat_no);if(payload?.locked)locked.add(no);else locked.delete(no);renderSeats()});
   channel.on("broadcast",{event:"seat-mute"},({payload})=>{if(payload?.user_id===me){roomMuted=!!payload.muted;$("mute").classList.toggle("active",roomMuted);$("mute").querySelector("small").textContent=roomMuted?"Muted":"Mute"}if(payload?.muted)muted.add(payload.user_id);else muted.delete(payload.user_id);renderSeats()});
@@ -342,7 +339,7 @@
     const list=[];
     if(host?.id)list.push({...host,user_id:host.id,display_name:profileName(host,"Host"),_host:true});
     Object.values(joined).forEach(p=>{
-      if(!p?.user_id||!Number(p.seat_no)||Number(p.seat_no)<1||Number(p.seat_no)>18||list.some(x=>x.user_id===p.user_id))return;
+      if(!p?.user_id||!Number(p.seat_no)||Number(p.seat_no)<1||list.some(x=>x.user_id===p.user_id))return;
       list.push({...p,_host:p.user_id===host?.id});
     });
     return list.map(p=>({...p,...(giftProfileCache[p.user_id]||{}),user_id:p.user_id,_host:p._host}));
@@ -406,7 +403,7 @@
   $("giftSearch").oninput=renderGiftCatalog;$("giftSendBtn").onclick=sendGift;
 
 
-  $("callInBtn").onclick=async()=>{if(isHost||callPending)return;callPending=true;$("callInBtn").disabled=true;$("callInBtn").textContent="…";try{await send("call-in-request",{user_id:me,user_name:myName});$("callInBtn").title="হোস্টের অনুমতির অপেক্ষায়"}catch(e){callPending=false;$("callInBtn").disabled=false;$("callInBtn").textContent="📞";alert("অনুরোধ পাঠানো যায়নি। আবার চেষ্টা করুন।")}setTimeout(()=>{if(callPending){callPending=false;$("callInBtn").disabled=false;$("callInBtn").textContent="📞"}},20000)};
+  $("callInBtn").onclick=async()=>{if(isHost||callPending)return;callPending=true;$("callInBtn").disabled=true;$("callInBtn").textContent="…";try{await send("call-in-request",{user_id:me,user_name:myName});$("callInBtn").title="হোস্টের অনুমতির অপেক্ষায়"}catch(e){callPending=false;$("callInBtn").disabled=false;$("callInBtn").textContent="📞 কল দিন";alert("অনুরোধ পাঠানো যায়নি। আবার চেষ্টা করুন।")}setTimeout(()=>{if(callPending){callPending=false;$("callInBtn").disabled=false;$("callInBtn").textContent="📞"}},20000)};
   function showLike(profile){if(profile?.user_id)renderLikeActivity(profile)}
   function renderLikeActivity(profile){if(!profile?.user_id)return;const root=$("activityFeed");if(!root)return;const row=document.createElement("div");row.className="activity-item like-activity-item";const avatarWrap=document.createElement("span");avatarWrap.className="activity-avatar-wrap";const photo=profile.avatar_url||"";if(photo){const im=document.createElement("img");im.src=photo;im.alt="";avatarWrap.append(im)}else{const fallback=document.createElement("span");fallback.className="activity-avatar";fallback.textContent=(profile.display_name||"U").slice(0,1);avatarWrap.append(fallback)}row.append(avatarWrap);const copy=document.createElement("span");copy.className="activity-copy";const name=document.createElement("b");name.textContent=profile.display_name||"User";copy.append(name);row.append(copy);addActivityVipBadge(avatarWrap,profile.user_id);copy.append(document.createTextNode(" liked "));const heart=document.createElement("strong");heart.textContent="♥";copy.append(heart);row.onclick=()=>location.href="./profile.html?id="+encodeURIComponent(profile.user_id);root.append(row);while(root.children.length>40)root.firstElementChild.remove();root.scrollTop=root.scrollHeight}
 channel.on("broadcast",{event:"live-like"},({payload})=>{if(!payload?.user_id||payload.user_id===me)return;const p=joined[payload.user_id]||{};showLike({user_id:payload.user_id,display_name:payload.display_name||profileName(p,"User"),avatar_url:payload.avatar_url||avatarUrl(p)})});
