@@ -43,6 +43,12 @@ body{height:100dvh;padding-bottom:0;overscroll-behavior:none}
 #hostGrid{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;align-content:start;padding:0 2px 10px;scrollbar-width:thin}
 #hostGrid::-webkit-scrollbar{width:4px}
 #hostGrid::-webkit-scrollbar-thumb{background:#b99b6a88;border-radius:8px}
+
+/* Live chooser: transparent surface; show only the two live options. */
+.panel.live-choice-panel{background:transparent!important;align-items:center!important;justify-content:center!important;padding:0!important;pointer-events:none!important}
+.panel.live-choice-panel .live-choice-box{width:auto!important;max-width:none!important;max-height:none!important;overflow:visible!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;pointer-events:auto!important}
+.live-choice-options{display:flex;flex-direction:column;align-items:center;gap:24px}
+.live-choice-options button{padding:8px 14px;border:0!important;border-radius:0!important;background:transparent!important;color:#fff!important;font:700 20px system-ui,sans-serif;box-shadow:none!important}
 </style></head><body><main class="wrap">
 <header class="top"><div class="brand"><div class="logo">MS</div><div><h1>MS(4)LIFE</h1><small>LIVE • COMMUNITY</small></div></div><div class="actions"><button class="iconbtn" id="notificationsBtn" aria-label="Notifications">♧</button><button class="iconbtn" id="vipBtn" aria-label="VIP">♛</button><button class="iconbtn" id="announcementsBtn" aria-label="Announcements">▤</button></div></header>
 <section class="welcome"><b>WELCOME</b><div class="ticker"><span>Welcome to MS(4)LIFE • Bangla • English • Live Community • Stay connected and enjoy the community</span></div></section>
@@ -173,7 +179,10 @@ body{height:100dvh;padding-bottom:0;overscroll-behavior:none}
   if(dest==="Home"){location.href="./home.html";return}
   if(dest==="Audio"){location.href="./audio-live.html";return}
   if(dest==="Live"){
-   panel("লাইভ শুরু করুন",'<p style="color:#d8cde2;margin:2px 0 14px">কোন ধরনের লাইভ চালু করতে চান?</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button id="startAudioLiveChoice" type="button" style="min-height:88px;border:1px solid #d9b66d88;border-radius:15px;background:linear-gradient(145deg,#214a4a,#142333);color:#fff;font-size:16px;font-weight:800">🎙️<br>অডিও লাইভ</button><button id="startVideoLiveChoice" type="button" style="min-height:88px;border:1px solid #d9b66d88;border-radius:15px;background:linear-gradient(145deg,#50304d,#1d1830);color:#fff;font-size:16px;font-weight:800">📹<br>ভিডিও লাইভ</button></div>');
+   $("homePanel").classList.add("live-choice-panel");
+   $("homePanel").innerHTML='<section class="panelbox live-choice-box"><div class="live-choice-options"><button id="startAudioLiveChoice" type="button">অডিও লাইভ</button><button id="startVideoLiveChoice" type="button">ভিডিও লাইভ</button></div></section>';
+   $("homePanel").classList.add("open");
+   $("homePanel").setAttribute("aria-hidden","false");
    $("startAudioLiveChoice").onclick=()=>location.href="./audio-live.html";
    $("startVideoLiveChoice").onclick=()=>location.href="./video-live.html";
    return;
