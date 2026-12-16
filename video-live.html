@@ -161,7 +161,7 @@
  renderSeats();hideRoomStatus();
  try{
   if(!db)throw Error("Database client unavailable");const {data:{session},error:authErr}=await db.auth.getSession();if(authErr)throw authErr;if(!session){location.replace("./");return}me=session.user.id;
-  hostId=target||me;isHost=hostId===me;if(isHost){$("liveOff").style.display="inline-flex";}
+  hostId=target||me;isHost=hostId===me;if(!isHost)$("cameraStartBtn").style.display="none";if(isHost){$("liveOff").style.display="inline-flex";}
   const {data:publicHostRows,error}=await db.rpc("get_public_profiles",{p_profile_ids:[hostId]});if(error)throw error;const p=(publicHostRows||[])[0];if(!p)throw Error("Host profile not found");host=p;
   if(isHost){
     const roomUuid=window.crypto?.randomUUID?window.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,ch=>{const r=Math.random()*16|0;return(ch==="x"?r:(r&3|8)).toString(16)});const roomKey="video-"+roomUuid;
