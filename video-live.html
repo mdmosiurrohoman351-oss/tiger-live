@@ -98,7 +98,7 @@
 <div class="stats"><span class="stat diamond">💎 <b id="diamondCount">0</b></span><span class="stat">⭐ <b id="starCount">0</b></span><span class="stat">👁 <b id="viewCount">1</b></span></div>
 <div class="room-status" id="roomStatus" role="status"></div>
 </section>
-<div class="seat-scroll" id="seatScroll"><section class="host-seat-card" id="hostSeatCard" aria-label="Host seat"><div class="host-seat-photo" id="hostSeatPhoto">👑</div><div class="host-seat-details"><b id="hostSeatName">Host</b><small id="hostSeatLabel">HOST</small></div></section><section class="seats" id="seats" aria-label="16 guest seats"></section></div>
+<div class="seat-scroll" id="seatScroll"><section class="host-seat-card" id="hostSeatCard" aria-label="Host seat"><div class="host-seat-photo" id="hostSeatPhoto">👑</div><div class="host-seat-details"><b id="hostSeatName"></b><small id="hostSeatLabel"></small></div></section><section class="seats" id="seats" aria-label="16 guest seats"></section></div>
 <section class="activity-feed" id="activityFeed" aria-label="লাইভের কমেন্ট, লাইক ও যোগদানের কার্যকলাপ"></section>
 </main>
 <div class="bottom"><input class="comment" id="message" maxlength="180" placeholder="" aria-label="Write a comment"><button class="send" id="send">➤</button><button class="like-live" id="likeLive" aria-label="Like Live">♥</button><button id="giftBtn" aria-label="Gift">🎁</button><button id="cameraToggle" aria-label="Camera On/Off">📷</button><button id="callInBtn" aria-label="Call In" style="display:none">📞</button></div>
@@ -141,8 +141,8 @@
  function renderHostSeat(){
   const photo=$("hostSeatPhoto"),name=$("hostSeatName"),label=$("hostSeatLabel");
   if(!photo||!name||!host)return;
-  name.textContent=profileName(host,"Host");
-  label.textContent="HOST · ID "+String(host.tiger_serial_id||host.tiger_id||host.username||"—");
+  name.textContent=profileName(host,"");
+  label.textContent="ID "+String(host.tiger_serial_id||host.tiger_id||host.username||"—");
   photo.replaceChildren();
   const src=avatarUrl(host);
   if(src){const im=document.createElement("img");im.src=src;im.alt="Host";im.onerror=()=>{photo.textContent="👑"};photo.append(im)}
