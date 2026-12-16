@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10091d"><title>Video Room | MS(4)LIFE</title>
+<style>
+*{box-sizing:border-box}body{margin:0;width:100%;min-height:100svh;min-height:100dvh;overflow-x:hidden;background:#090811;color:#fff;font:14px system-ui;padding:0}.wrap{position:relative;z-index:1;width:100%;max-width:none;min-height:100svh;min-height:100dvh;margin:0;padding:7px 12px 112px;background:transparent}.top{display:flex;align-items:center;justify-content:space-between}.top button{border:1px solid #ffffff24;background:#ffffff10;color:#fff;border-radius:12px;padding:8px 13px;font-size:18px}.profile{display:flex;align-items:center;gap:10px;margin:4px 0 5px}.avatar{width:55px;height:55px;flex:none;border-radius:50%;border:2px solid #f3d58e;background:#282039;object-fit:cover;display:grid;place-items:center;font-size:22px}.info{flex:1;min-width:0}.name-line{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.info b{font-size:15px;overflow-wrap:anywhere}.host-name-window{display:block;width:clamp(105px,34vw,155px);max-width:155px;overflow:hidden;white-space:nowrap;flex:0 1 auto}.host-name-marquee{display:inline-block;min-width:100%;width:max-content;padding-right:42px;color:#ffd36f;text-shadow:0 0 8px #ffb347,0 1px 5px #000;font-weight:900;letter-spacing:.35px;animation:hostNameScroll 12s linear infinite}@keyframes hostNameScroll{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}.live-close-row{display:flex;justify-content:flex-end;align-items:center;gap:8px;min-height:44px;margin:0 0 2px} .like-activity{display:flex;align-items:center;gap:8px;min-height:0;max-height:66px;overflow-x:auto;padding:2px 1px 7px;scrollbar-width:none}.like-activity:empty{display:none}.like-activity::-webkit-scrollbar{display:none}.like-person{display:flex;align-items:center;gap:5px;flex:0 0 auto;max-width:135px;padding:4px 8px 4px 4px;border:1px solid #f18ab766;border-radius:22px;background:#351b35;color:#fff;font-size:10px;cursor:pointer}.like-person img,.like-person .like-avatar{width:29px;height:29px;border-radius:50%;object-fit:cover;background:#282039;border:1px solid #ffd1e4;display:grid;place-items:center;flex:none}.like-person span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.like-person b{color:#ff9bc4;margin-left:2px}.live-off{display:none;border:1px solid #ffe5a0;border-radius:50%;width:42px;height:42px;padding:0;background:linear-gradient(145deg,#fff0b8,#e8b84f 52%,#a96b19);color:#38220a;font-size:10px;font-weight:900;letter-spacing:.2px;box-shadow:0 3px 12px #e4ad4666,inset 0 1px 2px #fff9;cursor:pointer;align-items:center;justify-content:center}.live-off:active{transform:scale(.96)}.info small{display:inline-flex;align-items:center;color:#f4d58e;margin-top:4px;background:#ffffff12;border:1px solid #ffffff1c;border-radius:7px;padding:2px 6px;font-size:10px;font-variant-numeric:tabular-nums;white-space:nowrap;transition:width .2s}.views{font-size:10px;color:#d9c7e5;background:#ffffff12;border-radius:20px;padding:4px 8px}.timer-follow{display:flex;align-items:center;gap:7px;margin-top:4px}.follow{background:#f2d18a;color:#26182d;border:0;border-radius:18px;padding:3px 10px;font-size:10px;line-height:1.4;font-weight:800;white-space:nowrap}.stats{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 5px 0}.stat{font-size:10px;background:#ffffff0c;border:1px solid #ffffff12;border-radius:18px;padding:5px 8px;font-variant-numeric:tabular-nums}.stat.diamond{color:#f5d58e}.room-status{display:none}.room-status.show{display:block!important;margin:8px 0;padding:9px 11px;border:1px solid #ffcf70;border-radius:10px;background:#382719;color:#ffe2a4;font-size:12px;line-height:1.5}.seats{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px 8px;margin:5px 0 9px}.seat{position:relative;z-index:1;border:0;background:transparent;color:white;text-align:center;min-width:0;padding:0;cursor:pointer}.ring{width:62px;height:62px;margin:auto;border-radius:21px;padding:3px;background:linear-gradient(145deg,#54d8e8,#5868d8 52%,#e7bd72);box-shadow:0 5px 16px #0008,0 0 0 2px #ffffff12;transition:transform .2s,box-shadow .2s}.seat:active .ring{transform:scale(.94)}.seat.occupied .ring{background:linear-gradient(145deg,#f6d68a,#d48b4c,#9b5bd0)}.seat.locked .ring{background:linear-gradient(145deg,#ff8296,#a82f5b)}.seat:not(.occupied):not(.locked) .ring{background:linear-gradient(145deg,#5ce1d0,#3e83d5)}.ring img,.ring .empty{width:100%;height:100%;display:grid;place-items:center;border-radius:18px;object-fit:cover;background:linear-gradient(145deg,#1b2944,#29204a);color:#b9f6ff;font-size:23px;border:1px solid #ffffff26}.seat.locked .ring{background:#a94d59}.seatname{display:block;margin-top:6px;color:#f3f2ff;font-size:10px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 5px #000}.seatstate{display:block;color:#c5b4d0;font-size:9px;margin-top:2px}.seatgift{display:inline-block;margin-top:3px;padding:2px 6px;border:1px solid #f0ce824d;border-radius:10px;color:#f5d58e;background:#1b1529b8;font-size:9px}.entrants{display:flex;align-items:center;gap:7px;overflow-x:auto;padding:3px 1px 8px;min-height:49px;scrollbar-width:none}.entrants::-webkit-scrollbar{display:none}.entrant{width:38px;height:38px;flex:0 0 38px;border-radius:50%;border:2px solid #eacb87;object-fit:cover;background:#281f36}.joinbar{height:38px;overflow:hidden;margin:0 0 8px;position:relative;border-radius:8px;background:#ffffff08}.joinmsg{position:absolute;left:7px;right:7px;bottom:-40px;display:flex;align-items:center;gap:8px;text-align:left;font-size:11px;color:#f4d58e;opacity:0}.joinmsg img{width:28px;height:28px;flex:none;border-radius:50%;border:1px solid #f4d58e;object-fit:cover}.joinmsg .joinvip{font-size:9px;color:#ffe29a;border:1px solid #d9ad60;border-radius:5px;padding:2px 5px;margin-left:auto}.joinmsg.show{animation:rise 3s ease-in-out forwards}@keyframes rise{0%{transform:translateY(0);opacity:0}15%,75%{opacity:1}100%{transform:translateY(-58px);opacity:0}}.chat{padding:7px 2px 4px;min-height:48px;max-height:105px;overflow:auto}.msg{display:flex;align-items:flex-start;gap:7px;font-size:11px;margin:7px 0;color:#eee;overflow-wrap:anywhere}.msg img{width:27px;height:27px;flex:0 0 27px;border-radius:50%;object-fit:cover;border:1px solid #eacb87;background:#282039}.msg .msg-body{min-width:0;padding-top:3px}.msg b{color:#f4d58e}.music-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}.music-controls button{background:#ffffff0d;border:1px solid #ffffff20;border-radius:12px;color:white;padding:12px;font-size:12px}.bottom{position:fixed;left:8px;right:8px;bottom:7px;padding:8px 7px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(110deg,#111d36eF,#25204beF 55%,#17364aeF);border:1px solid #8be4ef55;border-radius:23px;display:flex;align-items:center;gap:7px;z-index:5;box-shadow:0 8px 28px #0008,0 0 18px #3caac333;backdrop-filter:blur(14px)}.comment{flex:1;min-width:0;background:#0d1830d9;border:1px solid #75dce866;border-radius:18px;padding:10px 12px;color:white;font-size:11px;backdrop-filter:blur(8px)}.bottom button{border:1px solid #83e7ef77;background:linear-gradient(145deg,#345b8d,#44356f);color:#fff;border-radius:15px;width:40px;height:40px;padding:0;font-size:17px;display:grid;place-items:center;flex:none;box-shadow:0 4px 13px #0006,0 0 10px #43b8d333}.bottom .send{background:linear-gradient(145deg,#ffe39b,#e6a94e);color:#241a35;border:0;border-radius:13px;width:36px;height:36px}.like-live{background:linear-gradient(145deg,#e85d91,#a33b9e)!important;border:1px solid #ffd1e4!important;border-radius:15px!important;width:42px;height:42px;padding:0!important;font-size:20px!important;flex:none}.like-float{position:fixed;right:76px;bottom:92px;z-index:7;pointer-events:none;font-size:27px;animation:likeRise 1.45s ease-out forwards;text-shadow:0 2px 10px #ff5b9d}@keyframes likeRise{0%{transform:translateY(0) scale(.65);opacity:0}15%{opacity:1}100%{transform:translateY(-190px) scale(1.35);opacity:0}}.rail{position:fixed;right:5px;top:62%;bottom:auto;transform:translateY(-50%);width:48px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:9px;padding:0;background:transparent;border:0;z-index:4}.rail button{width:43px;min-height:47px;border:1px solid #82e5ed66;background:linear-gradient(145deg,#243e67eF,#3b2d61eF);color:#fff;border-radius:15px;font-size:18px;box-shadow:0 4px 14px #0007,0 0 10px #42c6d522;backdrop-filter:blur(9px)}.rail small{display:block;font-size:8px;margin-top:3px}.rail button.active{background:linear-gradient(145deg,#138d91,#5b56a8);border-color:#ffe09a;box-shadow:0 0 16px #51d8df77}.sheet{display:none;position:fixed;inset:0;background:#0009;align-items:end;z-index:8}.sheet.show{display:flex}.panel{width:100%;max-width:720px;margin:auto;background:#241b33;border-radius:22px 22px 0 0;padding:17px}.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.panelhead button{background:none;border:0;color:white;font-size:22px}.actionlist{display:grid;grid-template-columns:1fr 1fr;gap:8px}.actionlist button{background:#ffffff0d;border:1px solid #ffffff20;border-radius:12px;color:white;padding:12px;font-size:12px}.giftgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.gift{background:linear-gradient(145deg,#ffffff12,#ffffff06);border:1px solid #eacb8744;border-radius:12px;padding:9px 3px;text-align:center;color:white;min-width:0;cursor:pointer}.gift span{display:block;font-size:22px}.gift small{font-size:9px;color:#f5d58e;display:block}.gift:disabled{opacity:.5}#giftSheet{align-items:flex-end;padding:0 12px calc(76px + env(safe-area-inset-bottom));}#giftSheet .panel{width:min(88vw,330px);max-width:330px;height:min(58svh,470px);max-height:58svh;min-height:0;display:flex;flex-direction:column;overflow:hidden;margin:0 auto;border-radius:16px;padding:9px 10px 10px;box-sizing:border-box;box-shadow:0 10px 35px #0009;}#giftSheet .panelhead,#giftSheet #giftSearch,#giftSheet .gift-recipients,#giftSheet .gift-selected-recipient,#giftSheet .gift-send-row{flex:0 0 auto;}#giftSheet .panelhead{margin-bottom:8px}#giftSheet .gift-recipients{display:flex;gap:9px;overflow-x:auto;padding:3px 2px 8px;scrollbar-width:thin}#giftSheet .gift-recipient{flex:0 0 58px;width:58px;border:1px solid #ffffff25;background:#ffffff0b;color:#fff;border-radius:12px;padding:5px 3px;text-align:center;cursor:pointer}#giftSheet .gift-recipient.selected{border:2px solid #f5d58e;background:#f5d58e20;box-shadow:0 0 10px #e8b84f55}#giftSheet .gift-recipient img,#giftSheet .gift-recipient .recipient-fallback{width:39px;height:39px;display:grid;place-items:center;border-radius:50%;object-fit:cover;margin:0 auto 4px;background:#332641;font-size:19px}#giftSheet .gift-recipient small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px}#giftSheet .gift-selected-recipient{font-size:10px;color:#f5d58e;margin:0 0 7px}#giftSheet .gift.selected{border:2px solid #f5d58e;background:#f5d58e22;box-shadow:0 0 10px #e8b84f55}#giftSheet .gift-send-row{padding-top:8px}#giftSheet #giftSendBtn{width:100%;border:0;border-radius:12px;padding:10px;background:linear-gradient(145deg,#ffe39b,#e6a94e);color:#26182d;font-weight:900;font-size:13px}#giftSheet #giftSendBtn:disabled{opacity:.45}#giftSheet .giftgrid{flex:1 1 auto;min-height:90px;max-height:none;overflow-y:auto;overscroll-behavior:contain;padding:2px 3px 6px;grid-template-columns:repeat(4,minmax(0,1fr));scrollbar-width:thin}#giftSheet #giftSearch{padding:8px!important;margin-bottom:7px!important;font-size:12px}#giftSheet .gift{padding:7px 2px;border-radius:10px}#giftSheet .gift span{font-size:20px}#giftSheet .gift small{font-size:9px}.gift-box-bg-video{display:none!important}#giftSheet .gift{position:relative;isolation:isolate;overflow:hidden;min-height:82px;background-size:cover;background-position:center;background-repeat:no-repeat}#giftSheet .gift .gift-card-bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;opacity:.62}#giftSheet .gift.has-gift-background{border-color:#f5d58e99;box-shadow:inset 0 0 0 1px #ffffff20}#giftSheet .gift>span,#giftSheet .gift>small{position:relative;z-index:1;text-shadow:0 1px 4px #000,0 0 7px #000}.gift-effect-video{width:100%;height:100%;max-height:55vh;object-fit:contain}.gift-effect-image{max-width:90%;max-height:45vh;object-fit:contain}.gift-effect-name{font-size:22px;font-weight:900;color:#ffe39b;text-shadow:0 2px 10px #000;margin-top:8px}#musicFile{display:none}@media(min-width:600px){.wrap{padding:16px 16px 110px}.seats{grid-template-columns:repeat(6,minmax(0,1fr))}.rail{right:12px}.bottom{left:14px;right:14px;max-width:720px;margin:auto}}
+
+/* Fixed room layout: only the 18-seat grid scrolls. */
+.wrap{height:100svh;height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden;padding:7px 12px calc(76px + env(safe-area-inset-bottom))}
+.room-header{flex:0 0 auto;min-width:0}
+.host-name-window{display:block;width:auto;max-width:100%;overflow:visible;white-space:normal;flex:1 1 auto}
+.host-name-marquee{display:block;min-width:0;width:auto;max-width:100%;padding:0;white-space:normal;overflow-wrap:anywhere;word-break:break-word;animation:none;transform:none;color:#ffd36f;text-shadow:0 0 8px #ffb347,0 1px 5px #000;font-weight:900;letter-spacing:.25px;line-height:1.25}
+.seat-scroll{flex:1 1 auto;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:2px 2px 8px;scrollbar-width:thin;scrollbar-color:#8e79b5 #171323}
+.seats{margin:5px 0 9px}
+.entrants,.joinbar,.chat,.like-activity{flex:0 0 auto}
+.chat{max-height:74px;min-height:34px}
+.like-activity{max-height:48px;padding-bottom:3px}
+@media(min-width:600px){.wrap{padding:16px 16px calc(76px + env(safe-area-inset-bottom))}.seat-scroll{padding-left:4px;padding-right:4px}}
+
+/* Seat visibility and full-name marquee refinements. */
+.host-name-window{display:block;width:100%;max-width:calc(100vw - 105px);min-width:0;overflow:hidden;white-space:nowrap;flex:1 1 auto}
+.host-name-marquee{display:inline-block!important;width:max-content!important;max-width:none!important;min-width:100%;padding:0 38px 0 0!important;white-space:nowrap!important;overflow:visible!important;overflow-wrap:normal!important;word-break:normal!important;animation:hostNameScroll 9s linear infinite!important;transform:none;color:#ffd36f;text-shadow:0 0 8px #ffb347,0 1px 5px #000;font-weight:900;letter-spacing:.25px;line-height:1.35}
+@keyframes hostNameScroll{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
+.seat-scroll{flex:1 1 0;min-height:165px;min-width:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:5px 3px 14px;scrollbar-width:thin;scrollbar-color:#8e79b5 #171323}
+.seats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;align-items:start;gap:13px 8px;margin:5px 0 9px;padding-bottom:8px}
+.seat{min-height:94px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.seat .ring{flex:0 0 62px}
+.like-activity{display:flex;flex-direction:column;align-items:stretch;gap:4px;min-height:0;max-height:84px;overflow-x:hidden;overflow-y:auto;padding:3px 4px 5px;scrollbar-width:none;overscroll-behavior:contain}
+.like-activity:empty{display:none}
+.like-person{width:max-content;max-width:min(78vw,260px);min-height:34px;flex:0 0 auto;padding:3px 9px 3px 4px;animation:likeProfileRise .35s ease-out both}
+@keyframes likeProfileRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.like-float{z-index:9}
+@media(max-height:700px){.seat-scroll{min-height:125px}.profile{margin-top:2px;margin-bottom:3px}.stats{margin-top:2px;margin-bottom:3px}.entrants{min-height:39px;padding-top:1px;padding-bottom:4px}.joinbar{height:30px;margin-bottom:3px}.chat{min-height:28px;max-height:54px;padding-top:3px;padding-bottom:2px}}
+
+
+/* Compact 18-seat layout: show all seats together in 3 rows without seat-area scrolling. */
+.seat-scroll{flex:0 0 auto!important;min-height:0!important;max-height:none!important;overflow:hidden!important;padding:0 1px 2px!important}
+.seats{grid-template-columns:repeat(6,minmax(0,1fr))!important;align-content:start;gap:7px 3px!important;margin:2px 0 3px!important;padding:0!important}
+.seat{min-height:64px!important;padding:0!important}
+.seat .ring{width:43px!important;height:43px!important;flex:0 0 43px!important;padding:2px!important;border-radius:15px!important}
+.ring img,.ring .empty{border-radius:13px!important;font-size:18px!important}
+.seatname{margin-top:3px!important;font-size:9px!important;line-height:1.1!important}
+.seatstate{font-size:8px!important;margin-top:1px!important;line-height:1.1!important}
+.seatgift{font-size:8px!important;margin-top:2px!important;padding:1px 4px!important}
+/* Lower the diamond/stat row slightly; keep Diamond, Stars and Views in the same sequence. */
+.stats{margin-top:9px!important}
+/* Lower all 18 seats further without changing their layout, size or other room controls. */
+.seats{transform:translateY(18px)!important}
+/* Lift host photo, name, timer, Follow and stats upward by removing the empty OFF-row gap. */
+.live-close-row{min-height:0!important;height:0!important;margin:0!important;padding:0!important;overflow:visible!important}
+/* MS(4)LIFE Video Room: keep the bottom controls in their exact positions; remove the entire outer card only. */
+.bottom{background:none!important;background-color:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;outline:0!important}
+ .room-live-label{display:inline-flex;align-items:center;gap:5px;margin:0 0 5px 65px;padding:3px 8px;border:1px solid #ff777766;border-radius:20px;background:#8e253344;color:#ffb4bd;font-size:9px;font-weight:900;letter-spacing:.7px}
+/* Final compact host header: static single name, timer above name, ID below. */
+.host-name-window{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow:hidden!important;white-space:nowrap!important;flex:1 1 auto!important}
+.host-name-marquee{display:block!important;min-width:0!important;width:100%!important;max-width:100%!important;padding:0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;overflow-wrap:normal!important;word-break:normal!important;animation:none!important;transform:none!important;color:#ffd36f!important;text-shadow:0 0 8px #ffb347,0 1px 5px #000!important;font-weight:900!important;letter-spacing:.25px!important;line-height:1.25!important}
+.room-live-label{display:inline-flex!important;align-items:center!important;margin:0 0 3px 0!important;padding:2px 7px!important;font-size:8px!important;line-height:1.2!important;letter-spacing:.5px!important}
+.profile{align-items:center!important;gap:9px!important;margin:2px 0 5px!important}
+.avatar{width:49px!important;height:49px!important}
+.info{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:2px!important}
+.timer-follow{order:0!important;margin:0!important;gap:7px!important}
+.name-line{order:1!important;max-width:100%!important}
+.host-id{order:2!important;display:block!important;color:#d8c8e8!important;font-size:9px!important;line-height:1.2!important;margin:0!important}
+.entrant-button{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer;overflow:hidden}.entrant-button .entrant,.entrant-button .entrant-fallback{width:38px;height:38px;display:grid;place-items:center;flex:none;border-radius:50%;object-fit:cover;border:2px solid #eacb87;background:#281f36;color:#fff;font-size:14px}.entrant-button:active{transform:scale(.92)}
+.entrants-top{display:flex!important;justify-content:flex-end!important;min-height:38px;max-height:44px;gap:7px;padding:2px 4px 4px 12px;margin:0 0 4px auto;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#b68a55 transparent;max-width:100%}.entrants-top .entrant-button{width:30px;height:30px;flex:0 0 30px}.entrants-top .entrant,.entrants-top .entrant-fallback{width:30px;height:30px;border-width:1.5px}.bottom-entrant{width:190px;min-width:190px;height:48px;flex:0 0 190px;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:9px;padding:4px 8px;border:1px solid #eacb8744;border-radius:12px;background:#171323a8;color:#fff;overflow:hidden;text-align:left}.bottom-entrant .entrant,.bottom-entrant .entrant-fallback{width:38px;height:38px;flex:0 0 38px;border-width:1.5px}.entrant-details{display:flex;flex-direction:column;justify-content:center;min-width:0;flex:1;overflow:hidden}.entrant-name-window{display:block;width:100%;overflow:hidden;white-space:nowrap}.entrant-name{display:inline-block;min-width:100%;width:max-content;max-width:none;white-space:nowrap;font-size:14px;line-height:1.25;font-weight:900;color:#ffe2a4;animation:entrantNameArrive 2.8s cubic-bezier(.18,.7,.25,1) both}.entrant-id{display:block;margin-top:2px;font-size:10px;line-height:1.15;color:#d9c7e5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@keyframes entrantNameArrive{from{transform:translateX(110%)}to{transform:translateX(0)}}.live-close-row{position:relative;z-index:5;min-height:48px;height:48px;padding-top:env(safe-area-inset-top);margin:0 0 3px}.live-off{position:relative;z-index:6;flex:0 0 38px;width:38px;height:38px;transform:translateY(6px)}.live-off:active{transform:translateY(6px) scale(.96)}.room-header{position:relative;z-index:3}
+
+/* Participant photo strip: fill available width, keep overflow inside the strip. */
+.timer-follow{display:flex!important;align-items:center!important;width:100%!important;min-width:0!important;gap:6px!important}
+.timer-follow .host-timer,.timer-follow .follow{flex:0 0 auto!important}
+.entrants-top{display:flex!important;align-items:center!important;justify-content:flex-start!important;flex:1 1 0!important;width:0!important;min-width:0!important;max-width:none!important;height:34px!important;min-height:34px!important;max-height:34px!important;gap:4px!important;margin:0!important;padding:2px 4px!important;overflow-x:auto!important;overflow-y:hidden!important;flex-wrap:nowrap!important;white-space:nowrap!important;overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch;scrollbar-width:thin!important;scrollbar-color:#b68a55 transparent!important;border:1px solid #eacb8755!important;border-radius:9px!important;background:#171323a8!important;box-sizing:border-box!important}
+.entrants-top .entrant-card{display:grid!important;place-items:center!important;width:26px!important;height:26px!important;min-width:26px!important;max-width:26px!important;flex:0 0 26px!important;padding:0!important;margin:0!important;border:1px solid #eacb87!important;border-radius:50%!important;overflow:hidden!important;background:linear-gradient(145deg,#49335f,#244b62)!important;cursor:pointer!important}
+.entrants-top .entrant-card-photo{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important}
+.entrants-top .entrant-card.no-photo{color:#fff!important;font-size:13px!important}
+.entrants-top .entrant-card-fallback{display:grid!important;place-items:center!important;width:100%!important;height:100%!important}
+
+</style><style id="host-profile-final-fix">
+/* Restore the original host VIP badge position and appearance. */
+.host-avatar-wrap{position:relative!important;display:block!important;width:49px!important;height:49px!important;min-width:49px!important;min-height:49px!important;flex:0 0 49px!important;border-radius:50%!important;overflow:visible!important;isolation:isolate!important}
+.host-avatar-wrap>#hostPhoto,.host-avatar-wrap>#hostFallback{position:absolute!important;top:0!important;left:0!important;right:auto!important;bottom:auto!important;width:49px!important;height:49px!important;min-width:49px!important;min-height:49px!important;max-width:49px!important;max-height:49px!important;box-sizing:border-box!important;border-radius:50%!important;clip-path:circle(50%)!important;overflow:hidden!important;object-fit:cover!important}
+.host-avatar-wrap>#hostVipBadge{position:absolute!important;right:-5px!important;left:auto!important;bottom:-9px!important;top:auto!important;z-index:10!important;width:27px!important;height:27px!important;min-width:27px!important;min-height:27px!important;box-sizing:border-box!important;border:1.5px solid var(--vip-color,#ffe39b)!important;border-radius:50%!important;background:linear-gradient(145deg,#62451b,#d8a94f 58%,#fff0b8);background-size:cover!important;background-position:center!important;color:#fff!important;display:none;place-items:center!important;font-size:7px!important;font-weight:1000!important;line-height:1!important;text-align:center!important;text-shadow:0 1px 3px #000!important;box-shadow:0 2px 8px #0009,0 0 8px var(--vip-color,#ffe39b)!important;overflow:hidden!important;pointer-events:none!important}
+.host-avatar-wrap>#hostVipBadge.has-frame{font-size:0!important;background-color:#21172b!important;background-repeat:no-repeat!important}
+/* Seat profile photos and fallback avatars must be perfectly circular. */
+.seat .ring{border-radius:50%!important}
+.seat .ring img,.seat .ring .empty{border-radius:50%!important;clip-path:circle(50%)!important;overflow:hidden!important}
+.seat-vip-badge{width:27px;height:27px;min-width:27px;display:grid;place-items:center;margin:4px auto 0;border:1.5px solid var(--vip-color,#ffe39b);border-radius:50%;background:linear-gradient(145deg,#62451b,#d8a94f 58%,#fff0b8);background-size:cover;background-position:center;color:#fff;font-size:7px;font-weight:1000;line-height:1;text-align:center;text-shadow:0 1px 3px #000;box-shadow:0 2px 8px #0009,0 0 8px var(--vip-color,#ffe39b);overflow:hidden;pointer-events:none}
+.seat-vip-badge.has-frame{font-size:0;background-color:#21172b;background-repeat:no-repeat}
+</style>
+</head><body>
+<div id="roomBackground" aria-hidden="true"></div><section class="video-stage" id="videoStage"><video id="roomVideo" autoplay playsinline></video><div class="video-placeholder" id="videoPlaceholder">ক্যামেরা ভিডিও সংযোগের অপেক্ষায়...</div></section><main class="wrap">
+<section class="room-header">
+<div class="live-close-row"><button id="liveOff" class="live-off" type="button">⏻ OFF</button></div>
+<div class="room-live-label">● VIDEO LIVE</div><section class="profile"><div class="host-avatar-wrap"><img class="avatar" id="hostPhoto" alt="Host photo" style="display:none"><div class="avatar" id="hostFallback">👤</div><span id="hostVipBadge" class="host-vip-badge" aria-label="Host VIP badge"></span></div><div class="info"><div class="timer-follow"><small class="host-timer">⏱ <span id="roomTimer">00:00</span></small><button class="follow" id="follow">Follow</button><div class="entrants-top" id="entrantsTop" aria-label="Room participants"></div></div><div class="name-line host-name-window"><b id="hostName" class="host-name-marquee"></b></div><small class="host-id" id="hostIdLabel">ID —</small></div></section>
+<div class="stats"><span class="stat diamond">💎 <b id="diamondCount">0</b></span><span class="stat">⭐ <b id="starCount">0</b></span><span class="stat">👁 <b id="viewCount">1</b></span></div>
+<div class="room-status" id="roomStatus" role="status"></div>
+</section>
+<div class="seat-scroll" id="seatScroll"><section class="seats" id="seats" aria-label="18 voice seats"></section></div>
+<section class="activity-feed" id="activityFeed" aria-label="লাইভের কমেন্ট, লাইক ও যোগদানের কার্যকলাপ"></section>
+</main>
+<div class="bottom"><input class="comment" id="message" maxlength="180" placeholder="কমেন্ট লিখুন..."><button class="send" id="send">➤</button><button class="like-live" id="likeLive" aria-label="Like Live">♥</button><button id="giftBtn" aria-label="Gift">🎁</button><button id="cameraToggle" aria-label="Camera On/Off">📷</button><button id="callInBtn" aria-label="Call In" style="display:none">📞</button></div>
+<aside class="rail"><button id="mute">🎙️<small>Mute</small></button><button id="share">↗<small>Share</small></button><button id="musicBtn" style="display:none">♫<small>Music</small></button><button id="exitSeat">↘<small>Leave</small></button></aside>
+<input id="musicFile" type="file" accept="audio/*"><audio id="musicPlayer" loop></audio>
+<div class="sheet" id="seatSheet"><section class="panel"><div class="panelhead"><b id="seatTitle">Seat options</b><button data-close="seatSheet">×</button></div><div class="actionlist" id="seatActions"></div></section></div>
+<div class="sheet" id="musicSheet"><section class="panel"><div class="panelhead"><b>অডিও গান নিয়ন্ত্রণ</b><button data-close="musicSheet">×</button></div><div class="music-controls"><button id="chooseMusic">🎵 গান নির্বাচন</button><button id="playMusic">▶ চালু / আবার চালু</button><button id="pauseMusic">⏸ বিরতি</button><button id="stopMusic">⏹ বন্ধ</button></div><small id="musicStatus" style="display:block;color:#f4d58e;margin-top:10px">কোনো গান নির্বাচন করা হয়নি</small></section></div><div class="sheet" id="giftSheet"><section class="panel"><div class="panelhead"><b>🎁 Gifting Box</b><button data-close="giftSheet">×</button></div><input id="giftSearch" placeholder="গিফটের নাম বা ডায়মন্ড খুঁজুন" style="width:100%;padding:10px;border-radius:10px;background:#120d20;color:white;border:1px solid #ffffff30;margin-bottom:9px"><div id="giftRecipients" class="gift-recipients" aria-label="গিফট প্রাপক নির্বাচন"></div><div class="gift-selected-recipient" id="giftRecipientStatus">প্রাপক নির্বাচন করুন</div><div class="giftgrid" id="giftGrid"></div><div class="gift-send-row"><button id="giftSendBtn" type="button" disabled>🎁 Send Gift</button></div><div id="giftStatus" style="display:none;color:#f5d58e;margin-top:7px;font-size:11px"></div></section></div><div id="giftEffect" style="display:none;position:fixed;inset:12% 8%;z-index:20;pointer-events:none;align-items:center;justify-content:center;text-align:center;border-radius:22px;overflow:hidden;background:#080511dd"><div id="giftEffectContent"></div></div><audio id="giftEffectAudio"></audio>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase.js"></script>
+<script>
+(async()=>{
+ const $=id=>document.getElementById(id),db=window.mh4Supabase,params=new URLSearchParams(location.search),target=params.get("host")||null;
+ // Remove decorative background labels that should never appear in the live room.
+ const removeBackgroundLabel=()=>{
+  document.querySelectorAll("body *").forEach(el=>{
+   if(el.children.length)return;
+   const label=(el.textContent||"").replaceAll(String.fromCharCode(92)+"s"," ").replaceAll("  "," ").trim();
+   const normalized=label.toLowerCase();
+   if(normalized==="background party with"||normalized==="room background"){
+    const target=el.closest("button,a,label,[role=button]")||el;
+    if(target!==document.body&&target!==document.documentElement)target.remove();
+   }
+  });
+ };
+ removeBackgroundLabel();
+ new MutationObserver(removeBackgroundLabel).observe(document.body,{childList:true,subtree:true,characterData:true});
+ let me=null,host=null,hostId=null,channel=null,isHost=false,liveRoomRowId=null,joined={},locked=new Set(),muted=new Set(),pendingSeat=null,joinQueue=[],animating=false,roomMuted=false,roomStartedAt=null,callPending=false;const seatGiftTotals={},giftLookupPending=new Set(),likeUsers=new Map();
+ const say=(id,s)=>$(id).textContent=s;
+
+ function profileName(p,fallback=""){const meta=p?.user_metadata||p?.raw_user_meta_data||{};return String(p?.display_name||p?.full_name||p?.name||p?.username||meta.display_name||meta.full_name||meta.name||fallback||"").trim()}
+ function avatarUrl(p){const meta=p?.user_metadata||p?.raw_user_meta_data||{};return String(p?.avatar_url||p?.photo_url||p?.profile_image||p?.profile_photo||p?.image_url||p?.picture||meta.avatar_url||meta.picture||meta.photo_url||"").trim()}
+ const vipBadgeCache=new Map();
+ async function getAssignedVip(userId){if(!userId)return null;if(vipBadgeCache.has(userId))return vipBadgeCache.get(userId);const pending=db.rpc("tiger_live_get_public_user_vip",{p_user_id:userId}).then(({data,error})=>{if(error)throw error;return Array.isArray(data)&&data.length?data[0]:null}).catch(e=>{console.warn("VIP lookup unavailable",e);return null});vipBadgeCache.set(userId,pending);return pending}
+ function addAvatarVipBadge(parent,level,className){if(!level)return;const badge=document.createElement("span");badge.className=className;badge.textContent="VIP";badge.title="VIP "+level;parent.append(badge)}
+ function vipLabel(p){const v=p?.vip_level??p?.vip??p?.vip_badge??p?.vip_type;return v==null||v===""?"":String(v).toUpperCase().startsWith("VIP")?String(v):"VIP "+v} async function addActivityVipBadge(avatarWrap,userId){if(!avatarWrap||!userId)return;const vip=await getAssignedVip(userId);if(!vip?.vip_level||!avatarWrap.isConnected)return;const badge=document.createElement("span");badge.className="activity-vip-badge"+(vip.frame_url?" has-frame":"");badge.textContent="VIP "+vip.vip_level;badge.title="VIP "+vip.vip_level;badge.style.setProperty("--vip-color",vip.letter_color||"#ffe39b");if(vip.frame_url)badge.style.backgroundImage='url("'+String(vip.frame_url).replace(/"/g,"%22")+'")';avatarWrap.append(badge)}
+  async function announce(profile){const announceUserId=profile?.user_id||profile?.id;if(!announceUserId)return;const root=$("activityFeed");if(!root)return;const row=document.createElement("div");row.className="activity-item join-activity";const avatar=document.createElement("span");avatar.className="activity-avatar-wrap";const photo=avatarUrl(profile);if(photo){const im=document.createElement("img");im.src=photo;im.alt="";avatar.append(im)}else{const fallback=document.createElement("span");fallback.className="activity-avatar";fallback.textContent=profileName(profile,"U").slice(0,1);avatar.append(fallback)}row.append(avatar);const body=document.createElement("span");body.className="activity-copy";const name=document.createElement("b");name.textContent=profileName(profile,"User");body.append(name);row.append(body);root.append(row);addActivityVipBadge(avatar,announceUserId);while(root.children.length>40)root.firstElementChild.remove();root.scrollTop=root.scrollHeight}
+ function renderEntrants(){const root=$("entrantsTop");if(!root)return;root.replaceChildren();const people=Object.values(joined).filter(p=>p?.user_id).sort((a,b)=>(a.user_id===hostId?-1:b.user_id===hostId?1:0));people.forEach(async p=>{const b=document.createElement("button");b.type="button";b.className="entrant-card";b.title="প্রোফাইল দেখুন";const photo=avatarUrl(p);if(photo){const im=document.createElement("img");im.className="entrant-card-photo";im.src=photo;im.alt="";im.onerror=()=>{im.remove();b.classList.add("no-photo")};b.append(im)}else{b.classList.add("no-photo");const f=document.createElement("span");f.className="entrant-card-fallback";f.textContent="👤";b.append(f)}b.onclick=()=>location.href="./profile.html?id="+encodeURIComponent(p.user_id);root.append(b);});root.classList.toggle("many",people.length>5);}
+ function updateViews(){say("viewCount",String(Object.keys(joined).length||1))}
+ function updateTimer(){if(!roomStartedAt){say("roomTimer","00:00");return}const s=Math.max(0,Math.floor((Date.now()-roomStartedAt)/1000)),h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sec=s%60;const t=h>0?String(h)+":"+String(m).padStart(2,"0")+":"+String(sec).padStart(2,"0"):String(Math.floor(s/60)).padStart(2,"0")+":"+String(sec).padStart(2,"0");say("roomTimer",t)}
+ async function loadSeatGiftTotal(userId){if(seatGiftTotals[userId]!==undefined||giftLookupPending.has(userId))return;giftLookupPending.add(userId);try{const {data,error}=await db.rpc("tiger_live_get_profile_gift_total",{p_profile_id:userId});if(!error)seatGiftTotals[userId]=Number(data||0)}catch(e){}finally{giftLookupPending.delete(userId);renderSeats()}}
+ function renderSeats(){const root=$("seats");if(!root)return;root.replaceChildren();for(let i=1;i<=18;i++){const p=Object.values(joined).find(v=>Number(v.seat_no)===i),b=document.createElement("button");b.className="seat"+(locked.has(i)?" locked":"")+(p?" occupied":"");b.type="button";const ring=document.createElement("div");ring.className="ring";if(avatarUrl(p)){const im=document.createElement("img");im.src=avatarUrl(p);im.alt=p.display_name||"User";im.style.cursor="pointer";im.title="Gift Box খুলুন";ring.append(im)}else{const e=document.createElement("div");e.className="empty";e.textContent=p?(p.display_name||"U").slice(0,1):locked.has(i)?"🔒":"+";ring.append(e)}if(p){ring.style.cursor="pointer";ring.title="এই হোস্টকে Gift পাঠান";ring.addEventListener("click",ev=>{ev.stopPropagation();openGiftFor(p.user_id)})}b.append(ring);if(p){const n=document.createElement("span");n.className="seatname";n.textContent=profileName(p,"User");b.append(n);if(seatGiftTotals[p.user_id]===undefined)loadSeatGiftTotal(p.user_id);if(Number(seatGiftTotals[p.user_id]||0)>0){const g=document.createElement("span");g.className="seatgift";g.textContent="🎁 "+Number(seatGiftTotals[p.user_id]).toLocaleString()+" 💎";b.append(g)}if(muted.has(p.user_id)){const m=document.createElement("span");m.className="seatstate";m.textContent="Muted";b.append(m)}}else{const n=document.createElement("span");n.className="seatname";n.textContent=locked.has(i)?"Locked":"Empty seat";b.append(n)}b.onclick=()=>seatClick(i,p);root.append(b)}}
+ function showRoomStatus(message){const el=$("roomStatus");if(el){el.textContent=message;el.classList.add("show")}}
+ function hideRoomStatus(){const el=$("roomStatus");if(el){el.textContent="";el.classList.remove("show")}}
+ function sheet(id,open){$(id).classList.toggle("show",open)}
+ function addMessage(name,text,broadcast=true,avatar="",userId=null){const d=document.createElement("div");d.className="activity-item chat-activity";const avatarWrap=document.createElement("span");avatarWrap.className="activity-avatar-wrap";const photo=avatar||avatarUrl(myProfile);if(photo){const im=document.createElement("img");im.src=photo;im.alt="";avatarWrap.append(im)}else{const fallback=document.createElement("span");fallback.className="activity-avatar";fallback.textContent=(name||"U").slice(0,1);avatarWrap.append(fallback)}d.append(avatarWrap);const body=document.createElement("span");body.className="activity-copy";const b=document.createElement("b");b.textContent=(name||"User");body.append(b);body.append(document.createTextNode(": "+text));d.append(body);const root=$("activityFeed");root.append(d);const chatUserId=userId||(broadcast?me:null);if(chatUserId)addActivityVipBadge(avatarWrap,chatUserId);while(root.children.length>40)root.firstElementChild.remove();root.scrollTop=root.scrollHeight;if(broadcast&&channel)channel.send({type:"broadcast",event:"chat",payload:{user_id:me,name:myName,text,avatar_url:avatarUrl(myProfile)}})}
+ let myName="User",myProfile={},giftCatalog=[],selectedGift=null,selectedGiftRecipientId=null;
+ async function send(event,payload){if(channel)await channel.send({type:"broadcast",event,payload})}
+
+ const videoPeers=new Map();let localVideoStream=null,viewerPeer=null;const pendingVideoIce=new Map();
+ function stopVideoPeer(peer){try{peer?.getSenders?.().forEach(s=>s.track?.stop());peer?.close()}catch(e){}}
+ function stopAllVideo(){videoPeers.forEach(pc=>stopVideoPeer(pc));videoPeers.clear();stopVideoPeer(viewerPeer);viewerPeer=null;if(localVideoStream){localVideoStream.getTracks().forEach(t=>t.stop());localVideoStream=null}const v=$("roomVideo");if(v){v.srcObject=null}const stage=$("videoStage");if(stage)stage.classList.remove("has-video")}
+ async function startHostCamera(){try{if(!navigator.mediaDevices?.getUserMedia)throw Error("এই ব্রাউজারে ক্যামেরা সাপোর্ট নেই");localVideoStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:720},height:{ideal:1280}},audio:true});const v=$("roomVideo");v.srcObject=localVideoStream;v.muted=true;await v.play().catch(()=>{});$("videoStage").classList.add("has-video");$("cameraToggle").textContent="📷";$("mute").querySelector("small").textContent="Mute";}catch(e){showRoomStatus("ক্যামেরা/মাইক্রোফোন চালু করা যায়নি: "+(e.message||e)+"। অনুমতি দিন এবং HTTPS ব্যবহার করুন।")}}
+ async function hostOfferTo(viewerId){if(!isHost||!localVideoStream||videoPeers.has(viewerId))return;const pc=new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"}]});videoPeers.set(viewerId,pc);localVideoStream.getTracks().forEach(track=>pc.addTrack(track,localVideoStream));pc.onicecandidate=e=>{if(e.candidate)send("video-ice",{from:me,to:viewerId,candidate:e.candidate})};pc.onconnectionstatechange=()=>{if(["failed","closed","disconnected"].includes(pc.connectionState)){stopVideoPeer(pc);videoPeers.delete(viewerId)}};const offer=await pc.createOffer();await pc.setLocalDescription(offer);await send("video-offer",{from:me,to:viewerId,sdp:pc.localDescription})}
+ async function requestHostVideo(){if(!isHost&&channel)await send("video-offer-request",{from:me,to:hostId})}
+ async function addVideoIce(pc,candidate){if(!pc||!candidate)return;try{if(pc.remoteDescription)await pc.addIceCandidate(new RTCIceCandidate(candidate));else{const key=pc===viewerPeer?"viewer":Array.from(videoPeers.entries()).find(([,v])=>v===pc)?.[0];if(key){const q=pendingVideoIce.get(key)||[];q.push(candidate);pendingVideoIce.set(key,q)}}}catch(e){console.warn("Video ICE:",e)}}
+ async function flushVideoIce(key,pc){const q=pendingVideoIce.get(key)||[];pendingVideoIce.delete(key);for(const candidate of q)await addVideoIce(pc,candidate)}
+
+ function openSeatActions(no,p){pendingSeat={no,user:p?.user_id||null};const actions=$("seatActions");actions.replaceChildren();const add=(label,fn)=>{const b=document.createElement("button");b.textContent=label;b.onclick=async()=>{sheet("seatSheet",false);await fn()};actions.append(b)};
+  if(isHost){if(!p){add(locked.has(no)?"🔓 সিট আনলক":"🔒 সিট লক",async()=>{if(locked.has(no))locked.delete(no);else locked.add(no);await send("seat-lock",{seat_no:no,locked:locked.has(no)});renderSeats()})}else{add(muted.has(p.user_id)?"🔊 Unmute":"🔇 Mute",async()=>{const on=!muted.has(p.user_id);if(on)muted.add(p.user_id);else muted.delete(p.user_id);await send("seat-mute",{user_id:p.user_id,muted:on});renderSeats()});add("রুম থেকে বের করুন",async()=>{const {error}=await db.rpc("audio_room_set_seat",{p_host_user_id:hostId,p_user_id:p.user_id,p_seat_no:null});if(error){alert(error.message);return}await send("seat-kick",{user_id:p.user_id,seat_no:no})});add("সিট লক করুন",async()=>{locked.add(no);await send("seat-lock",{seat_no:no,locked:true});renderSeats()})}}
+  else if(p?.user_id===me){add("রুম থেকে বের হয়ে যান",async()=>{mySeat=null;await db.rpc("audio_room_clear_seat",{p_host_user_id:hostId});await channel.track({...myProfile,user_id:me,display_name:myName,seat_no:null});await send("seat-left",{user_id:me,seat_no:no});renderSeats();renderEntrants()})}
+  $("seatTitle").textContent="Seat "+no;sheet("seatSheet",true)}
+ async function seatClick(no,p){if(isHost){openSeatActions(no,p);return}if(p?.user_id===me){openSeatActions(no,p);return}if(p||locked.has(no)){alert(locked.has(no)?"এই সিটটি হোস্ট লক করেছেন।":"এই সিটে একজন আছেন।");return}await send("seat-request",{seat_no:no,user_id:me,user_name:myName});alert("হোস্টের অনুমতির জন্য অনুরোধ পাঠানো হয়েছে।")}
+ renderSeats();hideRoomStatus();
+ try{
+  if(!db)throw Error("Database client unavailable");const {data:{session},error:authErr}=await db.auth.getSession();if(authErr)throw authErr;if(!session){location.replace("./");return}me=session.user.id;
+  hostId=target||me;isHost=hostId===me;if(isHost){$("liveOff").style.display="inline-flex";}
+  const {data:publicHostRows,error}=await db.rpc("get_public_profiles",{p_profile_ids:[hostId]});if(error)throw error;const p=(publicHostRows||[])[0];if(!p)throw Error("Host profile not found");host=p;
+  if(isHost){
+    const roomUuid=window.crypto?.randomUUID?window.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,ch=>{const r=Math.random()*16|0;return(ch==="x"?r:(r&3|8)).toString(16)});const roomKey="video-"+roomUuid;
+    const {data:createdRoom,error:createRoomError}=await db.from("tiger_live_live_rooms").insert({
+      host_user_id:me,room_id:roomKey,room_type:"video",
+      room_title:(profileName(p,"MS(4)LIFE")+" Video Room").slice(0,100),
+      host_display_name:profileName(p,"MS(4)LIFE Member"),
+      host_username:p.username||String(me).slice(0,8),
+      host_avatar:avatarUrl(p)||null,is_live:false
+    }).select("id,created_at").single();
+    if(createRoomError)throw Error("লাইভ রুম তৈরি করা যায়নি: "+createRoomError.message);
+    liveRoomRowId=createdRoom.id;roomStartedAt=Date.parse(createdRoom.created_at)||Date.now();
+    const {error:activateError}=await db.from("tiger_live_live_rooms").update({is_live:true,updated_at:new Date().toISOString(),ended_at:null}).eq("id",liveRoomRowId).eq("host_user_id",me);
+    if(activateError)throw Error("লাইভ রুম চালু করা যায়নি: "+activateError.message);
+    if(window.homeLiveHeartbeat)clearInterval(window.homeLiveHeartbeat);
+    window.homeLiveHeartbeat=setInterval(()=>db.from("tiger_live_live_rooms").update({updated_at:new Date().toISOString()}).eq("id",liveRoomRowId).eq("host_user_id",me).eq("is_live",true),45000);
+  }
+  say("hostName",profileName(p,session.user?.user_metadata?.display_name||session.user?.user_metadata?.full_name||session.user?.user_metadata?.name||"MS(4)LIFE User"));say("hostIdLabel","ID "+String(p.tiger_serial_id||p.tiger_id||p.username||"—"));
+
+  async function showHostVipBadge(userId){
+   const badge=$("hostVipBadge");if(!badge)return;
+   badge.style.display="none";badge.textContent="";badge.title="";badge.style.backgroundImage="";badge.classList.remove("has-frame");
+   try{
+    const lookupId=host?.id||userId;
+    const {data:v,error:vError}=await db.rpc("tiger_live_get_public_user_vip",{p_user_id:lookupId});
+    if(vError)throw vError;
+    const t=Array.isArray(v)?v[0]:v;
+    if(!t?.vip_level)return;
+    badge.textContent="VIP "+t.vip_level;
+    badge.title="VIP "+t.vip_level;
+    badge.style.setProperty("--vip-color",t.letter_color||"#ffe39b");
+    if(t.frame_url){badge.style.backgroundImage='url("'+String(t.frame_url).replace(/"/g,"%22")+'")';badge.classList.add("has-frame")}
+    badge.style.display="grid";
+   }catch(e){console.warn("Host VIP badge unavailable",e)}
+  }
+  await showHostVipBadge(host?.id||hostId);
+  const hostAvatar=avatarUrl(p)||avatarUrl(session.user)||"";$("hostPhoto").style.cursor="pointer";$("hostFallback").style.cursor="pointer";$("hostPhoto").onclick=$("hostFallback").onclick=()=>location.href="./profile.html?id="+encodeURIComponent(hostId);$("hostPhoto").onload=()=>{$("hostPhoto").style.display="block";$("hostFallback").style.display="none"};$("hostPhoto").onerror=()=>{$("hostPhoto").style.display="none";$("hostFallback").style.display="grid"};if(hostAvatar){$("hostPhoto").src=hostAvatar}else{$("hostPhoto").style.display="none";$("hostFallback").style.display="grid"}
+  const {data:ds}=await db.rpc("tiger_live_get_profile_diamond_stats",{p_profile_id:hostId});const d=Array.isArray(ds)?ds[0]:ds;const diamonds=Number(d?.diamond_balance||0);say("diamondCount",diamonds.toLocaleString());say("starCount",Math.floor(diamonds/100000).toLocaleString());
+  // Live viewers are counted from Realtime presence below, not profile-visit rows.
+  const {data:meP}=await db.from("profiles").select("*").eq("id",me).maybeSingle();myProfile=meP||{};myName=profileName(myProfile,session.user?.user_metadata?.display_name||session.user?.user_metadata?.full_name||session.user?.user_metadata?.name||"MS(4)LIFE User");myProfile={...myProfile,display_name:myName,avatar_url:avatarUrl(myProfile)||avatarUrl(session.user)};if(isHost)say("hostName",myName);
+  if(!isHost){$("follow").textContent="Follow";$("follow").onclick=async()=>{const on=$("follow").textContent==="Following";const {error}=await db.rpc(on?"tiger_live_unfollow_user":"tiger_live_follow_user",{p_target_user_id:hostId});if(error){alert(error.message);return}$("follow").textContent=on?"Follow":"Following"};const {error:visitError}=await db.rpc("tiger_live_record_profile_visit",{p_profile_user_id:hostId});if(visitError)console.warn("Profile visit record:",visitError.message)}else{$("follow").style.display="inline-flex";$("follow").textContent="Follow";$("follow").onclick=()=>alert("নিজের প্রোফাইল নিজে Follow করা যাবে না।");}
+  channel=db.channel("video-room-"+hostId,{config:{private:true,presence:{key:me}}});
+
+  channel.on("broadcast",{event:"video-offer-request"},async({payload})=>{if(isHost&&payload?.to===me&&payload.from)try{await hostOfferTo(payload.from)}catch(e){console.error("Offer failed",e)}});
+  channel.on("broadcast",{event:"video-offer"},async({payload})=>{if(isHost||payload?.to!==me)return;try{viewerPeer=new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"}]});viewerPeer.ontrack=e=>{const v=$("roomVideo");v.srcObject=e.streams[0];v.muted=false;v.play().catch(()=>{});$("videoStage").classList.add("has-video")};viewerPeer.onicecandidate=e=>{if(e.candidate)send("video-ice",{from:me,to:hostId,candidate:e.candidate})};viewerPeer.onconnectionstatechange=()=>{if(["failed","closed"].includes(viewerPeer?.connectionState))showRoomStatus("ভিডিও সংযোগ বিচ্ছিন্ন হয়েছে।")};await viewerPeer.setRemoteDescription(new RTCSessionDescription(payload.sdp));const answer=await viewerPeer.createAnswer();await viewerPeer.setLocalDescription(answer);await send("video-answer",{from:me,to:hostId,sdp:viewerPeer.localDescription});await flushVideoIce("viewer",viewerPeer)}catch(e){showRoomStatus("ভিডিও সংযোগ করা যায়নি: "+e.message)}});
+  channel.on("broadcast",{event:"video-answer"},async({payload})=>{if(!isHost||payload?.to!==me)return;const pc=videoPeers.get(payload.from);if(pc)try{await pc.setRemoteDescription(new RTCSessionDescription(payload.sdp));await flushVideoIce(payload.from,pc)}catch(e){console.warn("Video answer:",e)}});
+  channel.on("broadcast",{event:"video-ice"},async({payload})=>{if(payload?.to!==me||!payload.candidate)return;const pc=isHost?videoPeers.get(payload.from):viewerPeer;await addVideoIce(pc,payload.candidate)});
+  channel.on("presence",{event:"sync"},()=>{const next={};Object.values(channel.presenceState()).flat().forEach(v=>{if(v?.user_id)next[v.user_id]=v});const roomHost=next[hostId];if(roomHost?.room_started_at){roomStartedAt=Number(roomHost.room_started_at);updateTimer()}const previous=new Set(Object.keys(joined));joined=next;Object.keys(joined).forEach(id=>{if(!previous.has(id)&&id!==me)announce(joined[id])});renderSeats();renderEntrants();updateViews();renderGiftRecipients()});
+  channel.on("broadcast",{event:"seat-request"},async({payload})=>{if(!isHost||!payload?.user_id)return;const no=Number(payload.seat_no);const ok=confirm((payload.user_name||"একজন ইউজার")+" সিট "+no+"-এ বসতে চান। অনুমতি দেবেন?");if(ok&&!locked.has(no)&&!Object.values(joined).some(v=>Number(v.seat_no)===no)){const {error}=await db.rpc("audio_room_set_seat",{p_host_user_id:hostId,p_user_id:payload.user_id,p_seat_no:no});if(!error)await send("seat-grant",{user_id:payload.user_id,seat_no:no})}});
+  channel.on("broadcast",{event:"call-in-request"},async({payload})=>{if(!isHost||!payload?.user_id)return;const caller=payload.user_name||"একজন ইউজার";const ok=confirm(caller+" কল ইন করতে চান। কল গ্রহণ করবেন?");if(ok){const free=[];for(let i=1;i<=18;i++)if(!locked.has(i)&&!Object.values(joined).some(v=>Number(v.seat_no)===i))free.push(i);if(free.length){const {error}=await db.rpc("audio_room_set_seat",{p_host_user_id:hostId,p_user_id:payload.user_id,p_seat_no:free[0]});if(!error){await send("call-in-response",{user_id:payload.user_id,accepted:true,seat_no:free[0]});await send("seat-grant",{user_id:payload.user_id,seat_no:free[0]})}else await send("call-in-response",{user_id:payload.user_id,accepted:false,reason:error.message})}else await send("call-in-response",{user_id:payload.user_id,accepted:false,reason:"সব সিট পূর্ণ"})}else await send("call-in-response",{user_id:payload.user_id,accepted:false})});
+
+  channel.on("broadcast",{event:"room-closed"},async()=>{stopAllVideo();if(window.audioRoomHeartbeat)clearInterval(window.audioRoomHeartbeat);Promise.resolve();location.replace("./home.html")});
+  channel.on("broadcast",{event:"call-in-response"},({payload})=>{if(payload?.user_id===me){if(payload.accepted){alert("হোস্ট আপনার Call In গ্রহণ করেছেন।");}else{callPending=false;$("callInBtn").disabled=false;$("callInBtn").textContent="📞";alert(payload.reason||"হোস্ট এই মুহূর্তে Call In গ্রহণ করেননি।")}}});
+  channel.on("broadcast",{event:"seat-grant"},async({payload})=>{if(payload?.user_id===me){mySeat=Number(payload.seat_no);await channel.track({...myProfile,user_id:me,display_name:myName,seat_no:mySeat});announce(myProfile);renderSeats();renderEntrants();updateViews();renderGiftRecipients()}});
+  channel.on("broadcast",{event:"seat-lock"},({payload})=>{const no=Number(payload?.seat_no);if(payload?.locked)locked.add(no);else locked.delete(no);renderSeats()});
+  channel.on("broadcast",{event:"seat-mute"},({payload})=>{if(payload?.user_id===me){roomMuted=!!payload.muted;$("mute").classList.toggle("active",roomMuted);$("mute").querySelector("small").textContent=roomMuted?"Muted":"Mute"}if(payload?.muted)muted.add(payload.user_id);else muted.delete(payload.user_id);renderSeats()});
+  channel.on("broadcast",{event:"seat-kick"},async({payload})=>{if(payload?.user_id===me){mySeat=null;await channel.track({...myProfile,user_id:me,display_name:myName,seat_no:null});alert("হোস্ট আপনাকে সিট থেকে সরিয়েছেন।")}});
+  channel.on("broadcast",{event:"seat-left"},()=>renderSeats());
+  channel.on("broadcast",{event:"chat"},({payload})=>{if(payload?.user_id!==me){const sender=joined[payload?.user_id];addMessage(payload.name,payload.text,false,payload.avatar_url||avatarUrl(sender)||"",payload.user_id)}});
+  await loadGiftCatalog().catch(e=>{console.error("Gift catalog:",e);showRoomStatus("গিফট তালিকা লোড হয়নি: "+(e.message||e));});
+  await channel.subscribe(async status=>{if(status==="SUBSCRIBED"){hideRoomStatus();if(isHost){if(!roomStartedAt)roomStartedAt=Date.now();$("liveOff").style.display="inline-flex";await startHostCamera()}else{mySeat=null}const presence={...myProfile,user_id:me,display_name:myName,seat_no:mySeat,room_started_at:isHost?roomStartedAt:null,};const trackResult=await channel.track(presence);if(trackResult==="error"||trackResult?.status==="error")showRoomStatus("রুমে আপনার উপস্থিতি যুক্ত হয়নি। নেটওয়ার্ক পরীক্ষা করে আবার চেষ্টা করুন।");joined[me]=presence;if(isHost)announce(myProfile);else requestHostVideo();renderSeats();renderEntrants();updateViews();updateTimer();if(window.audioRoomTimer)clearInterval(window.audioRoomTimer);window.audioRoomTimer=setInterval(updateTimer,250);if(window.audioRoomHeartbeat)clearInterval(window.audioRoomHeartbeat);window.audioRoomHeartbeat=setInterval(()=>db.rpc("audio_room_heartbeat",{p_host_user_id:hostId}),25000)}else if(status==="CHANNEL_ERROR"||status==="TIMED_OUT"||status==="CLOSED"){console.error("Video room channel status:",status);showRoomStatus("ভিডিও রুম সংযোগ হয়নি ("+status+")। ইন্টারনেট পরীক্ষা করে পেজটি রিফ্রেশ করুন।")}});
+  $("liveOff").onclick=async()=>{if(!isHost)return;stopAllVideo();await send("room-closed",{host_id:me});await db.rpc("audio_room_leave",{p_host_user_id:hostId});if(liveRoomRowId)await db.from("tiger_live_live_rooms").update({is_live:false,ended_at:new Date().toISOString(),updated_at:new Date().toISOString()}).eq("id",liveRoomRowId).eq("host_user_id",me);if(window.homeLiveHeartbeat)clearInterval(window.homeLiveHeartbeat);if(window.audioRoomHeartbeat)clearInterval(window.audioRoomHeartbeat);if(window.audioRoomTimer)clearInterval(window.audioRoomTimer);await channel.untrack();await channel.unsubscribe();stopAllVideo();location.replace("./home.html")};
+  $("mute").onclick=async()=>{if(!isHost||!localVideoStream)return;roomMuted=!roomMuted;localVideoStream.getAudioTracks().forEach(t=>t.enabled=!roomMuted);$("mute").classList.toggle("active",roomMuted);$("mute").querySelector("small").textContent=roomMuted?"Muted":"Mute"};
+  channel.on("broadcast",{event:"user-mute-status"},({payload})=>{if(isHost){if(payload.muted)muted.add(payload.user_id);else muted.delete(payload.user_id);renderSeats()}});
+  $("cameraToggle").onclick=()=>{if(!isHost||!localVideoStream){alert("ক্যামেরা নিয়ন্ত্রণ শুধু হোস্ট ব্যবহার করতে পারবেন।");return}const tracks=localVideoStream.getVideoTracks();const on=tracks.some(t=>t.enabled);tracks.forEach(t=>t.enabled=!on);$("cameraToggle").textContent=on?"🚫":"📷"};
+  $("likeLive").onclick=async()=>{const liked={user_id:me,display_name:myName,avatar_url:avatarUrl(myProfile)};showLike(liked);await send("live-like",liked)};
+
+  function giftAsset(path){return path?db.storage.from("tiger-gift-assets").getPublicUrl(path).data.publicUrl:""}
+  async function refreshGiftWallet(){return}
+  let giftProfileCache={};
+  function giftRecipientProfiles(){
+    const list=[];
+    if(host?.id)list.push({...host,user_id:host.id,display_name:profileName(host,"Host"),_host:true});
+    Object.values(joined).forEach(p=>{
+      if(!p?.user_id||!Number(p.seat_no)||Number(p.seat_no)<1||Number(p.seat_no)>18||list.some(x=>x.user_id===p.user_id))return;
+      list.push({...p,_host:p.user_id===host?.id});
+    });
+    return list.map(p=>({...p,...(giftProfileCache[p.user_id]||{}),user_id:p.user_id,_host:p._host}));
+  }
+  async function renderGiftRecipients(){
+    const root=$("giftRecipients");if(!root)return;
+    const ids=giftRecipientProfiles().map(p=>p.user_id).filter(Boolean);
+    const missing=ids.filter(id=>!giftProfileCache[id]);
+    if(missing.length){
+      try{const {data,error}=await db.rpc("get_public_profiles",{p_profile_ids:missing});if(error)throw error;(data||[]).forEach(p=>giftProfileCache[p.id]=p)}catch(e){}
+    }
+    root.replaceChildren();
+    const recipients=giftRecipientProfiles();
+    const eligible=recipients.filter(p=>p.user_id!==me);
+    if(!eligible.some(p=>p.user_id===selectedGiftRecipientId))selectedGiftRecipientId=eligible[0]?.user_id||null;
+    recipients.forEach(p=>{
+      const b=document.createElement("button");b.type="button";b.className="gift-recipient"+(p.user_id===selectedGiftRecipientId?" selected":"");
+      b.disabled=p.user_id===me;
+      const photo=avatarUrl(p);
+      if(photo){const im=document.createElement("img");im.src=photo;im.alt="";im.onerror=()=>{im.remove();const fb=document.createElement("span");fb.className="recipient-fallback";fb.textContent=(profileName(p,"U").slice(0,1)||"U");b.prepend(fb)};b.append(im)}
+      else{const fallback=document.createElement("span");fallback.className="recipient-fallback";fallback.textContent=(profileName(p,"U").slice(0,1)||"U");b.append(fallback)}
+      const n=document.createElement("small");n.textContent=p._host?"Host":profileName(p,"User");b.append(n);
+      if(p.user_id!==me)b.onclick=()=>{selectedGiftRecipientId=p.user_id;renderGiftRecipients()};
+      root.append(b);
+    });
+    const chosen=recipients.find(p=>p.user_id===selectedGiftRecipientId);
+    $("giftRecipientStatus").textContent=chosen?"প্রাপক: "+(chosen._host?"Host • ":"")+profileName(chosen,"User"):"হোস্ট/সিটে বসা ইউজার পাওয়া যায়নি";
+    $("giftSendBtn").disabled=!chosen||chosen.user_id===me||!selectedGift;
+  }
+  function renderGiftCatalog(){
+    const root=$("giftGrid"),q=$("giftSearch").value.trim().toLowerCase();root.replaceChildren();
+    giftCatalog.filter(g=>g.gift_name.toLowerCase().includes(q)||String(g.diamond_price).includes(q)).forEach(g=>{
+      const b=document.createElement("button");b.className="gift"+(selectedGift?.id===g.id?" selected":"");b.type="button";
+      if(g.background_url){b.classList.add("has-gift-background");if(g.background_type==="video"){const v=document.createElement("video");v.className="gift-card-bg-video";v.src=g.background_url;v.muted=true;v.autoplay=true;v.loop=true;v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("muted","");v.preload="metadata";b.append(v);const play=v.play();if(play&&play.catch)play.catch(()=>{})}else{b.style.backgroundImage="linear-gradient(#0005,#0008),url("+JSON.stringify(g.background_url)+")"}}
+      const icon=document.createElement("span");
+      if(g.image_path){const im=document.createElement("img");im.src=giftAsset(g.image_path);im.alt="";im.style.cssText="width:42px;height:42px;object-fit:contain";icon.append(im)}else icon.textContent=g.icon||"🎁";
+      const nm=document.createElement("small");nm.textContent=g.gift_name;
+      const pr=document.createElement("small");pr.textContent="💎 "+Number(g.diamond_price).toLocaleString();
+      b.append(icon,nm,pr);
+      b.onclick=()=>{selectedGift=g;renderGiftCatalog();renderGiftRecipients();$("giftStatus").style.display="none"};
+      root.append(b);
+    });
+  }
+  async function loadGiftCatalog(){const {data,error}=await db.from("tiger_live_gift_catalog").select("id,gift_name,diamond_price,icon,image_path,animation_path,music_path,is_active,background_url,background_path,background_type").eq("is_active",true).order("diamond_price",{ascending:true});if(error)throw error;giftCatalog=data||[];renderGiftCatalog();await refreshGiftWallet()}
+  async function showGiftEffect(g,sender){const box=$("giftEffect"),content=$("giftEffectContent"),audio=$("giftEffectAudio");content.replaceChildren();box.style.display="flex";if(g.animation_path){const url=giftAsset(g.animation_path);if(/\.(mp4|webm)(\?|$)/i.test(url)){const v=document.createElement("video");v.src=url;v.autoplay=true;v.muted=true;v.playsInline=true;v.className="gift-effect-video";content.append(v);v.play().catch(()=>{})}else{const im=document.createElement("img");im.src=url;im.className="gift-effect-image";content.append(im)}}else{const im=document.createElement("div");im.style.fontSize="90px";im.textContent=g.icon||"🎁";content.append(im)}const label=document.createElement("div");label.className="gift-effect-name";label.textContent=sender+" sent "+g.gift_name+" • 💎 "+Number(g.diamond_price).toLocaleString();content.append(label);setTimeout(()=>{box.style.display="none";audio.pause();audio.removeAttribute("src")},5000)}
+  async function sendGift(){
+    const button=$("giftSendBtn"),g=selectedGift,recipient=giftRecipientProfiles().find(p=>p.user_id===selectedGiftRecipientId);
+    if(button.disabled||!g||!recipient)return;
+    button.disabled=true;$("giftStatus").style.display="block";$("giftStatus").textContent="গিফট পাঠানো হচ্ছে…";
+    try{
+      const {error}=await db.rpc("send_room_gift_in_room",{p_host_user_id:hostId,p_recipient_id:recipient.user_id,p_gift_name:g.gift_name,p_amount:Number(g.diamond_price),p_idempotency_key:crypto.randomUUID()});
+      if(error)throw error;
+      showGiftEffect(g,myName);
+      await send("gift-sent",{gift_id:g.id,gift_name:g.gift_name,diamond_price:Number(g.diamond_price),icon:g.icon,image_path:g.image_path,animation_path:g.animation_path,music_path:g.music_path,sender_name:myName,sender_id:me,recipient_id:recipient.user_id,recipient_name:profileName(recipient,"User")});
+      $("giftStatus").textContent=recipient.user_id===host?.id?"হোস্টকে গিফট পাঠানো হয়েছে।":profileName(recipient,"User")+"-কে গিফট পাঠানো হয়েছে।";
+    }catch(e){$("giftStatus").textContent=e.message;alert(e.message)}
+    finally{renderGiftRecipients()}
+  }
+  channel.on("broadcast",{event:"gift-sent"},({payload})=>{if(payload?.sender_id===me)return;const g=giftCatalog.find(x=>x.id===payload?.gift_id)||payload;if(g)showGiftEffect(g,payload.sender_name||"একজন সদস্য")});
+  $("giftBtn").onclick=async()=>{sheet("giftSheet",true);renderGiftRecipients();try{if(!giftCatalog.length)await loadGiftCatalog();}catch(e){$("giftStatus").style.display="block";$("giftStatus").textContent="Gift Box Background / গিফট লোড হয়নি: "+e.message}};
+  $("giftSearch").oninput=renderGiftCatalog;$("giftSendBtn").onclick=sendGift;
+
+
+  $("callInBtn").onclick=async()=>{if(isHost){alert("অন্য সদস্য Call In অনুরোধ পাঠালে এখানে হোস্টের অনুমতি চাওয়া হবে।");return}if(callPending)return;callPending=true;$("callInBtn").disabled=true;$("callInBtn").textContent="…";await send("call-in-request",{user_id:me,user_name:myName});alert("আপনার Call In অনুরোধ হোস্টের কাছে পাঠানো হয়েছে।");setTimeout(()=>{if(callPending){callPending=false;$("callInBtn").disabled=false;$("callInBtn").textContent="📞"}},20000)};
+  function showLike(profile){const el=document.createElement("div");el.className="like-float";el.textContent=["♥","💗","💖","❤️"][Math.floor(Math.random()*4)];el.style.right=(72+Math.floor(Math.random()*55))+"px";document.body.append(el);let shown=false;const reveal=()=>{if(shown)return;shown=true;el.remove();if(profile?.user_id)renderLikeActivity(profile)};el.addEventListener("animationend",reveal,{once:true});setTimeout(reveal,1700)}
+  function renderLikeActivity(profile){if(!profile?.user_id)return;const root=$("activityFeed");if(!root)return;const row=document.createElement("div");row.className="activity-item like-activity-item";const avatarWrap=document.createElement("span");avatarWrap.className="activity-avatar-wrap";const photo=profile.avatar_url||"";if(photo){const im=document.createElement("img");im.src=photo;im.alt="";avatarWrap.append(im)}else{const fallback=document.createElement("span");fallback.className="activity-avatar";fallback.textContent=(profile.display_name||"U").slice(0,1);avatarWrap.append(fallback)}row.append(avatarWrap);const copy=document.createElement("span");copy.className="activity-copy";const name=document.createElement("b");name.textContent=profile.display_name||"User";copy.append(name);row.append(copy);addActivityVipBadge(avatarWrap,profile.user_id);copy.append(document.createTextNode(" liked "));const heart=document.createElement("strong");heart.textContent="♥";copy.append(heart);row.onclick=()=>location.href="./profile.html?id="+encodeURIComponent(profile.user_id);root.append(row);while(root.children.length>40)root.firstElementChild.remove();root.scrollTop=root.scrollHeight}
+channel.on("broadcast",{event:"live-like"},({payload})=>{if(!payload?.user_id||payload.user_id===me)return;const p=joined[payload.user_id]||{};showLike({user_id:payload.user_id,display_name:payload.display_name||profileName(p,"User"),avatar_url:payload.avatar_url||avatarUrl(p)})});
+  document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>sheet(b.dataset.close,false));
+  document.querySelectorAll(".sheet").forEach(s=>s.onclick=e=>{if(e.target===s)sheet(s.id,false)});
+  $("share").onclick=async()=>{try{if(navigator.share)await navigator.share({title:"MS(4)LIFE Video Live",url:location.href});else{await navigator.clipboard.writeText(location.href);alert("লিংক কপি হয়েছে")}}catch(e){}};
+  $("musicBtn").onclick=()=>sheet("musicSheet",true);$("chooseMusic").onclick=()=>$("musicFile").click();$("playMusic").onclick=async()=>{const a=$("musicPlayer");if(!a.src){$("musicFile").click();return}try{await a.play();$("musicBtn").classList.add("active");$("musicStatus").textContent="গান চলছে"}catch(e){alert("গান চালানো যায়নি")}};$("pauseMusic").onclick=()=>{const a=$("musicPlayer");a.pause();$("musicStatus").textContent="গান বিরতিতে";$("musicBtn").classList.remove("active")};$("stopMusic").onclick=()=>{const a=$("musicPlayer");a.pause();a.currentTime=0;$("musicStatus").textContent="গান বন্ধ";$("musicBtn").classList.remove("active")};
+  const bgRoot=$("roomBackground");
+  bgRoot.style.cssText="position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;min-height:100svh;z-index:0;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 50% 0,#54345e,#151222 48%,#090811)";
+  function applyRoomBg(url,type){bgRoot.replaceChildren();if(!url){bgRoot.style.background="radial-gradient(ellipse at 50% 0,#54345e,#151222 48%,#090811)";return}bgRoot.style.background="#090811";const media=type&&type.startsWith("video/")?document.createElement("video"):document.createElement("img");media.src=url;media.style.cssText="position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center center;display:block;opacity:.82";if(media.tagName==="VIDEO"){media.autoplay=true;media.loop=true;media.muted=true;media.playsInline=true;media.setAttribute("playsinline","")}bgRoot.append(media);const shade=document.createElement("div");shade.style.cssText="position:absolute;inset:0;width:100%;height:100%;background:linear-gradient(#09081145,#09081166);";bgRoot.append(shade);if(media.tagName==="VIDEO")media.play().catch(()=>{})}
+  async function loadRoomBg(){try{const {data,error}=await db.from("audio_room_settings").select("background_url,background_type").eq("id",1).maybeSingle();if(!error&&data?.background_url)applyRoomBg(data.background_url,data.background_type)}catch(e){console.warn("Room background load",e)}}
+  // Video room uses the live camera as its background; audio-room backgrounds are intentionally disabled.
+  const roomBgChannel=db.channel("mh4life-video-room-background")
+    .subscribe();
+  $("musicFile").onchange=async()=>{const f=$("musicFile").files?.[0];if(!f)return;const a=$("musicPlayer");a.src=URL.createObjectURL(f);try{await a.play();$("musicBtn").classList.add("active");$("musicStatus").textContent="চলছে: "+f.name;sheet("musicSheet",true)}catch(e){$("musicStatus").textContent="গান প্রস্তুত—চালু চাপুন";sheet("musicSheet",true);alert("এই ডিভাইসে অটো-প্লে বন্ধ থাকতে পারে। চালু বাটন চাপুন।")}};
+  $("send").onclick=()=>{const v=$("message").value.trim();if(!v)return;addMessage(myName,v);$("message").value=""};$("message").onkeydown=e=>{if(e.key==="Enter")$("send").click()};
+ 
+  $("exitSeat").onclick=async()=>{if(isHost){$("liveOff").click();return}stopAllVideo();await channel.untrack();await channel.unsubscribe();location.href="./home.html";return;if(mySeat!=null){const {error}=await db.rpc("audio_room_clear_seat",{p_host_user_id:hostId});if(error){alert(error.message);return}mySeat=null;await channel.track({...myProfile,user_id:me,display_name:myName,seat_no:null});await send("seat-left",{user_id:me});renderSeats();renderEntrants();renderGiftRecipients()}else location.href="./home.html"};
+  if(isHost){console.info("MS(4)LIFE video room host ready")}setInterval(updateTimer,250);window.addEventListener("pagehide",()=>{if(window.audioRoomTimer)clearInterval(window.audioRoomTimer);if(window.homeLiveHeartbeat)clearInterval(window.homeLiveHeartbeat);if(channel)channel.untrack()});
+ }catch(e){console.error("Video room initialization:",e);if(!$("hostName").textContent.trim())say("hostName","MS(4)LIFE User");showRoomStatus("ভিডিও রুম চালু করা যায়নি: "+(e?.message||"আবার চেষ্টা করুন"));updateTimer();}
+})();
+</script>
+<style>
+/* High-contrast info chips for the host identity and live statistics. */
+.host-timer{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:27px!important;padding:4px 8px!important;border:1px solid #69d9f0!important;border-radius:9px!important;background:linear-gradient(135deg,#123b58,#176b79)!important;color:#ffffff!important;font-size:11px!important;font-weight:900!important;line-height:1.2!important;text-shadow:0 1px 2px #000!important;box-shadow:0 2px 9px #13b8d455!important;white-space:nowrap!important}
+.timer-follow>.follow{min-height:27px!important;padding:4px 10px!important;border:1px solid #ffe3a0!important;border-radius:9px!important;background:linear-gradient(135deg,#ffe7a6,#d99a39)!important;color:#24162b!important;font-size:11px!important;font-weight:900!important;line-height:1.2!important;text-shadow:none!important;box-shadow:0 2px 9px #d99a3955!important}
+.host-id{display:inline-flex!important;align-items:center!important;min-height:23px!important;margin-top:3px!important;padding:3px 8px!important;border:1px solid #a9a0ff!important;border-radius:8px!important;background:linear-gradient(135deg,#30245e,#51418a)!important;color:#ffffff!important;font-size:10px!important;font-weight:900!important;line-height:1.2!important;letter-spacing:.2px!important;text-shadow:0 1px 2px #000!important;box-shadow:0 2px 8px #5747a955!important}
+.stats{display:flex!important;align-items:center!important;gap:6px!important;flex-wrap:wrap!important;margin:5px 0 6px!important}
+.stats .stat{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;min-height:27px!important;padding:4px 9px!important;border:1px solid #ffffff55!important;border-radius:9px!important;background:linear-gradient(135deg,#263b58,#315d78)!important;color:#ffffff!important;font-size:10px!important;font-weight:800!important;line-height:1.2!important;text-shadow:0 1px 2px #000!important;box-shadow:0 2px 8px #0005!important}
+.stats .stat.diamond{border-color:#ffe19a!important;background:linear-gradient(135deg,#60451b,#a8792b)!important;color:#fff5d7!important}
+.stats .stat:nth-child(2){border-color:#d6b5ff!important;background:linear-gradient(135deg,#42285e,#704a91)!important;color:#fff!important}
+.stats .stat:nth-child(3){border-color:#8ce6ce!important;background:linear-gradient(135deg,#174b45,#24766b)!important;color:#fff!important}
+.stats .stat b{color:#ffffff!important;font-weight:900!important;font-variant-numeric:tabular-nums!important}
+@media(max-width:390px){.host-timer,.timer-follow>.follow{font-size:10px!important;padding-left:7px!important;padding-right:7px!important}.host-id{font-size:9px!important}.stats{gap:4px!important}.stats .stat{padding:4px 7px!important}}
+</style>
+
+
+<style>
+/* General VIP badge attached to the lower-left edge of the live host avatar. */
+.host-avatar-wrap{position:relative;width:55px;height:55px;flex:0 0 55px;isolation:isolate}
+.host-avatar-wrap>.avatar{position:absolute;inset:0;width:55px;height:55px}
+.host-vip-badge{position:absolute;right:-5px;bottom:-9px;z-index:5;width:27px;height:27px;display:none;place-items:center;border:1.5px solid var(--vip-color,#ffe39b);border-radius:50%;background:linear-gradient(145deg,#62451b,#d8a94f 58%,#fff0b8);background-size:cover;background-position:center;color:#fff;font-size:7px;font-weight:1000;line-height:1;text-align:center;text-shadow:0 1px 3px #000;box-shadow:0 2px 8px #0009,0 0 8px var(--vip-color,#ffe39b);overflow:hidden}
+.host-vip-badge.has-frame{font-size:0;background-color:#21172b;background-repeat:no-repeat}
+.entrant-card,.activity-item{position:relative!important}
+.entrant-vip{position:absolute;right:-2px;bottom:-3px;z-index:4;min-width:17px;height:17px;padding:0 2px;display:grid;place-items:center;border:1px solid #ffe8a8;border-radius:50%;background:linear-gradient(145deg,#684719,#e0ad50);color:#fff;font-size:6px;font-weight:1000;line-height:1;text-shadow:0 1px 2px #000;box-shadow:0 1px 5px #000b;pointer-events:none}
+.activity-item .activity-avatar-wrap{position:relative;flex:0 0 32px;width:32px;height:32px}
+.activity-item .activity-avatar-wrap>img,.activity-item .activity-avatar-wrap>.activity-avatar{width:32px;height:32px;flex:0 0 32px;margin:0}
+.activity-item .activity-avatar-wrap{overflow:visible!important}
+.activity-item .activity-avatar-wrap>img,.activity-item .activity-avatar-wrap>.activity-avatar{display:block;width:32px;height:32px;flex:0 0 32px;border-radius:50%;object-fit:cover}
+.activity-vip-badge{position:absolute;right:-5px;bottom:-4px;z-index:8;width:19px;height:19px;min-width:19px;display:grid;place-items:center;border:1px solid var(--vip-color,#ffe39b);border-radius:50%;background:linear-gradient(145deg,#62451b,#d8a94f 58%,#fff0b8);background-size:cover;background-position:center;color:#fff;font-size:5px;font-weight:1000;line-height:1;text-align:center;text-shadow:0 1px 2px #000;box-shadow:0 1px 5px #000b;overflow:hidden;pointer-events:none}
+.activity-vip-badge.has-frame{font-size:0;background-color:#21172b;background-repeat:no-repeat}
+.activity-vip{position:absolute;right:-4px;bottom:-4px;z-index:4;min-width:18px;height:18px;padding:0 2px;display:grid;place-items:center;border:1px solid #ffe8a8;border-radius:50%;background:linear-gradient(145deg,#684719,#e0ad50);color:#fff;font-size:6px;font-weight:1000;line-height:1;text-shadow:0 1px 2px #000;box-shadow:0 1px 5px #000b;pointer-events:none}
+</style>
+</body></html>
+<style>
+/* Participant profiles: centered directly above Follow, swipe horizontally for more users. */
+.entrants-top{display:flex!important;justify-content:center!important;align-items:center!important;width:100%;max-width:100%;min-height:38px;max-height:42px;gap:8px;padding:3px 8px 5px;margin:0 0 5px 0!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:thin;scrollbar-color:#b68a55 transparent;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;animation:entrantStripEnter 1s ease-out both}
+.entrants-top .entrant-button{width:32px;height:32px;flex:0 0 32px}
+.entrants-top .entrant,.entrants-top .entrant-fallback{width:32px;height:32px;border-width:1.5px}
+@keyframes entrantStripEnter{from{opacity:0;transform:translateX(48px)}to{opacity:1;transform:translateX(0)}}
+</style>
+
+<style>
+/* One shared activity box: new join, comment and like rows stack and auto-scroll together. */
+.activity-feed{flex:0 0 116px;min-height:92px;max-height:116px;width:100%;display:flex;flex-direction:column;gap:5px;overflow-y:auto;overflow-x:hidden;padding:7px 9px;margin:4px 0 5px;border:1px solid #ffffff22;border-radius:13px;background:rgba(13,10,25,.58);box-shadow:inset 0 1px 8px #0003;scrollbar-width:thin;scrollbar-color:#8e79b5 transparent;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.activity-item{display:flex;align-items:center;gap:8px;flex:0 0 auto;min-height:30px;padding:2px 3px;color:#f4efff;font-size:11px;line-height:1.35;overflow-wrap:anywhere;animation:activityEnter .28s ease-out both}
+.activity-item>img,.activity-avatar{width:27px;height:27px;flex:0 0 27px;border-radius:50%;object-fit:cover;border:1px solid #d8bd82;background:#2c2340;display:grid;place-items:center;color:#ffe4a6;font-weight:800}
+.activity-copy{min-width:0;flex:1}.activity-copy b{color:#f4d58e}.activity-copy strong{color:#ff79ad;font-size:15px}.join-activity .activity-copy{color:#c9f1db}.join-activity .activity-copy b{color:#8ee7bb}.activity-item .joinvip{margin-left:auto;flex:0 0 auto}
+@keyframes activityEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-height:700px){.activity-feed{flex-basis:96px;min-height:78px;max-height:96px;margin:2px 0 3px;padding:5px 8px}.activity-item{min-height:26px}.activity-item>img,.activity-avatar{width:24px;height:24px;flex-basis:24px}}
+</style>
+
+<style>
+/* Participant avatar strip follows the reference room layout above the host profile. */
+.entrants-top{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;width:100%;min-height:42px;max-height:46px;padding:4px 3px 5px;margin:2px 0 5px!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:thin;scrollbar-color:#b68a55 transparent;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.entrants-top:empty{display:none!important}
+.entrants-top .entrant-button{width:34px;height:34px;flex:0 0 34px}
+.entrants-top .entrant,.entrants-top .entrant-fallback{width:34px;height:34px;border-width:1.5px}
+.entrants-top .entrant-button:first-child{margin-left:2px}
+/* Larger activity panel, positioned lower; names and messages wrap instead of being cut off. */
+.activity-feed{flex:0 0 148px!important;min-height:128px!important;max-height:148px!important;margin:12px 0 5px!important;padding:9px 10px!important;gap:7px!important}
+.activity-item{align-items:flex-start!important;min-height:32px!important;height:auto!important;padding:3px 2px!important;font-size:12px!important;line-height:1.4!important;white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere!important;word-break:normal!important}
+.activity-item>img,.activity-avatar{margin-top:1px;flex:0 0 29px!important;width:29px!important;height:29px!important}
+.activity-copy{display:block!important;min-width:0!important;flex:1 1 auto!important;white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere!important;word-break:break-word!important}
+@media(max-height:700px){.activity-feed{flex-basis:126px!important;min-height:110px!important;max-height:126px!important;margin-top:8px!important;padding:7px 8px!important}.activity-item{font-size:11px!important}}
+</style>
+
+<style>
+/* Keep one activity panel filling the complete area from below the 18 seats to the comment controls. */
+.wrap{display:flex!important;flex-direction:column!important;height:100svh!important;height:100dvh!important;min-height:100svh!important;min-height:100dvh!important;overflow:hidden!important;padding:7px 4px calc(68px + env(safe-area-inset-bottom))!important}
+.room-header{flex:0 0 auto!important}
+.seat-scroll{flex:0 0 auto!important;min-height:0!important;max-height:none!important;overflow:hidden!important;padding:0 1px 2px!important}
+.activity-feed{display:flex!important;flex:1 1 auto!important;min-height:100px!important;max-height:none!important;width:calc(100% + 8px)!important;align-self:stretch!important;margin:8px -4px 0!important;padding:10px 11px!important;gap:8px!important;overflow-y:auto!important;overflow-x:hidden!important;border-radius:15px!important}
+.activity-item{flex:0 0 auto!important;min-height:34px!important;height:auto!important;align-items:flex-start!important;padding:4px 3px!important;font-size:12px!important;line-height:1.45!important;white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere!important}
+.activity-item>img,.activity-avatar{width:32px!important;height:32px!important;flex:0 0 32px!important}
+.activity-copy{display:block!important;min-width:0!important;flex:1 1 auto!important;white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere!important;word-break:break-word!important}
+.entrants-top{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;min-height:42px!important;max-height:46px!important;margin:2px 0 5px!important;overflow-x:auto!important;overflow-y:hidden!important}
+.entrants-top:empty{display:none!important}
+.entrants-top .entrant-button{width:36px!important;height:36px!important;flex:0 0 36px!important}
+.entrants-top .entrant,.entrants-top .entrant-fallback{width:36px!important;height:36px!important;border-radius:50%!important}
+@media(max-height:700px){.wrap{padding-bottom:calc(64px + env(safe-area-inset-bottom))!important}.activity-feed{min-height:85px!important;margin-top:6px!important;padding:7px 9px!important}.activity-item{font-size:11px!important}.activity-item>img,.activity-avatar{width:28px!important;height:28px!important;flex-basis:28px!important}}
+@media(min-width:600px){.wrap{padding:10px 4px calc(68px + env(safe-area-inset-bottom))!important}}
+</style>
+
+<style>
+/* Participant cards share the Follow row and keep their own horizontal scroll area. */
+.timer-follow{display:flex!important;align-items:flex-start!important;gap:7px!important;width:100%;min-width:0!important;flex-wrap:nowrap!important}
+.host-timer{flex:0 0 auto!important;margin-top:4px!important}
+.timer-follow>.follow{flex:0 0 auto!important;position:relative!important;z-index:2!important;margin:1px 0 0!important}
+.entrants-top{display:flex!important;flex:1 1 0!important;align-items:center!important;justify-content:flex-start!important;gap:5px!important;width:auto!important;min-width:0!important;max-width:none!important;height:43px!important;min-height:43px!important;max-height:43px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:2px 3px!important;margin:0!important;border:1px solid #ffffff26!important;border-radius:11px!important;background:#ffffff0b!important;scrollbar-width:thin!important;scrollbar-color:#c9a4ff66 transparent!important;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.entrants-top:empty{display:none!important}
+.entrant-card{width:116px!important;min-width:116px!important;height:35px!important;flex:0 0 116px!important;display:flex!important;align-items:center!important;gap:6px!important;padding:3px 6px!important;border:1px solid #ffffff45!important;border-radius:9px!important;color:#fff!important;text-align:left!important;overflow:hidden!important;box-shadow:0 2px 7px #0005!important}
+.entrant-card:nth-child(6n+1){background:linear-gradient(110deg,#294b68,#356b78)!important}
+.entrant-card:nth-child(6n+2){background:linear-gradient(110deg,#59365e,#85486c)!important}
+.entrant-card:nth-child(6n+3){background:linear-gradient(110deg,#66502d,#96713b)!important}
+.entrant-card:nth-child(6n+4){background:linear-gradient(110deg,#31543f,#477b58)!important}
+.entrant-card:nth-child(6n+5){background:linear-gradient(110deg,#3e3b70,#62569b)!important}
+.entrant-card:nth-child(6n){background:linear-gradient(110deg,#713c3b,#a85850)!important}
+.entrant-card-photo,.entrant-card-fallback{width:27px!important;height:27px!important;flex:0 0 27px!important;border-radius:50%!important;object-fit:cover!important;border:1.5px solid #fff!important;background:#241d38!important;display:grid!important;place-items:center!important;font-size:11px!important}
+.entrant-card-details{display:flex!important;flex-direction:column!important;justify-content:center!important;min-width:0!important;flex:1!important;line-height:1.1!important}
+.entrant-card-name{font-size:10px!important;font-weight:800!important;white-space:normal!important;overflow-wrap:anywhere!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;color:#fff!important}
+.entrant-time{display:block!important;margin-top:2px!important;font-size:8px!important;line-height:1!important;color:#e4ffe9!important;font-variant-numeric:tabular-nums!important;white-space:nowrap!important}
+.entrants-top.many{display:grid!important;grid-auto-flow:column!important;grid-template-rows:repeat(2,35px)!important;grid-auto-columns:116px!important;align-content:center!important;align-items:center!important;height:80px!important;min-height:80px!important;max-height:80px!important;overflow-x:auto!important;overflow-y:hidden!important}
+.entrants-top.many .entrant-card{height:33px!important;width:112px!important;min-width:112px!important;flex:none!important}
+@media(max-width:390px){.timer-follow{gap:5px!important}.host-timer{font-size:9px!important;padding:2px 4px!important}.timer-follow>.follow{padding:3px 8px!important}.entrant-card{width:105px!important;min-width:105px!important;flex-basis:105px!important}.entrants-top.many{grid-auto-columns:105px!important}.entrants-top.many .entrant-card{width:101px!important;min-width:101px!important}}
+</style>
+
+<style>
+/* Avatar-only participant strip beside Follow: no names or timing labels. */
+.entrants-top{display:flex!important;flex:1 1 0!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;min-width:0!important;width:auto!important;height:42px!important;min-height:42px!important;max-height:42px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:3px 5px!important;margin:0!important;border:1px solid #ffffff30!important;border-radius:11px!important;background:#ffffff0b!important;scrollbar-width:thin!important;scrollbar-color:#c9a4ff66 transparent!important;-webkit-overflow-scrolling:touch}
+.entrants-top:empty{display:none!important}
+.entrant-card{width:34px!important;height:34px!important;min-width:34px!important;flex:0 0 34px!important;display:grid!important;place-items:center!important;padding:0!important;border:2px solid #ffffffb0!important;border-radius:50%!important;overflow:hidden!important;box-shadow:0 2px 7px #0007!important}
+.entrant-card:nth-child(6n+1){background:linear-gradient(145deg,#294b68,#4a91a0)!important}
+.entrant-card:nth-child(6n+2){background:linear-gradient(145deg,#59365e,#a35b88)!important}
+.entrant-card:nth-child(6n+3){background:linear-gradient(145deg,#66502d,#b88c49)!important}
+.entrant-card:nth-child(6n+4){background:linear-gradient(145deg,#31543f,#5b9b70)!important}
+.entrant-card:nth-child(6n+5){background:linear-gradient(145deg,#3e3b70,#8274c3)!important}
+.entrant-card:nth-child(6n){background:linear-gradient(145deg,#713c3b,#bd6c61)!important}
+.entrant-card-photo,.entrant-card-fallback{display:block!important;width:100%!important;height:100%!important;flex:none!important;border-radius:50%!important;object-fit:cover!important;border:0!important;background:transparent!important}
+.entrant-card-fallback{display:grid!important;place-items:center!important;font-size:17px!important}
+.entrant-card.no-photo{border-color:#ffffff70!important}
+.entrants-top.many{display:flex!important;height:42px!important;min-height:42px!important;max-height:42px!important;overflow-x:auto!important;overflow-y:hidden!important}
+</style>
+
+<style>
+/* VIP lettering only: no circular badge or colored disc on participant avatars. */
+.entrant-card{position:relative!important;overflow:visible!important}
+.entrant-card-photo,.entrant-card-fallback{border-radius:50%!important;overflow:hidden!important}
+.entrant-vip{position:absolute!important;right:-5px!important;bottom:-3px!important;z-index:8!important;min-width:0!important;width:auto!important;height:auto!important;padding:0!important;display:block!important;border:0!important;border-radius:0!important;background:transparent!important;color:#ffe39b!important;font-size:9px!important;font-weight:1000!important;line-height:1!important;letter-spacing:-.3px!important;text-shadow:0 1px 2px #000,0 0 4px #000!important;box-shadow:none!important;pointer-events:none!important}
+.activity-vip-text{display:none!important}
+</style>
+
+<style>
+/* Assigned VIP appears beside the participant name under each occupied seat. */
+.seatname{display:flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;max-width:100%!important}
+.seat-vip-text{display:inline!important;flex:0 0 auto!important;color:#ffe39b!important;font-size:9px!important;font-weight:1000!important;line-height:1!important;letter-spacing:.15px!important;text-shadow:0 1px 3px #000,0 0 5px #000!important;white-space:nowrap!important}
+</style>
+
+<style>
+/* VIP must never appear on any seat or participant avatar strip; show it only in the lower activity feed beside names. */
+.seat-vip-badge,.seat-vip-text,.entrant-vip{display:none!important}
+.activity-vip-badge{display:grid!important;visibility:visible!important;opacity:1!important}
+</style>
