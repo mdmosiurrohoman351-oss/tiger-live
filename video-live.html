@@ -82,9 +82,14 @@
 .seat .ring img,.seat .ring .empty{border-radius:50%!important;clip-path:circle(50%)!important;overflow:hidden!important}
 .seat-vip-badge{width:27px;height:27px;min-width:27px;display:grid;place-items:center;margin:4px auto 0;border:1.5px solid var(--vip-color,#ffe39b);border-radius:50%;background:linear-gradient(145deg,#62451b,#d8a94f 58%,#fff0b8);background-size:cover;background-position:center;color:#fff;font-size:7px;font-weight:1000;line-height:1;text-align:center;text-shadow:0 1px 3px #000;box-shadow:0 2px 8px #0009,0 0 8px var(--vip-color,#ffe39b);overflow:hidden;pointer-events:none}
 .seat-vip-badge.has-frame{font-size:0;background-color:#21172b;background-repeat:no-repeat}
+
+#cameraStartBtn{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);display:none;align-items:center;justify-content:center;min-width:190px;padding:14px 18px;border:1px solid #ffe39b;border-radius:16px;background:linear-gradient(145deg,#ffe39b,#d99a3d);color:#24182b;font-weight:900;font-size:14px;box-shadow:0 8px 25px #0009;cursor:pointer}
+#videoStage:not(.has-video) #cameraStartBtn{display:flex}
+#videoStage.local-preview #roomVideo{transform:scaleX(-1)}
+#videoStage:not(.local-preview) #roomVideo{transform:none}
 </style>
 </head><body>
-<div id="roomBackground" aria-hidden="true"></div><section class="video-stage" id="videoStage"><video id="roomVideo" autoplay muted playsinline webkit-playsinline></video><div class="video-placeholder" id="videoPlaceholder">ক্যামেরা ভিডিও সংযোগের অপেক্ষায়...</div></section><main class="wrap">
+<div id="roomBackground" aria-hidden="true"></div><section class="video-stage" id="videoStage"><video id="roomVideo" autoplay muted playsinline webkit-playsinline></video><div class="video-placeholder" id="videoPlaceholder">ক্যামেরা ভিডিও সংযোগের অপেক্ষায়...</div><button id="cameraStartBtn" type="button">📷 ক্যামেরা চালু করুন</button></section><main class="wrap">
 <section class="room-header">
 <div class="live-close-row"><button id="liveOff" class="live-off" type="button">⏻ OFF</button></div>
 <div class="room-live-label">● VIDEO LIVE</div><section class="profile"><div class="host-avatar-wrap"><img class="avatar" id="hostPhoto" alt="Host photo" style="display:none"><div class="avatar" id="hostFallback">👤</div><span id="hostVipBadge" class="host-vip-badge" aria-label="Host VIP badge"></span></div><div class="info"><div class="timer-follow"><small class="host-timer">⏱ <span id="roomTimer">00:00</span></small><button class="follow" id="follow">Follow</button><div class="entrants-top" id="entrantsTop" aria-label="Room participants"></div></div><div class="name-line host-name-window"><b id="hostName" class="host-name-marquee"></b></div><small class="host-id" id="hostIdLabel">ID —</small></div></section>
