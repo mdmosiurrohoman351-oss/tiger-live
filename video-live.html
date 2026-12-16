@@ -128,7 +128,7 @@
  const say=(id,s)=>$(id).textContent=s;
 
  function profileName(p,fallback=""){const meta=p?.user_metadata||p?.raw_user_meta_data||{};return String(p?.display_name||p?.full_name||p?.name||p?.username||meta.display_name||meta.full_name||meta.name||fallback||"").trim()}
- function avatarUrl(p){const meta=p?.user_metadata||p?.raw_user_meta_data||{};return String(p?.avatar_url||p?.photo_url||p?.profile_image||p?.profile_photo||p?.image_url||p?.picture||meta.avatar_url||meta.picture||meta.photo_url||"").trim()}
+ function avatarUrl(p){const meta=p?.user_metadata||p?.raw_user_meta_data||{};return String(p?.avatar_url||p?.photo_url||p?.profile_image||p?.profile_photo||p?.profile_picture||p?.profile_pic||p?.image_url||p?.picture||p?.avatar||p?.photo||p?.image||meta.avatar_url||meta.picture||meta.photo_url||meta.profile_image||meta.profile_photo||"").trim()}
  const vipBadgeCache=new Map();
  async function getAssignedVip(userId){if(!userId)return null;if(vipBadgeCache.has(userId))return vipBadgeCache.get(userId);const pending=db.rpc("tiger_live_get_public_user_vip",{p_user_id:userId}).then(({data,error})=>{if(error)throw error;return Array.isArray(data)&&data.length?data[0]:null}).catch(e=>{console.warn("VIP lookup unavailable",e);return null});vipBadgeCache.set(userId,pending);return pending}
  function addAvatarVipBadge(parent,level,className){if(!level)return;const badge=document.createElement("span");badge.className=className;badge.textContent="VIP";badge.title="VIP "+level;parent.append(badge)}
@@ -202,7 +202,7 @@
    badge.style.display="grid";
   }
   await showHostVipBadge(host?.id||hostId);
-  const hostAvatar=avatarUrl(p)||avatarUrl(session.user)||"";$("hostPhoto").style.cursor="pointer";$("hostFallback").style.cursor="pointer";$("hostPhoto").onclick=$("hostFallback").onclick=()=>location.href="./profile.html?id="+encodeURIComponent(hostId);$("hostPhoto").onload=()=>{$("hostPhoto").style.display="block";$("hostFallback").style.display="none"};$("hostPhoto").onerror=()=>{$("hostPhoto").style.display="none";$("hostFallback").style.display="grid"};if(hostAvatar){$("hostPhoto").src=hostAvatar}else{$("hostPhoto").style.display="none";$("hostFallback").style.display="grid"}
+  const hostPhotoEl=$("hostPhoto"),hostFallbackEl=$("hostFallback");const hostAvatar=avatarUrl(p)||avatarUrl(session.user)||"";hostPhotoEl.style.cursor="pointer";hostFallbackEl.style.cursor="pointer";hostPhotoEl.onclick=hostFallbackEl.onclick=()=>location.href="./profile.html?id="+encodeURIComponent(hostId);hostPhotoEl.onload=()=>{hostPhotoEl.classList.add("is-loaded");hostPhotoEl.style.setProperty("display","block","important");hostFallbackEl.style.setProperty("display","none","important")};hostPhotoEl.onerror=()=>{hostPhotoEl.classList.remove("is-loaded");hostPhotoEl.style.setProperty("display","none","important");hostFallbackEl.style.setProperty("display","grid","important")};if(hostAvatar){hostPhotoEl.style.setProperty("display","block","important");hostPhotoEl.src=hostAvatar;if(hostPhotoEl.complete&&hostPhotoEl.naturalWidth>0)hostPhotoEl.onload()}else{hostPhotoEl.style.setProperty("display","none","important");hostFallbackEl.style.setProperty("display","grid","important")}
   const {data:ds}=await db.rpc("tiger_live_get_profile_diamond_stats",{p_profile_id:hostId});const d=Array.isArray(ds)?ds[0]:ds;const diamonds=Number(d?.diamond_balance||0);say("diamondCount",diamonds.toLocaleString());say("starCount",Math.floor(diamonds/100000).toLocaleString());
   // Live viewers are counted from Realtime presence below, not profile-visit rows.
   const {data:meP}=await db.from("profiles").select("*").eq("id",me).maybeSingle();myProfile=meP||{};myName=profileName(myProfile,session.user?.user_metadata?.display_name||session.user?.user_metadata?.full_name||session.user?.user_metadata?.name||"MS(4)LIFE User");myProfile={...myProfile,display_name:myName,avatar_url:avatarUrl(myProfile)||avatarUrl(session.user)};if(isHost)say("hostName",myName);
@@ -597,4 +597,35 @@ html,body{width:100%;height:100%;min-height:100%;overflow:hidden!important}
 @media(max-height:700px){
  #activityFeed.activity-feed{height:38dvh!important;max-height:38dvh!important;min-height:82px!important}
 }
+</style>
+
+
+<style id="ms4life-final-host-profile-and-activity-box">
+/* Force the host identity row to remain visible over the live video. */
+.room-header,.room-header .profile,.host-avatar-wrap,.room-header .info,
+.room-header .name-line,.room-header #hostName,.room-header #hostIdLabel{
+ display:flex!important;visibility:visible!important;opacity:1!important;
+}
+.room-header .profile{align-items:center!important;position:relative!important;z-index:20!important}
+.host-avatar-wrap{display:block!important;position:relative!important;width:55px!important;height:55px!important;flex:0 0 55px!important;overflow:visible!important}
+.host-avatar-wrap #hostPhoto,.host-avatar-wrap #hostFallback{
+ position:absolute!important;inset:0!important;width:55px!important;height:55px!important;
+ border-radius:50%!important;object-fit:cover!important;z-index:1!important;
+}
+.host-avatar-wrap #hostPhoto.is-loaded{display:block!important;visibility:visible!important;opacity:1!important}
+.host-avatar-wrap #hostFallback{display:grid;place-items:center;z-index:0}
+.host-avatar-wrap #hostVipBadge{z-index:6!important;visibility:visible!important;opacity:1!important}
+.room-header .info{display:flex!important;flex:1 1 auto!important;min-width:0!important;flex-direction:column!important;align-items:flex-start!important}
+.room-header .name-line{display:block!important;min-height:18px!important;max-width:100%!important}
+.room-header #hostName{display:block!important;visibility:visible!important;opacity:1!important;min-height:18px!important}
+.room-header #hostIdLabel{display:block!important;visibility:visible!important;opacity:1!important}
+/* Likes/comments stay inside a lower-screen box, above the fixed comment composer. */
+#activityFeed.activity-feed{
+ position:fixed!important;left:8px!important;right:8px!important;
+ bottom:calc(68px + env(safe-area-inset-bottom))!important;
+ height:min(42dvh,330px)!important;min-height:82px!important;max-height:42dvh!important;
+ overflow-x:hidden!important;overflow-y:auto!important;z-index:5!important;
+ border-radius:13px!important;padding:7px 9px!important;
+}
+@media(max-height:700px){#activityFeed.activity-feed{height:38dvh!important;max-height:38dvh!important;min-height:76px!important}}
 </style>
