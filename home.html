@@ -171,7 +171,13 @@ body{height:100dvh;padding-bottom:0;overscroll-behavior:none}
  document.querySelectorAll("[data-nav]").forEach(b=>b.addEventListener("click",()=>{
   const dest=b.dataset.nav;
   if(dest==="Home"){location.href="./home.html";return}
-  if(dest==="Audio"||dest==="Live"){location.href="./audio-live.html";return}
+  if(dest==="Audio"){location.href="./audio-live.html";return}
+  if(dest==="Live"){
+   panel("লাইভ শুরু করুন",'<p style="color:#d8cde2;margin:2px 0 14px">কোন ধরনের লাইভ চালু করতে চান?</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button id="startAudioLiveChoice" type="button" style="min-height:88px;border:1px solid #d9b66d88;border-radius:15px;background:linear-gradient(145deg,#214a4a,#142333);color:#fff;font-size:16px;font-weight:800">🎙️<br>অডিও লাইভ</button><button id="startVideoLiveChoice" type="button" style="min-height:88px;border:1px solid #d9b66d88;border-radius:15px;background:linear-gradient(145deg,#50304d,#1d1830);color:#fff;font-size:16px;font-weight:800">📹<br>ভিডিও লাইভ</button></div>');
+   $("startAudioLiveChoice").onclick=()=>location.href="./audio-live.html";
+   $("startVideoLiveChoice").onclick=()=>location.href="./video-live.html";
+   return;
+  }
   if(dest==="Profile"){location.href="./profile.html";return}
   if(dest==="Chats"){location.href="./chats.html";return}
  }));
