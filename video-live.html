@@ -377,6 +377,7 @@ html,body{width:100%;height:100%;min-height:100%;overflow:hidden!important}
 @media(min-width:600px){#roomVideo{object-fit:contain!important}.wrap{max-width:720px!important;margin:0 auto!important}}
 </style>
 
+<button id="ms4lRefresh" type="button" aria-label="Refresh video room">⟳</button>
 </body></html>
 <style>
 /* Participant profiles: centered directly above Follow, swipe horizontally for more users. */
@@ -487,3 +488,31 @@ html,body{width:100%;height:100%;min-height:100%;overflow:hidden!important}
 .seat-vip-badge,.seat-vip-text,.entrant-vip{display:none!important}
 .activity-vip-badge{display:grid!important;visibility:visible!important;opacity:1!important}
 </style>
+
+<style>
+/* Final override: hide all camera/connection placeholder and error overlays after every legacy style block. */
+#videoStage #videoPlaceholder,
+#videoStage #cameraStartBtn,
+#roomStatus,
+.room-status,
+.room-status.show,
+.video-placeholder { display:none!important; }
+#ms4lRefresh{
+ position:fixed!important;top:calc(env(safe-area-inset-top) + 12px)!important;right:12px!important;
+ z-index:99999!important;width:42px!important;height:42px!important;border-radius:50%!important;
+ border:1px solid #f5d58e!important;background:#171323dd!important;color:#ffe39b!important;
+ font-size:25px!important;font-weight:900!important;display:grid!important;place-items:center!important;
+ box-shadow:0 3px 12px #0009!important;cursor:pointer!important;
+}
+#ms4lRefresh:active{transform:scale(.92)}
+</style>
+<script>
+(function(){
+ const b=document.getElementById("ms4lRefresh");
+ if(b)b.addEventListener("click",function(){
+   const u=new URL(window.location.href);
+   u.searchParams.set("reload",String(Date.now()));
+   window.location.replace(u.toString());
+ });
+})();
+</script>
