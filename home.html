@@ -56,6 +56,47 @@ body{height:100dvh;padding-bottom:0;overscroll-behavior:none}
 .panel.live-choice-panel .live-choice-box{width:auto!important;max-width:none!important;max-height:none!important;overflow:visible!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;pointer-events:auto!important}
 .live-choice-options{display:flex;flex-direction:column;align-items:center;gap:24px}
 .live-choice-options button{padding:8px 14px;border:0!important;border-radius:0!important;background:transparent!important;color:#fff!important;font:700 20px system-ui,sans-serif;box-shadow:none!important}
+
+/* Larger live cards; overflow stays in the live-list area and scrolls vertically. */
+#hostGrid.hostgrid{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:14px!important;
+ flex:1 1 0!important;
+ min-height:0!important;
+ overflow-y:auto!important;
+ overflow-x:hidden!important;
+ align-content:start!important;
+ align-items:start!important;
+ padding:2px 2px 18px!important;
+ -webkit-overflow-scrolling:touch!important;
+ overscroll-behavior-y:contain!important;
+ touch-action:pan-y!important;
+ scrollbar-width:thin!important;
+}
+#hostGrid .hostcard{
+ min-width:0!important;
+ width:100%!important;
+ min-height:0!important;
+ border-radius:17px!important;
+ overflow:hidden!important;
+}
+#hostGrid .hostcover{
+ height:clamp(145px,42vw,190px)!important;
+ min-height:145px!important;
+ position:relative!important;
+}
+#hostGrid .hostcover>img{width:100%!important;height:100%!important;object-fit:cover!important}
+#hostGrid .hostmeta{padding:10px 10px 12px!important;min-height:68px!important}
+#hostGrid .hostmeta-profile{display:flex!important;align-items:center!important;gap:8px!important;overflow:hidden!important}
+#hostGrid .hostmeta-profile b{font-size:13px!important;line-height:1.3!important}
+#hostGrid .hostmeta small{font-size:10px!important;margin-top:5px!important}
+#hostGrid .host-live-badge{font-size:9px!important;padding:4px 7px!important}
+@media(min-width:600px){
+ #hostGrid.hostgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important}
+ #hostGrid .hostcover{height:190px!important}
+}
+
 </style></head><body><main class="wrap">
 <header class="top"><div class="brand"><div class="logo">MS</div><div><h1>MS(4)LIFE</h1><small>LIVE • COMMUNITY</small></div></div><div class="actions"><button class="iconbtn" id="notificationsBtn" aria-label="Notifications">♧</button><button class="iconbtn" id="vipBtn" aria-label="VIP">♛</button><button class="iconbtn" id="announcementsBtn" aria-label="Announcements">▤</button></div></header>
 <section class="welcome"><b>WELCOME</b><div class="ticker"><span>Welcome to MS(4)LIFE • Bangla • English • Live Community • Stay connected and enjoy the community</span></div></section>
