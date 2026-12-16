@@ -149,7 +149,10 @@
   else photo.textContent="👑";
  }
  function renderSeats(){
-  const root=$("seats");if(!root)return;root.replaceChildren();
+  const root=$("seats");if(!root)return;
+  const hostCard=$("hostSeatCard");
+  root.replaceChildren();
+  if(hostCard&&host){hostCard.classList.add("in-seat-grid");root.append(hostCard)}
   const people=Object.values(joined).filter(p=>p?.user_id&&p.user_id!==hostId&&Number(p.seat_no)>=1&&Number(p.seat_no)<=16)
    .sort((a,b)=>Number(a.seat_no)-Number(b.seat_no)).slice(0,16);
   people.forEach(p=>{
@@ -183,7 +186,7 @@
   let videoStream=null;
   try{
    if(!navigator.mediaDevices?.getUserMedia)throw Error("এই অ্যাপ/ব্রাউজারে ক্যামেরা API পাওয়া যাচ্ছে না। HTTPS ও Camera permission পরীক্ষা করুন।");
-   videoStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"user"},width:{ideal:720},height:{ideal:1280}},audio:false});
+   videoStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"user"},width:{ideal:720},height:{ideal:1280},resizeMode:{ideal:"none"}},audio:false});
    localVideoStream=videoStream;
    const cameraTrack=videoStream.getVideoTracks()[0];
    try{
@@ -271,6 +274,7 @@
   }
   await showHostVipBadge(host?.id||hostId);
   renderHostSeat();
+  renderSeats();
   const hostPhotoEl=$("hostPhoto"),hostFallbackEl=$("hostFallback");const hostAvatar=avatarUrl(p)||avatarUrl(session.user)||"";hostPhotoEl.style.cursor="pointer";hostFallbackEl.style.cursor="pointer";hostPhotoEl.onclick=hostFallbackEl.onclick=()=>location.href="./profile.html?id="+encodeURIComponent(hostId);hostPhotoEl.onload=()=>{hostPhotoEl.classList.add("is-loaded");hostPhotoEl.style.setProperty("display","block","important");hostFallbackEl.style.setProperty("display","none","important")};hostPhotoEl.onerror=()=>{hostPhotoEl.classList.remove("is-loaded");hostPhotoEl.style.setProperty("display","none","important");hostFallbackEl.style.setProperty("display","grid","important")};if(hostAvatar){hostPhotoEl.style.setProperty("display","block","important");hostPhotoEl.src=hostAvatar;if(hostPhotoEl.complete&&hostPhotoEl.naturalWidth>0)hostPhotoEl.onload()}else{hostPhotoEl.style.setProperty("display","none","important");hostFallbackEl.style.setProperty("display","grid","important")}
   const {data:ds}=await db.rpc("tiger_live_get_profile_diamond_stats",{p_profile_id:hostId});const d=Array.isArray(ds)?ds[0]:ds;const diamonds=Number(d?.diamond_balance||0);say("diamondCount",diamonds.toLocaleString());say("starCount",Math.floor(diamonds/100000).toLocaleString());
   // Live viewers are counted from Realtime presence below, not profile-visit rows.
@@ -776,4 +780,36 @@ html,body{width:100%;height:100%;min-height:100%;overflow:hidden!important}
 #activityFeed .join-activity .activity-copy{display:block!important;min-width:0!important;max-width:210px!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-size:11px!important;line-height:1.2!important;color:#fff!important;}
 #activityFeed .join-activity .activity-copy b{font-weight:850!important;color:#ffe2a4!important;}
 @keyframes memberJoinSlideIn{from{opacity:0;transform:translateX(calc(100vw + 30px))}to{opacity:1;transform:translateX(0)}}
+</style>
+
+<style id="ms4life-video-host-seat-bottom-layout">
+/* Put the host profile in the lower seat area, never as a large card in the screen centre. */
+#seatScroll.seat-scroll{
+ position:fixed!important;left:8px!important;right:8px!important;
+ bottom:calc(68px + 116px + 10px + env(safe-area-inset-bottom))!important;
+ top:auto!important;width:auto!important;max-height:38dvh!important;min-height:0!important;
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ justify-content:flex-end!important;gap:6px!important;overflow-y:auto!important;overflow-x:hidden!important;
+ padding:4px 5px 7px!important;border:0!important;border-radius:0!important;
+ background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ box-shadow:none!important;pointer-events:auto!important;z-index:6!important;
+}
+#seats.seats{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;align-content:end!important;justify-items:center!important;gap:7px 5px!important;width:100%!important;margin:0!important;padding:0!important;transform:none!important}
+#hostSeatCard.host-seat-card.in-seat-grid{
+ display:flex!important;grid-column:span 2!important;align-self:center!important;justify-self:stretch!important;
+ align-items:center!important;justify-content:flex-start!important;gap:7px!important;
+ width:100%!important;min-width:0!important;max-width:none!important;min-height:61px!important;
+ padding:5px 8px!important;border:1px solid #f5d58e!important;border-radius:14px!important;
+ background:rgba(24,17,37,.58)!important;box-shadow:0 2px 10px #0005!important;
+}
+#hostSeatCard.in-seat-grid .host-seat-photo{width:48px!important;height:48px!important;flex:0 0 48px!important}
+#hostSeatCard.in-seat-grid .host-seat-details{min-width:0!important;gap:2px!important;text-align:left!important}
+#hostSeatCard.in-seat-grid .host-seat-details b{max-width:100%!important;font-size:10px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#hostSeatCard.in-seat-grid .host-seat-details small{font-size:8px!important;white-space:nowrap!important}
+#seats .seat{min-height:59px!important;width:100%!important}
+#seats .seat .ring{width:42px!important;height:42px!important;flex:0 0 42px!important}
+#seats .seat .seatname{font-size:9px!important;margin-top:3px!important}
+@media(max-height:700px){#seatScroll.seat-scroll{max-height:34dvh!important;bottom:calc(68px + 96px + 8px + env(safe-area-inset-bottom))!important}#hostSeatCard.host-seat-card.in-seat-grid{min-height:54px!important}#hostSeatCard.in-seat-grid .host-seat-photo{width:42px!important;height:42px!important;flex-basis:42px!important}#seats .seat .ring{width:38px!important;height:38px!important;flex-basis:38px!important}}
+/* Show the full camera frame instead of cropping the sides and making the host look zoomed in. */
+#videoStage #roomVideo{object-fit:contain!important;object-position:center center!important}
 </style>
