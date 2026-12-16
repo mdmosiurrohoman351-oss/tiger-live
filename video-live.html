@@ -811,5 +811,5 @@ html,body{width:100%;height:100%;min-height:100%;overflow:hidden!important}
 #seats .seat .seatname{font-size:9px!important;margin-top:3px!important}
 @media(max-height:700px){#seatScroll.seat-scroll{max-height:34dvh!important;bottom:calc(68px + 96px + 8px + env(safe-area-inset-bottom))!important}#hostSeatCard.host-seat-card.in-seat-grid{min-height:54px!important}#hostSeatCard.in-seat-grid .host-seat-photo{width:42px!important;height:42px!important;flex-basis:42px!important}#seats .seat .ring{width:38px!important;height:38px!important;flex-basis:38px!important}}
 /* Show the full camera frame instead of cropping the sides and making the host look zoomed in. */
-#videoStage #roomVideo{object-fit:contain!important;object-position:center center!important}
+#videoStage #roomVideo{width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center center!important}
 </style>
