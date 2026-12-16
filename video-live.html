@@ -545,17 +545,16 @@ html,body{width:100%;height:100%;min-height:100%;overflow:hidden!important}
   background: transparent !important;
   box-shadow: none !important;
 }
-/* Preserve the full camera frame so the host's face/body is not cropped by cover. */
+/* Fill the entire phone screen with the live camera image. */
 #videoStage #roomVideo {
-  object-fit: contain !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover !important;
   object-position: center center !important;
   background: #05040a !important;
-}
-@media (max-width: 599px) {
-  #videoStage #roomVideo {
-    width: 100vw !important;
-    height: 100dvh !important;
-    object-fit: contain !important;
-  }
 }
 </style>
