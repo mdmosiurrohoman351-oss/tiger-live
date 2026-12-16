@@ -85,6 +85,8 @@
 
 #cameraStartBtn{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);display:none;align-items:center;justify-content:center;min-width:190px;padding:14px 18px;border:1px solid #ffe39b;border-radius:16px;background:linear-gradient(145deg,#ffe39b,#d99a3d);color:#24182b;font-weight:900;font-size:14px;box-shadow:0 8px 25px #0009;cursor:pointer}
 #videoStage:not(.has-video) #cameraStartBtn{display:flex}
+/* Keep technical camera/connection prompts out of the live-room interface. */
+#videoPlaceholder,#cameraStartBtn,#roomStatus{display:none!important}
 #videoStage.local-preview #roomVideo{transform:scaleX(-1)}
 #videoStage:not(.local-preview) #roomVideo{transform:none}
 </style>
@@ -99,7 +101,7 @@
 <div class="seat-scroll" id="seatScroll"><section class="seats" id="seats" aria-label="18 voice seats"></section></div>
 <section class="activity-feed" id="activityFeed" aria-label="লাইভের কমেন্ট, লাইক ও যোগদানের কার্যকলাপ"></section>
 </main>
-<div class="bottom"><input class="comment" id="message" maxlength="180" placeholder="কমেন্ট লিখুন..."><button class="send" id="send">➤</button><button class="like-live" id="likeLive" aria-label="Like Live">♥</button><button id="giftBtn" aria-label="Gift">🎁</button><button id="cameraToggle" aria-label="Camera On/Off">📷</button><button id="callInBtn" aria-label="Call In" style="display:none">📞</button></div>
+<div class="bottom"><input class="comment" id="message" maxlength="180" placeholder="" aria-label="Write a comment"><button class="send" id="send">➤</button><button class="like-live" id="likeLive" aria-label="Like Live">♥</button><button id="giftBtn" aria-label="Gift">🎁</button><button id="cameraToggle" aria-label="Camera On/Off">📷</button><button id="callInBtn" aria-label="Call In" style="display:none">📞</button></div>
 <aside class="rail"><button id="mute">🎙️<small>Mute</small></button><button id="share">↗<small>Share</small></button><button id="musicBtn" style="display:none">♫<small>Music</small></button><button id="exitSeat">↘<small>Leave</small></button></aside>
 <input id="musicFile" type="file" accept="audio/*"><audio id="musicPlayer" loop></audio>
 <div class="sheet" id="seatSheet"><section class="panel"><div class="panelhead"><b id="seatTitle">Seat options</b><button data-close="seatSheet">×</button></div><div class="actionlist" id="seatActions"></div></section></div>
