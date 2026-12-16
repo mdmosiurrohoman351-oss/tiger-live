@@ -305,7 +305,7 @@
 
 
   $("callInBtn").onclick=async()=>{if(isHost){alert("অন্য সদস্য Call In অনুরোধ পাঠালে এখানে হোস্টের অনুমতি চাওয়া হবে।");return}if(callPending)return;callPending=true;$("callInBtn").disabled=true;$("callInBtn").textContent="…";await send("call-in-request",{user_id:me,user_name:myName});alert("আপনার Call In অনুরোধ হোস্টের কাছে পাঠানো হয়েছে।");setTimeout(()=>{if(callPending){callPending=false;$("callInBtn").disabled=false;$("callInBtn").textContent="📞"}},20000)};
-  function showLike(profile){const el=document.createElement("div");el.className="like-float";el.textContent=["♥","💗","💖","❤️"][Math.floor(Math.random()*4)];el.style.right=(72+Math.floor(Math.random()*55))+"px";document.body.append(el);let shown=false;const reveal=()=>{if(shown)return;shown=true;el.remove();if(profile?.user_id)renderLikeActivity(profile)};el.addEventListener("animationend",reveal,{once:true});setTimeout(reveal,1700)}
+  function showLike(profile){if(profile?.user_id)renderLikeActivity(profile)}
   function renderLikeActivity(profile){if(!profile?.user_id)return;const root=$("activityFeed");if(!root)return;const row=document.createElement("div");row.className="activity-item like-activity-item";const avatarWrap=document.createElement("span");avatarWrap.className="activity-avatar-wrap";const photo=profile.avatar_url||"";if(photo){const im=document.createElement("img");im.src=photo;im.alt="";avatarWrap.append(im)}else{const fallback=document.createElement("span");fallback.className="activity-avatar";fallback.textContent=(profile.display_name||"U").slice(0,1);avatarWrap.append(fallback)}row.append(avatarWrap);const copy=document.createElement("span");copy.className="activity-copy";const name=document.createElement("b");name.textContent=profile.display_name||"User";copy.append(name);row.append(copy);addActivityVipBadge(avatarWrap,profile.user_id);copy.append(document.createTextNode(" liked "));const heart=document.createElement("strong");heart.textContent="♥";copy.append(heart);row.onclick=()=>location.href="./profile.html?id="+encodeURIComponent(profile.user_id);root.append(row);while(root.children.length>40)root.firstElementChild.remove();root.scrollTop=root.scrollHeight}
 channel.on("broadcast",{event:"live-like"},({payload})=>{if(!payload?.user_id||payload.user_id===me)return;const p=joined[payload.user_id]||{};showLike({user_id:payload.user_id,display_name:payload.display_name||profileName(p,"User"),avatar_url:payload.avatar_url||avatarUrl(p)})});
   document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>sheet(b.dataset.close,false));
@@ -628,4 +628,29 @@ html,body{width:100%;height:100%;min-height:100%;overflow:hidden!important}
  border-radius:13px!important;padding:7px 9px!important;
 }
 @media(max-height:700px){#activityFeed.activity-feed{height:38dvh!important;max-height:38dvh!important;min-height:76px!important}}
+</style>
+
+<style id="ms4life-invisible-bounded-activity-feed">
+/* Invisible activity viewport: comments and likes stay in this small scrolling area. */
+#activityFeed.activity-feed{
+ position:fixed!important;left:8px!important;right:8px!important;
+ bottom:calc(68px + env(safe-area-inset-bottom))!important;
+ width:auto!important;height:116px!important;min-height:92px!important;max-height:116px!important;
+ display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;
+ gap:5px!important;overflow-x:hidden!important;overflow-y:auto!important;
+ padding:5px 7px!important;margin:0!important;
+ background:transparent!important;background-color:transparent!important;
+ border:0!important;outline:0!important;border-radius:0!important;
+ box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ scrollbar-width:none!important;overscroll-behavior:contain!important;
+ z-index:5!important;align-self:auto!important;
+}
+#activityFeed.activity-feed::-webkit-scrollbar{display:none!important}
+#activityFeed .activity-item{position:relative!important;display:flex!important;flex:0 0 auto!important;
+ min-height:30px!important;height:auto!important;max-width:100%!important;
+ overflow-wrap:anywhere!important;white-space:normal!important}
+.like-float{display:none!important}
+@media(max-height:700px){
+ #activityFeed.activity-feed{height:96px!important;min-height:76px!important;max-height:96px!important}
+}
 </style>
