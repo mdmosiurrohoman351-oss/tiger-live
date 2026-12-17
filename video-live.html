@@ -177,6 +177,20 @@
  async function send(event,payload){if(channel)await channel.send({type:"broadcast",event,payload})}
 
  const videoPeers=new Map();let localVideoStream=null,viewerPeer=null,hostMediaStart=Promise.resolve(false);const pendingVideoIce=new Map();
+async function getLiveIceServers(){
+ if(window.__ms4IceServers&&window.__ms4IceExpires>Date.now())return window.__ms4IceServers;
+ try{
+  const {data,error}=await db.functions.invoke("turn-credentials");
+  if(error)throw error;
+  if(!Array.isArray(data?.iceServers)||!data.iceServers.some(x=>(Array.isArray(x.urls)?x.urls:[x.urls]).some(u=>String(u).startsWith("turn:")||String(u).startsWith("turns:"))))throw Error(data?.error||"TURN relay credentials are not configured");
+  window.__ms4IceServers=data.iceServers;window.__ms4IceExpires=Date.now()+12*60*60*1000;
+  return window.__ms4IceServers;
+ }catch(e){
+  console.warn("TURN unavailable; using STUN fallback:",e);
+  showRoomStatus("TURN Relay এখনো সেটআপ হয়নি। কিছু মোবাইল নেটওয়ার্কে সংযোগ ব্যর্থ হতে পারে।");
+  return [{urls:["stun:stun.cloudflare.com:3478","stun:stun.cloudflare.com:443"]}];
+ }
+}
  let guestAudioStream=null,guestAudioPeer=null;
  const guestAudioPeers=new Map(),pendingGuestAudioIce=new Map(),remoteGuestAudio=new Map();
  function closeGuestAudioPeer(id){const pc=guestAudioPeers.get(id);if(pc){try{pc.close()}catch(e){}guestAudioPeers.delete(id)}const el=remoteGuestAudio.get(id);if(el){el.pause();el.srcObject=null;el.remove();remoteGuestAudio.delete(id)}pendingGuestAudioIce.delete(id)}
@@ -193,7 +207,7 @@
  }
  async function startGuestAudioPeer(){
   if(isHost||!guestAudioStream||guestAudioPeer||!mySeat)return;
-  const pc=new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"}]});guestAudioPeer=pc;
+  const pc=new RTCPeerConnection({iceServers:await getLiveIceServers()});guestAudioPeer=pc;
   guestAudioStream.getAudioTracks().forEach(t=>pc.addTrack(t,guestAudioStream));
   pc.onicecandidate=e=>{if(e.candidate)send("guest-audio-ice",{from:me,to:hostId,candidate:e.candidate})};
   pc.onconnectionstatechange=()=>{if(["failed","closed","disconnected"].includes(pc.connectionState))showRoomStatus("আপনার মাইক্রোফোনের সংযোগ বিচ্ছিন্ন হয়েছে। আবার Call In করুন।")};
