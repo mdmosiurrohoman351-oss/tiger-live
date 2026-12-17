@@ -19,6 +19,13 @@
 <section class="section"><h2>📜 Diamond Transfer History</h2><div class="muted">সর্বশেষ ১০০টি Reserve থেকে পাঠানো লেনদেন।</div><button class="btn secondary" id="historyBtn">Load History</button><div class="list" id="history"></div><div class="msg" id="historyMsg"></div></section>
 
 
+<section class="section" id="ownerUserDirectory">
+<h2>👥 User Management — All Accounts</h2>
+<div class="muted">শুধু Super Owner দেখতে পারবেন। Numeric ID, User ID, নাম, ফোন, Role ও account status এখানে দেখা যাবে।</div>
+<div class="row"><input id="ownerUserSearch" placeholder="ID / নাম / ফোন দিয়ে খুঁজুন"><button class="btn secondary" id="ownerUserReload">Refresh</button></div>
+<div class="list" id="ownerUserList"><div class="muted">তথ্য লোড হচ্ছে…</div></div>
+<div class="msg" id="ownerUserMsg"></div>
+</section>
 <section class="section" id="identityManagement">
 <h2>🪪 Reseller & Agency ID Creation</h2>
 <div class="muted">সাধারণ User-এর বিদ্যমান User ID / Numeric TIGER ID লিখে তাকে Reseller অথবা Agency ID দেওয়া যাবে। একই User-এর একই ধরনের ID দ্বিতীয়বার তৈরি হবে না।</div>
@@ -63,6 +70,23 @@ if(!allowed){document.body.innerHTML='<main class="wrap"><section class="hero"><
 if(!owner){$('userVipDesignSection').classList.add('hidden');$('agencyVipDesignSection').classList.add('hidden');$('resellerVipDesignSection').classList.add('hidden');$('vipHistorySection').classList.add('hidden');$('giftCatalogSection').classList.add('hidden');$('audioRoomBackgroundSection').classList.add('hidden');$('permissionsSection').classList.add('hidden');$('homeBannerManagement').classList.add('hidden');$('mintBtn').classList.add('hidden');$('identityManagement').classList.add('hidden');$('vipManagement').classList.add('hidden')}
 
 
+let ownerUsers=[];
+async function loadOwnerUsers(){
+ if(!owner)return;
+ say('ownerUserMsg','ইউজার তালিকা লোড হচ্ছে…');
+ try{
+  ownerUsers=await rpc('tiger_live_owner_list_users',{p_limit:200,p_offset:0})||[];
+  renderOwnerUsers();
+  say('ownerUserMsg',ownerUsers.length+'টি অ্যাকাউন্ট পাওয়া গেছে।');
+ }catch(e){say('ownerUserMsg',e.message,true);$('ownerUserList').innerHTML='<div class="muted">ইউজার তালিকা পাওয়া যায়নি।</div>'}
+}
+function renderOwnerUsers(){
+ const q=($('ownerUserSearch').value||'').trim().toLocaleLowerCase();
+ const rows=ownerUsers.filter(u=>[u.serial_id,u.tiger_id,u.user_id,u.display_name,u.phone,u.role].some(x=>String(x??'').toLocaleLowerCase().includes(q)));
+ $('ownerUserList').innerHTML=rows.map(u=>'<div class="item"><div><b>'+esc(u.display_name)+'</b><small>ID: '+esc(u.tiger_id||u.serial_id||'—')+' • User ID: '+esc(u.user_id||'—')+'<br>'+esc(u.phone||'Phone unavailable')+' • '+esc(u.role||'user')+'</small></div><div class="pill">'+(u.is_blocked?'Blocked':'Active')+'</div></div>').join('')||'<div class="muted">কোনো ইউজার পাওয়া যায়নি।</div>';
+}
+$('ownerUserReload').onclick=loadOwnerUsers;
+$('ownerUserSearch').oninput=renderOwnerUsers;
 async function loadIdentityLists(){if(!owner)return;try{const [rs,ag]=await Promise.all([rpc('tiger_live_owner_list_resellers'),rpc('tiger_live_owner_list_agencies')]);$('resellerList').innerHTML=(rs||[]).map(x=>'<div class="item"><div><b>'+esc(x.reseller_code)+'</b><small>'+esc(x.display_name)+' • TIGER ID: '+esc(x.tiger_id||'—')+'</small></div><div class="pill">'+(x.is_active?'Active':'Inactive')+'</div></div>').join('')||'<div class="muted">এখনো Reseller ID তৈরি হয়নি।</div>';$('agencyList').innerHTML=(ag||[]).map(x=>'<div class="item"><div><b>'+esc(x.agency_name)+' • '+esc(x.agency_code)+'</b><small>'+esc(x.display_name)+' • TIGER ID: '+esc(x.tiger_id||'—')+'</small></div><div class="pill">'+(x.is_active?'Active':'Inactive')+'</div></div>').join('')||'<div class="muted">এখনো Agency ID তৈরি হয়নি।</div>'}catch(e){say('resellerMsg',e.message,true)}}
 $('createResellerBtn').onclick=async()=>{const id=$('resellerUserId').value.trim();if(!id)return say('resellerMsg','User ID / TIGER ID লিখুন।',true);$('createResellerBtn').disabled=true;try{const result=await rpc('tiger_live_owner_create_reseller',{p_identifier:id});say('resellerMsg','Reseller ID তৈরি হয়েছে। Record: '+result);$('resellerUserId').value='';await loadIdentityLists()}catch(e){say('resellerMsg',e.message,true)}finally{$('createResellerBtn').disabled=false}};
 $('createAgencyBtn').onclick=async()=>{const id=$('agencyUserId').value.trim();if(!id)return say('agencyMsg','User ID / TIGER ID লিখুন।',true);$('createAgencyBtn').disabled=true;try{const result=await rpc('tiger_live_owner_create_agency_for_user',{p_identifier:id});say('agencyMsg','Agency ID তৈরি হয়েছে। Record: '+result);$('agencyUserId').value='';await loadIdentityLists()}catch(e){say('agencyMsg',e.message,true)}finally{$('createAgencyBtn').disabled=false}};
@@ -220,7 +244,7 @@ async function history(){say('historyMsg','History লোড হচ্ছে…'
 $('historyBtn').onclick=history;
 async function loadAdmins(){if(!owner)return;try{const rows=await rpc('tiger_live_owner_list_admins');$('admins').innerHTML=(rows||[]).map(a=>'<div class="adminrow"><div><b>'+esc(a.username||a.tiger_id||'Admin')+'</b><small class="muted">'+esc(a.tiger_id||a.user_id)+'</small></div><label class="check"><input type="checkbox" data-admin="'+esc(a.user_id)+'"> Diamond Management</label></div>').join('')||'<div class="muted">এখনো কোনো Admin তৈরি করা হয়নি।</div>';for(const a of rows||[]){const perms=await rpc('tiger_live_owner_get_admin_permissions',{p_user_id:a.user_id});const cb=document.querySelector('[data-admin="'+a.user_id+'"]');if(cb)cb.checked=(perms||[]).some(p=>p.permission==='diamond_management'&&p.is_enabled)}$('admins').querySelectorAll('input[data-admin]').forEach(cb=>cb.onchange=async()=>{cb.disabled=true;try{await rpc('tiger_live_owner_set_permission',{p_user_id:cb.dataset.admin,p_permission:'diamond_management',p_enabled:cb.checked});say('adminMsg','Admin permission আপডেট হয়েছে।')}catch(e){cb.checked=!cb.checked;say('adminMsg',e.message,true)}finally{cb.disabled=false}})}catch(e){say('adminMsg',e.message,true)}}
 $('logout').onclick=async()=>{await c.auth.signOut();location.replace('./')};
-fillVipLevels();await loadVipCatalog();if(owner){await loadUserVipDesigns();await loadAgencyVipDesigns();await loadResellerVipDesign();await loadVipEvents();await loadGiftCatalog();}await loadAudioRoomBackground();await refresh();await loadAdmins();if(owner){await loadIdentityLists();await loadHomeBanners();await loadHomeBannerSlot();}
+fillVipLevels();await loadVipCatalog();if(owner){await loadUserVipDesigns();await loadAgencyVipDesigns();await loadResellerVipDesign();await loadVipEvents();await loadGiftCatalog();}await loadAudioRoomBackground();await refresh();await loadAdmins();if(owner){await loadIdentityLists();await loadOwnerUsers();await loadHomeBanners();await loadHomeBannerSlot();}
 }catch(e){document.body.innerHTML='<main class="wrap"><section class="hero"><h1>Panel unavailable</h1><p class="muted">'+esc(e.message)+'</p><a class="back" href="./home.html">Home</a></section></main>'}
 })();
 </script></body></html>
