@@ -140,6 +140,20 @@
  async function send(event,payload){if(channel)await channel.send({type:"broadcast",event,payload})}
 
  // WebRTC voice mesh: only the host and approved seat speakers publish microphones.
+async function getLiveIceServers(){
+ if(window.__ms4IceServers&&window.__ms4IceExpires>Date.now())return window.__ms4IceServers;
+ try{
+  const {data,error}=await db.functions.invoke("turn-credentials");
+  if(error)throw error;
+  if(!Array.isArray(data?.iceServers)||!data.iceServers.some(x=>(Array.isArray(x.urls)?x.urls:[x.urls]).some(u=>String(u).startsWith("turn:")||String(u).startsWith("turns:"))))throw Error(data?.error||"TURN relay credentials are not configured");
+  window.__ms4IceServers=data.iceServers;window.__ms4IceExpires=Date.now()+12*60*60*1000;
+  return window.__ms4IceServers;
+ }catch(e){
+  console.warn("TURN unavailable; using STUN fallback:",e);
+  showRoomStatus("TURN Relay এখনো সেটআপ হয়নি। কিছু মোবাইল নেটওয়ার্কে সংযোগ ব্যর্থ হতে পারে।");
+  return [{urls:["stun:stun.cloudflare.com:3478","stun:stun.cloudflare.com:443"]}];
+ }
+}
  let localMicStream=null;
  const audioPeers=new Map(),pendingAudioIce=new Map(),remoteAudioEls=new Map();
  function isAudioSpeaker(id){const p=joined[id];return id===hostId||!!(p&&Number(p.seat_no)>0&&p.audio_speaker===true)}
@@ -157,7 +171,7 @@
  }
  async function offerAudioTo(peerId){
   if(!localMicStream||!isAudioSpeaker(me)||!peerId||peerId===me||audioPeers.has(peerId))return;
-  const pc=new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"}]});
+  const pc=new RTCPeerConnection({iceServers:await getLiveIceServers()});
   audioPeers.set(peerId,pc);
   localMicStream.getAudioTracks().forEach(t=>pc.addTrack(t,localMicStream));
   pc.ontrack=e=>attachRemoteAudio(peerId,e.streams[0]);
