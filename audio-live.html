@@ -187,7 +187,7 @@
     badge.style.display="grid";
    }catch(e){console.warn("Host VIP badge unavailable",e)}
   }
-  // Host crown/VIP overlay is intentionally hidden in the Audio Live header.
+  await showHostVipBadge(host?.id||hostId);
   const hostAvatar=avatarUrl(p)||avatarUrl(session.user)||"";$("hostPhoto").style.cursor="pointer";$("hostFallback").style.cursor="pointer";$("hostPhoto").onclick=$("hostFallback").onclick=()=>location.href="./profile.html?id="+encodeURIComponent(hostId);$("hostPhoto").onload=()=>{$("hostPhoto").style.display="block";$("hostFallback").style.display="none"};$("hostPhoto").onerror=()=>{$("hostPhoto").style.display="none";$("hostFallback").style.display="grid"};if(hostAvatar){$("hostPhoto").src=hostAvatar}else{$("hostPhoto").style.display="none";$("hostFallback").style.display="grid"}
   const {data:ds}=await db.rpc("tiger_live_get_profile_diamond_stats",{p_profile_id:hostId});const d=Array.isArray(ds)?ds[0]:ds;const diamonds=Number(d?.diamond_balance||0);say("diamondCount",diamonds.toLocaleString());say("starCount",Math.floor(diamonds/100000).toLocaleString());
   // Live viewers are counted from Realtime presence below, not profile-visit rows.
