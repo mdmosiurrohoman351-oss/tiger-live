@@ -1,0 +1,89 @@
+name: Build MS(4)LIFE Android APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [ms4life-clean-start]
+    paths:
+      - index.html
+      - home.html
+      - audio-live.html
+      - profile.html
+      - chats.html
+      - video-live.html
+      - owner.html
+      - supabase.js
+      - .github/workflows/ms4life-android.yml
+permissions:
+  contents: read
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout MS(4)LIFE
+        uses: actions/checkout@v4
+        with:
+          ref: ms4life-clean-start
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Prepare web app and Capacitor
+        run: |
+          mkdir -p www
+          cp *.html supabase.js www/
+          cat > package.json <<'EOF'
+          {
+            "name": "ms4life-android",
+            "version": "1.0.0",
+            "private": true,
+            "scripts": {
+              "android:debug": "cd android && ./gradlew assembleDebug"
+            }
+          }
+          EOF
+          cat > capacitor.config.json <<'EOF'
+          {
+            "appId": "com.ms4life.app",
+            "appName": "MS(4)LIFE",
+            "webDir": "www",
+            "bundledWebRuntime": false,
+            "server": {
+              "androidScheme": "https",
+              "cleartext": false
+            }
+          }
+          EOF
+          npm install --no-audit --no-fund @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+          npx cap add android
+          npx cap sync android
+      - name: Declare live camera and microphone permissions
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("android/app/src/main/AndroidManifest.xml")
+          s=p.read_text()
+          marker='<application'
+          permissions='    <uses-permission android:name="android.permission.CAMERA" />\n    <uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />\n'
+          if 'android.permission.CAMERA' not in s:
+              s=s.replace(marker, permissions+marker, 1)
+          p.write_text(s)
+          PY
+      - name: Build debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+      - name: Upload installable APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: MS4LIFE-Android-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
