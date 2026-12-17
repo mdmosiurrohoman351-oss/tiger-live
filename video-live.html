@@ -367,7 +367,7 @@
    const offButton=$("liveOff");offButton.disabled=true;offButton.textContent="…";
    // Stop local media immediately and return to Home without waiting for network cleanup.
    stopAllVideo();
-   if(isHost){for(const id of [...guestAudioPeers.keys()])closeGuestAudioPeer(id)}else await stopGuestMic();
+   for(const id of [...guestAudioPeers.keys()])closeGuestAudioPeer(id);
    if(window.homeLiveHeartbeat)clearInterval(window.homeLiveHeartbeat);
    if(window.audioRoomHeartbeat)clearInterval(window.audioRoomHeartbeat);
    if(window.audioRoomTimer)clearInterval(window.audioRoomTimer);
@@ -480,7 +480,7 @@ channel.on("broadcast",{event:"live-like"},({payload})=>{if(!payload?.user_id||p
   $("musicFile").onchange=async()=>{const f=$("musicFile").files?.[0];if(!f)return;const a=$("musicPlayer");a.src=URL.createObjectURL(f);try{await a.play();$("musicBtn").classList.add("active");$("musicStatus").textContent="চলছে: "+f.name;sheet("musicSheet",true)}catch(e){$("musicStatus").textContent="গান প্রস্তুত—চালু চাপুন";sheet("musicSheet",true);alert("এই ডিভাইসে অটো-প্লে বন্ধ থাকতে পারে। চালু বাটন চাপুন।")}};
   $("send").onclick=()=>{const v=$("message").value.trim();if(!v)return;addMessage(myName,v);$("message").value=""};$("message").onkeydown=e=>{if(e.key==="Enter")$("send").click()};
  
-  $("exitSeat").onclick=async()=>{if(isHost){$("liveOff").click();return}stopAllVideo();await channel.untrack();await channel.unsubscribe();location.href="./home.html";return;if(mySeat!=null){const {error}=await db.rpc("audio_room_clear_seat",{p_host_user_id:hostId});if(error){alert(error.message);return}mySeat=null;await channel.track({...myProfile,user_id:me,display_name:myName,seat_no:null});await send("seat-left",{user_id:me});renderSeats();renderEntrants();renderGiftRecipients()}else location.href="./home.html"};
+  $("exitSeat").onclick=async()=>{if(isHost){$("liveOff").click();return}stopAllVideo();await stopGuestMic();await channel.untrack();await channel.unsubscribe();location.href="./home.html";return;if(mySeat!=null){const {error}=await db.rpc("audio_room_clear_seat",{p_host_user_id:hostId});if(error){alert(error.message);return}mySeat=null;await channel.track({...myProfile,user_id:me,display_name:myName,seat_no:null});await send("seat-left",{user_id:me});renderSeats();renderEntrants();renderGiftRecipients()}else location.href="./home.html"};
   if(isHost){console.info("MS(4)LIFE video room host ready")}setInterval(updateTimer,250);window.addEventListener("pagehide",()=>{if(window.audioRoomTimer)clearInterval(window.audioRoomTimer);if(window.homeLiveHeartbeat)clearInterval(window.homeLiveHeartbeat);if(channel)channel.untrack()});
  }catch(e){console.error("Video room initialization:",e);if(!$("hostName").textContent.trim())say("hostName","MS(4)LIFE User");showRoomStatus("ভিডিও রুম চালু করা যায়নি: "+(e?.message||"আবার চেষ্টা করুন"));updateTimer();}
 })();
