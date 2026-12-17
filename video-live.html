@@ -283,6 +283,8 @@
   // Live viewers are counted from Realtime presence below, not profile-visit rows.
   const {data:meP}=await db.from("profiles").select("*").eq("id",me).maybeSingle();myProfile=meP||{};myName=profileName(myProfile,session.user?.user_metadata?.display_name||session.user?.user_metadata?.full_name||session.user?.user_metadata?.name||"MS(4)LIFE User");myProfile={...myProfile,display_name:myName,avatar_url:avatarUrl(myProfile)||avatarUrl(session.user)};if(isHost)say("hostName",myName);
   if(!isHost){$("follow").textContent="Follow";$("follow").onclick=async()=>{const on=$("follow").textContent==="Following";const {error}=await db.rpc(on?"tiger_live_unfollow_user":"tiger_live_follow_user",{p_target_user_id:hostId});if(error){alert(error.message);return}$("follow").textContent=on?"Follow":"Following"};const {error:visitError}=await db.rpc("tiger_live_record_profile_visit",{p_profile_user_id:hostId});if(visitError)console.warn("Profile visit record:",visitError.message)}else{$("follow").style.display="inline-flex";$("follow").textContent="Follow";$("follow").onclick=()=>alert("নিজের প্রোফাইল নিজে Follow করা যাবে না।");}
+  const {error:roomJoinError}=await db.rpc("audio_room_join",{p_host_user_id:hostId,p_seat_no:isHost?1:null});
+  if(roomJoinError)throw Error("ভিডিও রুমে সদস্য হিসেবে যোগ দেওয়া যায়নি: "+roomJoinError.message);
   channel=db.channel("video-room-"+hostId,{config:{private:true,presence:{key:me}}});
 
   channel.on("broadcast",{event:"video-offer-request"},async({payload})=>{if(isHost&&payload?.to===me&&payload.from)try{await hostOfferTo(payload.from)}catch(e){console.error("Offer failed",e)}});
