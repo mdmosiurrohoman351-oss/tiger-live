@@ -753,15 +753,9 @@ html,body{width:100%;height:100%;min-height:100%;overflow:hidden!important}
  #activityFeed.activity-feed{height:96px!important;min-height:76px!important;max-height:96px!important}
 }
 
-/* Hide the temporary member-join name box in the lower video-live activity lane. */
-#activityFeed .join-activity{display:none!important;}
-/* Each room member profile/name enters from the right and settles in the lower activity lane. */
-#activityFeed .join-activity{display:inline-flex!important;align-items:center!important;align-self:flex-start!important;gap:7px!important;width:max-content!important;max-width:92%!important;min-height:34px!important;padding:3px 9px 3px 4px!important;margin:1px 0!important;border:1px solid #ffffff35!important;border-radius:20px!important;background:rgba(16,12,29,.58)!important;box-shadow:0 2px 8px #0004!important;white-space:nowrap!important;overflow:hidden!important;cursor:pointer!important;animation:memberJoinSlideIn .72s cubic-bezier(.2,.78,.22,1) both!important;}
-#activityFeed .join-activity .activity-avatar-wrap{position:relative!important;display:block!important;flex:0 0 29px!important;width:29px!important;height:29px!important;overflow:visible!important;}
-#activityFeed .join-activity .activity-avatar-wrap>img,#activityFeed .join-activity .activity-avatar-wrap>.activity-avatar{display:grid!important;place-items:center!important;width:29px!important;height:29px!important;flex:0 0 29px!important;border-radius:50%!important;object-fit:cover!important;}
-#activityFeed .join-activity .activity-copy{display:block!important;min-width:0!important;max-width:210px!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-size:11px!important;line-height:1.2!important;color:#fff!important;}
-#activityFeed .join-activity .activity-copy b{font-weight:850!important;color:#ffe2a4!important;}
-@keyframes memberJoinSlideIn{from{opacity:0;transform:translateX(calc(100vw + 30px))}to{opacity:1;transform:translateX(0)}}
+/* Permanently hide the temporary join popup; keep comments and likes available. */
+#activityFeed .join-activity{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;}
+#activityFeed .join-activity *{display:none!important;}
 </style>
 
 <style id="ms4life-video-host-seat-bottom-layout">
