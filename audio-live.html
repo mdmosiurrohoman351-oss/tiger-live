@@ -139,6 +139,63 @@
  let myName="User",myProfile={},giftCatalog=[],selectedGift=null,selectedGiftRecipientId=null;
  async function send(event,payload){if(channel)await channel.send({type:"broadcast",event,payload})}
 
+ // WebRTC voice mesh: only the host and approved seat speakers publish microphones.
+ let localMicStream=null;
+ const audioPeers=new Map(),pendingAudioIce=new Map(),remoteAudioEls=new Map();
+ function isAudioSpeaker(id){const p=joined[id];return id===hostId||!!(p&&Number(p.seat_no)>0&&p.audio_speaker===true)}
+ function closeAudioPeer(id){const pc=audioPeers.get(id);if(pc){try{pc.getSenders().forEach(x=>x.track?.stop());pc.close()}catch(e){}audioPeers.delete(id)}const el=remoteAudioEls.get(id);if(el){el.pause();el.srcObject=null;el.remove();remoteAudioEls.delete(id)}pendingAudioIce.delete(id)}
+ async function startRoomMic(){
+  if(localMicStream?.getAudioTracks().some(t=>t.readyState==="live"))return true;
+  try{
+   if(!navigator.mediaDevices?.getUserMedia)throw Error("এই ডিভাইসে Microphone API পাওয়া যাচ্ছে না। HTTPS ও permission পরীক্ষা করুন।");
+   localMicStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false});
+   localMicStream.getAudioTracks().forEach(t=>t.enabled=!roomMuted);
+   $("mute").classList.toggle("active",roomMuted);
+   $("mute").querySelector("small").textContent=roomMuted?"Muted":"Mute";
+   return true;
+  }catch(e){showRoomStatus("মাইক্রোফোন চালু হয়নি: "+(e.message||e)+"। ফোনের Settings থেকে Microphone permission Allow করুন।");return false}
+ }
+ async function offerAudioTo(peerId){
+  if(!localMicStream||!isAudioSpeaker(me)||!peerId||peerId===me||audioPeers.has(peerId))return;
+  const pc=new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"}]});
+  audioPeers.set(peerId,pc);
+  localMicStream.getAudioTracks().forEach(t=>pc.addTrack(t,localMicStream));
+  pc.onicecandidate=e=>{if(e.candidate)send("audio-ice",{from:me,to:peerId,candidate:e.candidate})};
+  pc.onconnectionstatechange=()=>{if(["failed","closed","disconnected"].includes(pc.connectionState))closeAudioPeer(peerId)};
+  const offer=await pc.createOffer();await pc.setLocalDescription(offer);
+  await send("audio-offer",{from:me,to:peerId,sdp:pc.localDescription});
+ }
+ async function addAudioIce(peerId,pc,candidate){
+  if(!pc||!candidate)return;
+  try{if(pc.remoteDescription)await pc.addIceCandidate(new RTCIceCandidate(candidate));else{const q=pendingAudioIce.get(peerId)||[];q.push(candidate);pendingAudioIce.set(peerId,q)}}catch(e){console.warn("Audio ICE:",e)}
+ }
+ async function flushAudioIce(peerId,pc){const q=pendingAudioIce.get(peerId)||[];pendingAudioIce.delete(peerId);for(const c of q)await addAudioIce(peerId,pc,c)}
+ function attachRemoteAudio(peerId,stream){
+  let el=remoteAudioEls.get(peerId);
+  if(!el){el=document.createElement("audio");el.autoplay=true;el.playsInline=true;el.setAttribute("playsinline","");el.style.display="none";document.body.append(el);remoteAudioEls.set(peerId,el)}
+  el.srcObject=stream;el.play().catch(()=>showRoomStatus("অন্য সদস্যের অডিও শুনতে স্ক্রিনে একবার ট্যাপ করুন।"));
+ }
+ async function acceptAudioOffer(payload){
+  const peerId=payload?.from;if(!peerId||payload.to!==me||audioPeers.has(peerId))return;
+  const pc=new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"}]});audioPeers.set(peerId,pc);
+  pc.ontrack=e=>attachRemoteAudio(peerId,e.streams[0]);
+  pc.onicecandidate=e=>{if(e.candidate)send("audio-ice",{from:me,to:peerId,candidate:e.candidate})};
+  pc.onconnectionstatechange=()=>{if(["failed","closed","disconnected"].includes(pc.connectionState))closeAudioPeer(peerId)};
+  try{await pc.setRemoteDescription(new RTCSessionDescription(payload.sdp));const answer=await pc.createAnswer();await pc.setLocalDescription(answer);await send("audio-answer",{from:me,to:peerId,sdp:pc.localDescription});await flushAudioIce(peerId,pc)}catch(e){closeAudioPeer(peerId);showRoomStatus("অডিও সংযোগ করা যায়নি: "+e.message)}
+ }
+ async function announceAudioSpeaker(){
+  if(!localMicStream||!channel)return;
+  const p={...myProfile,user_id:me,display_name:myName,seat_no:mySeat,audio_speaker:true};
+  await channel.track(p);joined[me]=p;
+  await send("audio-speaker-ready",{user_id:me});
+ }
+ async function stopRoomMic(){
+  if(localMicStream){localMicStream.getTracks().forEach(t=>t.stop());localMicStream=null}
+  for(const id of [...audioPeers.keys()])closeAudioPeer(id);
+  if(channel){await channel.track({...myProfile,user_id:me,display_name:myName,seat_no:mySeat,audio_speaker:false}).catch(()=>{});await send("audio-speaker-left",{user_id:me})}
+ }
+
+
  function openSeatActions(no,p){pendingSeat={no,user:p?.user_id||null};const actions=$("seatActions");actions.replaceChildren();const add=(label,fn)=>{const b=document.createElement("button");b.textContent=label;b.onclick=async()=>{sheet("seatSheet",false);await fn()};actions.append(b)};
   if(isHost){if(!p){add(locked.has(no)?"🔓 সিট আনলক":"🔒 সিট লক",async()=>{if(locked.has(no))locked.delete(no);else locked.add(no);await send("seat-lock",{seat_no:no,locked:locked.has(no)});renderSeats()})}else{add(muted.has(p.user_id)?"🔊 Unmute":"🔇 Mute",async()=>{const on=!muted.has(p.user_id);if(on)muted.add(p.user_id);else muted.delete(p.user_id);await send("seat-mute",{user_id:p.user_id,muted:on});renderSeats()});add("রুম থেকে বের করুন",async()=>{const {error}=await db.rpc("audio_room_set_seat",{p_host_user_id:hostId,p_user_id:p.user_id,p_seat_no:null});if(error){alert(error.message);return}await send("seat-kick",{user_id:p.user_id,seat_no:no})});add("সিট লক করুন",async()=>{locked.add(no);await send("seat-lock",{seat_no:no,locked:true});renderSeats()})}}
   else if(p?.user_id===me){add("রুম থেকে বের হয়ে যান",async()=>{mySeat=null;await db.rpc("audio_room_clear_seat",{p_host_user_id:hostId});await channel.track({...myProfile,user_id:me,display_name:myName,seat_no:null});await send("seat-left",{user_id:me,seat_no:no});renderSeats();renderEntrants()})}
@@ -199,18 +256,30 @@
   channel.on("broadcast",{event:"seat-request"},async({payload})=>{if(!isHost||!payload?.user_id)return;const no=Number(payload.seat_no);const ok=confirm((payload.user_name||"একজন ইউজার")+" সিট "+no+"-এ বসতে চান। অনুমতি দেবেন?");if(ok&&!locked.has(no)&&!Object.values(joined).some(v=>Number(v.seat_no)===no)){const {error}=await db.rpc("audio_room_set_seat",{p_host_user_id:hostId,p_user_id:payload.user_id,p_seat_no:no});if(!error)await send("seat-grant",{user_id:payload.user_id,seat_no:no})}});
   channel.on("broadcast",{event:"call-in-request"},async({payload})=>{if(!isHost||!payload?.user_id)return;const caller=payload.user_name||"একজন ইউজার";const ok=confirm(caller+" কল ইন করতে চান। কল গ্রহণ করবেন?");if(ok){const free=[];for(let i=1;i<=18;i++)if(!locked.has(i)&&!Object.values(joined).some(v=>Number(v.seat_no)===i))free.push(i);if(free.length){const {error}=await db.rpc("audio_room_set_seat",{p_host_user_id:hostId,p_user_id:payload.user_id,p_seat_no:free[0]});if(!error){await send("call-in-response",{user_id:payload.user_id,accepted:true,seat_no:free[0]});await send("seat-grant",{user_id:payload.user_id,seat_no:free[0]})}else await send("call-in-response",{user_id:payload.user_id,accepted:false,reason:error.message})}else await send("call-in-response",{user_id:payload.user_id,accepted:false,reason:"সব সিট পূর্ণ"})}else await send("call-in-response",{user_id:payload.user_id,accepted:false})});
 
+  channel.on("broadcast",{event:"audio-speaker-ready"},async({payload})=>{
+   const peerId=payload?.user_id;if(!peerId||peerId===me||!localMicStream||!isAudioSpeaker(me))return;
+   try{await offerAudioTo(peerId)}catch(e){console.warn("Audio offer:",e)}
+  });
+  channel.on("broadcast",{event:"audio-speaker-left"},({payload})=>{if(payload?.user_id)closeAudioPeer(payload.user_id)});
+  channel.on("broadcast",{event:"audio-offer"},({payload})=>{acceptAudioOffer(payload)});
+  channel.on("broadcast",{event:"audio-answer"},async({payload})=>{
+   if(payload?.to!==me||!payload.from)return;const pc=audioPeers.get(payload.from);if(pc)try{await pc.setRemoteDescription(new RTCSessionDescription(payload.sdp));await flushAudioIce(payload.from,pc)}catch(e){console.warn("Audio answer:",e)}
+  });
+  channel.on("broadcast",{event:"audio-ice"},async({payload})=>{
+   if(payload?.to!==me||!payload.from||!payload.candidate)return;await addAudioIce(payload.from,audioPeers.get(payload.from),payload.candidate)
+  });
   channel.on("broadcast",{event:"room-closed"},async()=>{const a=$("musicPlayer");a.pause();if(window.audioRoomHeartbeat)clearInterval(window.audioRoomHeartbeat);await db.rpc("audio_room_leave",{p_host_user_id:hostId});location.replace("./home.html")});
   channel.on("broadcast",{event:"call-in-response"},({payload})=>{if(payload?.user_id===me){if(payload.accepted){alert("হোস্ট আপনার Call In গ্রহণ করেছেন।");}else{callPending=false;$("callInBtn").disabled=false;$("callInBtn").textContent="📞";alert(payload.reason||"হোস্ট এই মুহূর্তে Call In গ্রহণ করেননি।")}}});
-  channel.on("broadcast",{event:"seat-grant"},async({payload})=>{if(payload?.user_id===me){mySeat=Number(payload.seat_no);await channel.track({...myProfile,user_id:me,display_name:myName,seat_no:mySeat});announce(myProfile);renderSeats();renderEntrants();updateViews();renderGiftRecipients()}});
+  channel.on("broadcast",{event:"seat-grant"},async({payload})=>{if(payload?.user_id===me){mySeat=Number(payload.seat_no);await channel.track({...myProfile,user_id:me,display_name:myName,seat_no:mySeat,audio_speaker:!!localMicStream});if(localMicStream)await announceAudioSpeaker();announce(myProfile);renderSeats();renderEntrants();updateViews();renderGiftRecipients()}});
   channel.on("broadcast",{event:"seat-lock"},({payload})=>{const no=Number(payload?.seat_no);if(payload?.locked)locked.add(no);else locked.delete(no);renderSeats()});
   channel.on("broadcast",{event:"seat-mute"},({payload})=>{if(payload?.user_id===me){roomMuted=!!payload.muted;$("mute").classList.toggle("active",roomMuted);$("mute").querySelector("small").textContent=roomMuted?"Muted":"Mute"}if(payload?.muted)muted.add(payload.user_id);else muted.delete(payload.user_id);renderSeats()});
-  channel.on("broadcast",{event:"seat-kick"},async({payload})=>{if(payload?.user_id===me){mySeat=null;await channel.track({...myProfile,user_id:me,display_name:myName,seat_no:null});alert("হোস্ট আপনাকে সিট থেকে সরিয়েছেন।")}});
-  channel.on("broadcast",{event:"seat-left"},()=>renderSeats());
+  channel.on("broadcast",{event:"seat-kick"},async({payload})=>{if(payload?.user_id===me){mySeat=null;await stopRoomMic();await channel.track({...myProfile,user_id:me,display_name:myName,seat_no:null});alert("হোস্ট আপনাকে সিট থেকে সরিয়েছেন।")}});
+  channel.on("broadcast",{event:"seat-left"},({payload})=>{if(payload?.user_id)closeAudioPeer(payload.user_id);renderSeats()});
   channel.on("broadcast",{event:"chat"},({payload})=>{if(payload?.user_id!==me){const sender=joined[payload?.user_id];addMessage(payload.name,payload.text,false,payload.avatar_url||avatarUrl(sender)||"",payload.user_id)}});
   await loadGiftCatalog().catch(e=>{console.error("Gift catalog:",e);showRoomStatus("গিফট তালিকা লোড হয়নি: "+(e.message||e));});
-  await channel.subscribe(async status=>{if(status==="SUBSCRIBED"){hideRoomStatus();if(isHost){if(!roomStartedAt)roomStartedAt=Date.now();mySeat=1;$("liveOff").style.display="inline-flex"}else{mySeat=null}const presence={...myProfile,user_id:me,display_name:myName,seat_no:mySeat,room_started_at:isHost?roomStartedAt:null,};const trackResult=await channel.track(presence);if(trackResult==="error"||trackResult?.status==="error")showRoomStatus("রুমে আপনার উপস্থিতি যুক্ত হয়নি। নেটওয়ার্ক পরীক্ষা করে আবার চেষ্টা করুন।");joined[me]=presence;if(isHost)announce(myProfile);renderSeats();renderEntrants();updateViews();updateTimer();if(window.audioRoomTimer)clearInterval(window.audioRoomTimer);window.audioRoomTimer=setInterval(updateTimer,250);if(window.audioRoomHeartbeat)clearInterval(window.audioRoomHeartbeat);window.audioRoomHeartbeat=setInterval(()=>db.rpc("audio_room_heartbeat",{p_host_user_id:hostId}),25000)}else if(status==="CHANNEL_ERROR"||status==="TIMED_OUT"||status==="CLOSED"){console.error("Audio room channel status:",status);showRoomStatus("অডিও রুম সংযোগ হয়নি ("+status+")। ইন্টারনেট পরীক্ষা করে পেজটি রিফ্রেশ করুন।")}});
-  $("liveOff").onclick=async()=>{if(!isHost)return;const a=$("musicPlayer");a.pause();const endedAt=new Date().toISOString();const {error:closeError}=await db.from("tiger_live_live_rooms").update({is_live:false,ended_at:endedAt,updated_at:endedAt}).eq("host_user_id",me).eq("is_live",true);if(closeError){alert("লাইভ বন্ধ করা যায়নি: "+closeError.message);return}await send("room-closed",{host_id:me});await db.rpc("audio_room_leave",{p_host_user_id:hostId});if(window.homeLiveHeartbeat)clearInterval(window.homeLiveHeartbeat);if(window.audioRoomHeartbeat)clearInterval(window.audioRoomHeartbeat);if(window.audioRoomTimer)clearInterval(window.audioRoomTimer);await channel.untrack();await channel.unsubscribe();location.replace("./home.html")};
-  $("mute").onclick=async()=>{if(isHost){alert("হোস্টের মিউট কন্ট্রোল সিটে থাকা ইউজার নির্বাচন করে ব্যবহার করুন।");return}roomMuted=!roomMuted;$("mute").classList.toggle("active",roomMuted);$("mute").querySelector("small").textContent=roomMuted?"Muted":"Mute";await send("user-mute-status",{user_id:me,muted:roomMuted})};
+  await channel.subscribe(async status=>{if(status==="SUBSCRIBED"){hideRoomStatus();if(isHost){if(!roomStartedAt)roomStartedAt=Date.now();mySeat=1;$("liveOff").style.display="inline-flex"}else{mySeat=null}const presence={...myProfile,user_id:me,display_name:myName,seat_no:mySeat,room_started_at:isHost?roomStartedAt:null,audio_speaker:false};const trackResult=await channel.track(presence);if(trackResult==="error"||trackResult?.status==="error")showRoomStatus("রুমে আপনার উপস্থিতি যুক্ত হয়নি। নেটওয়ার্ক পরীক্ষা করে আবার চেষ্টা করুন।");joined[me]=presence;if(isHost)announce(myProfile);renderSeats();renderEntrants();updateViews();updateTimer();if(window.audioRoomTimer)clearInterval(window.audioRoomTimer);window.audioRoomTimer=setInterval(updateTimer,250);if(window.audioRoomHeartbeat)clearInterval(window.audioRoomHeartbeat);window.audioRoomHeartbeat=setInterval(()=>db.rpc("audio_room_heartbeat",{p_host_user_id:hostId}),25000);if(isHost){const micReady=await startRoomMic();if(micReady)await announceAudioSpeaker()}}else if(status==="CHANNEL_ERROR"||status==="TIMED_OUT"||status==="CLOSED"){console.error("Audio room channel status:",status);showRoomStatus("অডিও রুম সংযোগ হয়নি ("+status+")। ইন্টারনেট পরীক্ষা করে পেজটি রিফ্রেশ করুন।")}});
+  $("liveOff").onclick=async()=>{if(!isHost)return;await stopRoomMic();const a=$("musicPlayer");a.pause();const endedAt=new Date().toISOString();const {error:closeError}=await db.from("tiger_live_live_rooms").update({is_live:false,ended_at:endedAt,updated_at:endedAt}).eq("host_user_id",me).eq("is_live",true);if(closeError){alert("লাইভ বন্ধ করা যায়নি: "+closeError.message);return}await send("room-closed",{host_id:me});await db.rpc("audio_room_leave",{p_host_user_id:hostId});if(window.homeLiveHeartbeat)clearInterval(window.homeLiveHeartbeat);if(window.audioRoomHeartbeat)clearInterval(window.audioRoomHeartbeat);if(window.audioRoomTimer)clearInterval(window.audioRoomTimer);await channel.untrack();await channel.unsubscribe();location.replace("./home.html")};
+  $("mute").onclick=async()=>{if(!localMicStream){const ok=await startRoomMic();if(!ok)return;if(isHost||Number(mySeat)>0)await announceAudioSpeaker();else showRoomStatus("মাইক্রোফোন প্রস্তুত। কথা বলতে Host-এর Call In অনুমতি নিন।");return}roomMuted=!roomMuted;localMicStream.getAudioTracks().forEach(t=>t.enabled=!roomMuted);$("mute").classList.toggle("active",roomMuted);$("mute").querySelector("small").textContent=roomMuted?"Muted":"Mute";await send("seat-mute",{user_id:me,muted:roomMuted})};
   channel.on("broadcast",{event:"user-mute-status"},({payload})=>{if(isHost){if(payload.muted)muted.add(payload.user_id);else muted.delete(payload.user_id);renderSeats()}});
   $("likeLive").onclick=async()=>{const liked={user_id:me,display_name:myName,avatar_url:avatarUrl(myProfile)};showLike(liked);await send("live-like",liked)};
 
@@ -285,7 +354,7 @@
   $("giftSearch").oninput=renderGiftCatalog;$("giftSendBtn").onclick=sendGift;
 
 
-  $("callInBtn").onclick=async()=>{if(isHost){alert("অন্য সদস্য Call In অনুরোধ পাঠালে এখানে হোস্টের অনুমতি চাওয়া হবে।");return}if(callPending)return;callPending=true;$("callInBtn").disabled=true;$("callInBtn").textContent="…";await send("call-in-request",{user_id:me,user_name:myName});alert("আপনার Call In অনুরোধ হোস্টের কাছে পাঠানো হয়েছে।");setTimeout(()=>{if(callPending){callPending=false;$("callInBtn").disabled=false;$("callInBtn").textContent="📞"}},20000)};
+  $("callInBtn").onclick=async()=>{if(isHost){alert("হোস্টের মাইক্রোফোন চালু বা বন্ধ করতে 🎙️ বোতাম ব্যবহার করুন।");return}if(callPending)return;const ready=await startRoomMic();if(!ready)return;callPending=true;$("callInBtn").disabled=true;$("callInBtn").textContent="…";try{await send("call-in-request",{user_id:me,user_name:myName});alert("মাইক্রোফোন প্রস্তুত। হোস্টের অনুমতির অপেক্ষা করুন।")}catch(e){callPending=false;$("callInBtn").disabled=false;$("callInBtn").textContent="📞";showRoomStatus("Call In অনুরোধ পাঠানো যায়নি: "+e.message)}setTimeout(()=>{if(callPending){callPending=false;$("callInBtn").disabled=false;$("callInBtn").textContent="📞"}},20000)};
   function showLike(profile){const el=document.createElement("div");el.className="like-float";el.textContent=["♥","💗","💖","❤️"][Math.floor(Math.random()*4)];el.style.right=(72+Math.floor(Math.random()*55))+"px";document.body.append(el);let shown=false;const reveal=()=>{if(shown)return;shown=true;el.remove();if(profile?.user_id)renderLikeActivity(profile)};el.addEventListener("animationend",reveal,{once:true});setTimeout(reveal,1700)}
   function renderLikeActivity(profile){if(!profile?.user_id)return;const root=$("activityFeed");if(!root)return;const row=document.createElement("div");row.className="activity-item like-activity-item";const avatarWrap=document.createElement("span");avatarWrap.className="activity-avatar-wrap";const photo=profile.avatar_url||"";if(photo){const im=document.createElement("img");im.src=photo;im.alt="";avatarWrap.append(im)}else{const fallback=document.createElement("span");fallback.className="activity-avatar";fallback.textContent=(profile.display_name||"U").slice(0,1);avatarWrap.append(fallback)}row.append(avatarWrap);const copy=document.createElement("span");copy.className="activity-copy";const name=document.createElement("b");name.textContent=profile.display_name||"User";copy.append(name);row.append(copy);addActivityVipBadge(avatarWrap,profile.user_id);copy.append(document.createTextNode(" liked "));const heart=document.createElement("strong");heart.textContent="♥";copy.append(heart);row.onclick=()=>location.href="./profile.html?id="+encodeURIComponent(profile.user_id);root.append(row);while(root.children.length>40)root.firstElementChild.remove();root.scrollTop=root.scrollHeight}
 channel.on("broadcast",{event:"live-like"},({payload})=>{if(!payload?.user_id||payload.user_id===me)return;const p=joined[payload.user_id]||{};showLike({user_id:payload.user_id,display_name:payload.display_name||profileName(p,"User"),avatar_url:payload.avatar_url||avatarUrl(p)})});
