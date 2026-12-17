@@ -101,6 +101,30 @@ body{height:100dvh;padding-bottom:0;overscroll-behavior:none}
  #hostGrid .hostcover{height:190px!important}
 }
 
+
+/* Final live chooser placement and visible colored action cards. */
+#homePanel.live-choice-panel{
+ align-items:flex-end!important;
+ justify-content:center!important;
+ padding:0 0 calc(88px + env(safe-area-inset-bottom))!important;
+}
+#homePanel.live-choice-panel .live-choice-options{gap:12px!important}
+#homePanel.live-choice-panel .live-choice-options button{
+ display:block!important;min-width:190px!important;padding:13px 24px!important;
+ border:1px solid #ffffff55!important;border-radius:15px!important;
+ color:#fff!important;font-size:17px!important;font-weight:850!important;
+ letter-spacing:.25px!important;box-shadow:0 8px 24px #0009!important;
+ text-shadow:0 1px 3px #0008!important
+}
+#homePanel.live-choice-panel #startAudioLiveChoice{
+ background:linear-gradient(135deg,#087f8c,#07526b)!important;
+ border-color:#66e1dc!important
+}
+#homePanel.live-choice-panel #startVideoLiveChoice{
+ background:linear-gradient(135deg,#a52d63,#632b8b)!important;
+ border-color:#f3a0d1!important
+}
+
 </style></head><body><main class="wrap">
 <header class="top"><div class="brand"><div class="logo">MS</div><div><h1>MS(4)LIFE</h1><small>LIVE • COMMUNITY</small></div></div><div class="actions"><button class="iconbtn" id="notificationsBtn" aria-label="Notifications">♧</button><button class="iconbtn" id="vipBtn" aria-label="VIP">♛</button><button class="iconbtn" id="announcementsBtn" aria-label="Announcements">▤</button></div></header>
 <section class="welcome"><b>WELCOME</b><div class="ticker"><span>Welcome to MS(4)LIFE • Bangla • English • Live Community • Stay connected and enjoy the community</span></div></section>
