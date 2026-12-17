@@ -176,7 +176,7 @@
  let myName="User",myProfile={},giftCatalog=[],selectedGift=null,selectedGiftRecipientId=null;
  async function send(event,payload){if(channel)await channel.send({type:"broadcast",event,payload})}
 
- const videoPeers=new Map();let localVideoStream=null,viewerPeer=null;const pendingVideoIce=new Map();
+ const videoPeers=new Map();let localVideoStream=null,viewerPeer=null,hostMediaStart=Promise.resolve(false);const pendingVideoIce=new Map();
  let guestAudioStream=null,guestAudioPeer=null;
  const guestAudioPeers=new Map(),pendingGuestAudioIce=new Map(),remoteGuestAudio=new Map();
  function closeGuestAudioPeer(id){const pc=guestAudioPeers.get(id);if(pc){try{pc.close()}catch(e){}guestAudioPeers.delete(id)}const el=remoteGuestAudio.get(id);if(el){el.pause();el.srcObject=null;el.remove();remoteGuestAudio.delete(id)}pendingGuestAudioIce.delete(id)}
@@ -254,7 +254,7 @@
    return false;
   }
  }
- async function hostOfferTo(viewerId){if(!isHost||!localVideoStream||videoPeers.has(viewerId))return;const pc=new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"}]});videoPeers.set(viewerId,pc);localVideoStream.getTracks().forEach(track=>pc.addTrack(track,localVideoStream));pc.onicecandidate=e=>{if(e.candidate)send("video-ice",{from:me,to:viewerId,candidate:e.candidate})};pc.onconnectionstatechange=()=>{if(["failed","closed","disconnected"].includes(pc.connectionState)){stopVideoPeer(pc);videoPeers.delete(viewerId)}};const offer=await pc.createOffer();await pc.setLocalDescription(offer);await send("video-offer",{from:me,to:viewerId,sdp:pc.localDescription})}
+ async function hostOfferTo(viewerId){if(!isHost||videoPeers.has(viewerId))return;try{await hostMediaStart}catch(e){}if(!localVideoStream||videoPeers.has(viewerId))return;const pc=new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"}]});videoPeers.set(viewerId,pc);localVideoStream.getTracks().forEach(track=>pc.addTrack(track,localVideoStream));pc.onicecandidate=e=>{if(e.candidate)send("video-ice",{from:me,to:viewerId,candidate:e.candidate})};pc.onconnectionstatechange=()=>{if(["failed","closed","disconnected"].includes(pc.connectionState)){stopVideoPeer(pc);videoPeers.delete(viewerId)}};const offer=await pc.createOffer();await pc.setLocalDescription(offer);await send("video-offer",{from:me,to:viewerId,sdp:pc.localDescription})}
  async function requestHostVideo(){if(!isHost&&channel)await send("video-offer-request",{from:me,to:hostId})}
  async function addVideoIce(pc,candidate){if(!pc||!candidate)return;try{if(pc.remoteDescription)await pc.addIceCandidate(new RTCIceCandidate(candidate));else{const key=pc===viewerPeer?"viewer":Array.from(videoPeers.entries()).find(([,v])=>v===pc)?.[0];if(key){const q=pendingVideoIce.get(key)||[];q.push(candidate);pendingVideoIce.set(key,q)}}}catch(e){console.warn("Video ICE:",e)}}
  async function flushVideoIce(key,pc){const q=pendingVideoIce.get(key)||[];pendingVideoIce.delete(key);for(const candidate of q)await addVideoIce(pc,candidate)}
@@ -267,7 +267,7 @@
  renderSeats();hideRoomStatus();
  try{
   if(!db)throw Error("Database client unavailable");const {data:{session},error:authErr}=await db.auth.getSession();if(authErr)throw authErr;if(!session){location.replace("./");return}me=session.user.id;
-  hostId=target||me;isHost=hostId===me;if(!isHost){$("cameraStartBtn").style.display="none";$("callInBtn").style.display="inline-flex"}if(isHost){$("liveOff").style.display="inline-flex";startHostCamera(true)}
+  hostId=target||me;isHost=hostId===me;if(!isHost){$("cameraStartBtn").style.display="none";$("callInBtn").style.display="inline-flex"}if(isHost){$("liveOff").style.display="inline-flex";hostMediaStart=startHostCamera(true)}
   const {data:publicHostRows,error}=await db.rpc("get_public_profiles",{p_profile_ids:[hostId]});if(error)throw error;const p=(publicHostRows||[])[0];if(!p)throw Error("Host profile not found");host=p;
   if(isHost){
     // End any previous live session by this host before creating a new one.
@@ -388,7 +388,7 @@
   };
   $("mute").onclick=async()=>{if(isHost){if(!localVideoStream)return;roomMuted=!roomMuted;localVideoStream.getAudioTracks().forEach(t=>t.enabled=!roomMuted)}else{if(!guestAudioStream){showRoomStatus("কথা বলতে আগে Call In করুন এবং Host-এর অনুমতি নিন।");return}roomMuted=!roomMuted;guestAudioStream.getAudioTracks().forEach(t=>t.enabled=!roomMuted)}$("mute").classList.toggle("active",roomMuted);$("mute").querySelector("small").textContent=roomMuted?"Muted":"Mute"};
   channel.on("broadcast",{event:"user-mute-status"},({payload})=>{if(isHost){if(payload.muted)muted.add(payload.user_id);else muted.delete(payload.user_id);renderSeats()}});
-  $("cameraStartBtn").onclick=()=>startHostCamera(true);$("cameraToggle").onclick=async()=>{if(!isHost){alert("ক্যামেরা শুধু হোস্ট চালু করতে পারবেন।");return}if(!localVideoStream){await startHostCamera(true);return}const tracks=localVideoStream.getVideoTracks();const on=tracks.some(t=>t.enabled);tracks.forEach(t=>t.enabled=!on);$("cameraToggle").textContent=on?"🚫":"📷"};
+  $("cameraStartBtn").onclick=()=>{hostMediaStart=startHostCamera(true)};$("cameraToggle").onclick=async()=>{if(!isHost){alert("ক্যামেরা শুধু হোস্ট চালু করতে পারবেন।");return}if(!localVideoStream){hostMediaStart=startHostCamera(true);await hostMediaStart;return}const tracks=localVideoStream.getVideoTracks();const on=tracks.some(t=>t.enabled);tracks.forEach(t=>t.enabled=!on);$("cameraToggle").textContent=on?"🚫":"📷"};
   $("likeLive").onclick=async()=>{const liked={user_id:me,display_name:myName,avatar_url:avatarUrl(myProfile)};showLike(liked);await send("live-like",liked)};
 
   function giftAsset(path){return path?db.storage.from("tiger-gift-assets").getPublicUrl(path).data.publicUrl:""}
@@ -462,7 +462,7 @@
   $("giftSearch").oninput=renderGiftCatalog;$("giftSendBtn").onclick=sendGift;
 
 
-  $("callInBtn").onclick=async()=>{if(isHost||callPending)return;const ready=await startGuestMic();if(!ready)return;callPending=true;$("callInBtn").disabled=true;$("callInBtn").textContent="…";try{await send("call-in-request",{user_id:me,user_name:myName});$("callInBtn").title="মাইক্রোফোন প্রস্তুত — Host-এর অনুমতির অপেক্ষায়"}catch(e){callPending=false;$("callInBtn").disabled=false;$("callInBtn").textContent="📞 কল দিন";showRoomStatus("Call In অনুরোধ পাঠানো যায়নি: "+e.message)}setTimeout(()=>{if(callPending){callPending=false;$("callInBtn").disabled=false;$("callInBtn").textContent="📞 কল দিন";if(!mySeat)await stopGuestMic()}},20000)};
+  $("callInBtn").onclick=async()=>{if(isHost||callPending)return;const ready=await startGuestMic();if(!ready)return;callPending=true;$("callInBtn").disabled=true;$("callInBtn").textContent="…";try{await send("call-in-request",{user_id:me,user_name:myName});$("callInBtn").title="মাইক্রোফোন প্রস্তুত — Host-এর অনুমতির অপেক্ষায়"}catch(e){callPending=false;$("callInBtn").disabled=false;$("callInBtn").textContent="📞 কল দিন";showRoomStatus("Call In অনুরোধ পাঠানো যায়নি: "+e.message)}setTimeout(async()=>{if(callPending){callPending=false;$("callInBtn").disabled=false;$("callInBtn").textContent="📞 কল দিন";if(!mySeat)await stopGuestMic()}},20000)};
   function showLike(profile){if(profile?.user_id)renderLikeActivity(profile)}
   function renderLikeActivity(profile){if(!profile?.user_id)return;const root=$("activityFeed");if(!root)return;const row=document.createElement("div");row.className="activity-item like-activity-item";const avatarWrap=document.createElement("span");avatarWrap.className="activity-avatar-wrap";const photo=profile.avatar_url||"";if(photo){const im=document.createElement("img");im.src=photo;im.alt="";avatarWrap.append(im)}else{const fallback=document.createElement("span");fallback.className="activity-avatar";fallback.textContent=(profile.display_name||"U").slice(0,1);avatarWrap.append(fallback)}row.append(avatarWrap);const copy=document.createElement("span");copy.className="activity-copy";const name=document.createElement("b");name.textContent=profile.display_name||"User";copy.append(name);row.append(copy);addActivityVipBadge(avatarWrap,profile.user_id);copy.append(document.createTextNode(" liked "));const heart=document.createElement("strong");heart.textContent="♥";copy.append(heart);row.onclick=()=>location.href="./profile.html?id="+encodeURIComponent(profile.user_id);root.append(row);while(root.children.length>40)root.firstElementChild.remove();root.scrollTop=root.scrollHeight}
 channel.on("broadcast",{event:"live-like"},({payload})=>{if(!payload?.user_id||payload.user_id===me)return;const p=joined[payload.user_id]||{};showLike({user_id:payload.user_id,display_name:payload.display_name||profileName(p,"User"),avatar_url:payload.avatar_url||avatarUrl(p)})});
