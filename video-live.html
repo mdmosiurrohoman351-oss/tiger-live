@@ -236,6 +236,10 @@
   hostId=target||me;isHost=hostId===me;if(!isHost){$("cameraStartBtn").style.display="none";$("callInBtn").style.display="inline-flex"}if(isHost){$("liveOff").style.display="inline-flex";startHostCamera(true)}
   const {data:publicHostRows,error}=await db.rpc("get_public_profiles",{p_profile_ids:[hostId]});if(error)throw error;const p=(publicHostRows||[])[0];if(!p)throw Error("Host profile not found");host=p;
   if(isHost){
+    // End any previous live session by this host before creating a new one.
+    const previousEnd=new Date().toISOString();
+    const {error:previousEndError}=await db.from("tiger_live_live_rooms").update({is_live:false,ended_at:previousEnd,updated_at:previousEnd}).eq("host_user_id",me).eq("is_live",true);
+    if(previousEndError)throw Error("আগের লাইভ বন্ধ করা যায়নি: "+previousEndError.message);
     const roomUuid=window.crypto?.randomUUID?window.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,ch=>{const r=Math.random()*16|0;return(ch==="x"?r:(r&3|8)).toString(16)});const roomKey="video-"+roomUuid;
     const {data:createdRoom,error:createRoomError}=await db.from("tiger_live_live_rooms").insert({
       host_user_id:me,room_id:roomKey,room_type:"video",
@@ -317,13 +321,12 @@
    if(window.homeLiveHeartbeat)clearInterval(window.homeLiveHeartbeat);
    if(window.audioRoomHeartbeat)clearInterval(window.audioRoomHeartbeat);
    if(window.audioRoomTimer)clearInterval(window.audioRoomTimer);
-   const cleanup=[];
    try{
-    if(channel)cleanup.push(Promise.resolve(send("room-closed",{host_id:me})));
-    cleanup.push(Promise.resolve(db.rpc("audio_room_leave",{p_host_user_id:hostId})));
-    if(liveRoomRowId)cleanup.push(Promise.resolve(db.from("tiger_live_live_rooms").update({is_live:false,ended_at:new Date().toISOString(),updated_at:new Date().toISOString()}).eq("id",liveRoomRowId).eq("host_user_id",me)));
-    if(channel){cleanup.push(Promise.resolve(channel.untrack()));cleanup.push(Promise.resolve(channel.unsubscribe()))}
-    await Promise.race([Promise.allSettled(cleanup),new Promise(resolve=>setTimeout(resolve,2200))]);
+    const endedAt=new Date().toISOString();
+    const {error:closeError}=await db.from("tiger_live_live_rooms").update({is_live:false,ended_at:endedAt,updated_at:endedAt}).eq("host_user_id",me).eq("is_live",true);
+    if(closeError){offButton.disabled=false;offButton.textContent="⏻ OFF";alert("লাইভ বন্ধ করা যায়নি: "+closeError.message);return}
+    await Promise.allSettled([channel?send("room-closed",{host_id:me}):Promise.resolve(),db.rpc("audio_room_leave",{p_host_user_id:hostId})]);
+    if(channel){await channel.untrack();await channel.unsubscribe()}
    }catch(e){console.warn("Live room shutdown cleanup:",e)}
    finally{stopAllVideo();location.replace("./home.html")}
   };
