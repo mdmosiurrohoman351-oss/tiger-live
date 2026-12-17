@@ -57,6 +57,10 @@ body{height:100dvh;padding-bottom:0;overscroll-behavior:none}
 .live-choice-options{display:flex;flex-direction:column;align-items:center;gap:24px}
 .live-choice-options button{padding:8px 14px;border:0!important;border-radius:0!important;background:transparent!important;color:#fff!important;font:700 20px system-ui,sans-serif;box-shadow:none!important}
 
+/* Live chooser sits just above the bottom LIVE button. */
+.panel.live-choice-panel{align-items:flex-end!important;justify-content:center!important;padding:0 0 calc(76px + env(safe-area-inset-bottom))!important;}
+.panel.live-choice-panel .live-choice-box{margin:0!important;}
+
 /* Larger live cards; overflow stays in the live-list area and scrolls vertically. */
 #hostGrid.hostgrid{
  display:grid!important;
@@ -228,7 +232,7 @@ body{height:100dvh;padding-bottom:0;overscroll-behavior:none}
   if(dest==="Audio"){location.href="./audio-live.html";return}
   if(dest==="Live"){
    $("homePanel").classList.add("live-choice-panel");
-   $("homePanel").innerHTML='<section class="panelbox live-choice-box"><div class="live-choice-options"><button id="startAudioLiveChoice" type="button">অডিও লাইভ</button><button id="startVideoLiveChoice" type="button">ভিডিও লাইভ</button></div></section>';
+   $("homePanel").innerHTML='<section class="panelbox live-choice-box"><div class="live-choice-options"><button id="startAudioLiveChoice" type="button">Audio Live</button><button id="startVideoLiveChoice" type="button">Video Live</button></div></section>';
    $("homePanel").classList.add("open");
    $("homePanel").setAttribute("aria-hidden","false");
    $("startAudioLiveChoice").onclick=()=>location.href="./audio-live.html";
