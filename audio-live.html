@@ -71,6 +71,8 @@
 .entrants-top .entrant-card.no-photo{color:#fff!important;font-size:13px!important}
 .entrants-top .entrant-card-fallback{display:grid!important;place-items:center!important;width:100%!important;height:100%!important}
 
+/* Remove the small crown/VIP frame badge beside the host photo in Audio Live. */
+.host-avatar-wrap>#hostVipBadge{display:none!important;visibility:hidden!important}
 </style><style id="host-profile-final-fix">
 /* Restore the original host VIP badge position and appearance. */
 .host-avatar-wrap{position:relative!important;display:block!important;width:49px!important;height:49px!important;min-width:49px!important;min-height:49px!important;flex:0 0 49px!important;border-radius:50%!important;overflow:visible!important;isolation:isolate!important}
@@ -187,7 +189,7 @@
     badge.style.display="grid";
    }catch(e){console.warn("Host VIP badge unavailable",e)}
   }
-  await showHostVipBadge(host?.id||hostId);
+  // Host crown/VIP overlay is intentionally hidden in the Audio Live header.
   const hostAvatar=avatarUrl(p)||avatarUrl(session.user)||"";$("hostPhoto").style.cursor="pointer";$("hostFallback").style.cursor="pointer";$("hostPhoto").onclick=$("hostFallback").onclick=()=>location.href="./profile.html?id="+encodeURIComponent(hostId);$("hostPhoto").onload=()=>{$("hostPhoto").style.display="block";$("hostFallback").style.display="none"};$("hostPhoto").onerror=()=>{$("hostPhoto").style.display="none";$("hostFallback").style.display="grid"};if(hostAvatar){$("hostPhoto").src=hostAvatar}else{$("hostPhoto").style.display="none";$("hostFallback").style.display="grid"}
   const {data:ds}=await db.rpc("tiger_live_get_profile_diamond_stats",{p_profile_id:hostId});const d=Array.isArray(ds)?ds[0]:ds;const diamonds=Number(d?.diamond_balance||0);say("diamondCount",diamonds.toLocaleString());say("starCount",Math.floor(diamonds/100000).toLocaleString());
   // Live viewers are counted from Realtime presence below, not profile-visit rows.
