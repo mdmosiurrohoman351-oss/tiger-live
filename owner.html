@@ -67,7 +67,7 @@ const {data,error}=await c.auth.getSession();if(error||!data.session){location.r
 const owner=await rpc('is_tiger_live_owner');
 const allowed=owner||await rpc('tiger_live_admin_has_permission',{p_permission:'diamond_management'});
 if(!allowed){document.body.innerHTML='<main class="wrap"><section class="hero"><h1>Access Denied</h1><p class="muted">এই প্যানেল ব্যবহারের অনুমতি আপনার নেই।</p><a class="back" href="./home.html">Home</a></section></main>';return}
-if(!owner){$('userVipDesignSection').classList.add('hidden');$('agencyVipDesignSection').classList.add('hidden');$('resellerVipDesignSection').classList.add('hidden');$('vipHistorySection').classList.add('hidden');$('giftCatalogSection').classList.add('hidden');$('audioRoomBackgroundSection').classList.add('hidden');$('permissionsSection').classList.add('hidden');$('homeBannerManagement').classList.add('hidden');$('mintBtn').classList.add('hidden');$('identityManagement').classList.add('hidden');$('vipManagement').classList.add('hidden')}
+if(!owner){$('userVipDesignSection').classList.add('hidden');$('agencyVipDesignSection').classList.add('hidden');$('resellerVipDesignSection').classList.add('hidden');$('vipHistorySection').classList.add('hidden');$('giftCatalogSection').classList.add('hidden');$('audioRoomBackgroundSection').classList.add('hidden');$('permissionsSection').classList.add('hidden');$('homeBannerManagement').classList.add('hidden');$('mintBtn').classList.add('hidden');$('identityManagement').classList.add('hidden');$('ownerUserDirectory').classList.add('hidden');$('vipManagement').classList.add('hidden')}
 
 
 let ownerUsers=[];
