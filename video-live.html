@@ -314,21 +314,28 @@
   channel.on("broadcast",{event:"chat"},({payload})=>{if(payload?.user_id!==me){const sender=joined[payload?.user_id];addMessage(payload.name,payload.text,false,payload.avatar_url||avatarUrl(sender)||"",payload.user_id)}});
   await loadGiftCatalog().catch(e=>{console.error("Gift catalog:",e);showRoomStatus("গিফট তালিকা লোড হয়নি: "+(e.message||e));});
   await channel.subscribe(async status=>{if(status==="SUBSCRIBED"){hideRoomStatus();if(isHost){if(!roomStartedAt)roomStartedAt=Date.now();$("liveOff").style.display="inline-flex"}else{mySeat=null}const presence={...myProfile,user_id:me,display_name:myName,seat_no:mySeat,room_started_at:isHost?roomStartedAt:null,};const trackResult=await channel.track(presence);if(trackResult==="error"||trackResult?.status==="error")showRoomStatus("রুমে আপনার উপস্থিতি যুক্ত হয়নি। নেটওয়ার্ক পরীক্ষা করে আবার চেষ্টা করুন।");joined[me]=presence;announce(myProfile);if(!isHost)requestHostVideo();renderSeats();renderEntrants();updateViews();updateTimer();if(window.audioRoomTimer)clearInterval(window.audioRoomTimer);window.audioRoomTimer=setInterval(updateTimer,250);if(window.audioRoomHeartbeat)clearInterval(window.audioRoomHeartbeat);window.audioRoomHeartbeat=setInterval(()=>db.rpc("audio_room_heartbeat",{p_host_user_id:hostId}),25000)}else if(status==="CHANNEL_ERROR"||status==="TIMED_OUT"||status==="CLOSED"){console.error("Video room channel status:",status);showRoomStatus("ভিডিও রুম সংযোগ হয়নি ("+status+")। ইন্টারনেট পরীক্ষা করে পেজটি রিফ্রেশ করুন।")}});
-  $("liveOff").onclick=async()=>{
+  $("liveOff").onclick=()=>{
    if(!isHost||$("liveOff").disabled)return;
    const offButton=$("liveOff");offButton.disabled=true;offButton.textContent="…";
+   // Stop local media immediately and return to Home without waiting for network cleanup.
    stopAllVideo();
    if(window.homeLiveHeartbeat)clearInterval(window.homeLiveHeartbeat);
    if(window.audioRoomHeartbeat)clearInterval(window.audioRoomHeartbeat);
    if(window.audioRoomTimer)clearInterval(window.audioRoomTimer);
+   const endedAt=new Date().toISOString();
+   const closeRequest=db.from("tiger_live_live_rooms").update({is_live:false,ended_at:endedAt,updated_at:endedAt}).eq("host_user_id",me).eq("is_live",true)
+     .then(({error})=>{if(error)console.warn("Live room close update:",error.message);return !error})
+     .catch(e=>{console.warn("Live room close update:",e);return false});
    try{
-    const endedAt=new Date().toISOString();
-    const {error:closeError}=await db.from("tiger_live_live_rooms").update({is_live:false,ended_at:endedAt,updated_at:endedAt}).eq("host_user_id",me).eq("is_live",true);
-    if(closeError){offButton.disabled=false;offButton.textContent="⏻ OFF";alert("লাইভ বন্ধ করা যায়নি: "+closeError.message);return}
-    await Promise.allSettled([channel?send("room-closed",{host_id:me}):Promise.resolve(),db.rpc("audio_room_leave",{p_host_user_id:hostId})]);
-    if(channel){await channel.untrack();await channel.unsubscribe()}
+    if(channel){
+     Promise.resolve(send("room-closed",{host_id:me})).catch(e=>console.warn("Room close broadcast:",e));
+     Promise.resolve(channel.untrack()).catch(()=>{});
+     Promise.resolve(channel.unsubscribe()).catch(()=>{});
+    }
+    Promise.resolve(db.rpc("audio_room_leave",{p_host_user_id:hostId})).catch(()=>{});
    }catch(e){console.warn("Live room shutdown cleanup:",e)}
-   finally{stopAllVideo();location.replace("./home.html")}
+   // Allow a short window for the database update, but never hold the user in the live room.
+   Promise.race([closeRequest,new Promise(resolve=>setTimeout(()=>resolve(false),900))]).finally(()=>location.replace("./home.html"));
   };
   $("mute").onclick=async()=>{if(!isHost||!localVideoStream)return;roomMuted=!roomMuted;localVideoStream.getAudioTracks().forEach(t=>t.enabled=!roomMuted);$("mute").classList.toggle("active",roomMuted);$("mute").querySelector("small").textContent=roomMuted?"Muted":"Mute"};
   channel.on("broadcast",{event:"user-mute-status"},({payload})=>{if(isHost){if(payload.muted)muted.add(payload.user_id);else muted.delete(payload.user_id);renderSeats()}});
