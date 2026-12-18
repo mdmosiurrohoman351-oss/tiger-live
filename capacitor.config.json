@@ -1,6 +1,6 @@
 {
   "appId": "com.ms4life.live",
-  "appName": "MS4LIFE",
+  "appName": "MS(4)LIFE",
   "webDir": "www",
   "server": { "androidScheme": "https" },
   "android": { "allowMixedContent": false }
