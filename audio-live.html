@@ -94,7 +94,9 @@
  renderSeats();showRoomStatus("১৮টি সিট প্রস্তুত হচ্ছে…");
  try{
   if(!db)throw Error("Database client unavailable");const {data:{session},error:authErr}=await db.auth.getSession();if(authErr)throw authErr;if(!session){location.replace("./");return}me=session.user.id;
-  hostId=target||me;isHost=hostId===me;if(isHost){$("liveOff").style.display="inline-flex";}
+  const requestedRoom=params.get("room");
+  if(requestedRoom){const {data:roomRecord,error:roomLookupError}=await db.from("tiger_live_live_rooms").select("host_user_id,room_type,is_live").eq("room_id",requestedRoom).maybeSingle();if(roomLookupError||!roomRecord||roomRecord.room_type!=="audio"||!roomRecord.is_live)throw Error("এই অডিও লাইভ রুমটি পাওয়া যাচ্ছে না");hostId=roomRecord.host_user_id;}else{hostId=target||me;}
+  isHost=hostId===me;if(isHost){$("liveOff").style.display="inline-flex";}
   const {data:publicHostRows,error}=await db.rpc("get_public_profiles",{p_profile_ids:[hostId]});if(error)throw error;const p=(publicHostRows||[])[0];if(!p)throw Error("Host profile not found");host=p;
   say("hostName",profileName(p,session.user?.user_metadata?.display_name||session.user?.user_metadata?.full_name||session.user?.user_metadata?.name||"MS(4)LIFE User"));
 
