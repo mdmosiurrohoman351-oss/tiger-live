@@ -86,6 +86,27 @@ jobs:
               s=s.replace(marker, permissions+'\\n    '+marker, 1)
           s=s.replace('android:label="MS4LIFE"', 'android:label="MS(4)LIFE"')
           p.write_text(s)
+          # Branded adaptive launcher icon and native splash background.
+          from pathlib import Path
+          res=Path('android/app/src/main/res')
+          (res/'drawable').mkdir(parents=True,exist_ok=True)
+          (res/'values').mkdir(parents=True,exist_ok=True)
+          (res/'mipmap-anydpi-v26').mkdir(parents=True,exist_ok=True)
+          (res/'values'/'ic_launcher_background.xml').write_text('''<resources><color name="ic_launcher_background">#10091D</color></resources>''')
+          (res/'drawable'/'ic_launcher_foreground.xml').write_text('''<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+            <path android:fillColor="#E8B95E" android:pathData="M54,10 C29,10 13,29 15,54 C17,78 34,94 54,98 C74,94 91,78 93,54 C95,29 79,10 54,10Z"/>
+            <path android:fillColor="#24152C" android:pathData="M25,29 L43,38 L35,19Z M83,29 L65,38 L73,19Z M43,12 L52,33 L58,12 L64,36 L75,22 L68,46 L40,46 L33,22Z M18,46 L42,54 L25,65Z M90,46 L66,54 L83,65Z M34,72 L48,62 L42,88Z M74,72 L60,62 L66,88Z"/>
+            <path android:fillColor="#FFF0C8" android:pathData="M31,48 C36,38 47,38 51,49 C48,59 37,61 31,48Z M77,48 C72,38 61,38 57,49 C60,59 71,61 77,48Z"/>
+            <path android:fillColor="#24152C" android:pathData="M37,48 L46,47 L43,54 L37,53Z M71,48 L62,47 L65,54 L71,53Z"/>
+            <path android:fillColor="#FFF0C8" android:pathData="M42,67 Q54,58 66,67 Q64,82 54,84 Q44,82 42,67Z"/>
+            <path android:fillColor="#24152C" android:pathData="M48,67 Q54,62 60,67 L54,73Z M53,75 L55,75 L55,82 L53,82Z"/>
+          </vector>''')
+          for name in ['ic_launcher.xml','ic_launcher_round.xml']:
+              (res/'mipmap-anydpi-v26'/name).write_text('''<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@color/ic_launcher_background"/><foreground android:drawable="@drawable/ic_launcher_foreground"/></adaptive-icon>''')
+          style=Path('android/app/src/main/res/values/styles.xml')
+          if style.exists():
+              x=style.read_text().replace('#FFFFFF','#10091D').replace('#ffffff','#10091D')
+              style.write_text(x)
           PY
       - run: npx cap sync android
       - name: Build debug APK
