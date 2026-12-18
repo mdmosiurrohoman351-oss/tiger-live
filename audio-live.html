@@ -537,4 +537,11 @@ channel.on("broadcast",{event:"live-like"},({payload})=>{if(!payload?.user_id||p
 /* VIP must never appear on any seat or participant avatar strip; show it only in the lower activity feed beside names. */
 .seat-vip-badge,.seat-vip-text,.entrant-vip{display:none!important}
 .activity-vip-badge{display:grid!important;visibility:visible!important;opacity:1!important}
+
+/* MS(4)LIFE polish: keep host identity readable and gently highlight open audio seats. */
+.host-name-window{width:clamp(110px,48vw,220px)!important;max-width:220px!important;overflow:hidden!important}
+.host-name-marquee{display:block!important;min-width:0!important;width:100%!important;padding-right:0!important;animation:none!important;transform:none!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.seats>.seat:nth-child(n+4):not(.occupied):not(.locked) .ring{animation:ms4EmptySeatGlow 2.2s ease-in-out infinite}
+@keyframes ms4EmptySeatGlow{0%,100%{box-shadow:0 5px 16px #0008,0 0 0 2px #ffffff12}50%{box-shadow:0 5px 16px #0008,0 0 15px #59e4d8aa,0 0 0 3px #59e4d855}}
+
 </style>
