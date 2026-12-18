@@ -27,6 +27,19 @@ jobs:
           distribution: temurin
           java-version: '21'
       - run: npm install
+      - name: Prepare web assets for Capacitor
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import shutil
+          root = Path('.')
+          web = root / 'www'
+          web.mkdir(exist_ok=True)
+          allowed = {'.html', '.js', '.css', '.jpg', '.jpeg', '.png', '.webp', '.svg', '.json'}
+          for path in root.iterdir():
+              if path.is_file() and (path.suffix.lower() in allowed or path.name == '.nojekyll'):
+                  shutil.copy2(path, web / path.name)
+          PY
       - run: npx cap add android
       - name: Configure Android permissions and app label
         shell: bash
