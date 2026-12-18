@@ -29,6 +29,29 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - name: Validate embedded JavaScript
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, subprocess, tempfile
+          failed = False
+          for page in sorted(Path('.').glob('*.html')):
+              source = page.read_text()
+              for number, script in enumerate(re.findall(r'<script(?:\\s[^>]*)?>([\\s\\S]*?)</script>', source, re.I), 1):
+                  if not script.strip():
+                      continue
+                  with tempfile.NamedTemporaryFile('w', suffix='.js', delete=False) as out:
+                      out.write(script)
+                      name = out.name
+                  result = subprocess.run(['node', '--check', name], text=True, capture_output=True)
+                  if result.returncode:
+                      failed = True
+                      print(f'JavaScript syntax error in {page}, inline script {number}:')
+                      print(result.stderr)
+          if failed:
+              raise SystemExit(1)
+          print('All inline HTML JavaScript passed node --check')
+          PY
       - run: npm install
       - name: Prepare web assets for Capacitor
         run: |
