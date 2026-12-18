@@ -106,7 +106,7 @@
   const {data:meP}=await db.from("profiles").select("*").eq("id",me).maybeSingle();myProfile=meP||{};myName=profileName(myProfile,session.user?.user_metadata?.display_name||session.user?.user_metadata?.full_name||session.user?.user_metadata?.name||"MS(4)LIFE User");myProfile={...myProfile,display_name:myName,avatar_url:avatarUrl(myProfile)||avatarUrl(session.user)};if(isHost)say("hostName",myName);
   let mediaRoom=null,livekitRoomId=params.get("room")||null;
   const livekitApi=async(body)=>{const r=await fetch("https://yehheffwgloegvmexqzy.supabase.co/functions/v1/livekit-token",{method:"POST",headers:{Authorization:"Bearer "+session.access_token,apikey:"sb_publishable_tOdDjkFgQmry_2PXk3vM8Q_KZjZTwhg","Content-Type":"application/json"},body:JSON.stringify(body)});const j=await r.json();if(!r.ok)throw Error(j.error||"LiveKit connection failed");return j};
-  if(!window.LivekitClient)throw Error("Live audio SDK load হয়নি");
+  if(!window.LivekitClient)throw Error("Live audio SDK load হয়নি");const mediaHealth=await livekitApi({action:"health-check"});if(!mediaHealth.reachable)throw Error("Live media server সংযোগ করা যাচ্ছে না");
   if(isHost){const started=await livekitApi({action:"start-room",roomType:"audio"});livekitRoomId=started.roomId;history.replaceState(null,"",location.pathname+"?room="+encodeURIComponent(livekitRoomId))}
   if(!livekitRoomId)throw Error("লাইভ রুমের লিংকটি সঠিক নয়");
   const mediaAccess=await livekitApi({roomId:livekitRoomId});
