@@ -157,12 +157,10 @@
   const bySeat=new Map(people.map(p=>[Number(p.seat_no),p]));
   for(let no=1;no<=12;no++){
    const p=bySeat.get(no),button=document.createElement("button");button.className="seat"+(p?" occupied":"")+(locked.has(no)?" locked":"");button.type="button";
-   button.setAttribute("aria-label",p?"Seat "+no+" "+profileName(p,"User"):"Seat "+no+(locked.has(no)?" locked":" empty"));
    const ring=document.createElement("div");ring.className="ring";
    if(p){const src=avatarUrl(p);if(src){const im=document.createElement("img");im.src=src;im.alt=profileName(p,"User");ring.append(im)}else{const e=document.createElement("div");e.className="empty";e.textContent=profileName(p,"User").slice(0,1);ring.append(e)}}
    else{const e=document.createElement("div");e.className="empty";e.textContent=locked.has(no)?"🔒":"+";ring.append(e)}
-   button.append(ring);
-   const name=document.createElement("span");name.className="seatname";name.textContent=p?profileName(p,"User"):"Seat "+no;button.append(name);
+   button.append(ring);const name=document.createElement("span");name.className="seatname";name.textContent=p?profileName(p,"User"):"Seat "+no;button.append(name);
    if(p&&seatGiftTotals[p.user_id]===undefined)loadSeatGiftTotal(p.user_id);
    if(p&&Number(seatGiftTotals[p.user_id]||0)>0){const gift=document.createElement("span");gift.className="seatgift";gift.textContent="🎁 "+Number(seatGiftTotals[p.user_id]).toLocaleString()+" 💎";button.append(gift)}
    if(p&&muted.has(p.user_id)){const state=document.createElement("span");state.className="seatstate";state.textContent="Muted";button.append(state)}
