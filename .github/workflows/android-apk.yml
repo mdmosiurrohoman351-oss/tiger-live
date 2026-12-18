@@ -37,7 +37,7 @@ jobs:
           failed = False
           for page in sorted(Path('.').glob('*.html')):
               source = page.read_text()
-              for number, match in enumerate(re.finditer(r'<script([^>]*)>([\\s\\S]*?)</script>', source, re.I), 1):
+              for number, match in enumerate(re.finditer(r'<script([^>]*)>([\s\S]*?)</script>', source, re.I), 1):
                   attrs, script = match.group(1).lower(), match.group(2)
                   if 'type="importmap"' in attrs or "type='importmap'" in attrs:
                       continue
