@@ -230,7 +230,7 @@ channel.on("broadcast",{event:"live-like"},({payload})=>{if(!payload?.user_id||p
   $("send").onclick=()=>{const v=$("message").value.trim();if(!v)return;addMessage(myName,v);$("message").value=""};$("message").onkeydown=e=>{if(e.key==="Enter")$("send").click()};
  
   $("exitSeat").onclick=async()=>{if(isHost){$("liveOff").click();return}if(mySeat!=null){const {error}=await db.rpc("audio_room_clear_seat",{p_host_user_id:hostId});if(error){alert(error.message);return}mySeat=null;await channel.track({...myProfile,user_id:me,display_name:myName,seat_no:null});await send("seat-left",{user_id:me});renderSeats();renderEntrants();renderGiftRecipients()}else location.href="./home.html"};
-  if(isHost){console.info("MS(4)LIFE audio room host ready")}setInterval(updateTimer,250);window.addEventListener("pagehide",()=>{if(window.livekitHeartbeat)clearInterval(window.livekitHeartbeat);if(window.audioRoomTimer)clearInterval(window.audioRoomTimer);if(channel)channel.untrack();if(mediaRoom)mediaRoom.disconnect()});
+  if(isHost){console.info("MS(4)LIFE audio room host ready")}history.pushState({ms4Room:true},"",location.href);window.addEventListener("popstate",()=>{if(isHost)$("liveOff").click();else location.replace("./home.html")});setInterval(updateTimer,250);window.addEventListener("pagehide",()=>{if(window.livekitHeartbeat)clearInterval(window.livekitHeartbeat);if(window.audioRoomTimer)clearInterval(window.audioRoomTimer);if(channel)channel.untrack();if(mediaRoom)mediaRoom.disconnect()});
  }catch(e){console.error("Audio room initialization:",e);if(!$("hostName").textContent.trim())say("hostName","MS(4)LIFE User");updateTimer();}
 })();
 </script></body></html>
