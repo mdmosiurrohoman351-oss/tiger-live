@@ -37,7 +37,7 @@ jobs:
           failed = False
           for page in sorted(Path('.').glob('*.html')):
               source = page.read_text()
-              for number, script in enumerate(re.findall(r'<script(?:\\s[^>]*)?>([\\s\\S]*?)</script>', source, re.I), 1):
+              for number, script in enumerate(re.findall(r'<script(?:\s[^>]*)?>([\s\S]*?)</script>', source, re.I), 1):
                   if not script.strip():
                       continue
                   with tempfile.NamedTemporaryFile('w', suffix='.js', delete=False) as out:
