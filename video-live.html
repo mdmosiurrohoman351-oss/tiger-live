@@ -262,8 +262,9 @@ async function getLiveIceServers(){
    if(videoStream)videoStream.getTracks().forEach(t=>t.stop());
    if(localVideoStream===videoStream)localVideoStream=null;
    $("videoStage").classList.remove("has-video","local-preview");
-   $("cameraStartBtn").style.display="none";
-   showRoomStatus("ক্যামেরা চালু হয়নি: "+(e.message||e)+"। ফোনের Settings থেকে MS(4)LIFE-এর Camera permission Allow করে আবার চেষ্টা করুন।");
+   $("cameraStartBtn").textContent="📷 ক্যামেরা অনুমতি দিন";
+   $("cameraStartBtn").style.display="inline-flex";
+   showRoomStatus("ক্যামেরা চালু হয়নি: "+(e.message||e)+"। Chrome-এ Camera permission Allow করে আবার চেষ্টা করুন।");
    return false;
   }
  }
@@ -679,13 +680,11 @@ html,body{width:100%;height:100%;min-height:100%;overflow:hidden!important}
 </style>
 
 <style>
-/* Final override: hide all camera/connection placeholder and error overlays after every legacy style block. */
+/* Keep the video canvas clean, but expose a retry only if camera permission/start fails. */
 #videoStage #videoPlaceholder,
-#videoStage #cameraStartBtn,
-#roomStatus,
-.room-status,
-.room-status.show,
 .video-placeholder { display:none!important; }
+#videoStage #cameraStartBtn{display:none;position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);z-index:8;padding:12px 18px;border:1px solid #ffe3a0;border-radius:14px;background:linear-gradient(145deg,#ffe39b,#d99a39);color:#24162b;font-weight:900;box-shadow:0 4px 18px #0008;white-space:nowrap}
+#roomStatus.room-status.show{display:block!important;position:fixed!important;left:12px!important;right:12px!important;top:112px!important;z-index:30!important;margin:0!important;padding:9px 12px!important;border:1px solid #ffcf70!important;border-radius:10px!important;background:#382719ee!important;color:#ffe2a4!important;font-size:12px!important;line-height:1.45!important;pointer-events:auto!important}
 </style>
 
 
