@@ -32,7 +32,11 @@
 
 /* MS(4)LIFE Audio Room: remove only the opaque bottom panel; keep all controls in place. */
 .bottom{background:transparent!important;border-color:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-</style></head><body>
+</style><style>
+/* Audio Live only: raise the Mute/Share/Music/Leave rail slightly so it never covers bottom controls. */
+.rail{top:57%!important}
+</style>
+</head><body>
 <div id="roomBackground" aria-hidden="true"></div><main class="wrap">
 <section class="room-header">
 <div class="live-close-row"><button id="liveOff" class="live-off" type="button">⏻ OFF</button></div>
