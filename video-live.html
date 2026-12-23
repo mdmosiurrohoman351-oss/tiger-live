@@ -998,3 +998,44 @@ body.host-video-owner #cameraToggle{display:grid!important;visibility:visible!im
   background:#181125!important;background-color:#181125!important;background-image:none!important;
 }
 </style>
+<style id="ms4life-host-avatar-rainbow-ring">
+/* Premium rotating multicolor halo around the host's circular profile photo. */
+.host-avatar-wrap{
+  position:relative!important;
+  isolation:isolate!important;
+  border-radius:50%!important;
+  background:transparent!important;
+}
+.host-avatar-wrap::before{
+  content:"";
+  position:absolute;
+  inset:-4px;
+  z-index:-1;
+  border-radius:50%;
+  background:conic-gradient(from 0deg,#ff4f9a,#ffcf55,#6dffce,#42c8ff,#9c72ff,#ff4f9a);
+  animation:ms4HostRingSpin 3.8s linear infinite,ms4HostRingGlow 1.8s ease-in-out infinite;
+  box-shadow:0 0 7px #ff63c8,0 0 14px #54dfff99,0 0 20px #ffc45b66;
+}
+.host-avatar-wrap::after{
+  content:"";
+  position:absolute;
+  inset:-5px;
+  z-index:-1;
+  border-radius:50%;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 50% 0%,#fff 0 1.5px,transparent 3px),
+    radial-gradient(circle at 100% 50%,#fff3a8 0 1.5px,transparent 3px),
+    radial-gradient(circle at 50% 100%,#fff 0 1.5px,transparent 3px),
+    radial-gradient(circle at 0% 50%,#a9faff 0 1.5px,transparent 3px);
+  animation:ms4HostSparkleSpin 5s linear infinite,ms4HostSparklePulse 1.15s ease-in-out infinite alternate;
+  filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 7px #ff7edb);
+}
+@keyframes ms4HostRingSpin{to{transform:rotate(360deg)}}
+@keyframes ms4HostSparkleSpin{to{transform:rotate(-360deg)}}
+@keyframes ms4HostRingGlow{0%,100%{filter:brightness(1);opacity:.92}50%{filter:brightness(1.55);opacity:1}}
+@keyframes ms4HostSparklePulse{from{opacity:.45}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ .host-avatar-wrap::before,.host-avatar-wrap::after{animation:none!important}
+}
+</style>
