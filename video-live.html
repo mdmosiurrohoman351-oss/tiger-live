@@ -971,22 +971,30 @@ body.host-video-owner #cameraToggle{display:grid!important;visibility:visible!im
 </style>
 
 <style id="ms4life-video-no-room-background-final">
-/* Video live has no saved room background at all. Keep profile and seats visible. */
-#seatBgLayer,
+/* Video live: remove every saved-room image/video layer and make the host identity card fully opaque. */
+#roomBackground,#seatBgLayer,
 #seatScroll #seatBgLayer,
 #seatScroll:has(#seats .seat.occupied) #seatBgLayer{
-  display:none!important;
-  visibility:hidden!important;
-  opacity:0!important;
-  background:none!important;
-  background-image:none!important;
+  display:none!important;visibility:hidden!important;opacity:0!important;
+  background:transparent!important;background-image:none!important;
 }
 #seatScroll.seat-scroll,
 #seatScroll.seat-scroll:has(#seats .seat.occupied){
-  background:transparent!important;
-  background-image:none!important;
-  -webkit-backdrop-filter:none!important;
-  backdrop-filter:none!important;
-  box-shadow:none!important;
+  background:transparent!important;background-image:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+#seatScroll #hostSeatCard.host-seat-card,
+#seatScroll #hostSeatCard.host-seat-card.in-seat-grid,
+#seatScroll:has(#seats .seat.occupied) #hostSeatCard.host-seat-card,
+#seatScroll:has(#seats .seat.occupied) #hostSeatCard.host-seat-card.in-seat-grid{
+  background:#181125!important;background-color:#181125!important;
+  background-image:none!important;opacity:1!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  box-shadow:0 3px 12px #0009!important;
+}
+#seatScroll #hostSeatCard .host-seat-details,
+#seatScroll #hostSeatCard .host-seat-details b,
+#seatScroll #hostSeatCard .host-seat-details small{
+  background:#181125!important;background-color:#181125!important;background-image:none!important;
 }
 </style>
