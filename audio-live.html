@@ -36,6 +36,51 @@
 /* Audio Live only: raise the Mute/Share/Music/Leave rail slightly so it never covers bottom controls. */
 .rail{top:57%!important}
 </style>
+<style id="ms4life-global-profile-rings">
+@property --ms4-ring-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes ms4GlobalRingSpin{to{--ms4-ring-angle:360deg}}
+@keyframes ms4GlobalRingFlash{0%,100%{filter:brightness(1.15);opacity:.96}50%{filter:brightness(2.1);opacity:1}}
+@keyframes ms4GlobalRingSparkle{0%,100%{box-shadow:0 0 5px 1px #ff42bd,0 0 10px 2px #40eaff,0 0 16px 3px #ffcf48}50%{box-shadow:0 0 8px 3px #fff,0 0 16px 5px #ff42bd,0 0 23px 6px #40eaff,0 0 30px 7px #ffcf48}}
+/* A real border ring (not a one-sided shadow): the conic gradient sits only in a fixed-width border. */
+.ms4-profile-ring,
+.host-avatar-wrap,.host-seat-photo,.entrant-card,.activity-avatar-wrap,.seat .ring,.viewer-avatar-wrap{
+  box-sizing:border-box!important;
+  border:3px solid transparent!important;
+  border-radius:50%!important;
+  background:conic-gradient(from var(--ms4-ring-angle),#ff2c9b 0deg,#ffd43b 60deg,#70ff45 120deg,#20eaff 180deg,#5572ff 240deg,#d64dff 300deg,#ff2c9b 360deg) border-box!important;
+  animation:ms4GlobalRingSpin 2.8s linear infinite,ms4GlobalRingFlash .9s ease-in-out infinite,ms4GlobalRingSparkle 1.05s ease-in-out infinite!important;
+  box-shadow:0 0 8px 2px #ff42bd,0 0 14px 3px #40eaff,0 0 20px 4px #ffcf48!important;
+  overflow:visible!important;
+}
+.host-avatar-wrap{padding:0!important}
+.host-avatar-wrap>#hostPhoto,.host-avatar-wrap>#hostFallback{
+  top:3px!important;left:3px!important;right:auto!important;bottom:auto!important;
+  width:calc(100% - 6px)!important;height:calc(100% - 6px)!important;
+  min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
+  border:0!important;border-radius:50%!important;clip-path:circle(50%)!important;overflow:hidden!important;
+}
+.host-seat-photo,.activity-avatar-wrap,.seat .ring,.viewer-avatar-wrap{padding:3px!important}
+.host-seat-photo>img,.activity-avatar-wrap>img,.activity-avatar-wrap>.activity-avatar,
+.seat .ring>img,.seat .ring>.empty,.viewer-avatar-wrap>img,.viewer-avatar-wrap>.viewer-fallback{
+  width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+  border:0!important;border-radius:50%!important;clip-path:circle(50%)!important;object-fit:cover!important;
+}
+.entrant-card{padding:3px!important}
+.entrant-card>.entrant-card-photo,.entrant-card>.entrant-card-fallback{
+  width:100%!important;height:100%!important;border:0!important;border-radius:50%!important;
+}
+img.avatar,.avatar-wrap img,.avatar-wrap .fallback,
+.agency-avatar,.entrant,.like-avatar,.joinmsg img,.msg img{
+  box-sizing:border-box!important;border:3px solid transparent!important;border-radius:50%!important;
+  background:linear-gradient(#21172b,#21172b) padding-box,
+    conic-gradient(from var(--ms4-ring-angle),#ff2c9b,#ffd43b,#70ff45,#20eaff,#5572ff,#d64dff,#ff2c9b) border-box!important;
+  animation:ms4GlobalRingSpin 2.8s linear infinite,ms4GlobalRingFlash .9s ease-in-out infinite,ms4GlobalRingSparkle 1.05s ease-in-out infinite!important;
+  box-shadow:0 0 8px 2px #ff42bd,0 0 14px 3px #40eaff,0 0 20px 4px #ffcf48!important;
+  object-fit:cover;
+}
+#photo .fallback{border:3px solid transparent!important;border-radius:50%!important}
+@media(prefers-reduced-motion:reduce){.ms4-profile-ring,.host-avatar-wrap,.host-seat-photo,.entrant-card,.activity-avatar-wrap,.seat .ring,.viewer-avatar-wrap,img.avatar,.avatar-wrap img,.avatar-wrap .fallback,.agency-avatar,.entrant,.like-avatar,.joinmsg img,.msg img{animation:none!important}}
+</style>
 </head><body>
 <div id="roomBackground" aria-hidden="true"></div><main class="wrap">
 <section class="room-header">
