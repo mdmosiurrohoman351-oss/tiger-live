@@ -140,7 +140,7 @@
  new MutationObserver(removeBackgroundLabel).observe(document.body,{childList:true,subtree:true,characterData:true});
  let me=null,host=null,hostId=null,channel=null,isHost=false,liveRoomRowId=null,joined={},locked=new Set(),muted=new Set(),pendingSeat=null,joinQueue=[],animating=false,roomMuted=false,roomStartedAt=null,callPending=false,expandedSeatNo=null;const seatGiftTotals={},giftLookupPending=new Set(),likeUsers=new Map();
  const say=(id,s)=>$(id).textContent=s;
- function renderViewerList(){const root=$("viewerList");if(!root)return;root.replaceChildren();const people=Object.values(joined).filter(p=>p?.user_id&&String(p.user_id)!==String(hostId));if(!people.length){const empty=document.createElement("div");empty.className="viewer-empty";empty.textContent="এখনো কোনো দর্শক নেই";root.append(empty);return}people.sort((a,b)=>profileName(a).localeCompare(profileName(b)));people.forEach(p=>{const row=document.createElement("button");row.type="button";row.className="viewer-row";const photo=avatarUrl(p);if(photo){const img=document.createElement("img");img.src=photo;img.alt="";img.onerror=()=>{img.remove()};row.append(img)}else{const fallback=document.createElement("span");fallback.className="viewer-fallback";fallback.textContent=profileName(p,"U").slice(0,1);row.append(fallback)}const info=document.createElement("span");info.className="viewer-info";const name=document.createElement("b");name.textContent=profileName(p,"User");info.append(name);const id=document.createElement("small");id.textContent="ID "+String(p.tiger_serial_id||p.tiger_id||p.user_id);info.append(id);row.append(info);getAssignedVip(p.user_id).then(vip=>{if(vip?.vip_level&&row.isConnected){const badge=document.createElement("span");badge.className="viewer-vip"+(vip.frame_url?" has-frame":"");badge.textContent="VIP";badge.title="VIP "+vip.vip_level;badge.style.setProperty("--vip-color",vip.letter_color||"#ffe39b");if(vip.frame_url)badge.style.backgroundImage='url("'+String(vip.frame_url).replace(/"/g,"%22")+'")';row.append(badge)}});row.onclick=()=>location.href="./profile.html?id="+encodeURIComponent(p.user_id);root.append(row)})}
+ function renderViewerList(){const root=$("viewerList");if(!root)return;root.replaceChildren();const people=Object.values(joined).filter(p=>p?.user_id&&String(p.user_id)!==String(hostId));if(!people.length){const empty=document.createElement("div");empty.className="viewer-empty";empty.textContent="এখনো কোনো দর্শক নেই";root.append(empty);return}people.sort((a,b)=>profileName(a).localeCompare(profileName(b)));people.forEach(p=>{const row=document.createElement("button");row.type="button";row.className="viewer-row";const avatarWrap=document.createElement("span");avatarWrap.className="viewer-avatar-wrap";const photo=avatarUrl(p);if(photo){const img=document.createElement("img");img.src=photo;img.alt="";img.onerror=()=>{img.remove();const fallback=document.createElement("span");fallback.className="viewer-fallback";fallback.textContent=profileName(p,"U").slice(0,1);avatarWrap.append(fallback)};avatarWrap.append(img)}else{const fallback=document.createElement("span");fallback.className="viewer-fallback";fallback.textContent=profileName(p,"U").slice(0,1);avatarWrap.append(fallback)}row.append(avatarWrap);const info=document.createElement("span");info.className="viewer-info";const name=document.createElement("b");name.textContent=profileName(p,"User");info.append(name);const id=document.createElement("small");id.textContent="ID "+String(p.tiger_serial_id||p.tiger_id||p.user_id);info.append(id);row.append(info);getAssignedVip(p.user_id).then(vip=>{if(vip?.vip_level&&row.isConnected){const badge=document.createElement("span");badge.className="viewer-vip"+(vip.frame_url?" has-frame":"");badge.textContent="VIP";badge.title="VIP "+vip.vip_level;badge.style.setProperty("--vip-color",vip.letter_color||"#ffe39b");if(vip.frame_url)badge.style.backgroundImage='url("'+String(vip.frame_url).replace(/"/g,"%22")+'")';row.append(badge)}});row.onclick=()=>location.href="./profile.html?id="+encodeURIComponent(p.user_id);root.append(row)})}
 
  function profileName(p,fallback=""){const meta=p?.user_metadata||p?.raw_user_meta_data||{};return String(p?.display_name||p?.full_name||p?.name||p?.username||meta.display_name||meta.full_name||meta.name||fallback||"").trim()}
  function avatarUrl(p){const meta=p?.user_metadata||p?.raw_user_meta_data||{};return String(p?.avatar_url||p?.photo_url||p?.profile_image||p?.profile_photo||p?.profile_picture||p?.profile_pic||p?.image_url||p?.picture||p?.avatar||p?.photo||p?.image||meta.avatar_url||meta.picture||meta.photo_url||meta.profile_image||meta.profile_photo||"").trim()}
@@ -999,43 +999,66 @@ body.host-video-owner #cameraToggle{display:grid!important;visibility:visible!im
 }
 </style>
 <style id="ms4life-host-avatar-rainbow-ring">
-/* Premium rotating multicolor halo around the host's circular profile photo. */
-.host-avatar-wrap{
+/* Shared, evenly centered rotating rainbow ring for every profile avatar in the video room. */
+.host-avatar-wrap,.entrant-card,.activity-avatar-wrap,.host-seat-photo,.seat .ring,.viewer-avatar-wrap{
   position:relative!important;
   isolation:isolate!important;
+  overflow:visible!important;
   border-radius:50%!important;
-  background:transparent!important;
 }
-.host-avatar-wrap::before{
+.host-avatar-wrap::before,.entrant-card::before,.activity-avatar-wrap::before,
+.host-seat-photo::before,.seat .ring::before,.viewer-avatar-wrap::before{
   content:"";
-  position:absolute;
-  inset:-4px;
-  z-index:-1;
-  border-radius:50%;
-  background:conic-gradient(from 0deg,#ff4f9a,#ffcf55,#6dffce,#42c8ff,#9c72ff,#ff4f9a);
-  animation:ms4HostRingSpin 3.8s linear infinite,ms4HostRingGlow 1.8s ease-in-out infinite;
-  box-shadow:0 0 7px #ff63c8,0 0 14px #54dfff99,0 0 20px #ffc45b66;
+  position:absolute!important;
+  inset:-3px!important;
+  z-index:0!important;
+  border-radius:50%!important;
+  pointer-events:none!important;
+  background:conic-gradient(from 0deg,#ff2f9b 0deg,#ffcf36 60deg,#6dff3e 120deg,#24eaff 180deg,#5572ff 240deg,#d34dff 300deg,#ff2f9b 360deg);
+  box-shadow:0 0 5px 2px #ff45bb,0 0 11px 4px #4deaffcc,0 0 19px 5px #ffc83dcc,0 0 27px 7px #bd55ff99;
+  animation:ms4AvatarRingSpin 2.7s linear infinite,ms4AvatarRingFlash 1.05s ease-in-out infinite;
 }
-.host-avatar-wrap::after{
+.host-avatar-wrap::after,.entrant-card::after,.activity-avatar-wrap::after,
+.host-seat-photo::after,.seat .ring::after,.viewer-avatar-wrap::after{
   content:"";
-  position:absolute;
-  inset:-5px;
-  z-index:-1;
-  border-radius:50%;
-  pointer-events:none;
+  position:absolute!important;
+  inset:-4px!important;
+  z-index:2!important;
+  border-radius:50%!important;
+  pointer-events:none!important;
   background:
-    radial-gradient(circle at 50% 0%,#fff 0 1.5px,transparent 3px),
-    radial-gradient(circle at 100% 50%,#fff3a8 0 1.5px,transparent 3px),
-    radial-gradient(circle at 50% 100%,#fff 0 1.5px,transparent 3px),
-    radial-gradient(circle at 0% 50%,#a9faff 0 1.5px,transparent 3px);
-  animation:ms4HostSparkleSpin 5s linear infinite,ms4HostSparklePulse 1.15s ease-in-out infinite alternate;
-  filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 7px #ff7edb);
+    radial-gradient(circle at 50% 0%,#fff 0 1.8px,transparent 3.8px),
+    radial-gradient(circle at 100% 50%,#fff6bd 0 1.8px,transparent 3.8px),
+    radial-gradient(circle at 50% 100%,#fff 0 1.8px,transparent 3.8px),
+    radial-gradient(circle at 0% 50%,#a9fbff 0 1.8px,transparent 3.8px),
+    radial-gradient(circle at 15% 15%,#fff 0 1px,transparent 3px),
+    radial-gradient(circle at 85% 85%,#fff 0 1px,transparent 3px);
+  filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 8px #ff49d0) drop-shadow(0 0 12px #4deaff);
+  animation:ms4AvatarSparkleSpin 4s linear infinite,ms4AvatarSparklePulse .65s ease-in-out infinite alternate;
 }
-@keyframes ms4HostRingSpin{to{transform:rotate(360deg)}}
-@keyframes ms4HostSparkleSpin{to{transform:rotate(-360deg)}}
-@keyframes ms4HostRingGlow{0%,100%{filter:brightness(1);opacity:.92}50%{filter:brightness(1.55);opacity:1}}
-@keyframes ms4HostSparklePulse{from{opacity:.45}to{opacity:1}}
+.host-avatar-wrap>#hostPhoto,.host-avatar-wrap>#hostFallback,
+.entrant-card>.entrant-card-photo,.entrant-card>.entrant-card-fallback,
+.activity-avatar-wrap>img,.activity-avatar-wrap>.activity-avatar,
+.host-seat-photo>img,.seat .ring>img,.seat .ring>.empty,
+.viewer-avatar-wrap>img,.viewer-avatar-wrap>.viewer-fallback{
+  position:relative!important;
+  z-index:1!important;
+  border-radius:50%!important;
+}
+.entrant-card{overflow:visible!important}
+.entrant-card-photo,.entrant-card-fallback{width:100%!important;height:100%!important}
+.host-seat-photo>img{width:100%;height:100%;object-fit:cover}
+.seat .ring{background:transparent!important;box-shadow:none!important}
+.seat .ring>img,.seat .ring>.empty{width:100%!important;height:100%!important;object-fit:cover!important}
+.viewer-avatar-wrap{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;margin-right:8px}
+.viewer-avatar-wrap>img,.viewer-avatar-wrap>.viewer-fallback{width:36px;height:36px;display:grid;place-items:center;object-fit:cover;background:#282039;font-size:16px}
+@keyframes ms4AvatarRingSpin{to{transform:rotate(360deg)}}
+@keyframes ms4AvatarSparkleSpin{to{transform:rotate(-360deg)}}
+@keyframes ms4AvatarRingFlash{0%,100%{filter:brightness(1.1);opacity:.95}50%{filter:brightness(2.15);opacity:1}}
+@keyframes ms4AvatarSparklePulse{from{opacity:.45}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){
- .host-avatar-wrap::before,.host-avatar-wrap::after{animation:none!important}
+ .host-avatar-wrap::before,.host-avatar-wrap::after,.entrant-card::before,.entrant-card::after,
+ .activity-avatar-wrap::before,.activity-avatar-wrap::after,.host-seat-photo::before,.host-seat-photo::after,
+ .seat .ring::before,.seat .ring::after,.viewer-avatar-wrap::before,.viewer-avatar-wrap::after{animation:none!important}
 }
 </style>
